@@ -19,14 +19,4 @@ services:
       - key: CODE_SANDBOX_MODE
         value: subprocess
       - key: SLM_INTERNAL_KEY
-        sync: false
-      - key: JWT_SECRET
-        sync: false
-      - key: SUPABASE_URL
-        sync: false
-      - key: SUPABASE_ANON_KEY
-        sync: false
-      - key: SLM_INFERENCE_URL
-        sync: false
-      - key: SLM_INFERENCE_API_KEY
-        sync: false
+        generateValue: true
