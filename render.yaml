@@ -1,0 +1,32 @@
+services:
+  - type: web
+    name: codeassess-slm-engine
+    runtime: docker
+    dockerfilePath: ./docker/Dockerfile.slm
+    dockerContext: .
+    plan: free
+    healthCheckPath: /api/ai/health
+    autoDeploy: true
+    envVars:
+      - key: USE_CELERY_BROKER
+        value: local
+      - key: WHITEBOARD_RENDER_ENGINE
+        value: fast_hd
+      - key: WHITEBOARD_ENABLE_AUTO_MANIM
+        value: "false"
+      - key: SLM_ENABLE_BGE_DOWNLOAD
+        value: "false"
+      - key: CODE_SANDBOX_MODE
+        value: subprocess
+      - key: SLM_INTERNAL_KEY
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SLM_INFERENCE_URL
+        sync: false
+      - key: SLM_INFERENCE_API_KEY
+        sync: false

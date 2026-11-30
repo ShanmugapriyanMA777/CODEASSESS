@@ -17,9 +17,9 @@ class Settings:
     port: int = int(os.getenv("SLM_PORT", "8000"))
 
     # Authentication (shares secret with existing Express backend when integrated)
-    jwt_secret: str = os.getenv("JWT_SECRET", "replace-with-a-secure-random-secret-key")
-    service_api_key: str = os.getenv("SLM_INTERNAL_KEY", "codeassess-local-dev-key")
-    allow_anonymous_dev: bool = os.getenv("SLM_ALLOW_ANON_DEV", "false").lower() == "true"
+    jwt_secret: str = os.getenv("JWT_SECRET") or "replace-with-a-secure-random-secret-key"
+    service_api_key: str = os.getenv("SLM_INTERNAL_KEY") or "codeassess-local-dev-key"
+    allow_anonymous_dev: bool = (os.getenv("SLM_ALLOW_ANON_DEV") or "false").lower() == "true"
 
     # Database & Vector Storage
     database_url: str = os.getenv("DATABASE_URL", "")
