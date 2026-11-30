@@ -1,7 +1,7 @@
-import { api } from './api';
+import { api, resolveApiBaseUrl } from './api';
 import { AiPageContext, TeachingMode } from '../contexts/AiContext';
 
-const API_BASE = import.meta.env.VITE_API_URL || '/api';
+const API_BASE = resolveApiBaseUrl();
 
 export interface AiCitation {
   chunkId: string;

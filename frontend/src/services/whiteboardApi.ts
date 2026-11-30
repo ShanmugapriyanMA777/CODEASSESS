@@ -1,4 +1,4 @@
-import { api } from './api';
+import { api, resolveApiBaseUrl } from './api';
 
 export type WhiteboardCategory =
   | 'quantitative_aptitude'
@@ -151,8 +151,8 @@ export interface WhiteboardTopicMastery {
 export function resolveWhiteboardMediaUrl(url: string | null | undefined): string | undefined {
   if (!url) return undefined;
   if (/^https?:\/\//i.test(url)) return url;
-  const apiBase = import.meta.env.VITE_API_URL as string | undefined;
-  if (apiBase && /^https?:\/\//i.test(apiBase)) {
+  const apiBase = resolveApiBaseUrl();
+  if (/^https?:\/\//i.test(apiBase)) {
     const origin = new URL(apiBase).origin;
     return `${origin}${url.startsWith('/') ? url : `/${url}`}`;
   }
