@@ -1,0 +1,29 @@
+FROM python:3.11-slim
+
+WORKDIR /app
+
+# Install runtime dependencies, compilers, FFmpeg, Cairo/Pango, and Manim TeX tools
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    gcc \
+    g++ \
+    curl \
+    ffmpeg \
+    libcairo2-dev \
+    libpango1.0-dev \
+    pkg-config \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY slm_engine/requirements.txt ./slm_engine/requirements.txt
+RUN pip install --no-cache-dir -r slm_engine/requirements.txt
+
+COPY slm_engine ./slm_engine
+COPY slm_pipeline ./slm_pipeline
+COPY slm_training ./slm_training
+COPY backend/assets ./backend/assets
+
+RUN useradd -m -u 10001 slmuser && chown -R slmuser:slmuser /app
+USER slmuser
+
+EXPOSE 8000
+
+CMD ["uvicorn", "slm_engine.app.main:app", "--host", "0.0.0.0", "--port", "8000"]

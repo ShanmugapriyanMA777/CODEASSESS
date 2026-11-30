@@ -2,7 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { api } from '../../services/api';
 import { Question } from '../../types';
 import { MonacoCodeEditor } from '../../components/editor/MonacoCodeEditor';
-import { Code2, Play, CheckCircle, XCircle, AlertTriangle, Search, Filter, ArrowLeft } from 'lucide-react';
+import { Code2, Play, CheckCircle, XCircle, AlertTriangle, Search, Filter, ArrowLeft, Sparkles } from 'lucide-react';
+import { useAiContext } from '../../contexts/AiContext';
 
 const CANNED_SIGNATURES = [
   'def solve():',
@@ -27,6 +28,7 @@ const isCannedSolution = (code?: string | null) => {
 };
 
 export const StudentPractice: React.FC = () => {
+  const { setPageContext } = useAiContext();
   const [questions, setQuestions] = useState<Question[]>([]);
   const [selectedQuestion, setSelectedQuestion] = useState<Question | null>(null);
   const [loading, setLoading] = useState(true);
@@ -75,6 +77,12 @@ export const StudentPractice: React.FC = () => {
     setSelectedQuestion(q);
     setShowMobileList(false);
     setTestResults([]);
+    setPageContext({
+      category: `Coding (${q.category})`,
+      topic: q.title,
+      lessonId: q.id,
+      difficulty: q.difficulty,
+    });
     try {
       const starter = JSON.parse(q.starterCode || '{}');
       const candidate = starter[language] || starter.python;
@@ -211,14 +219,16 @@ export const StudentPractice: React.FC = () => {
                 <p className="text-xs text-slate-400 mt-0.5 line-clamp-1">{selectedQuestion.description}</p>
               </div>
             </div>
-            <button
-              onClick={handleRunCode}
-              disabled={isRunning}
-              className="flex items-center space-x-1.5 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition shadow-md shadow-indigo-600/20 disabled:opacity-50"
-            >
-              <Play className="w-3.5 h-3.5 fill-current" />
-              <span>{isRunning ? 'Compiling...' : 'Run Test'}</span>
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={handleRunCode}
+                disabled={isRunning}
+                className="flex items-center space-x-1.5 px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold transition shadow-md shadow-indigo-600/20 disabled:opacity-50"
+              >
+                <Play className="w-3.5 h-3.5 fill-current" />
+                <span>{isRunning ? 'Compiling...' : 'Run Test'}</span>
+              </button>
+            </div>
           </div>
 
           <div className="flex-1 flex flex-col">

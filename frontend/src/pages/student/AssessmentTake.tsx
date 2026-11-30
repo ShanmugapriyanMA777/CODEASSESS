@@ -19,6 +19,14 @@ import {
   FileText,
   Star,
   MessageSquare,
+  Brain,
+  Code2,
+  Bookmark,
+  CheckCircle2,
+  RotateCcw,
+  Check,
+  HelpCircle,
+  ArrowRight,
 } from 'lucide-react';
 
 const CANNED_SIGNATURES = [
@@ -130,6 +138,13 @@ export const AssessmentTake: React.FC = () => {
   // Solved status per questionId: 'UNATTEMPTED' | 'ACCEPTED' | 'PARTIAL' | 'FAILED'
   const [questionStatuses, setQuestionStatuses] = useState<Record<string, string>>({});
 
+  // Unified Section & Aptitude State
+  const [currentSection, setCurrentSection] = useState<'APTITUDE' | 'CODING'>('CODING');
+  const [currentAptitudeIndex, setCurrentAptitudeIndex] = useState<number>(0);
+  const [mcqAnswers, setMcqAnswers] = useState<Record<string, string>>({});
+  const [mcqReviewStatus, setMcqReviewStatus] = useState<Record<string, boolean>>({});
+  const [visitedAptitude, setVisitedAptitude] = useState<Record<string, boolean>>({});
+
   // Timer & Anti-Cheating
   const [secondsRemaining, setSecondsRemaining] = useState<number>(3600);
   const [lastSaved, setLastSaved] = useState<string>('Just now');
@@ -163,10 +178,39 @@ export const AssessmentTake: React.FC = () => {
           const ass: Assessment = res.data.data;
           setAssessment(ass);
 
+          // Configure active section
+          const hasApt = (ass.aptitudeQuestions?.length || 0) > 0;
+          const hasCod = (ass.questions?.length || 0) > 0;
+          if (hasApt && !hasCod) {
+            setCurrentSection('APTITUDE');
+          } else if (hasApt && ass.type === 'COMBINED') {
+            setCurrentSection('APTITUDE');
+          } else if (hasCod) {
+            setCurrentSection('CODING');
+          }
+
           // Setup timer from backend validation
           if (ass.currentAttempt) {
             setSecondsRemaining(ass.currentAttempt.remainingSeconds);
             setSuspiciousCount(ass.currentAttempt.suspiciousEventsCount || 0);
+
+            // Restore MCQ answers & review status
+            if (ass.currentAttempt.answersJson) {
+              try {
+                const parsed = JSON.parse(ass.currentAttempt.answersJson);
+                setMcqAnswers(parsed || {});
+              } catch (e) {
+                // ignore
+              }
+            }
+            if (ass.currentAttempt.reviewStatusJson) {
+              try {
+                const parsed = JSON.parse(ass.currentAttempt.reviewStatusJson);
+                setMcqReviewStatus(parsed || {});
+              } catch (e) {
+                // ignore
+              }
+            }
 
             // Restore drafts (filtering out any old canned solutions)
             try {
@@ -195,10 +239,22 @@ export const AssessmentTake: React.FC = () => {
     fetchAssessment();
   }, [id]);
 
-  // Current Question
+  // Coding Questions
   const questions = assessment?.questions || [];
   const currentAq = questions[currentQuestionIndex];
   const currentQuestion = currentAq?.question;
+
+  // Aptitude Questions
+  const aptitudeQuestions = assessment?.aptitudeQuestions || [];
+  const currentAptAq = aptitudeQuestions[currentAptitudeIndex];
+  const currentAptQ = currentAptAq?.question;
+
+  // Mark current aptitude question as visited
+  useEffect(() => {
+    if (currentAptQ?.id) {
+      setVisitedAptitude((prev) => ({ ...prev, [currentAptQ.id]: true }));
+    }
+  }, [currentAptitudeIndex, currentAptQ?.id]);
 
   // Sync editor with current question's code draft or starter code
   useEffect(() => {
@@ -247,18 +303,19 @@ export const AssessmentTake: React.FC = () => {
     return () => clearInterval(timerRef.current);
   }, [loading, assessment]);
 
-  // Periodic Auto-Save Draft
+  // Periodic Auto-Save Draft (Code & MCQ Answers)
   useEffect(() => {
-    if (!assessment || !currentQuestion) return;
+    if (!assessment) return;
 
     autoSaveRef.current = setInterval(async () => {
-      if (!currentCode) return;
       try {
         await api.post('/submissions/autosave', {
           assessmentId: assessment.id,
-          questionId: currentQuestion.id,
+          questionId: currentQuestion?.id,
           code: currentCode,
           language: currentLanguage,
+          answers: mcqAnswers,
+          reviewStatus: mcqReviewStatus,
         });
         setLastSaved('Just now');
       } catch (err) {
@@ -267,7 +324,66 @@ export const AssessmentTake: React.FC = () => {
     }, 8000);
 
     return () => clearInterval(autoSaveRef.current);
-  }, [assessment?.id, currentQuestion?.id, currentCode, currentLanguage]);
+  }, [assessment?.id, currentQuestion?.id, currentCode, currentLanguage, mcqAnswers, mcqReviewStatus]);
+
+  // Aptitude MCQ Actions
+  const handleSelectMcq = (optId: string) => {
+    if (!currentAptQ) return;
+    const updated = { ...mcqAnswers, [currentAptQ.id]: optId };
+    setMcqAnswers(updated);
+    api.post('/submissions/autosave', {
+      assessmentId: assessment?.id,
+      answers: updated,
+      reviewStatus: mcqReviewStatus,
+    }).catch(() => {});
+    setLastSaved('Just now');
+  };
+
+  const handleClearMcq = () => {
+    if (!currentAptQ) return;
+    const updated = { ...mcqAnswers };
+    delete updated[currentAptQ.id];
+    setMcqAnswers(updated);
+    api.post('/submissions/autosave', {
+      assessmentId: assessment?.id,
+      answers: updated,
+      reviewStatus: mcqReviewStatus,
+    }).catch(() => {});
+    setLastSaved('Just now');
+  };
+
+  const handleToggleReviewMcq = () => {
+    if (!currentAptQ) return;
+    const currentStatus = Boolean(mcqReviewStatus[currentAptQ.id]);
+    const updated = { ...mcqReviewStatus, [currentAptQ.id]: !currentStatus };
+    setMcqReviewStatus(updated);
+    api.post('/submissions/autosave', {
+      assessmentId: assessment?.id,
+      answers: mcqAnswers,
+      reviewStatus: updated,
+    }).catch(() => {});
+    setLastSaved('Just now');
+  };
+
+  const handleSaveAndNextMcq = () => {
+    if (currentAptitudeIndex < aptitudeQuestions.length - 1) {
+      setCurrentAptitudeIndex((prev) => prev + 1);
+    }
+  };
+
+  const handleMarkForReviewAndNextMcq = () => {
+    if (!currentAptQ) return;
+    const updated = { ...mcqReviewStatus, [currentAptQ.id]: true };
+    setMcqReviewStatus(updated);
+    api.post('/submissions/autosave', {
+      assessmentId: assessment?.id,
+      answers: mcqAnswers,
+      reviewStatus: updated,
+    }).catch(() => {});
+    if (currentAptitudeIndex < aptitudeQuestions.length - 1) {
+      setCurrentAptitudeIndex((prev) => prev + 1);
+    }
+  };
 
   // Anti-Cheating: Fullscreen, Tab Switch & Window Blur Listeners
   useEffect(() => {
@@ -489,6 +605,7 @@ export const AssessmentTake: React.FC = () => {
       const res = await api.post('/results/finish', {
         assessmentId: assessment.id,
         autoSubmitted: isTimeUp,
+        answers: mcqAnswers,
         feedback: {
           overallCodingSkillsRating: feedbackRatings.q1,
           basicConceptsUnderstandingRating: feedbackRatings.q2,
@@ -580,10 +697,50 @@ export const AssessmentTake: React.FC = () => {
           </div>
 
           <div className="hidden sm:flex items-center space-x-2 text-xs text-slate-400 pl-3 border-l border-slate-800">
-            <span>Question {currentQuestionIndex + 1} of {questions.length}</span>
-            <span className="text-slate-600">•</span>
-            <span className="text-emerald-400 font-medium">{solvedCount} Solved</span>
+            {currentSection === 'APTITUDE' ? (
+              <>
+                <span>Question {currentAptitudeIndex + 1} of {aptitudeQuestions.length}</span>
+                <span className="text-slate-600">•</span>
+                <span className="text-indigo-400 font-medium">{Object.keys(mcqAnswers).length} Answered</span>
+              </>
+            ) : (
+              <>
+                <span>Question {currentQuestionIndex + 1} of {questions.length}</span>
+                <span className="text-slate-600">•</span>
+                <span className="text-emerald-400 font-medium">{solvedCount} Solved</span>
+              </>
+            )}
           </div>
+
+          {/* Section Switcher Tabs for Combined Assessments */}
+          {aptitudeQuestions.length > 0 && questions.length > 0 && (
+            <div className="flex items-center bg-slate-950 p-1 rounded-lg border border-slate-800 ml-2">
+              <button
+                type="button"
+                onClick={() => setCurrentSection('APTITUDE')}
+                className={`flex items-center space-x-1.5 px-3 py-1 rounded-md text-xs font-bold transition cursor-pointer ${
+                  currentSection === 'APTITUDE'
+                    ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                <Brain className="w-3.5 h-3.5" />
+                <span>Aptitude ({Object.keys(mcqAnswers).length}/{aptitudeQuestions.length})</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setCurrentSection('CODING')}
+                className={`flex items-center space-x-1.5 px-3 py-1 rounded-md text-xs font-bold transition cursor-pointer ${
+                  currentSection === 'CODING'
+                    ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 shadow-sm'
+                    : 'text-slate-400 hover:text-slate-200'
+                }`}
+              >
+                <Code2 className="w-3.5 h-3.5" />
+                <span>Coding ({solvedCount}/{questions.length})</span>
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Center: Live Synchronized Countdown Timer */}
@@ -621,42 +778,293 @@ export const AssessmentTake: React.FC = () => {
         </div>
       </header>
 
-      {/* MOBILE WORKSPACE TAB SELECTOR (< lg only) */}
-      <div className="lg:hidden flex border-b border-slate-800 bg-slate-900 px-3 py-1.5 gap-2 flex-shrink-0 z-10">
-        <button
-          type="button"
-          onClick={() => setMobileTab('problem')}
-          className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center space-x-1.5 ${
-            mobileTab === 'problem'
-              ? 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20'
-              : 'bg-slate-800/80 text-slate-300 hover:text-white'
-          }`}
-        >
-          <FileText className="w-3.5 h-3.5" />
-          <span>Problem Q{currentQuestionIndex + 1}</span>
-        </button>
-        <button
-          type="button"
-          onClick={() => setMobileTab('code')}
-          className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center space-x-1.5 ${
-            mobileTab === 'code'
-              ? 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20'
-              : 'bg-slate-800/80 text-slate-300 hover:text-white'
-          }`}
-        >
-          <FileCode className="w-3.5 h-3.5" />
-          <span>Code & Console</span>
-        </button>
-      </div>
+      {/* MOBILE WORKSPACE TAB SELECTOR (< lg only, CODING section) */}
+      {currentSection === 'CODING' && (
+        <div className="lg:hidden flex border-b border-slate-800 bg-slate-900 px-3 py-1.5 gap-2 flex-shrink-0 z-10">
+          <button
+            type="button"
+            onClick={() => setMobileTab('problem')}
+            className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center space-x-1.5 ${
+              mobileTab === 'problem'
+                ? 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20'
+                : 'bg-slate-800/80 text-slate-300 hover:text-white'
+            }`}
+          >
+            <FileText className="w-3.5 h-3.5" />
+            <span>Problem Q{currentQuestionIndex + 1}</span>
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileTab('code')}
+            className={`flex-1 py-1.5 px-3 rounded-lg text-xs font-bold transition flex items-center justify-center space-x-1.5 ${
+              mobileTab === 'code'
+                ? 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/20'
+                : 'bg-slate-800/80 text-slate-300 hover:text-white'
+            }`}
+          >
+            <FileCode className="w-3.5 h-3.5" />
+            <span>Code & Console</span>
+          </button>
+        </div>
+      )}
 
       {/* MAIN WORKSPACE BODY (Split Panel) */}
       <div className="flex-1 flex overflow-hidden">
-        {/* LEFT PANEL: Problem Details, Specifications, Sample Test Cases */}
-        <div className={`w-full lg:w-5/12 bg-slate-900 border-r border-slate-800 flex-col h-full overflow-y-auto ${
-          mobileTab === 'problem' ? 'flex' : 'hidden lg:flex'
-        }`}>
-          {/* Question Meta Header */}
-          <div className="p-5 border-b border-slate-800/80 bg-slate-950/40">
+        {currentSection === 'APTITUDE' ? (
+          <div className="flex-1 flex flex-col lg:flex-row overflow-hidden bg-slate-950">
+            {/* Left Main Panel: Question & Options */}
+            <div className="flex-1 flex flex-col h-full overflow-y-auto border-r border-slate-800 bg-slate-900/40 p-4 sm:p-6 lg:p-8">
+              {currentAptQ ? (
+                <div className="max-w-3xl w-full mx-auto flex-1 flex flex-col justify-between space-y-6">
+                  <div className="space-y-6">
+                    {/* Top Metadata Badge Row */}
+                    <div className="flex items-center justify-between pb-4 border-b border-slate-800/80">
+                      <div className="flex items-center space-x-2.5">
+                        <span className="px-2.5 py-1 rounded-md text-xs font-bold bg-indigo-500/15 text-indigo-400 border border-indigo-500/30">
+                          {currentAptQ.category.replace(/_/g, ' ')}
+                        </span>
+                        {currentAptQ.subCategory && (
+                          <span className="text-xs font-medium text-slate-300">
+                            {currentAptQ.subCategory}
+                          </span>
+                        )}
+                        <span
+                          className={`px-2 py-0.5 rounded text-[10px] font-bold ${
+                            currentAptQ.difficulty === 'Easy'
+                              ? 'bg-emerald-950 text-emerald-300 border border-emerald-800/60'
+                              : currentAptQ.difficulty === 'Medium'
+                              ? 'bg-amber-950 text-amber-300 border border-amber-800/60'
+                              : 'bg-rose-950 text-rose-300 border border-rose-800/60'
+                          }`}
+                        >
+                          {currentAptQ.difficulty}
+                        </span>
+                      </div>
+
+                      <div className="flex items-center space-x-2 text-xs font-semibold">
+                        <span className="text-emerald-400">+{currentAptAq?.marks || currentAptQ.marks || 1}</span>
+                        {assessment.negativeMarking && (
+                          <span className="text-rose-400">-{currentAptAq?.negativeMarks || assessment.defaultNegativeMarks || 0.25}</span>
+                        )}
+                        <span className="text-slate-500">Marks</span>
+                      </div>
+                    </div>
+
+                    {/* Question Statement */}
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between">
+                        <span className="text-xs font-mono font-bold text-indigo-400 uppercase tracking-wider">
+                          Question {currentAptitudeIndex + 1} of {aptitudeQuestions.length}
+                        </span>
+                        {mcqReviewStatus[currentAptQ.id] && (
+                          <span className="text-[11px] font-bold text-purple-400 bg-purple-950/60 border border-purple-800/60 px-2 py-0.5 rounded">
+                            Marked for Review
+                          </span>
+                        )}
+                      </div>
+                      <div className="text-base sm:text-lg font-medium text-slate-100 leading-relaxed whitespace-pre-line bg-slate-950/70 p-5 rounded-xl border border-slate-800/80 shadow-inner">
+                        {currentAptQ.question}
+                      </div>
+                    </div>
+
+                    {/* Options Grid */}
+                    <div className="space-y-3 pt-2">
+                      <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
+                        Select one option:
+                      </span>
+                      <div className="grid grid-cols-1 gap-3">
+                        {currentAptQ.options.map((opt) => {
+                          const isSelected = mcqAnswers[currentAptQ.id] === opt.id;
+                          return (
+                            <button
+                              key={opt.id}
+                              type="button"
+                              onClick={() => handleSelectMcq(opt.id)}
+                              className={`flex items-center text-left p-4 rounded-xl border transition-all duration-150 cursor-pointer ${
+                                isSelected
+                                  ? 'border-indigo-500 bg-indigo-500/15 text-white ring-2 ring-indigo-500/50 shadow-md shadow-indigo-500/10'
+                                  : 'border-slate-800 bg-slate-900/80 hover:bg-slate-800/80 hover:border-slate-700 text-slate-200'
+                              }`}
+                            >
+                              <div
+                                className={`w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs mr-3.5 flex-shrink-0 transition ${
+                                  isSelected
+                                    ? 'bg-gradient-to-r from-indigo-600 to-violet-600 text-white shadow-sm'
+                                    : 'bg-slate-800 text-slate-400'
+                                }`}
+                              >
+                                {opt.id}
+                              </div>
+                              <span className="text-sm font-medium leading-snug">{opt.text}</span>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* Action Toolbar */}
+                  <div className="pt-6 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+                    <div className="flex items-center space-x-2">
+                      <button
+                        type="button"
+                        disabled={currentAptitudeIndex === 0}
+                        onClick={() => setCurrentAptitudeIndex((i) => Math.max(0, i - 1))}
+                        className="flex items-center space-x-1.5 px-4 py-2 rounded-lg bg-slate-800 hover:bg-slate-700 disabled:opacity-40 text-slate-300 text-xs font-bold transition cursor-pointer"
+                      >
+                        <ChevronLeft className="w-4 h-4" />
+                        <span>Previous</span>
+                      </button>
+
+                      <button
+                        type="button"
+                        disabled={!mcqAnswers[currentAptQ.id]}
+                        onClick={handleClearMcq}
+                        className="flex items-center space-x-1.5 px-3.5 py-2 rounded-lg bg-slate-800/60 hover:bg-slate-800 disabled:opacity-30 text-slate-400 hover:text-slate-200 text-xs font-semibold border border-slate-700 transition cursor-pointer"
+                      >
+                        <RotateCcw className="w-3.5 h-3.5" />
+                        <span>Clear Response</span>
+                      </button>
+                    </div>
+
+                    <div className="flex items-center space-x-2.5">
+                      <button
+                        type="button"
+                        onClick={handleToggleReviewMcq}
+                        className={`flex items-center space-x-1.5 px-4 py-2 rounded-lg text-xs font-bold border transition cursor-pointer ${
+                          mcqReviewStatus[currentAptQ.id]
+                            ? 'bg-purple-900/60 text-purple-200 border-purple-500'
+                            : 'bg-slate-800 hover:bg-slate-700 text-purple-300 border-purple-800/60'
+                        }`}
+                      >
+                        <Bookmark className="w-3.5 h-3.5 fill-current" />
+                        <span>
+                          {mcqReviewStatus[currentAptQ.id] ? 'Marked for Review' : 'Mark for Review'}
+                        </span>
+                      </button>
+
+                      <button
+                        type="button"
+                        onClick={handleSaveAndNextMcq}
+                        className="flex items-center space-x-1.5 px-5 py-2 rounded-lg bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-xs font-bold transition shadow-md shadow-indigo-600/20 cursor-pointer"
+                      >
+                        <span>{currentAptitudeIndex < aptitudeQuestions.length - 1 ? 'Save & Next' : 'Save Answer'}</span>
+                        <ChevronRight className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ) : (
+                <div className="flex items-center justify-center h-full text-slate-400 text-sm">
+                  No aptitude questions in this assessment.
+                </div>
+              )}
+            </div>
+
+            {/* Right Question Palette Panel */}
+            <div className="w-full lg:w-80 bg-slate-900 border-l border-slate-800 flex flex-col h-full overflow-y-auto p-4 sm:p-5 space-y-5">
+              <div>
+                <h3 className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center justify-between">
+                  <span>Question Palette</span>
+                  <span className="text-[11px] font-mono text-indigo-400">
+                    {Object.keys(mcqAnswers).length}/{aptitudeQuestions.length} Answered
+                  </span>
+                </h3>
+                <p className="text-[11px] text-slate-400 mt-0.5">Click any number to jump to question</p>
+              </div>
+
+              {/* Status Legend */}
+              <div className="grid grid-cols-2 gap-2 text-[10px] bg-slate-950 p-3 rounded-xl border border-slate-800">
+                <div className="flex items-center space-x-2">
+                  <div className="w-3.5 h-3.5 rounded bg-emerald-600 flex-shrink-0" />
+                  <span className="text-slate-300">Answered ({Object.keys(mcqAnswers).length})</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <div className="w-3.5 h-3.5 rounded bg-purple-600 flex-shrink-0" />
+                  <span className="text-slate-300">Review ({Object.values(mcqReviewStatus).filter(Boolean).length})</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <div className="w-3.5 h-3.5 rounded bg-amber-600 flex-shrink-0" />
+                  <span className="text-slate-300">Unanswered</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <div className="w-3.5 h-3.5 rounded bg-slate-800 border border-slate-700 flex-shrink-0" />
+                  <span className="text-slate-400">Not Visited</span>
+                </div>
+              </div>
+
+              {/* Grid of question buttons */}
+              <div className="flex-1">
+                <div className="grid grid-cols-5 gap-2">
+                  {aptitudeQuestions.map((item, idx) => {
+                    const qId = item.question?.id;
+                    const isCurrent = idx === currentAptitudeIndex;
+                    const isAnswered = Boolean(mcqAnswers[qId]);
+                    const isMarked = Boolean(mcqReviewStatus[qId]);
+                    const isVisited = Boolean(visitedAptitude[qId]);
+
+                    let btnClass = 'bg-slate-800 text-slate-400 border border-slate-700/80';
+                    if (isAnswered && isMarked) {
+                      btnClass = 'bg-purple-600 text-white font-bold ring-2 ring-emerald-400';
+                    } else if (isMarked) {
+                      btnClass = 'bg-purple-600 text-white font-bold';
+                    } else if (isAnswered) {
+                      btnClass = 'bg-emerald-600 text-white font-bold';
+                    } else if (isVisited) {
+                      btnClass = 'bg-amber-600 text-white font-bold';
+                    }
+
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        onClick={() => setCurrentAptitudeIndex(idx)}
+                        className={`h-9 rounded-lg text-xs font-bold transition flex items-center justify-center relative cursor-pointer ${btnClass} ${
+                          isCurrent ? 'ring-2 ring-indigo-400 shadow-md scale-105' : 'hover:opacity-90'
+                        }`}
+                      >
+                        <span>{idx + 1}</span>
+                        {isAnswered && isMarked && (
+                          <span className="w-2 h-2 rounded-full bg-emerald-400 absolute top-0.5 right-0.5 ring-1 ring-white" />
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+
+              {/* If coding questions exist, shortcut to jump to coding */}
+              {questions.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setCurrentSection('CODING')}
+                  className="w-full flex items-center justify-center space-x-2 p-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold border border-slate-700 transition cursor-pointer"
+                >
+                  <Code2 className="w-4 h-4 text-amber-400" />
+                  <span>Switch to Coding Section ({questions.length} Problems)</span>
+                  <ArrowRight className="w-3.5 h-3.5" />
+                </button>
+              )}
+
+              {/* Submit Button */}
+              <button
+                type="button"
+                onClick={() => setFinishModalOpen(true)}
+                className="w-full flex items-center justify-center space-x-2 p-3 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-bold transition shadow-md shadow-emerald-600/20 cursor-pointer"
+              >
+                <Star className="w-3.5 h-3.5 text-amber-300 fill-amber-300" />
+                <span>Submit All & Complete</span>
+              </button>
+            </div>
+          </div>
+        ) : (
+          <>
+            {/* LEFT PANEL: Problem Details, Specifications, Sample Test Cases */}
+            <div className={`w-full lg:w-5/12 bg-slate-900 border-r border-slate-800 flex-col h-full overflow-y-auto ${
+              mobileTab === 'problem' ? 'flex' : 'hidden lg:flex'
+            }`}>
+              {/* Question Meta Header */}
+              <div className="p-5 border-b border-slate-800/80 bg-slate-950/40">
             <div className="flex items-center justify-between mb-2">
               <div className="flex items-center space-x-2">
                 <span className="px-2 py-0.5 rounded text-[10px] font-semibold bg-indigo-950 text-indigo-300 border border-indigo-800/60">
@@ -761,6 +1169,17 @@ export const AssessmentTake: React.FC = () => {
           {/* Question Palette Footer in Left Panel */}
           <div className="mt-auto p-3 border-t border-slate-800 bg-slate-950/60 flex items-center justify-between">
             <div className="flex items-center space-x-1.5 overflow-x-auto py-1">
+              {aptitudeQuestions.length > 0 && (
+                <button
+                  type="button"
+                  onClick={() => setCurrentSection('APTITUDE')}
+                  className="px-2 py-1 rounded-md text-[11px] font-bold transition flex items-center space-x-1 bg-indigo-500/20 text-indigo-300 hover:bg-indigo-600 hover:text-white border border-indigo-500/40 cursor-pointer whitespace-nowrap mr-1"
+                  title="Switch back to Aptitude Section"
+                >
+                  <Brain className="w-3 h-3" />
+                  <span>Aptitude</span>
+                </button>
+              )}
               {questions.map((q, idx) => {
                 const status = questionStatuses[q.questionId];
                 return (
@@ -1053,7 +1472,9 @@ export const AssessmentTake: React.FC = () => {
             </div>
           </div>
         </div>
-      </div>
+      </>
+    )}
+  </div>
 
       {/* MANDATORY POST-ASSESSMENT TRAINING FEEDBACK MODAL */}
       {finishModalOpen && (

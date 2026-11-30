@@ -1,0 +1,104 @@
+{
+  "status": "LOCAL_COMPONENTS_MEASURED",
+  "local_components": {
+    "measured_at": "2026-11-30T15:39:03.021833+00:00",
+    "environment": {
+      "device": "CPU (local Windows verification)",
+      "process_rss_mb": 115.19,
+      "note": "GPU SLM inference & LoRA comparison require CUDA GPU (Google Colab notebook provided)."
+    },
+    "week5_9_metrics": {
+      "aptitude_correctness": 1.0,
+      "mathematical_reasoning": 0.5,
+      "programming_explanations": 1.0,
+      "code_generation": 1.0,
+      "conceptual_clarity": 0.75,
+      "hallucination_rate": 0.0,
+      "instruction_following": 0.75,
+      "response_latency_ms": {
+        "avg_e2e_chat_ms": 1016.76,
+        "p50_ms": 0.82,
+        "p95_ms": 2254.26
+      },
+      "memory_consumption": {
+        "process_rss_mb": 115.19,
+        "cuda_vram_mb": null,
+        "note": "Measured live on local CPU Windows host; CUDA GPU VRAM is measured when run on GPU."
+      }
+    },
+    "intent_router": {
+      "accuracy": 1.0,
+      "correct": 13,
+      "total": 13,
+      "total_ms": 5.23
+    },
+    "deterministic_aptitude_engine": {
+      "numerical_accuracy": 1.0,
+      "numerical_correct": "8/8",
+      "ambiguity_handling_accuracy": 1.0,
+      "ambiguity_correct": "2/2",
+      "avg_latency_ms": 1.5
+    },
+    "dual_rag_pipelines": {
+      "programming_kb_docs": 20,
+      "aptitude_kb_docs": 42,
+      "prog_query_top_score": 0.5751,
+      "prog_query_matched_topic": true,
+      "apt_query_top_score": 0.5858,
+      "apt_query_matched_topic": true,
+      "cross_domain_contamination_hits": 0
+    },
+    "code_sandbox": {
+      "expected_behavior_rate": 1.0,
+      "valid_test_cases_passed": "5/5",
+      "details": [
+        {
+          "language": "python",
+          "should_pass": true,
+          "compiled": true,
+          "passed": 2,
+          "total": 2,
+          "isolation_mode": "restricted_subprocess"
+        },
+        {
+          "language": "c",
+          "should_pass": true,
+          "compiled": true,
+          "passed": 1,
+          "total": 1,
+          "isolation_mode": "restricted_subprocess"
+        },
+        {
+          "language": "cpp",
+          "should_pass": true,
+          "compiled": true,
+          "passed": 2,
+          "total": 2,
+          "isolation_mode": "restricted_subprocess"
+        },
+        {
+          "language": "python",
+          "should_pass": false,
+          "compiled": false,
+          "passed": 0,
+          "total": 1,
+          "isolation_mode": "restricted_subprocess"
+        }
+      ]
+    },
+    "slm_comparison_matrix": {
+      "base_model": {
+        "status": "PENDING_COLAB_GPU_RUN",
+        "model": "Qwen/Qwen2.5-3B-Instruct"
+      },
+      "finetuned_lora": {
+        "status": "PENDING_COLAB_GPU_RUN",
+        "adapter": "slm_training/outputs/codeassess-slm-adapter/final_adapter"
+      },
+      "finetuned_plus_rag_and_tools": {
+        "status": "LOCAL_HYBRID_MEASURED",
+        "components_verified_locally": true
+      }
+    }
+  }
+}

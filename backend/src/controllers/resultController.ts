@@ -26,6 +26,12 @@ export async function finishAssessment(req: AuthRequest, res: Response) {
             },
           },
         },
+        aptitudeQuestions: {
+          include: {
+            question: true,
+          },
+          orderBy: { order: 'asc' },
+        },
         attempts: {
           where: { studentId: { in: studentIdsToMatch } },
         },
@@ -40,13 +46,12 @@ export async function finishAssessment(req: AuthRequest, res: Response) {
     const startTime = attempt ? new Date(attempt.startTime).getTime() : Date.now();
     const timeTaken = Math.max(10, Math.floor((Date.now() - startTime) / 1000));
 
-    // Fetch all submissions by this student for this assessment
+    // 1. Evaluate Coding Submissions
     const submissions = await prisma.submission.findMany({
       where: { assessmentId, studentId: { in: studentIdsToMatch } },
       orderBy: { submittedAt: 'desc' },
     });
 
-    // Group by questionId, taking the best (highest marks) submission for each question
     const bestSubmissionsByQuestion: Record<string, typeof submissions[0]> = {};
     for (const sub of submissions) {
       if (!bestSubmissionsByQuestion[sub.questionId] || sub.marks > bestSubmissionsByQuestion[sub.questionId].marks) {
@@ -54,10 +59,8 @@ export async function finishAssessment(req: AuthRequest, res: Response) {
       }
     }
 
-    let totalMarks = assessment.totalMarks;
-    let obtainedMarks = 0;
-    let questionsAttempted = Object.keys(bestSubmissionsByQuestion).length;
-    let questionsSolved = 0;
+    let codingScore = 0;
+    let codingQuestionsSolved = 0;
     let totalTestCases = 0;
     let testCasesPassed = 0;
 
@@ -66,18 +69,70 @@ export async function finishAssessment(req: AuthRequest, res: Response) {
       const bestSub = bestSubmissionsByQuestion[aq.questionId];
 
       if (bestSub) {
-        obtainedMarks += bestSub.marks;
+        codingScore += bestSub.marks;
         testCasesPassed += bestSub.testCasesPassed;
         if (bestSub.status === 'ACCEPTED') {
-          questionsSolved++;
+          codingQuestionsSolved++;
         }
       }
     }
 
+    // 2. Evaluate Aptitude MCQs
+    let rawAnswers: Record<string, string> = {};
+    if (req.body.answers && typeof req.body.answers === 'object') {
+      rawAnswers = req.body.answers;
+    } else if (attempt && attempt.answersJson) {
+      try {
+        rawAnswers = JSON.parse(attempt.answersJson);
+      } catch (_) {
+        rawAnswers = {};
+      }
+    }
+
+    let aptitudeScore = 0;
+    let aptitudeAttempted = 0;
+    let aptitudeCorrect = 0;
+    let aptitudeIncorrect = 0;
+    const sectionScores: Record<string, { attempted: number; correct: number; score: number; totalMarks: number }> = {};
+
+    for (const aaq of assessment.aptitudeQuestions) {
+      const q = aaq.question;
+      const sectionName = aaq.section || q.category || 'Aptitude';
+      if (!sectionScores[sectionName]) {
+        sectionScores[sectionName] = { attempted: 0, correct: 0, score: 0, totalMarks: 0 };
+      }
+      sectionScores[sectionName].totalMarks += aaq.marks;
+
+      const studentAns = rawAnswers[aaq.questionId] || rawAnswers[q.id];
+      if (studentAns) {
+        aptitudeAttempted++;
+        sectionScores[sectionName].attempted++;
+        const isMatch = studentAns.toUpperCase().trim() === q.correctOption.toUpperCase().trim();
+
+        if (isMatch) {
+          aptitudeCorrect++;
+          aptitudeScore += aaq.marks;
+          sectionScores[sectionName].correct++;
+          sectionScores[sectionName].score += aaq.marks;
+        } else {
+          aptitudeIncorrect++;
+          if (assessment.negativeMarking) {
+            const neg = aaq.negativeMarks || assessment.defaultNegativeMarks || 0;
+            aptitudeScore = Math.max(0, aptitudeScore - neg);
+            sectionScores[sectionName].score = Math.max(0, sectionScores[sectionName].score - neg);
+          }
+        }
+      }
+    }
+
+    const totalMarks = assessment.totalMarks;
+    const obtainedMarks = Math.round((codingScore + aptitudeScore) * 10) / 10;
+    const questionsAttempted = Object.keys(bestSubmissionsByQuestion).length + aptitudeAttempted;
+    const questionsSolved = codingQuestionsSolved + aptitudeCorrect;
     const percentage = totalMarks > 0 ? Math.round((obtainedMarks / totalMarks) * 1000) / 10 : 0;
     const isPassed = obtainedMarks >= assessment.passingMarks;
 
-    // Upsert AssessmentResult
+    // Upsert AssessmentResult with comprehensive scoring
     const result = await prisma.assessmentResult.upsert({
       where: {
         assessmentId_studentId: { assessmentId, studentId: effectiveUserId },
@@ -92,6 +147,12 @@ export async function finishAssessment(req: AuthRequest, res: Response) {
         totalTestCases,
         timeTaken,
         isPassed,
+        aptitudeScore,
+        codingScore,
+        aptitudeAttempted,
+        aptitudeCorrect,
+        aptitudeIncorrect,
+        sectionScoresJson: JSON.stringify(sectionScores),
         submittedAt: new Date(),
       },
       create: {
@@ -106,6 +167,12 @@ export async function finishAssessment(req: AuthRequest, res: Response) {
         totalTestCases,
         timeTaken,
         isPassed,
+        aptitudeScore,
+        codingScore,
+        aptitudeAttempted,
+        aptitudeCorrect,
+        aptitudeIncorrect,
+        sectionScoresJson: JSON.stringify(sectionScores),
         submittedAt: new Date(),
       },
     });

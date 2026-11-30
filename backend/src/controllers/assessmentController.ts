@@ -246,6 +246,12 @@ export async function getAssessmentById(req: AuthRequest, res: Response) {
             },
             orderBy: { order: 'asc' },
           },
+          aptitudeQuestions: {
+            include: {
+              question: true,
+            },
+            orderBy: { order: 'asc' },
+          },
           assignments: {
             include: {
               batch: true,
@@ -327,6 +333,40 @@ export async function getAssessmentById(req: AuthRequest, res: Response) {
           }
         }
       }
+    }
+
+    // Sanitize aptitude questions: strip answer keys and explanations for students during assessment
+    if (assessment.aptitudeQuestions && Array.isArray(assessment.aptitudeQuestions)) {
+      assessment.aptitudeQuestions = assessment.aptitudeQuestions.map((aq: any) => {
+        let options = [];
+        try {
+          options = JSON.parse(aq.question.optionsJson);
+        } catch (_) {
+          options = [];
+        }
+
+        const sanitizedQuestion: any = {
+          id: aq.question.id,
+          question: aq.question.question,
+          category: aq.question.category,
+          subCategory: aq.question.subCategory,
+          difficulty: aq.question.difficulty,
+          marks: aq.marks || aq.question.marks,
+          negativeMarks: aq.negativeMarks || aq.question.negativeMarks,
+          options,
+        };
+
+        if (!isStudent) {
+          sanitizedQuestion.correctOption = aq.question.correctOption;
+          sanitizedQuestion.explanation = aq.question.explanation;
+          sanitizedQuestion.shortcutMethod = aq.question.shortcutMethod;
+        }
+
+        return {
+          ...aq,
+          question: sanitizedQuestion,
+        };
+      });
     }
 
     // If student, check if expired or validate attempt
@@ -428,11 +468,16 @@ export async function createAssessment(req: AuthRequest, res: Response) {
       randomizeQuestions = false,
       randomizeTestCases = false,
       maxAttempts = 1,
+      negativeMarking = false,
+      defaultNegativeMarks = 0.25,
+      type = 'CODING',
+      sectionsConfigJson,
       disableCopyPaste = true,
       enforceFullscreen = true,
       trackTabSwitches = true,
       isPublished = false,
       questions = [], // array of { questionId, order, marks }
+      aptitudeQuestions = [], // array of { questionId, section, order, marks, negativeMarks }
       batchIds = [],  // array of batch IDs to assign
       studentIds = [],// array of individual student IDs to assign
     } = req.body;
@@ -441,16 +486,23 @@ export async function createAssessment(req: AuthRequest, res: Response) {
       return sendError(res, 'Assessment title is required', 400);
     }
 
-    const calculatedTotalMarks = questions.reduce(
+    const codingMarksSum = questions.reduce(
       (sum: number, q: any) => sum + (parseInt(q.marks, 10) || 10),
       0
-    ) || parseInt(totalMarks, 10) || 100;
+    );
+    const aptitudeMarksSum = aptitudeQuestions.reduce(
+      (sum: number, q: any) => sum + (parseFloat(q.marks) || 1.0),
+      0
+    );
+    const calculatedTotalMarks =
+      (codingMarksSum + aptitudeMarksSum) || parseInt(totalMarks, 10) || 100;
 
     const assessment = await prisma.assessment.create({
       data: {
         title,
         description: description || '',
-        instructions: instructions || 'Complete all coding challenges within the allotted time limit.',
+        instructions: instructions || 'Complete all assessment sections within the allotted time limit.',
+        type,
         duration: parseInt(duration, 10) || 60,
         startDate: startDate ? new Date(startDate) : null,
         endDate: endDate ? new Date(endDate) : null,
@@ -460,6 +512,13 @@ export async function createAssessment(req: AuthRequest, res: Response) {
         randomizeQuestions: Boolean(randomizeQuestions),
         randomizeTestCases: Boolean(randomizeTestCases),
         maxAttempts: parseInt(maxAttempts, 10) || 1,
+        negativeMarking: Boolean(negativeMarking),
+        defaultNegativeMarks: parseFloat(defaultNegativeMarks) || 0.25,
+        sectionsConfigJson: sectionsConfigJson
+          ? typeof sectionsConfigJson === 'string'
+            ? sectionsConfigJson
+            : JSON.stringify(sectionsConfigJson)
+          : null,
         disableCopyPaste: Boolean(disableCopyPaste),
         enforceFullscreen: Boolean(enforceFullscreen),
         trackTabSwitches: Boolean(trackTabSwitches),
@@ -472,9 +531,19 @@ export async function createAssessment(req: AuthRequest, res: Response) {
             marks: parseInt(q.marks, 10) || 10,
           })),
         },
+        aptitudeQuestions: {
+          create: aptitudeQuestions.map((aq: any, idx: number) => ({
+            questionId: aq.questionId,
+            section: aq.section || 'Aptitude',
+            order: aq.order !== undefined ? aq.order : idx,
+            marks: parseFloat(aq.marks) || 1.0,
+            negativeMarks: parseFloat(aq.negativeMarks) || 0.25,
+          })),
+        },
       },
       include: {
         questions: { include: { question: true } },
+        aptitudeQuestions: { include: { question: true } },
       },
     });
 
@@ -574,6 +643,10 @@ export async function updateAssessment(req: AuthRequest, res: Response) {
       endDate,
       totalMarks,
       passingMarks,
+      type,
+      negativeMarking,
+      defaultNegativeMarks,
+      sectionsConfigJson,
       allowedLanguages,
       randomizeQuestions,
       randomizeTestCases,
@@ -583,11 +656,12 @@ export async function updateAssessment(req: AuthRequest, res: Response) {
       trackTabSwitches,
       isPublished,
       questions,
+      aptitudeQuestions,
       batchIds,
       studentIds,
     } = req.body;
 
-    // Update questions relation if provided
+    // Update coding questions relation if provided
     if (Array.isArray(questions)) {
       await prisma.assessmentQuestion.deleteMany({ where: { assessmentId: id } });
       await prisma.assessmentQuestion.createMany({
@@ -596,6 +670,21 @@ export async function updateAssessment(req: AuthRequest, res: Response) {
           questionId: q.questionId,
           order: q.order !== undefined ? q.order : idx,
           marks: parseInt(q.marks, 10) || 10,
+        })),
+      });
+    }
+
+    // Update aptitude questions relation if provided
+    if (Array.isArray(aptitudeQuestions)) {
+      await prisma.assessmentAptitudeQuestion.deleteMany({ where: { assessmentId: id } });
+      await prisma.assessmentAptitudeQuestion.createMany({
+        data: aptitudeQuestions.map((aq: any, idx: number) => ({
+          assessmentId: id,
+          questionId: aq.questionId,
+          section: aq.section || 'Aptitude',
+          order: aq.order !== undefined ? aq.order : idx,
+          marks: parseFloat(aq.marks) || 1.0,
+          negativeMarks: parseFloat(aq.negativeMarks) || 0.25,
         })),
       });
     }
@@ -637,6 +726,12 @@ export async function updateAssessment(req: AuthRequest, res: Response) {
         ...(enforceFullscreen !== undefined && { enforceFullscreen: Boolean(enforceFullscreen) }),
         ...(trackTabSwitches !== undefined && { trackTabSwitches: Boolean(trackTabSwitches) }),
         ...(isPublished !== undefined && { isPublished: Boolean(isPublished) }),
+        ...(type !== undefined && { type }),
+        ...(negativeMarking !== undefined && { negativeMarking: Boolean(negativeMarking) }),
+        ...(defaultNegativeMarks !== undefined && { defaultNegativeMarks: parseFloat(defaultNegativeMarks) }),
+        ...(sectionsConfigJson !== undefined && {
+          sectionsConfigJson: typeof sectionsConfigJson === 'string' ? sectionsConfigJson : JSON.stringify(sectionsConfigJson),
+        }),
       },
       include: {
         questions: { include: { question: true } },

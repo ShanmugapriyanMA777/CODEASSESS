@@ -1,0 +1,134 @@
+{
+  "generated_at": "2026-11-30T15:31:24.163502+00:00",
+  "input_dir": "C:\\Users\\shaisty priya\\Downloads\\CodeAssess_Master_Dataset\\CodeAssess_Master_Dataset",
+  "raw_master": {
+    "jsonl_count": 5000,
+    "csv_count": 5000,
+    "csv_has_utf8_bom": true,
+    "duplicate_ids": 0,
+    "schema_errors_count": 0,
+    "malformed_conversations_count": 0,
+    "missing_answers": 0,
+    "duplicates_removed": 3344,
+    "unique_examples_retained": 1656,
+    "supplied_split_leakage": {
+      "prompt_overlap_train_val": 179,
+      "prompt_overlap_train_test": 186,
+      "prompt_overlap_val_test": 84,
+      "id_overlap_train_val": 0,
+      "id_overlap_train_test": 0,
+      "id_overlap_val_test": 0
+    },
+    "domains": {
+      "programming": 2500,
+      "aptitude": 2500
+    },
+    "categories": {
+      "debugging": 350,
+      "quantitative_aptitude": 900,
+      "puzzles": 300,
+      "cpp_programming": 250,
+      "verbal_ability": 400,
+      "data_structures": 500,
+      "algorithms": 400,
+      "c_programming": 350,
+      "python_programming": 350,
+      "logical_reasoning": 600,
+      "data_interpretation": 300,
+      "java_programming": 250,
+      "code_explanation": 50
+    }
+  },
+  "deduplicated_master": {
+    "total": 1656,
+    "domains": {
+      "programming": 471,
+      "aptitude": 1185
+    },
+    "categories": {
+      "debugging": 4,
+      "quantitative_aptitude": 615,
+      "puzzles": 13,
+      "cpp_programming": 36,
+      "verbal_ability": 25,
+      "data_structures": 22,
+      "algorithms": 202,
+      "c_programming": 70,
+      "python_programming": 89,
+      "logical_reasoning": 232,
+      "data_interpretation": 300,
+      "java_programming": 33,
+      "code_explanation": 15
+    },
+    "verification_status": {
+      "generated_requires_review": 219,
+      "deterministic_formula_verified": 1272,
+      "sandbox_executed_verified": 165
+    },
+    "mismatches_sample": [],
+    "splits": {
+      "train": 1324,
+      "validation": 166,
+      "test": 166
+    },
+    "leakage": {
+      "prompt_overlap_train_val": 0,
+      "prompt_overlap_train_test": 0,
+      "prompt_overlap_val_test": 0,
+      "id_overlap_train_val": 0,
+      "id_overlap_train_test": 0,
+      "id_overlap_val_test": 0
+    }
+  },
+  "curated_5k_corpus": {
+    "total": 5000,
+    "domains": {
+      "programming": 2500,
+      "aptitude": 2500
+    },
+    "categories": {
+      "debugging": 63,
+      "cpp_programming": 49,
+      "data_structures": 506,
+      "algorithms": 732,
+      "c_programming": 184,
+      "python_programming": 224,
+      "java_programming": 50,
+      "code_explanation": 15,
+      "oop": 29,
+      "dbms": 13,
+      "operating_systems": 260,
+      "computer_networks": 10,
+      "software_engineering": 67,
+      "ai_ml": 264,
+      "javascript": 34,
+      "quantitative_aptitude": 1032,
+      "puzzles": 146,
+      "verbal_ability": 37,
+      "logical_reasoning": 625,
+      "data_interpretation": 660
+    },
+    "verification_status": {
+      "generated_requires_review": 235,
+      "sandbox_executed_verified": 1342,
+      "deterministic_formula_verified": 3423
+    },
+    "consistency_validation": {
+      "difficulty_consistency_errors": 0,
+      "subject_classification_errors": 0
+    },
+    "splits": {
+      "train": 4002,
+      "validation": 499,
+      "test": 499
+    },
+    "leakage": {
+      "prompt_overlap_train_val": 0,
+      "prompt_overlap_train_test": 0,
+      "prompt_overlap_val_test": 0,
+      "id_overlap_train_val": 0,
+      "id_overlap_train_test": 0,
+      "id_overlap_val_test": 0
+    }
+  }
+}

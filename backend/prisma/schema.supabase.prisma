@@ -19,19 +19,35 @@ model User {
   createdAt    DateTime        @default(now())
   updatedAt    DateTime        @updatedAt
 
-  studentProfile StudentProfile?
-  adminProfile   AdminProfile?
-  createdQuestions Question[]  @relation("CreatedQuestions")
-  createdAssessments Assessment[] @relation("CreatedAssessments")
-  submissions    Submission[]
-  assessmentResults AssessmentResult[]
-  suspiciousEvents SuspiciousEvent[]
-  assignments    AssessmentAssignment[]
-  attempts       AssessmentAttempt[]
-  auditLogs      AuditLog[]
-  generatedReports Report[]     @relation("GeneratedReports")
-  receivedReports  Report[]     @relation("ReceivedReports")
-  feedbacks        AssessmentFeedback[]
+  studentProfile           StudentProfile?
+  adminProfile             AdminProfile?
+  createdQuestions         Question[]                   @relation("CreatedQuestions")
+  createdAptitudeQuestions AptitudeQuestion[]           @relation("CreatedAptitudeQuestions")
+  createdAssessments       Assessment[]                 @relation("CreatedAssessments")
+  submissions              Submission[]
+  assessmentResults        AssessmentResult[]
+  suspiciousEvents         SuspiciousEvent[]
+  assignments              AssessmentAssignment[]
+  attempts                 AssessmentAttempt[]
+  aptitudePracticeAttempts AptitudePracticeAttempt[]
+  aptitudeBookmarks        AptitudeBookmark[]
+  auditLogs                AuditLog[]
+  generatedReports         Report[]                     @relation("GeneratedReports")
+  receivedReports          Report[]                     @relation("ReceivedReports")
+  feedbacks                AssessmentFeedback[]
+
+  // CodeAssess AI — RAG, Memory & Adaptive Learning relations
+  uploadedKnowledgeDocs    KnowledgeDocument[]          @relation("UploadedKnowledgeDocs")
+  tutorConversations       TutorConversation[]
+  tutorAttachments         TutorAttachment[]
+  learningProfile          StudentLearningProfile?
+  weakTopics               StudentWeakTopic[]
+  learningProgress         StudentLearningProgress[]
+  learningNotes            StudentLearningNote[]
+  studentBookmarks         StudentBookmark[]
+  learningRecommendations  LearningRecommendation[]
+  agentExecutionLogs       AgentExecutionLog[]
+  tutorFeedbacks           TutorFeedback[]
 }
 
 model StudentProfile {
@@ -44,6 +60,7 @@ model StudentProfile {
   department  String   @default("Computer Science & Engineering")
   semester    Int      @default(6)
   phone       String?
+  dob         String?
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 }
@@ -91,9 +108,9 @@ model Question {
   createdAt       DateTime             @default(now())
   updatedAt       DateTime             @updatedAt
 
-  testCases       TestCase[]
+  testCases           TestCase[]
   assessmentQuestions AssessmentQuestion[]
-  submissions     Submission[]
+  submissions         Submission[]
 }
 
 model TestCase {
@@ -110,40 +127,68 @@ model TestCase {
   submissionTestResults SubmissionTestResult[]
 }
 
+model AptitudeQuestion {
+  id             String                       @id @default(uuid())
+  question       String
+  category       String                       // "QUANTITATIVE", "LOGICAL", "VERBAL", "DATA_INTERPRETATION"
+  subCategory    String                       // e.g. "Percentages", "Number System", "Blood Relations", "Reading Comprehension"
+  difficulty     String                       @default("Medium") // "Easy", "Medium", "Hard"
+  optionsJson    String                       // JSON string of [{ id: "A", text: "..." }, { id: "B", text: "..." }, ...]
+  correctOption  String                       // "A", "B", "C", or "D"
+  explanation    String?                      // Step-by-step detailed solution
+  shortcutMethod String?                      // Shortcut formula, trick, or mental math tip
+  marks          Float                        @default(1.0)
+  negativeMarks  Float                        @default(0.25)
+  isPublished    Boolean                      @default(true)
+  createdById    String?
+  createdBy      User?                        @relation("CreatedAptitudeQuestions", fields: [createdById], references: [id], onDelete: SetNull)
+  createdAt      DateTime                     @default(now())
+  updatedAt      DateTime                     @updatedAt
+
+  assessmentQuestions AssessmentAptitudeQuestion[]
+  practiceAttempts    AptitudePracticeAttempt[]
+  bookmarks           AptitudeBookmark[]
+}
+
 model Assessment {
-  id                 String               @id @default(uuid())
-  title              String
-  description        String
-  instructions       String?
-  duration           Int                  @default(60) // in minutes
-  startDate          DateTime?
-  endDate            DateTime?
-  totalMarks         Int                  @default(100)
-  passingMarks       Int                  @default(40)
-  allowedLanguages   String               @default("python,java,c,cpp") // comma-separated
-  randomizeQuestions Boolean              @default(false)
-  randomizeTestCases Boolean              @default(false)
-  maxAttempts        Int                  @default(1)
+  id                   String                       @id @default(uuid())
+  title                String
+  description          String
+  instructions         String?
+  type                 String                       @default("CODING") // "CODING" | "APTITUDE" | "COMBINED"
+  duration             Int                          @default(60) // in minutes
+  startDate            DateTime?
+  endDate              DateTime?
+  totalMarks           Int                          @default(100)
+  passingMarks         Int                          @default(40)
+  allowedLanguages     String                       @default("python,java,c,cpp") // comma-separated
+  randomizeQuestions   Boolean                      @default(false)
+  randomizeTestCases   Boolean                      @default(false)
+  maxAttempts          Int                          @default(1)
+  negativeMarking      Boolean                      @default(false)
+  defaultNegativeMarks Float                        @default(0.25)
+  sectionsConfigJson   String?                      // Optional JSON config for sections
   
   // Anti-cheating controls
-  disableCopyPaste   Boolean              @default(true)
-  enforceFullscreen  Boolean              @default(true)
-  trackTabSwitches   Boolean              @default(true)
+  disableCopyPaste     Boolean                      @default(true)
+  enforceFullscreen    Boolean                      @default(true)
+  trackTabSwitches     Boolean                      @default(true)
 
-  isPublished        Boolean              @default(false)
-  createdById        String
-  createdBy          User                 @relation("CreatedAssessments", fields: [createdById], references: [id])
-  createdAt          DateTime             @default(now())
-  updatedAt          DateTime             @updatedAt
+  isPublished          Boolean                      @default(false)
+  createdById          String
+  createdBy            User                         @relation("CreatedAssessments", fields: [createdById], references: [id])
+  createdAt            DateTime                     @default(now())
+  updatedAt            DateTime                     @updatedAt
 
-  questions          AssessmentQuestion[]
-  assignments        AssessmentAssignment[]
-  attempts           AssessmentAttempt[]
-  submissions        Submission[]
-  results            AssessmentResult[]
-  suspiciousEvents   SuspiciousEvent[]
-  reports            Report[]
-  feedbacks          AssessmentFeedback[]
+  questions            AssessmentQuestion[]
+  aptitudeQuestions    AssessmentAptitudeQuestion[]
+  assignments          AssessmentAssignment[]
+  attempts             AssessmentAttempt[]
+  submissions          Submission[]
+  results              AssessmentResult[]
+  suspiciousEvents     SuspiciousEvent[]
+  reports              Report[]
+  feedbacks            AssessmentFeedback[]
 }
 
 model AssessmentQuestion {
@@ -154,6 +199,20 @@ model AssessmentQuestion {
   question     Question   @relation(fields: [questionId], references: [id], onDelete: Cascade)
   order        Int        @default(0)
   marks        Int        @default(10)
+
+  @@unique([assessmentId, questionId])
+}
+
+model AssessmentAptitudeQuestion {
+  id            String           @id @default(uuid())
+  assessmentId  String
+  assessment    Assessment       @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
+  questionId    String
+  question      AptitudeQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  section       String           @default("Aptitude")
+  order         Int              @default(0)
+  marks         Float            @default(1.0)
+  negativeMarks Float            @default(0.25)
 
   @@unique([assessmentId, questionId])
 }
@@ -183,11 +242,37 @@ model AssessmentAttempt {
   status                String     @default("IN_PROGRESS") // "IN_PROGRESS", "COMPLETED", "TERMINATED"
   remainingSeconds      Int        @default(3600)
   currentCodeDraftsJson String     @default("{}") // Stores auto-saved drafts per question
+  answersJson           String     @default("{}") // Stores auto-saved MCQ answers { [aptitudeQuestionId]: optionId }
+  reviewStatusJson      String     @default("{}") // Stores question review states { [questionId]: status }
   autoSubmitted         Boolean    @default(false)
   suspiciousEventsCount Int        @default(0)
   updatedAt             DateTime   @updatedAt
 
   @@unique([assessmentId, studentId])
+}
+
+model AptitudePracticeAttempt {
+  id               String           @id @default(uuid())
+  studentId        String
+  student          User             @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  questionId       String
+  question         AptitudeQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  selectedOption   String           // "A", "B", "C", "D"
+  isCorrect        Boolean
+  timeSpentSeconds Int              @default(0)
+  createdAt        DateTime         @default(now())
+}
+
+model AptitudeBookmark {
+  id         String           @id @default(uuid())
+  studentId  String
+  student    User             @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  questionId String
+  question   AptitudeQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  notes      String?
+  createdAt  DateTime         @default(now())
+
+  @@unique([studentId, questionId])
 }
 
 model Submission {
@@ -198,10 +283,10 @@ model Submission {
   assessment      Assessment?            @relation(fields: [assessmentId], references: [id], onDelete: SetNull)
   questionId      String
   question        Question               @relation(fields: [questionId], references: [id], onDelete: Cascade)
-  sourceCode      String                 @map("code")
+  sourceCode      String
   language        String                 // "python", "java", "c", "cpp"
   status          String                 @default("PENDING") // "ACCEPTED", "WRONG_ANSWER", "COMPILATION_ERROR", "RUNTIME_ERROR", "TIME_LIMIT_EXCEEDED"
-  marks           Float                  @default(0.0) @map("score")
+  marks           Float                  @default(0.0)
   executionTime   Int                    @default(0) // ms
   memoryUsed      Int                    @default(0) // KB
   testCasesPassed Int                    @default(0)
@@ -240,6 +325,12 @@ model AssessmentResult {
   timeTaken          Int        // seconds
   rank               Int        @default(1)
   isPassed           Boolean    @default(false)
+  aptitudeScore      Float      @default(0.0)
+  codingScore        Float      @default(0.0)
+  aptitudeAttempted  Int        @default(0)
+  aptitudeCorrect    Int        @default(0)
+  aptitudeIncorrect  Int        @default(0)
+  sectionScoresJson  String?    // JSON breakdown per section
   submittedAt        DateTime   @default(now())
 
   @@unique([assessmentId, studentId])
@@ -288,13 +379,305 @@ model AssessmentFeedback {
   assessment                       Assessment @relation(fields: [assessmentId], references: [id], onDelete: Cascade)
   studentId                        String
   student                          User       @relation(fields: [studentId], references: [id], onDelete: Cascade)
-  overallCodingSkillsRating        Int        // 1 to 5 Stars: How would you rate your overall coding skills after the training?
-  basicConceptsUnderstandingRating Int        // 1 to 5 Stars: How well do you understand basic programming concepts?
-  problemSolvingRating             Int        // 1 to 5 Stars: How rate yourself to solving the coding problems?
-  difficultyLevelRating            Int        // 1 to 5 Stars: How would you rate the difficulty level of the coding skills?
-  debuggingAbilityRating           Int        // 1 to 5 Stars: How well can you identify and debug errors in your code?
-  suggestions                      String?    // Written feedback: Improvements or additional support would you suggest for aptitude and coding training
+  overallCodingSkillsRating        Int        // 1 to 5: How would you rate your overall coding skills after the training?
+  basicConceptsUnderstandingRating Int        // 1 to 5: How well do you understand basic programming concepts?
+  problemSolvingRating             Int        // 1 to 5: How rate yourself to solving the coding problems?
+  difficultyLevelRating            Int        // 1 to 5: How would you rate the difficulty level of the coding skills?
+  debuggingAbilityRating           Int        // 1 to 5: How well can you identify and debug errors in your code?
+  suggestions                      String?    // Improvements or additional support would you suggest for aptitude and coding training
   submittedAt                      DateTime   @default(now())
 
   @@unique([assessmentId, studentId])
+}
+
+// =========================================================================
+// CODEASSESS AI — UNIVERSAL RAG, AGENT MEMORY & ADAPTIVE LEARNING MODELS
+// =========================================================================
+
+model AiKnowledgeCategory {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  slug        String   @unique
+  description String?
+  isEnabled   Boolean  @default(true)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model KnowledgeDocument {
+  id            String           @id @default(uuid())
+  title         String
+  category      String
+  subCategory   String?
+  difficulty    String           @default("Intermediate")
+  sourceType    String           @default("MARKDOWN")
+  scope         String           @default("GLOBAL")
+  ownerId       String?
+  fileName      String?
+  mimeType      String?
+  fileSize      Int              @default(0)
+  storageUrl    String?
+  contentHash   String
+  status        String           @default("PENDING")
+  chunkCount    Int              @default(0)
+  pageCount     Int              @default(1)
+  errorMessage  String?
+  metadataJson  String?
+  isActive      Boolean          @default(true)
+  uploadedById  String?
+  uploadedBy    User?            @relation("UploadedKnowledgeDocs", fields: [uploadedById], references: [id], onDelete: SetNull)
+  createdAt     DateTime         @default(now())
+  updatedAt     DateTime         @updatedAt
+
+  chunks        KnowledgeChunk[]
+
+  @@index([category])
+  @@index([scope, ownerId])
+  @@index([contentHash])
+}
+
+model KnowledgeChunk {
+  id             String            @id @default(uuid())
+  documentId     String
+  document       KnowledgeDocument @relation(fields: [documentId], references: [id], onDelete: Cascade)
+  chunkIndex     Int               @default(0)
+  content        String
+  summary        String?
+  category       String
+  chapter        String?
+  topic          String?
+  subtopic       String?
+  formula        String?
+  example        String?
+  explanation    String?
+  difficulty     String            @default("Intermediate")
+  sourceDocument String
+  pageNumber     Int?
+  keywords       String?
+  metadataJson   String?
+  tokenCount     Int               @default(0)
+  createdAt      DateTime          @default(now())
+  updatedAt      DateTime          @updatedAt
+
+  embedding      Embedding?
+
+  @@index([documentId])
+  @@index([category, topic])
+}
+
+model Embedding {
+  id         String         @id @default(uuid())
+  chunkId    String         @unique
+  chunk      KnowledgeChunk @relation(fields: [chunkId], references: [id], onDelete: Cascade)
+  model      String         @default("text-embedding-3-small")
+  dimensions Int            @default(1536)
+  vectorJson String
+  createdAt  DateTime       @default(now())
+}
+
+model TutorConversation {
+  id            String            @id @default(uuid())
+  studentId     String
+  student       User              @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  title         String            @default("New Study Session")
+  mode          String            @default("EXPLAIN")
+  contextJson   String?
+  isPinned      Boolean           @default(false)
+  isArchived    Boolean           @default(false)
+  lastMessageAt DateTime          @default(now())
+  createdAt     DateTime          @default(now())
+  updatedAt     DateTime          @updatedAt
+
+  messages      TutorMessage[]
+  attachments   TutorAttachment[]
+
+  @@index([studentId, lastMessageAt])
+}
+
+model TutorMessage {
+  id                    String            @id @default(uuid())
+  conversationId        String
+  conversation          TutorConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+  role                  String
+  content               String
+  mode                  String?
+  citationsJson         String?
+  toolCallsJson         String?
+  interactiveBlocksJson String?
+  promptTokens          Int               @default(0)
+  completionTokens      Int               @default(0)
+  totalTokens           Int               @default(0)
+  estimatedCostUsd      Float             @default(0.0)
+  model                 String?
+  latencyMs             Int               @default(0)
+  createdAt             DateTime          @default(now())
+
+  attachments           TutorAttachment[]
+  feedback              TutorFeedback?
+
+  @@index([conversationId, createdAt])
+}
+
+model TutorAttachment {
+  id             String             @id @default(uuid())
+  studentId      String
+  student        User               @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  conversationId String?
+  conversation   TutorConversation? @relation(fields: [conversationId], references: [id], onDelete: SetNull)
+  messageId      String?
+  message        TutorMessage?      @relation(fields: [messageId], references: [id], onDelete: SetNull)
+  fileName       String
+  mimeType       String
+  fileSize       Int                @default(0)
+  storagePath    String?
+  storageUrl     String?
+  contentType    String
+  extractedText  String?
+  summary        String?
+  pageCount      Int                @default(1)
+  metadataJson   String?
+  documentId     String?
+  status         String             @default("READY")
+  createdAt      DateTime           @default(now())
+
+  @@index([studentId, createdAt])
+}
+
+model StudentLearningProfile {
+  id                  String    @id @default(uuid())
+  studentId           String    @unique
+  student             User      @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  preferredDifficulty String    @default("Beginner")
+  preferredStyle      String    @default("StepByStep")
+  learningGoalsJson   String    @default("[]")
+  targetCompaniesJson String    @default("[]")
+  dailyStudyMinutes   Int       @default(60)
+  totalInteractions   Int       @default(0)
+  lastAnalyzedAt      DateTime?
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+}
+
+model StudentWeakTopic {
+  id              String    @id @default(uuid())
+  studentId       String
+  student         User      @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  category        String
+  topic           String
+  subtopic        String?
+  accuracy        Float     @default(0.0)
+  attemptsCount   Int       @default(0)
+  mistakesCount   Int       @default(0)
+  severity        String    @default("DEVELOPING")
+  lastPracticedAt DateTime?
+  updatedAt       DateTime  @updatedAt
+
+  @@unique([studentId, category, topic])
+  @@index([studentId, severity])
+}
+
+model StudentLearningProgress {
+  id               String    @id @default(uuid())
+  studentId        String
+  student          User      @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  category         String
+  chapter          String?
+  topic            String
+  lessonId         String?
+  status           String    @default("IN_PROGRESS")
+  confidenceScore  Float     @default(0.5)
+  timeSpentMinutes Int       @default(0)
+  lastAccessedAt   DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+
+  @@unique([studentId, category, topic])
+}
+
+model StudentLearningNote {
+  id              String   @id @default(uuid())
+  studentId       String
+  student         User     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  title           String
+  content         String
+  category        String?
+  topic           String?
+  sourceMessageId String?
+  tagsJson        String   @default("[]")
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@index([studentId, createdAt])
+}
+
+model StudentBookmark {
+  id          String   @id @default(uuid())
+  studentId   String
+  student     User     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  itemType    String
+  referenceId String
+  title       String
+  content     String?
+  category    String?
+  topic       String?
+  notes       String?
+  createdAt   DateTime @default(now())
+
+  @@unique([studentId, itemType, referenceId])
+}
+
+model LearningRecommendation {
+  id                  String   @id @default(uuid())
+  studentId           String
+  student             User     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  category            String
+  topic               String
+  subtopic            String?
+  recommendedAction   String
+  reason              String
+  suggestedDifficulty String   @default("Intermediate")
+  priority            Int      @default(1)
+  routeLink           String?
+  isDismissed         Boolean  @default(false)
+  isCompleted         Boolean  @default(false)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  @@index([studentId, isDismissed, priority])
+}
+
+model AgentExecutionLog {
+  id               String   @id @default(uuid())
+  userId           String?
+  user             User?    @relation(fields: [userId], references: [id], onDelete: SetNull)
+  conversationId   String?
+  intent           String?
+  domain           String?
+  usedRag          Boolean  @default(false)
+  toolName         String?
+  toolInputJson    String?
+  toolOutputJson   String?
+  success          Boolean  @default(true)
+  errorMessage     String?
+  latencyMs        Int      @default(0)
+  promptTokens     Int      @default(0)
+  completionTokens Int      @default(0)
+  estimatedCostUsd Float    @default(0.0)
+  model            String?
+  createdAt        DateTime @default(now())
+
+  @@index([userId, createdAt])
+  @@index([intent, domain])
+}
+
+model TutorFeedback {
+  id        String       @id @default(uuid())
+  messageId String       @unique
+  message   TutorMessage @relation(fields: [messageId], references: [id], onDelete: Cascade)
+  studentId String
+  student   User         @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  rating    String
+  category  String?
+  comment   String?
+  createdAt DateTime     @default(now())
 }

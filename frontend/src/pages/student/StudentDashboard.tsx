@@ -1,40 +1,58 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { api } from '../../services/api';
+import { aiApi } from '../../services/aiApi';
 import { Assessment, Submission } from '../../types';
 import { useAuth } from '../../contexts/AuthContext';
 import {
+  Button,
+  Card,
+  Badge,
+  StatCard,
+  ProgressBar,
+} from '../../components/ui';
+import {
+  Brain,
+  Code2,
   FileCheck2,
-  Clock,
   Award,
-  CheckCircle2,
-  AlertCircle,
-  Play,
+  Flame,
   ArrowRight,
   TrendingUp,
-  FileText,
-  Code2,
+  Target,
+  Clock,
+  Play,
+  Briefcase,
+  AlertCircle,
+  Sparkles,
+  BookOpenCheck,
 } from 'lucide-react';
 
 export const StudentDashboard: React.FC = () => {
   const { user } = useAuth();
   const [assessments, setAssessments] = useState<Assessment[]>([]);
   const [submissions, setSubmissions] = useState<Submission[]>([]);
-  const [analytics, setAnalytics] = useState<any>(null);
+  const [codingAnalytics, setCodingAnalytics] = useState<any>(null);
+  const [aptitudeStats, setAptitudeStats] = useState<any>(null);
+  const [learningIntel, setLearningIntel] = useState<any>(null);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const [assessRes, subsRes, statsRes] = await Promise.all([
+        const [assessRes, subsRes, statsRes, aptRes, intelRes] = await Promise.all([
           api.get('/assessments'),
           api.get('/submissions?limit=5'),
           api.get('/analytics/student'),
+          api.get('/aptitude/stats').catch(() => ({ data: { success: false } })),
+          aiApi.getLearningIntelligence().catch(() => ({ success: false, data: null })),
         ]);
 
         if (assessRes.data.success) setAssessments(assessRes.data.data);
         if (subsRes.data.success) setSubmissions(subsRes.data.data.submissions);
-        if (statsRes.data.success) setAnalytics(statsRes.data.data);
+        if (statsRes.data.success) setCodingAnalytics(statsRes.data.data);
+        if (aptRes.data?.success) setAptitudeStats(aptRes.data.data);
+        if (intelRes?.success) setLearningIntel(intelRes.data);
       } catch (err) {
         console.error('Failed to load dashboard data:', err);
       } finally {
@@ -58,124 +76,279 @@ export const StudentDashboard: React.FC = () => {
     return attempt?.status !== 'COMPLETED';
   });
 
-  const completedAssessments = assessments.filter((a) => {
-    const attempt = a.attempts?.[0];
-    return attempt?.status === 'COMPLETED';
-  });
+  const dailyGoalTarget = 10;
+  const dailyGoalCurrent = Math.min(
+    dailyGoalTarget,
+    (aptitudeStats?.totalAttempted || 0) + (submissions.length || 0)
+  );
 
   return (
     <div className="space-y-6">
-      {/* Welcome Banner */}
-      <div className="bg-gradient-to-r from-slate-900 via-indigo-950/40 to-slate-900 border border-slate-800 rounded-2xl p-6 relative overflow-hidden">
-        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      {/* 1. Personalized Welcome & Learning Streak Banner - Light Blue Background */}
+      <div className="bg-gradient-to-r from-sky-100 via-blue-50 to-indigo-100 dark:from-slate-900 dark:via-blue-950/40 dark:to-slate-900 border border-sky-200 dark:border-blue-900/40 rounded-3xl p-6 md:p-8 relative overflow-hidden shadow-sm">
+        {/* Subtle decorative glow shapes in background */}
+        <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-sky-200/50 dark:bg-sky-500/10 blur-2xl pointer-events-none" />
+        <div className="absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-blue-200/50 dark:bg-blue-500/10 blur-2xl pointer-events-none" />
+
+        <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div>
-            <div className="flex items-center space-x-2 text-indigo-400 text-xs font-semibold uppercase tracking-wider mb-1">
+            <div className="flex items-center space-x-2 text-sky-700 dark:text-sky-400 text-xs font-bold uppercase tracking-wider mb-2">
               <span>Candidate Portal</span>
               <span>•</span>
-              <span>{user?.studentProfile?.department || 'CSE'}</span>
+              <span>{user?.studentProfile?.department || 'Computer Science & Engineering'}</span>
             </div>
-            <h1 className="text-2xl font-bold text-white tracking-tight">
-              Welcome back, {user?.name} 👋
+            <h1 className="text-2xl md:text-3xl font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2.5">
+              <span>Welcome back, {user?.name?.split(' ')[0]}</span>
+              <span className="text-2xl">👋</span>
             </h1>
-            <p className="text-xs text-slate-400 mt-1 max-w-xl">
-              Roll No: <span className="text-slate-200 font-mono">{user?.studentProfile?.rollNumber || 'N/A'}</span> • Complete assigned exams in the proctored code environment.
+            <p className="text-xs md:text-sm text-slate-600 dark:text-slate-300 mt-1.5 max-w-xl leading-relaxed">
+              Roll No: <span className="text-sky-800 dark:text-sky-300 font-mono font-bold">{user?.studentProfile?.rollNumber || '22CS001'}</span> • Enhance your quantitative reasoning and coding skills with targeted practice.
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5">
+          <div className="flex flex-wrap items-center gap-3">
+            {/* Learning Streak Pill */}
+            <div className="flex items-center space-x-2 px-3.5 py-2.5 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-800 dark:text-amber-300 text-xs font-bold shadow-sm">
+              <Flame className="w-4 h-4 text-amber-500 fill-current animate-pulse" />
+              <span>{aptitudeStats?.learningStreakDays || 3} Day Streak!</span>
+            </div>
+
+            <Link
+              to="/student/ai-tutor"
+              className="flex items-center space-x-2 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold text-xs transition shadow-md shadow-indigo-500/25"
+            >
+              <Sparkles className="w-4 h-4" />
+              <span>AI Tutor</span>
+            </Link>
+
+            <Link
+              to="/student/aptitude"
+              className="flex items-center space-x-2 px-4 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition shadow-md shadow-blue-500/25"
+            >
+              <Brain className="w-4 h-4" />
+              <span>Aptitude Academy</span>
+            </Link>
+
             <Link
               to="/student/practice"
-              className="flex items-center space-x-1.5 px-3.5 py-2 rounded-lg bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs transition shadow-lg shadow-amber-500/25"
+              className="flex items-center space-x-2 px-4 py-2.5 rounded-2xl bg-white dark:bg-slate-800 hover:bg-sky-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-sky-200 dark:border-slate-700 text-xs font-bold transition shadow-sm"
             >
-              <FileCheck2 className="w-3.5 h-3.5" />
-              <span>Coding Practice</span>
+              <Code2 className="w-4 h-4 text-blue-600 dark:text-indigo-400" />
+              <span>Coding Arena</span>
             </Link>
+          </div>
+        </div>
+      </div>
+
+      {/* 2. Dual Competency & Metrics Grid */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        {/* Aptitude Accuracy */}
+        <StatCard
+          title="Aptitude Accuracy"
+          value={`${aptitudeStats?.overallAccuracy || 0}%`}
+          subtitle={`${aptitudeStats?.totalCorrect || 0} of ${aptitudeStats?.totalAttempted || 0} solved`}
+          icon={<Brain className="w-5 h-5" />}
+          accentColor="indigo"
+          trend={{ value: '+4%', label: 'this week' }}
+        />
+
+        {/* Coding Problems Solved */}
+        <StatCard
+          title="Coding Problems Solved"
+          value={codingAnalytics?.summary?.totalQuestionsSolved || 0}
+          subtitle={`of ${codingAnalytics?.summary?.totalQuestionsAttempted || 0} attempted`}
+          icon={<Code2 className="w-5 h-5" />}
+          accentColor="violet"
+          trend={{ value: `${codingAnalytics?.summary?.accuracy || 0}%`, label: 'case pass rate' }}
+        />
+
+        {/* Average Assessment Score */}
+        <StatCard
+          title="Avg Assessment Score"
+          value={`${codingAnalytics?.summary?.avgScore || 0}%`}
+          subtitle={`Highest: ${codingAnalytics?.summary?.highestScore || 0}%`}
+          icon={<Award className="w-5 h-5" />}
+          accentColor="emerald"
+        />
+
+        {/* Active Assignments */}
+        <StatCard
+          title="Assigned Assessments"
+          value={assessments.length}
+          subtitle={`${activeAssessments.length} pending completion`}
+          icon={<FileCheck2 className="w-5 h-5" />}
+          accentColor="amber"
+        />
+      </div>
+
+      {/* 3. Daily Goals, Adaptive Intelligence & Shortcuts */}
+      {learningIntel && (
+        <div className="p-5 rounded-3xl bg-white border border-sky-200 shadow-2xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="space-y-1.5">
+            <div className="flex flex-wrap items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-blue-700">
+              <Sparkles className="w-4 h-4" />
+              <span>Overall Concept Mastery: {learningIntel.overallMastery}%</span>
+              <span className="px-2 py-0.5 rounded-full bg-sky-100 text-blue-800 text-[10px]">
+                {learningIntel.readinessLevel}
+              </span>
+            </div>
+            {learningIntel.recommendedNextLesson && (
+              <p className="text-xs text-slate-700 leading-relaxed max-w-3xl">
+                <strong className="text-slate-900">Next Recommended Focus ({learningIntel.recommendedNextLesson.title}):</strong>{' '}
+                {learningIntel.recommendedNextLesson.reason}
+              </p>
+            )}
+          </div>
+          <div className="flex items-center gap-2.5 flex-shrink-0">
             <Link
               to="/student/performance"
-              className="flex items-center space-x-1.5 px-3.5 py-2 rounded-lg bg-slate-800/80 hover:bg-slate-800 text-slate-200 border border-slate-700 text-xs font-medium transition"
+              className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1.5 transition"
             >
-              <TrendingUp className="w-3.5 h-3.5 text-indigo-400" />
-              <span>Analytics</span>
+              <span>Learning Intelligence</span>
+              <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
         </div>
+      )}
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        {/* Daily Practice Goal Widget (1 Col) */}
+        <Card className="flex flex-col justify-between">
+          <div>
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="text-sm font-bold text-white flex items-center gap-2">
+                <Target className="w-4 h-4 text-indigo-400" />
+                <span>Daily Practice Goal</span>
+              </h3>
+              <Badge variant="indigo" size="xs">
+                {dailyGoalCurrent}/{dailyGoalTarget} Goals
+              </Badge>
+            </div>
+            <p className="text-xs text-slate-400 leading-relaxed mb-4">
+              Solve at least 8 Aptitude MCQs and 2 coding problems every day to maintain placement readiness.
+            </p>
+            <ProgressBar
+              value={dailyGoalCurrent}
+              max={dailyGoalTarget}
+              label="Today's Completion"
+              color="gradient"
+              size="md"
+            />
+          </div>
+
+          <div className="mt-5 pt-4 border-t border-slate-800/80 flex items-center justify-between">
+            <span className="text-[11px] text-slate-400">
+              {dailyGoalCurrent >= dailyGoalTarget ? '🎉 Goal achieved for today!' : 'Keep going! Complete 2 more questions.'}
+            </span>
+            <Link
+              to="/student/aptitude"
+              className="text-xs font-semibold text-indigo-400 hover:text-indigo-300 flex items-center gap-1"
+            >
+              <span>Practice</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+        </Card>
+
+        {/* Quick Launchpad Shortcuts (2 Cols) */}
+        <Card className="lg:col-span-2">
+          <h3 className="text-sm font-bold text-white mb-4 flex items-center justify-between">
+            <span>Continue Learning & Placement Prep</span>
+            <Sparkles className="w-4 h-4 text-indigo-400" />
+          </h3>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            {/* Shortcut 1: Aptitude Academy */}
+            <Link
+              to="/student/aptitude"
+              className="group p-4 rounded-xl bg-sky-50/60 dark:bg-slate-950/60 border border-sky-100 dark:border-slate-800 hover:border-blue-300 dark:hover:border-indigo-500/50 hover:bg-sky-100/60 dark:hover:bg-slate-900 transition flex flex-col justify-between"
+            >
+              <div>
+                <div className="p-2.5 rounded-xl bg-blue-500/10 text-blue-600 dark:text-indigo-400 w-fit mb-3 group-hover:scale-105 transition">
+                  <Brain className="w-5 h-5" />
+                </div>
+                <h4 className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-blue-600 transition">
+                  Aptitude Academy
+                </h4>
+                <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                  Quantitative, Logical, Verbal & DI practice with shortcut tricks.
+                </p>
+              </div>
+              <span className="text-[11px] text-blue-600 dark:text-indigo-400 font-semibold mt-3 flex items-center gap-1">
+                <span>Start Practice</span>
+                <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition" />
+              </span>
+            </Link>
+
+            {/* Shortcut 2: Coding Arena */}
+            <Link
+              to="/student/practice"
+              className="group p-4 rounded-xl bg-sky-50/60 dark:bg-slate-950/60 border border-sky-100 dark:border-slate-800 hover:border-blue-300 dark:hover:border-violet-500/50 hover:bg-sky-100/60 dark:hover:bg-slate-900 transition flex flex-col justify-between"
+            >
+              <div>
+                <div className="p-2.5 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-violet-400 w-fit mb-3 group-hover:scale-105 transition">
+                  <Code2 className="w-5 h-5" />
+                </div>
+                <h4 className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 transition">
+                  Coding Arena
+                </h4>
+                <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                  Python, Java, C, C++ editor with hidden test case evaluation.
+                </p>
+              </div>
+              <span className="text-[11px] text-indigo-600 dark:text-violet-400 font-semibold mt-3 flex items-center gap-1">
+                <span>Solve Problems</span>
+                <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition" />
+              </span>
+            </Link>
+
+            {/* Shortcut 3: Placement Preparation Tracks */}
+            <Link
+              to="/student/placement-prep"
+              className="group p-4 rounded-xl bg-sky-50/60 dark:bg-slate-950/60 border border-sky-100 dark:border-slate-800 hover:border-blue-300 dark:hover:border-amber-500/50 hover:bg-sky-100/60 dark:hover:bg-slate-900 transition flex flex-col justify-between"
+            >
+              <div>
+                <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 w-fit mb-3 group-hover:scale-105 transition">
+                  <Briefcase className="w-5 h-5" />
+                </div>
+                <h4 className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-amber-600 transition">
+                  Placement Prep
+                </h4>
+                <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">
+                  TCS, Infosys, Wipro, Accenture & Amazon mock roadmaps.
+                </p>
+              </div>
+              <span className="text-[11px] text-amber-400 font-semibold mt-3 flex items-center gap-1">
+                <span>View Roadmaps</span>
+                <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition" />
+              </span>
+            </Link>
+          </div>
+        </Card>
       </div>
 
-      {/* Metrics Cards Grid */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-        <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-4">
-          <div className="flex items-center justify-between">
-            <span className="text-xs text-slate-400 font-medium">Assigned Tests</span>
-            <div className="p-2 rounded-lg bg-indigo-500/10 text-indigo-400">
-              <FileCheck2 className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="mt-3">
-            <span className="text-2xl font-bold text-white">{assessments.length}</span>
-            <span className="text-[11px] text-slate-500 ml-2">({activeAssessments.length} pending)</span>
-          </div>
-        </div>
-
-        <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-4">
-          <div className="flex items-center justify-between">
-            <span className="text-xs text-slate-400 font-medium">Average Score</span>
-            <div className="p-2 rounded-lg bg-emerald-500/10 text-emerald-400">
-              <Award className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="mt-3">
-            <span className="text-2xl font-bold text-emerald-400">
-              {analytics?.summary?.avgScore || 0}%
-            </span>
-            <span className="text-[11px] text-slate-500 ml-2">Highest: {analytics?.summary?.highestScore || 0}%</span>
-          </div>
-        </div>
-
-        <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-4">
-          <div className="flex items-center justify-between">
-            <span className="text-xs text-slate-400 font-medium">Problems Solved</span>
-            <div className="p-2 rounded-lg bg-violet-500/10 text-violet-400">
-              <CheckCircle2 className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="mt-3">
-            <span className="text-2xl font-bold text-white">
-              {analytics?.summary?.totalQuestionsSolved || 0}
-            </span>
-            <span className="text-[11px] text-slate-500 ml-2">of {analytics?.summary?.totalQuestionsAttempted || 0} attempted</span>
-          </div>
-        </div>
-
-        <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-4">
-          <div className="flex items-center justify-between">
-            <span className="text-xs text-slate-400 font-medium">Test Case Accuracy</span>
-            <div className="p-2 rounded-lg bg-cyan-500/10 text-cyan-400">
-              <Code2 className="w-4 h-4" />
-            </div>
-          </div>
-          <div className="mt-3">
-            <span className="text-2xl font-bold text-cyan-400">
-              {analytics?.summary?.accuracy || 0}%
-            </span>
-            <span className="text-[11px] text-slate-500 ml-2">passing rate</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Assigned Assessments Section */}
+      {/* 4. Assigned Assessments Section */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-base font-bold text-white">Assigned Assessments</h2>
-          <Link to="/student/assessments" className="text-xs text-indigo-400 hover:text-indigo-300 font-medium flex items-center space-x-1">
+          <div className="flex items-center space-x-2">
+            <h2 className="text-base font-bold text-white">Assigned Assessments</h2>
+            <Badge variant="indigo" size="xs">
+              {assessments.length} total
+            </Badge>
+          </div>
+          <Link
+            to="/student/assessments"
+            className="text-xs text-indigo-400 hover:text-indigo-300 font-medium flex items-center space-x-1"
+          >
             <span>View all</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
         {assessments.length === 0 ? (
-          <div className="bg-slate-900/50 border border-slate-800 rounded-xl p-8 text-center">
-            <AlertCircle className="w-8 h-8 text-slate-600 mx-auto mb-2" />
-            <p className="text-xs text-slate-400">No coding assessments assigned to your batch yet.</p>
+          <div className="bg-white dark:bg-slate-900/50 border border-sky-100 dark:border-slate-800 rounded-2xl p-8 text-center shadow-xs">
+            <AlertCircle className="w-8 h-8 text-slate-400 mx-auto mb-2" />
+            <p className="text-xs text-slate-600 dark:text-slate-400">No assessments assigned to your cohort currently.</p>
           </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -187,36 +360,38 @@ export const StudentDashboard: React.FC = () => {
               return (
                 <div
                   key={assessment.id}
-                  className="bg-slate-900/80 border border-slate-800 hover:border-slate-700 rounded-xl p-5 flex flex-col justify-between transition shadow-sm"
+                  className="bg-white dark:bg-slate-900/90 border border-sky-100 dark:border-slate-800 hover:border-blue-300 dark:hover:border-slate-700/80 rounded-2xl p-5 flex flex-col justify-between transition shadow-xs"
                 >
                   <div>
-                    <div className="flex items-center justify-between mb-2">
-                      <span className={`px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider ${
-                        isCompleted
-                          ? 'bg-emerald-950 text-emerald-300 border border-emerald-800/60'
-                          : 'bg-indigo-950 text-indigo-300 border border-indigo-800/60'
-                      }`}>
+                    <div className="flex items-center justify-between mb-2.5">
+                      <Badge
+                        variant={isCompleted ? 'success' : 'indigo'}
+                        size="xs"
+                        dot
+                      >
                         {isCompleted ? 'Completed' : 'Assigned / Ready'}
-                      </span>
-                      <div className="flex items-center space-x-1 text-xs text-slate-400">
-                        <Clock className="w-3 h-3 text-slate-500" />
+                      </Badge>
+                      <div className="flex items-center space-x-1 text-xs text-slate-500 dark:text-slate-400">
+                        <Clock className="w-3.5 h-3.5 text-slate-400" />
                         <span>{assessment.duration} mins</span>
                       </div>
                     </div>
 
-                    <h3 className="text-sm font-bold text-white line-clamp-1 mb-1">
+                    <h3 className="text-sm font-bold text-slate-900 dark:text-white line-clamp-1 mb-1">
                       {assessment.title}
                     </h3>
-                    <p className="text-xs text-slate-400 line-clamp-2 mb-4">
-                      {assessment.description || 'Full-scale programming assessment with Monaco editor.'}
+                    <p className="text-xs text-slate-600 dark:text-slate-400 line-clamp-2 mb-4 leading-relaxed">
+                      {assessment.description || 'Full assessment in proctored environment.'}
                     </p>
 
-                    <div className="grid grid-cols-2 gap-2 text-[11px] py-2 border-y border-slate-800/60 mb-4 text-slate-300">
+                    <div className="grid grid-cols-2 gap-2 text-[11px] py-2 border-y border-sky-100 dark:border-slate-800/60 mb-4 text-slate-700 dark:text-slate-300">
                       <div>
-                        <span className="text-slate-500">Questions:</span> {assessment._count?.questions || assessment.questions?.length || 0}
+                        <span className="text-slate-500">Type:</span>{' '}
+                        <span className="font-semibold text-slate-800 dark:text-slate-200">{assessment.type || 'CODING'}</span>
                       </div>
                       <div>
-                        <span className="text-slate-500">Total Marks:</span> {assessment.totalMarks}
+                        <span className="text-slate-500">Total Marks:</span>{' '}
+                        <span className="font-semibold text-slate-800 dark:text-slate-200">{assessment.totalMarks}</span>
                       </div>
                     </div>
                   </div>
@@ -225,12 +400,14 @@ export const StudentDashboard: React.FC = () => {
                     {isCompleted ? (
                       <div className="flex items-center justify-between">
                         <div className="text-xs">
-                          <span className="text-slate-400">Scored: </span>
-                          <span className="font-bold text-emerald-400">{result?.obtainedMarks || 0} / {assessment.totalMarks}</span>
+                          <span className="text-slate-500 dark:text-slate-400">Scored: </span>
+                          <span className="font-bold text-emerald-600 dark:text-emerald-400 font-mono">
+                            {result?.obtainedMarks || 0} / {assessment.totalMarks}
+                          </span>
                         </div>
                         <Link
                           to={`/student/assessment/${assessment.id}/result`}
-                          className="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs text-slate-200 font-medium transition"
+                          className="px-3.5 py-1.5 rounded-xl bg-sky-50 dark:bg-slate-800 hover:bg-sky-100 dark:hover:bg-slate-700 text-xs text-blue-700 dark:text-slate-200 font-bold border border-sky-200 dark:border-slate-700 transition"
                         >
                           View Result
                         </Link>
@@ -238,7 +415,7 @@ export const StudentDashboard: React.FC = () => {
                     ) : (
                       <Link
                         to={`/student/assessment/${assessment.id}`}
-                        className="w-full flex items-center justify-center space-x-1.5 px-4 py-2 rounded-lg bg-gradient-to-r from-amber-500 via-yellow-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold text-xs transition shadow-md shadow-amber-500/20"
+                        className="w-full flex items-center justify-center space-x-1.5 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition shadow-md shadow-blue-500/20"
                       >
                         <Play className="w-3.5 h-3.5 fill-current" />
                         <span>{attempt ? 'Resume Assessment' : 'Start Assessment'}</span>
@@ -252,59 +429,67 @@ export const StudentDashboard: React.FC = () => {
         )}
       </div>
 
-      {/* Recent Submissions Feed */}
+      {/* 5. Recent Submissions Feed */}
       <div className="space-y-3">
         <div className="flex items-center justify-between">
-          <h2 className="text-base font-bold text-white">Recent Problem Submissions</h2>
-          <Link to="/student/submissions" className="text-xs text-indigo-400 hover:text-indigo-300 font-medium flex items-center space-x-1">
+          <h2 className="text-base font-bold text-slate-900 dark:text-white">Recent Problem Submissions</h2>
+          <Link
+            to="/student/submissions"
+            className="text-xs text-blue-600 dark:text-indigo-400 hover:text-blue-700 font-semibold flex items-center space-x-1"
+          >
             <span>All submissions</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
-        <div className="bg-slate-900/80 border border-slate-800 rounded-xl overflow-hidden">
+        <div className="bg-white dark:bg-slate-900/90 border border-sky-100 dark:border-slate-800 rounded-2xl overflow-hidden shadow-xs">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="bg-slate-950/80 border-b border-slate-800 text-slate-400 font-semibold uppercase tracking-wider text-[11px]">
+              <thead className="bg-sky-50/70 dark:bg-slate-950/80 border-b border-sky-100 dark:border-slate-800 text-sky-900 dark:text-slate-400 font-bold uppercase tracking-wider text-[11px]">
                 <tr>
-                  <th className="px-4 py-3">Question</th>
-                  <th className="px-4 py-3">Language</th>
-                  <th className="px-4 py-3">Status</th>
-                  <th className="px-4 py-3">Score</th>
-                  <th className="px-4 py-3">Pass Rate</th>
-                  <th className="px-4 py-3">Submitted</th>
+                  <th className="px-5 py-3.5">Problem</th>
+                  <th className="px-4 py-3.5">Language</th>
+                  <th className="px-4 py-3.5">Status</th>
+                  <th className="px-4 py-3.5">Score</th>
+                  <th className="px-4 py-3.5">Test Cases Passed</th>
+                  <th className="px-5 py-3.5 text-right">Submitted</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-slate-800/60">
+              <tbody className="divide-y divide-sky-100 dark:divide-slate-800/60">
                 {submissions.length === 0 ? (
                   <tr>
-                    <td colSpan={6} className="px-4 py-6 text-center text-slate-500">
-                      No code submissions logged yet. Start an assessment or coding practice!
+                    <td colSpan={6} className="px-5 py-8 text-center text-slate-500">
+                      No code submissions logged yet. Start coding practice or an assigned assessment!
                     </td>
                   </tr>
                 ) : (
                   submissions.map((sub) => (
-                    <tr key={sub.id} className="hover:bg-slate-800/30 transition">
-                      <td className="px-4 py-3 font-medium text-white">{sub.question.title}</td>
-                      <td className="px-4 py-3 font-mono uppercase text-slate-300">{sub.language}</td>
-                      <td className="px-4 py-3">
-                        <span className={`px-2 py-0.5 rounded text-[10px] font-semibold ${
-                          sub.status === 'ACCEPTED'
-                            ? 'bg-emerald-950 text-emerald-300 border border-emerald-800/60'
-                            : sub.status === 'PARTIAL'
-                            ? 'bg-amber-950 text-amber-300 border border-amber-800/60'
-                            : 'bg-rose-950 text-rose-300 border border-rose-800/60'
-                        }`}>
-                          {sub.status.replace(/_/g, ' ')}
-                        </span>
+                    <tr key={sub.id} className="hover:bg-sky-50/50 dark:hover:bg-slate-800/30 transition">
+                      <td className="px-5 py-3.5 font-semibold text-slate-900 dark:text-white">{sub.question.title}</td>
+                      <td className="px-4 py-3.5 font-mono uppercase text-slate-700 dark:text-slate-300 font-bold">
+                        {sub.language}
                       </td>
-                      <td className="px-4 py-3 font-bold text-slate-200">
+                      <td className="px-4 py-3.5">
+                        <Badge
+                          variant={
+                            sub.status === 'ACCEPTED'
+                              ? 'success'
+                              : sub.status === 'PARTIAL'
+                              ? 'warning'
+                              : 'danger'
+                          }
+                          size="xs"
+                        >
+                          {sub.status.replace(/_/g, ' ')}
+                        </Badge>
+                      </td>
+                      <td className="px-4 py-3.5 font-bold font-mono text-slate-200">
                         {sub.marks} / {sub.question.marks}
                       </td>
-                      <td className="px-4 py-3 text-slate-300">
-                        {sub.testCasesPassed} / {sub.totalTestCases} cases
+                      <td className="px-4 py-3.5 text-slate-300 font-mono">
+                        {sub.testCasesPassed} / {sub.totalTestCases}
                       </td>
-                      <td className="px-4 py-3 text-slate-400">
+                      <td className="px-5 py-3.5 text-right text-slate-400 font-mono">
                         {new Date(sub.submittedAt).toLocaleDateString()}
                       </td>
                     </tr>

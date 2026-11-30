@@ -82,7 +82,7 @@ export async function autoSaveDraft(req: AuthRequest, res: Response) {
   try {
     const studentId = req.user!.id;
     const { effectiveUserId, studentIdsToMatch } = await resolveStudentDetails(studentId, req.user?.email);
-    const { assessmentId, questionId, code, language } = req.body;
+    const { assessmentId, questionId, code, language, answers, reviewStatus } = req.body;
 
     if (!assessmentId) {
       return sendError(res, 'assessmentId is required', 400);
@@ -112,9 +112,34 @@ export async function autoSaveDraft(req: AuthRequest, res: Response) {
           updatedAt: new Date().toISOString(),
         };
       } else {
-        // If code is canned solution, purge it from draft
         delete currentDrafts[questionId];
       }
+    }
+
+    // Merge MCQ answers
+    let currentAnswers: Record<string, string> = {};
+    if (attempt && attempt.answersJson) {
+      try {
+        currentAnswers = JSON.parse(attempt.answersJson);
+      } catch (_) {
+        currentAnswers = {};
+      }
+    }
+    if (answers && typeof answers === 'object') {
+      currentAnswers = { ...currentAnswers, ...answers };
+    }
+
+    // Merge Review status
+    let currentReviewStatus: Record<string, string> = {};
+    if (attempt && attempt.reviewStatusJson) {
+      try {
+        currentReviewStatus = JSON.parse(attempt.reviewStatusJson);
+      } catch (_) {
+        currentReviewStatus = {};
+      }
+    }
+    if (reviewStatus && typeof reviewStatus === 'object') {
+      currentReviewStatus = { ...currentReviewStatus, ...reviewStatus };
     }
 
     if (attempt) {
@@ -122,6 +147,8 @@ export async function autoSaveDraft(req: AuthRequest, res: Response) {
         where: { id: attempt.id },
         data: {
           currentCodeDraftsJson: JSON.stringify(currentDrafts),
+          answersJson: JSON.stringify(currentAnswers),
+          reviewStatusJson: JSON.stringify(currentReviewStatus),
         },
       });
     } else {
@@ -131,6 +158,8 @@ export async function autoSaveDraft(req: AuthRequest, res: Response) {
           studentId: effectiveUserId,
           status: 'IN_PROGRESS',
           currentCodeDraftsJson: JSON.stringify(currentDrafts),
+          answersJson: JSON.stringify(currentAnswers),
+          reviewStatusJson: JSON.stringify(currentReviewStatus),
         },
       });
     }

@@ -16,9 +16,23 @@ import { StudentPractice } from './pages/student/StudentPractice';
 import { StudentSubmissions } from './pages/student/StudentSubmissions';
 import { StudentPerformance } from './pages/student/StudentPerformance';
 import { StudentProfile } from './pages/student/StudentProfile';
+import { TopicList } from './pages/student/aptitude/TopicList';
+import { Quantitative } from './pages/student/aptitude/Quantitative';
+import { LogicalReasoning } from './pages/student/aptitude/LogicalReasoning';
+import { Verbal } from './pages/student/aptitude/Verbal';
+import { DataInterpretation } from './pages/student/aptitude/DataInterpretation';
+import { Puzzles } from './pages/student/aptitude/Puzzles';
+import { FullAssessment } from './pages/student/aptitude/FullAssessment';
+import { LessonView } from './pages/student/aptitude/LessonView';
+import { TopicExplanationPage } from './pages/student/aptitude/TopicExplanationPage';
+import { LogicalReasoningGuide } from './pages/student/aptitude/LogicalReasoningGuide';
+import { PlacementPrep } from './pages/student/PlacementPrep';
+import { AiTutorPage } from './pages/student/AiTutorPage';
+import { VideoLessonPage } from './pages/student/VideoLessonPage';
 
 // Admin pages
 import { AdminDashboard } from './pages/admin/AdminDashboard';
+import { AiKnowledgeAdmin } from './pages/admin/AiKnowledgeAdmin';
 import { QuestionList } from './pages/admin/QuestionList';
 import { QuestionForm } from './pages/admin/QuestionForm';
 import { AssessmentList as AdminAssessmentList } from './pages/admin/AssessmentList';
@@ -29,6 +43,7 @@ import { ResultList } from './pages/admin/ResultList';
 import { SubmissionList } from './pages/admin/SubmissionList';
 import { ReportGenerator } from './pages/admin/ReportGenerator';
 import { AuditLogView } from './pages/admin/AuditLogView';
+import { AptitudeQuestionList } from './pages/admin/AptitudeQuestionList';
 
 // Protected Route Guard
 const ProtectedRoute: React.FC<{
@@ -114,7 +129,23 @@ export const App: React.FC = () => {
         <Route path="practice" element={<StudentPractice />} />
         <Route path="submissions" element={<StudentSubmissions />} />
         <Route path="performance" element={<StudentPerformance />} />
-        <Route path="profile" element={<StudentProfile />} />
+        <Route path="aptitude" element={<TopicList />} />
+        <Route path="aptitude/learn/:categoryKey" element={<LessonView />} />
+        <Route path="aptitude/learn/:categoryKey/:lessonId" element={<LessonView />} />
+        <Route path="aptitude/explain/:categoryKey" element={<TopicExplanationPage />} />
+        <Route path="aptitude/explain/:categoryKey/:lessonId" element={<TopicExplanationPage />} />
+        <Route path="aptitude/quantitative" element={<Quantitative />} />
+        <Route path="aptitude/logical" element={<LogicalReasoning />} />
+        <Route path="aptitude/logical-reasoning" element={<LogicalReasoningGuide />} />
+        <Route path="aptitude/logical-reasoning/:topicId" element={<LogicalReasoningGuide />} />
+        <Route path="aptitude/verbal" element={<Verbal />} />
+        <Route path="aptitude/data-interpretation" element={<DataInterpretation />} />
+        <Route path="aptitude/puzzles" element={<Puzzles />} />
+        <Route path="aptitude/full-assessment" element={<FullAssessment />} />
+        <Route path="placement-prep" element={<PlacementPrep />} />
+        <Route path="ai-tutor" element={<AiTutorPage />} />
+        <Route path="ai-tutor/:conversationId" element={<AiTutorPage />} />
+        <Route path="video-lesson/:topicId?" element={<VideoLessonPage />} />
         <Route path="reports" element={<Navigate to="/student/dashboard" replace />} />
       </Route>
 
@@ -129,9 +160,11 @@ export const App: React.FC = () => {
       >
         <Route index element={<Navigate to="/admin/dashboard" replace />} />
         <Route path="dashboard" element={<AdminDashboard />} />
+        <Route path="ai-management" element={<AiKnowledgeAdmin />} />
         <Route path="questions" element={<QuestionList />} />
         <Route path="questions/create" element={<QuestionForm />} />
         <Route path="questions/:id/edit" element={<QuestionForm />} />
+        <Route path="aptitude" element={<AptitudeQuestionList />} />
         <Route path="assessments" element={<AdminAssessmentList />} />
         <Route path="assessments/create" element={<AssessmentForm />} />
         <Route path="assessments/:id/edit" element={<AssessmentForm />} />

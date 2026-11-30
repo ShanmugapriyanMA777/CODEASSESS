@@ -23,7 +23,7 @@ app.use(helmet({
 app.use(cors({
   origin: true, // Allow all origins for API calls across Vercel and local
   credentials: true,
-  methods: ['GET', 'POST', 'PUT', 'DELETE', 'OPTIONS'],
+  methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
   allowedHeaders: ['Content-Type', 'Authorization'],
 }));
 

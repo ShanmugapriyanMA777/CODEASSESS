@@ -82,6 +82,44 @@ export interface Question {
   createdAt: string;
 }
 
+export interface AptitudeOption {
+  id: string; // "A" | "B" | "C" | "D"
+  text: string;
+}
+
+export interface AptitudeQuestion {
+  id: string;
+  question: string;
+  category: 'QUANTITATIVE' | 'LOGICAL' | 'VERBAL' | 'DATA_INTERPRETATION' | string;
+  subCategory: string;
+  difficulty: 'Easy' | 'Medium' | 'Hard';
+  options: AptitudeOption[];
+  correctOption?: string; // Optional if hidden for student test
+  explanation?: string;
+  shortcutMethod?: string;
+  marks: number;
+  negativeMarks: number;
+  isPublished: boolean;
+  isBookmarked?: boolean;
+  lastAttempt?: {
+    selectedOption: string;
+    isCorrect: boolean;
+    attemptedAt: string;
+  } | null;
+  createdAt: string;
+}
+
+export interface AssessmentAptitudeQuestion {
+  id: string;
+  assessmentId: string;
+  questionId: string;
+  section: string;
+  order: number;
+  marks: number;
+  negativeMarks: number;
+  question: AptitudeQuestion;
+}
+
 export interface AssessmentQuestion {
   id: string;
   assessmentId: string;
@@ -91,11 +129,14 @@ export interface AssessmentQuestion {
   question: Question;
 }
 
+export type AssessmentType = 'CODING' | 'APTITUDE' | 'COMBINED';
+
 export interface Assessment {
   id: string;
   title: string;
   description: string;
   instructions?: string;
+  type?: AssessmentType;
   duration: number; // in minutes
   startDate?: string;
   endDate?: string;
@@ -105,17 +146,22 @@ export interface Assessment {
   randomizeQuestions: boolean;
   randomizeTestCases: boolean;
   maxAttempts: number;
+  negativeMarking?: boolean;
+  defaultNegativeMarks?: number;
+  sectionsConfigJson?: string;
   disableCopyPaste: boolean;
   enforceFullscreen: boolean;
   trackTabSwitches: boolean;
   isPublished: boolean;
   questions?: AssessmentQuestion[];
+  aptitudeQuestions?: AssessmentAptitudeQuestion[];
   assignments?: any[];
   attempts?: AssessmentAttempt[];
   results?: AssessmentResult[];
   currentAttempt?: AssessmentAttempt & { remainingSeconds: number; isExpired: boolean };
   _count?: {
     questions: number;
+    aptitudeQuestions?: number;
     assignments: number;
     results: number;
     submissions: number;
@@ -132,6 +178,8 @@ export interface AssessmentAttempt {
   status: 'IN_PROGRESS' | 'COMPLETED' | 'TERMINATED';
   remainingSeconds: number;
   currentCodeDraftsJson: string;
+  answersJson?: string; // JSON: { [aptitudeQuestionId]: selectedOption }
+  reviewStatusJson?: string; // JSON: { [questionId]: status }
   autoSubmitted: boolean;
   suspiciousEventsCount: number;
 }
@@ -176,6 +224,12 @@ export interface AssessmentResult {
   timeTaken: number;
   rank: number;
   isPassed: boolean;
+  aptitudeScore?: number;
+  codingScore?: number;
+  aptitudeAttempted?: number;
+  aptitudeCorrect?: number;
+  aptitudeIncorrect?: number;
+  sectionScoresJson?: string;
   submittedAt: string;
 }
 
@@ -248,4 +302,3 @@ export interface ClassFeedbackSummary {
   };
   records: ClassFeedbackRecord[];
 }
-

@@ -1,0 +1,7 @@
+{
+  "model_version": "codeassess-slm-v1.0.0-week5",
+  "base_model": "Qwen/Qwen2.5-3B-Instruct",
+  "adapter_dir": "C:\\Users\\shaisty priya\\Music\\coding-assessment-platform\\coding-assessment-platform\\slm_training\\outputs\\codeassess-slm-adapter\\final_adapter",
+  "weights_status": "PENDING_GPU_TRAINING_COLAB",
+  "updated_at": "2026-11-30T15:33:45.577800+00:00"
+}

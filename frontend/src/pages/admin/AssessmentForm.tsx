@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
 import { api } from '../../services/api';
-import { Question, Batch } from '../../types';
-import { Plus, Trash2, Save, ArrowLeft, ShieldAlert, CheckSquare } from 'lucide-react';
+import { Question, Batch, AptitudeQuestion, AssessmentType } from '../../types';
+import { Plus, Trash2, Save, ArrowLeft, ShieldAlert, CheckSquare, Brain, Code2, Sparkles, Layers } from 'lucide-react';
 
 export const AssessmentForm: React.FC = () => {
   const { id } = useParams<{ id: string }>();
@@ -11,11 +11,16 @@ export const AssessmentForm: React.FC = () => {
 
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
-  const [instructions, setInstructions] = useState('1. Monaco editor provided for Python, Java, C, C++.\n2. Do NOT switch tabs or exit fullscreen.\n3. External copy-pasting is strictly prohibited.');
+  const [instructions, setInstructions] = useState('1. Section instructions apply.\n2. Do NOT switch tabs or exit fullscreen.\n3. External copy-pasting is strictly prohibited.');
+  const [type, setType] = useState<AssessmentType>('COMBINED');
   const [duration, setDuration] = useState(60);
   const [passingMarks, setPassingMarks] = useState(40);
   const [allowedLanguages, setAllowedLanguages] = useState('python,java,c,cpp');
   const [isPublished, setIsPublished] = useState(true);
+
+  // Negative marking configuration
+  const [negativeMarking, setNegativeMarking] = useState(false);
+  const [defaultNegativeMarks, setDefaultNegativeMarks] = useState(0.25);
 
   // Anti-cheating proctoring flags
   const [disableCopyPaste, setDisableCopyPaste] = useState(true);
@@ -24,10 +29,13 @@ export const AssessmentForm: React.FC = () => {
 
   // Available pools
   const [availableQuestions, setAvailableQuestions] = useState<Question[]>([]);
+  const [availableAptitudeQuestions, setAvailableAptitudeQuestions] = useState<AptitudeQuestion[]>([]);
   const [availableBatches, setAvailableBatches] = useState<Batch[]>([]);
 
-  // Selected questions: array of { questionId, order, marks }
+  // Selected coding questions: array of { questionId, order, marks }
   const [selectedQuestions, setSelectedQuestions] = useState<any[]>([]);
+  // Selected aptitude questions: array of { questionId, order, marks, negativeMarks, section }
+  const [selectedAptitudeQuestions, setSelectedAptitudeQuestions] = useState<any[]>([]);
   // Selected batch IDs
   const [selectedBatchIds, setSelectedBatchIds] = useState<string[]>([]);
 
@@ -37,13 +45,15 @@ export const AssessmentForm: React.FC = () => {
   useEffect(() => {
     const loadPrerequisites = async () => {
       try {
-        const [qRes, bRes] = await Promise.all([
+        const [qRes, bRes, aptRes] = await Promise.all([
           api.get('/questions?limit=100'),
           api.get('/batches'),
+          api.get('/aptitude/questions'),
         ]);
 
         if (qRes.data.success) setAvailableQuestions(qRes.data.data.questions);
         if (bRes.data.success) setAvailableBatches(bRes.data.data);
+        if (aptRes.data.success) setAvailableAptitudeQuestions(aptRes.data.data.questions || aptRes.data.data);
 
         if (isEditing) {
           const assRes = await api.get(`/assessments/${id}`);
@@ -52,10 +62,13 @@ export const AssessmentForm: React.FC = () => {
             setTitle(ass.title);
             setDescription(ass.description);
             setInstructions(ass.instructions || '');
+            setType(ass.type || (ass.aptitudeQuestions?.length ? 'COMBINED' : 'CODING'));
             setDuration(ass.duration);
             setPassingMarks(ass.passingMarks);
             setAllowedLanguages(ass.allowedLanguages || 'python,java,c,cpp');
             setIsPublished(ass.isPublished);
+            setNegativeMarking(Boolean(ass.negativeMarking));
+            setDefaultNegativeMarks(ass.defaultNegativeMarks || 0.25);
             setDisableCopyPaste(ass.disableCopyPaste);
             setEnforceFullscreen(ass.enforceFullscreen);
             setTrackTabSwitches(ass.trackTabSwitches);
@@ -66,6 +79,18 @@ export const AssessmentForm: React.FC = () => {
                   questionId: aq.questionId,
                   order: aq.order,
                   marks: aq.marks,
+                }))
+              );
+            }
+
+            if (ass.aptitudeQuestions) {
+              setSelectedAptitudeQuestions(
+                ass.aptitudeQuestions.map((item: any) => ({
+                  questionId: item.questionId,
+                  order: item.order,
+                  marks: item.marks,
+                  negativeMarks: item.negativeMarks,
+                  section: item.section || 'General',
                 }))
               );
             }
@@ -105,18 +130,47 @@ export const AssessmentForm: React.FC = () => {
     setSelectedQuestions((prev) => prev.filter((q) => q.questionId !== questionId));
   };
 
+  const addAptitudeQuestionToAssessment = (questionId: string) => {
+    if (selectedAptitudeQuestions.some((q) => q.questionId === questionId)) return;
+    const q = availableAptitudeQuestions.find((item) => item.id === questionId);
+    setSelectedAptitudeQuestions((prev) => [
+      ...prev,
+      {
+        questionId,
+        order: prev.length,
+        marks: q?.marks || 1,
+        negativeMarks: q?.negativeMarks || defaultNegativeMarks,
+        section: q?.category || 'General',
+      },
+    ]);
+  };
+
+  const removeAptitudeQuestionFromAssessment = (questionId: string) => {
+    setSelectedAptitudeQuestions((prev) => prev.filter((q) => q.questionId !== questionId));
+  };
+
   const toggleBatchAssignment = (batchId: string) => {
     setSelectedBatchIds((prev) =>
       prev.includes(batchId) ? prev.filter((b) => b !== batchId) : [...prev, batchId]
     );
   };
 
-  const totalCalculatedMarks = selectedQuestions.reduce((sum, q) => sum + (q.marks || 0), 0);
+  const codingMarks = selectedQuestions.reduce((sum, q) => sum + (Number(q.marks) || 0), 0);
+  const aptitudeMarks = selectedAptitudeQuestions.reduce((sum, q) => sum + (Number(q.marks) || 0), 0);
+  const totalCalculatedMarks = codingMarks + aptitudeMarks;
 
   const handleSave = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (selectedQuestions.length === 0) {
-      alert('Please add at least one question to the assessment.');
+    if (type === 'CODING' && selectedQuestions.length === 0) {
+      alert('Please add at least one coding question.');
+      return;
+    }
+    if (type === 'APTITUDE' && selectedAptitudeQuestions.length === 0) {
+      alert('Please add at least one aptitude question.');
+      return;
+    }
+    if (type === 'COMBINED' && selectedQuestions.length === 0 && selectedAptitudeQuestions.length === 0) {
+      alert('Please add at least one question (coding or aptitude) to the assessment.');
       return;
     }
 
@@ -126,15 +180,19 @@ export const AssessmentForm: React.FC = () => {
         title,
         description,
         instructions,
+        type,
         duration,
         totalMarks: totalCalculatedMarks,
         passingMarks,
         allowedLanguages,
+        negativeMarking,
+        defaultNegativeMarks,
         disableCopyPaste,
         enforceFullscreen,
         trackTabSwitches,
         isPublished,
-        questions: selectedQuestions,
+        questions: type === 'APTITUDE' ? [] : selectedQuestions,
+        aptitudeQuestions: type === 'CODING' ? [] : selectedAptitudeQuestions,
         batchIds: selectedBatchIds,
       };
 
@@ -197,6 +255,102 @@ export const AssessmentForm: React.FC = () => {
         <h2 className="text-xs font-bold uppercase tracking-wider text-slate-300 pb-2 border-b border-slate-800">
           General Exam Configuration
         </h2>
+
+        {/* Assessment Type Selector */}
+        <div>
+          <label className="block text-xs font-semibold text-slate-300 mb-1.5">Assessment Type *</label>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+            <button
+              type="button"
+              onClick={() => setType('COMBINED')}
+              className={`p-3 rounded-lg border text-left transition cursor-pointer ${
+                type === 'COMBINED'
+                  ? 'bg-indigo-950/60 border-indigo-500 text-white shadow-sm ring-1 ring-indigo-500/50'
+                  : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'
+              }`}
+            >
+              <div className="flex items-center space-x-2 font-bold text-xs mb-1">
+                <Layers className="w-3.5 h-3.5 text-indigo-400" />
+                <span>Unified / Combined</span>
+              </div>
+              <p className="text-[11px] text-slate-400 leading-snug">
+                Multi-section test with both Aptitude (MCQs) and Coding problems.
+              </p>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setType('APTITUDE')}
+              className={`p-3 rounded-lg border text-left transition cursor-pointer ${
+                type === 'APTITUDE'
+                  ? 'bg-purple-950/60 border-purple-500 text-white shadow-sm ring-1 ring-purple-500/50'
+                  : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'
+              }`}
+            >
+              <div className="flex items-center space-x-2 font-bold text-xs mb-1">
+                <Brain className="w-3.5 h-3.5 text-purple-400" />
+                <span>Aptitude Academy</span>
+              </div>
+              <p className="text-[11px] text-slate-400 leading-snug">
+                Quantitative, Logical, Verbal & DI with optional negative marking.
+              </p>
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setType('CODING')}
+              className={`p-3 rounded-lg border text-left transition cursor-pointer ${
+                type === 'CODING'
+                  ? 'bg-amber-950/60 border-amber-500 text-white shadow-sm ring-1 ring-amber-500/50'
+                  : 'bg-slate-950 border-slate-800 text-slate-400 hover:border-slate-700'
+              }`}
+            >
+              <div className="flex items-center space-x-2 font-bold text-xs mb-1">
+                <Code2 className="w-3.5 h-3.5 text-amber-400" />
+                <span>Coding Arena</span>
+              </div>
+              <p className="text-[11px] text-slate-400 leading-snug">
+                Algorithmic problems evaluated against public & hidden test cases.
+              </p>
+            </button>
+          </div>
+        </div>
+
+        {/* Negative Marking Configuration for Aptitude / Combined */}
+        {(type === 'APTITUDE' || type === 'COMBINED') && (
+          <div className="p-3.5 rounded-lg bg-slate-950 border border-slate-800 space-y-2">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <label className="flex items-center space-x-2 cursor-pointer text-xs">
+                <input
+                  type="checkbox"
+                  checked={negativeMarking}
+                  onChange={(e) => setNegativeMarking(e.target.checked)}
+                  className="rounded border-slate-700 text-indigo-600 focus:ring-indigo-500"
+                />
+                <span className="font-semibold text-slate-200">Enable Negative Marking for Aptitude MCQs</span>
+              </label>
+
+              {negativeMarking && (
+                <div className="flex items-center space-x-2">
+                  <span className="text-xs text-slate-400">Default Penalty:</span>
+                  <input
+                    type="number"
+                    step="0.05"
+                    min="0"
+                    max="5"
+                    value={defaultNegativeMarks}
+                    onChange={(e) => setDefaultNegativeMarks(parseFloat(e.target.value) || 0)}
+                    className="w-20 bg-slate-900 border border-slate-800 rounded px-2 py-1 text-xs text-rose-300 font-mono text-center"
+                  />
+                  <span className="text-xs text-slate-500">marks / wrong</span>
+                </div>
+              )}
+            </div>
+            <p className="text-[11px] text-slate-500">
+              When enabled, incorrect answers deduct the specified penalty from the student's aptitude section score.
+            </p>
+          </div>
+        )}
 
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div className="sm:col-span-2">
@@ -335,92 +489,207 @@ export const AssessmentForm: React.FC = () => {
         </div>
       </div>
 
-      {/* Attach Questions to Assessment */}
-      <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-5 space-y-4">
-        <div className="flex items-center justify-between pb-2 border-b border-slate-800">
-          <div>
-            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-300">
-              Assigned Coding Questions ({selectedQuestions.length})
-            </h2>
-            <p className="text-[11px] text-slate-500">Pick from your Question Bank and set customized marks</p>
+      {/* Attach Aptitude Questions (When APTITUDE or COMBINED) */}
+      {(type === 'APTITUDE' || type === 'COMBINED') && (
+        <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-5 space-y-4">
+          <div className="flex items-center justify-between pb-2 border-b border-slate-800">
+            <div>
+              <h2 className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center space-x-2">
+                <Brain className="w-4 h-4 text-purple-400" />
+                <span>Assigned Aptitude Questions ({selectedAptitudeQuestions.length})</span>
+              </h2>
+              <p className="text-[11px] text-slate-500">
+                Attach MCQs from Quantitative, Logical Reasoning, Verbal, and Data Interpretation
+              </p>
+            </div>
+
+            <select
+              defaultValue=""
+              onChange={(e) => {
+                const val = e.target.value;
+                if (val) {
+                  addAptitudeQuestionToAssessment(val);
+                  e.target.value = '';
+                  e.target.blur();
+                }
+              }}
+              className="bg-purple-600 hover:bg-purple-500 text-white border-none rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer"
+            >
+              <option value="" disabled>+ Add Aptitude Question</option>
+              {availableAptitudeQuestions.map((q) => (
+                <option key={q.id} value={q.id} className="text-slate-900 bg-white">
+                  [{q.category.substring(0, 4)}] {q.question.substring(0, 45)}... ({q.difficulty}, {q.marks}m)
+                </option>
+              ))}
+            </select>
           </div>
 
-          <select
-            defaultValue=""
-            onChange={(e) => {
-              const val = e.target.value;
-              if (val) {
-                addQuestionToAssessment(val);
-                // Reset select value
-                e.target.value = '';
-                // Since this is uncontrolled now, we can also blur it to reset focus
-                e.target.blur();
-              }
-            }}
-            className="bg-indigo-600 hover:bg-indigo-500 text-white border-none rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer"
-          >
-            <option value="" disabled>+ Add Question from Bank</option>
-            {availableQuestions.map((q) => (
-              <option key={q.id} value={q.id} className="text-slate-900 bg-white">
-                {q.title} ({q.difficulty}, {q.marks}m)
-              </option>
-            ))}
-          </select>
+          {selectedAptitudeQuestions.length === 0 ? (
+            <div className="p-6 text-center text-xs text-slate-500 bg-slate-950 rounded-lg border border-slate-800">
+              No aptitude questions attached yet. Use the dropdown above to add MCQs.
+            </div>
+          ) : (
+            <div className="space-y-2.5">
+              {selectedAptitudeQuestions.map((saq, idx) => {
+                const qDetails = availableAptitudeQuestions.find((q) => q.id === saq.questionId);
+                return (
+                  <div
+                    key={saq.questionId}
+                    className="p-3 bg-slate-950 rounded-lg border border-slate-800 flex items-center justify-between text-xs"
+                  >
+                    <div className="flex items-center space-x-3 max-w-xl truncate">
+                      <span className="w-6 h-6 rounded bg-purple-950/60 border border-purple-800/60 flex items-center justify-center font-bold text-purple-400 flex-shrink-0">
+                        {idx + 1}
+                      </span>
+                      <div className="truncate">
+                        <span className="font-bold text-white block truncate">
+                          {qDetails?.question || 'Aptitude Question'}
+                        </span>
+                        <span className="text-slate-500 text-[11px]">
+                          ({qDetails?.category}, {qDetails?.subCategory || 'General'}, {qDetails?.difficulty})
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center space-x-4 flex-shrink-0">
+                      <div className="flex items-center space-x-1.5">
+                        <span className="text-slate-400">Marks:</span>
+                        <input
+                          type="number"
+                          value={saq.marks}
+                          onChange={(e) => {
+                            const val = parseFloat(e.target.value) || 0;
+                            setSelectedAptitudeQuestions((prev) =>
+                              prev.map((item, i) => (i === idx ? { ...item, marks: val } : item))
+                            );
+                          }}
+                          className="w-14 bg-slate-900 border border-slate-800 rounded px-2 py-1 text-xs text-slate-200 text-center font-mono"
+                        />
+                      </div>
+
+                      {negativeMarking && (
+                        <div className="flex items-center space-x-1.5">
+                          <span className="text-rose-400">-Marks:</span>
+                          <input
+                            type="number"
+                            step="0.05"
+                            value={saq.negativeMarks}
+                            onChange={(e) => {
+                              const val = parseFloat(e.target.value) || 0;
+                              setSelectedAptitudeQuestions((prev) =>
+                                prev.map((item, i) => (i === idx ? { ...item, negativeMarks: val } : item))
+                              );
+                            }}
+                            className="w-14 bg-slate-900 border border-slate-800 rounded px-2 py-1 text-xs text-rose-300 text-center font-mono"
+                          />
+                        </div>
+                      )}
+
+                      <button
+                        type="button"
+                        onClick={() => removeAptitudeQuestionFromAssessment(saq.questionId)}
+                        className="p-1 rounded hover:bg-rose-950/40 text-rose-400 cursor-pointer"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
         </div>
+      )}
 
-        {selectedQuestions.length === 0 ? (
-          <div className="p-6 text-center text-xs text-slate-500 bg-slate-950 rounded-lg border border-slate-800">
-            No questions attached. Use the dropdown above to add problems.
+      {/* Attach Coding Questions (When CODING or COMBINED) */}
+      {(type === 'CODING' || type === 'COMBINED') && (
+        <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-5 space-y-4">
+          <div className="flex items-center justify-between pb-2 border-b border-slate-800">
+            <div>
+              <h2 className="text-xs font-bold uppercase tracking-wider text-slate-300 flex items-center space-x-2">
+                <Code2 className="w-4 h-4 text-amber-400" />
+                <span>Assigned Coding Questions ({selectedQuestions.length})</span>
+              </h2>
+              <p className="text-[11px] text-slate-500">Pick from your Question Bank and set customized marks</p>
+            </div>
+
+            <select
+              defaultValue=""
+              onChange={(e) => {
+                const val = e.target.value;
+                if (val) {
+                  addQuestionToAssessment(val);
+                  // Reset select value
+                  e.target.value = '';
+                  // Since this is uncontrolled now, we can also blur it to reset focus
+                  e.target.blur();
+                }
+              }}
+              className="bg-indigo-600 hover:bg-indigo-500 text-white border-none rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer"
+            >
+              <option value="" disabled>+ Add Question from Bank</option>
+              {availableQuestions.map((q) => (
+                <option key={q.id} value={q.id} className="text-slate-900 bg-white">
+                  {q.title} ({q.difficulty}, {q.marks}m)
+                </option>
+              ))}
+            </select>
           </div>
-        ) : (
-          <div className="space-y-2.5">
-            {selectedQuestions.map((sq, idx) => {
-              const qDetails = availableQuestions.find((q) => q.id === sq.questionId);
-              return (
-                <div
-                  key={sq.questionId}
-                  className="p-3 bg-slate-950 rounded-lg border border-slate-800 flex items-center justify-between text-xs"
-                >
-                  <div className="flex items-center space-x-3">
-                    <span className="w-6 h-6 rounded bg-slate-900 border border-slate-800 flex items-center justify-center font-bold text-slate-400">
-                      {idx + 1}
-                    </span>
-                    <div>
-                      <span className="font-bold text-white">{qDetails?.title || 'Question'}</span>
-                      <span className="text-slate-500 text-[11px] ml-2">({qDetails?.category}, {qDetails?.difficulty})</span>
+
+          {selectedQuestions.length === 0 ? (
+            <div className="p-6 text-center text-xs text-slate-500 bg-slate-950 rounded-lg border border-slate-800">
+              No questions attached. Use the dropdown above to add problems.
+            </div>
+          ) : (
+            <div className="space-y-2.5">
+              {selectedQuestions.map((sq, idx) => {
+                const qDetails = availableQuestions.find((q) => q.id === sq.questionId);
+                return (
+                  <div
+                    key={sq.questionId}
+                    className="p-3 bg-slate-950 rounded-lg border border-slate-800 flex items-center justify-between text-xs"
+                  >
+                    <div className="flex items-center space-x-3">
+                      <span className="w-6 h-6 rounded bg-slate-900 border border-slate-800 flex items-center justify-center font-bold text-slate-400">
+                        {idx + 1}
+                      </span>
+                      <div>
+                        <span className="font-bold text-white">{qDetails?.title || 'Question'}</span>
+                        <span className="text-slate-500 text-[11px] ml-2">({qDetails?.category}, {qDetails?.difficulty})</span>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center space-x-4">
+                      <div className="flex items-center space-x-2">
+                        <span className="text-slate-400">Marks:</span>
+                        <input
+                          type="number"
+                          value={sq.marks}
+                          onChange={(e) => {
+                            const val = parseInt(e.target.value, 10) || 0;
+                            setSelectedQuestions((prev) =>
+                              prev.map((item, i) => (i === idx ? { ...item, marks: val } : item))
+                            );
+                          }}
+                          className="w-16 bg-slate-900 border border-slate-800 rounded px-2 py-1 text-xs text-slate-200 text-center font-mono"
+                        />
+                      </div>
+
+                      <button
+                        type="button"
+                        onClick={() => removeQuestionFromAssessment(sq.questionId)}
+                        className="p-1 rounded hover:bg-rose-950/40 text-rose-400"
+                      >
+                        <Trash2 className="w-4 h-4" />
+                      </button>
                     </div>
                   </div>
-
-                  <div className="flex items-center space-x-4">
-                    <div className="flex items-center space-x-2">
-                      <span className="text-slate-400">Marks:</span>
-                      <input
-                        type="number"
-                        value={sq.marks}
-                        onChange={(e) => {
-                          const val = parseInt(e.target.value, 10) || 0;
-                          setSelectedQuestions((prev) =>
-                            prev.map((item, i) => (i === idx ? { ...item, marks: val } : item))
-                          );
-                        }}
-                        className="w-16 bg-slate-900 border border-slate-800 rounded px-2 py-1 text-xs text-slate-200 text-center font-mono"
-                      />
-                    </div>
-
-                    <button
-                      type="button"
-                      onClick={() => removeQuestionFromAssessment(sq.questionId)}
-                      className="p-1 rounded hover:bg-rose-950/40 text-rose-400"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
-      </div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      )}
 
       {/* Cohort & Batch Assignment */}
       <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-5 space-y-3">

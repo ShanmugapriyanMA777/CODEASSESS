@@ -2,7 +2,7 @@ version: '3.8'
 
 services:
   postgres:
-    image: postgres:15-alpine
+    image: pgvector/pgvector:pg15
     container_name: assessment_postgres
     restart: always
     environment:
@@ -13,6 +13,8 @@ services:
       - "5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
+      - ../backend/prisma/migrations_slm_engine.sql:/docker-entrypoint-initdb.d/02_slm_engine.sql:ro
+      - ../backend/prisma/migrations_whiteboard_video.sql:/docker-entrypoint-initdb.d/03_whiteboard_video.sql:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U postgres"]
       interval: 5s
@@ -27,6 +29,66 @@ services:
       - "6379:6379"
     volumes:
       - redis_data:/data
+
+  slm-engine:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.slm
+    container_name: codeassess_slm_engine
+    restart: always
+    ports:
+      - "8000:8000"
+    environment:
+      SLM_PORT: 8000
+      DATABASE_URL: "postgresql://postgres:postgrespassword@postgres:5432/coding_assessment"
+      JWT_SECRET: "production-jwt-super-secret-key-32-chars-long"
+      SLM_INTERNAL_KEY: "codeassess-local-dev-key"
+      CODE_SANDBOX_MODE: "auto"
+      CODE_SANDBOX_IMAGE: "codeassess-sandbox:latest"
+      SLM_INFERENCE_URL: "${SLM_INFERENCE_URL:-}"
+      OLLAMA_BASE_URL: "${OLLAMA_BASE_URL:-http://host.docker.internal:11434}"
+      REDIS_URL: "redis://redis:6379/0"
+      SUPABASE_URL: "${SUPABASE_URL:-}"
+      SUPABASE_ANON_KEY: "${SUPABASE_ANON_KEY:-}"
+      SUPABASE_SERVICE_ROLE_KEY: "${SUPABASE_SERVICE_ROLE_KEY:-}"
+    volumes:
+      - whiteboard_data:/app/slm_engine/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  whiteboard-worker:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.slm
+    container_name: codeassess_whiteboard_worker
+    restart: always
+    command: ["celery", "-A", "slm_engine.whiteboard.worker.celery_app", "worker", "--loglevel=info", "--concurrency=2"]
+    environment:
+      DATABASE_URL: "postgresql://postgres:postgrespassword@postgres:5432/coding_assessment"
+      JWT_SECRET: "production-jwt-super-secret-key-32-chars-long"
+      REDIS_URL: "redis://redis:6379/0"
+      SLM_INFERENCE_URL: "${SLM_INFERENCE_URL:-}"
+      OLLAMA_BASE_URL: "${OLLAMA_BASE_URL:-http://host.docker.internal:11434}"
+      SUPABASE_URL: "${SUPABASE_URL:-}"
+      SUPABASE_ANON_KEY: "${SUPABASE_ANON_KEY:-}"
+      SUPABASE_SERVICE_ROLE_KEY: "${SUPABASE_SERVICE_ROLE_KEY:-}"
+    volumes:
+      - whiteboard_data:/app/slm_engine/data
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  sandbox-builder:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.sandbox
+    image: codeassess-sandbox:latest
+    profiles: ["sandbox"]
 
   backend:
     build:
@@ -44,10 +106,14 @@ services:
       CORS_ORIGIN: "http://localhost:5173"
       CODE_EXECUTION_MODE: "sandbox"
       REDIS_URL: "redis://redis:6379"
+      SLM_SERVICE_URL: "http://slm-engine:8000"
+      SLM_INTERNAL_KEY: "codeassess-local-dev-key"
     depends_on:
       postgres:
         condition: service_healthy
       redis:
+        condition: service_started
+      slm-engine:
         condition: service_started
 
   frontend:
@@ -61,6 +127,20 @@ services:
     depends_on:
       - backend
 
+  nginx:
+    image: nginx:alpine
+    container_name: codeassess_proxy
+    restart: always
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - frontend
+      - backend
+      - slm-engine
+
 volumes:
   postgres_data:
   redis_data:
+  whiteboard_data:

@@ -1,0 +1,9 @@
+FROM python:3.11-alpine
+
+# Isolated multi-language compilation & runtime sandbox for C, C++, Python, Java
+RUN apk add --no-cache gcc g++ musl-dev openjdk17-jdk
+
+# Non-root execution user
+RUN adduser -D -u 10002 sandbox
+USER sandbox
+WORKDIR /work

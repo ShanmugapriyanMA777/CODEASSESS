@@ -1,0 +1,148 @@
+{
+  "hardware": {
+    "platform": "Windows-10-10.0.26200-SP0",
+    "python_version": "3.11.5",
+    "cpu_threads": 8,
+    "system_ram_gb": 7.65,
+    "cuda_available": false,
+    "gpu_name": null,
+    "gpu_vram_gb": null,
+    "local_ollama_models": [],
+    "packages": {
+      "torch": "2.13.0",
+      "transformers": "5.7.0",
+      "peft": "0.19.1",
+      "bitsandbytes": "0.49.2",
+      "accelerate": "1.13.0",
+      "trl": "NOT_INSTALLED"
+    }
+  },
+  "finetuning_strategy_comparison": [
+    {
+      "method": "Full Fine-Tuning (FP16/BF16)",
+      "trainable_params_pct": "100%",
+      "approx_vram_3b_gb": "28 - 42 GB (weights + AdamW moments + gradients + activations)",
+      "colab_t4_16gb_feasible": false,
+      "local_cpu_feasible": false,
+      "decision": "REJECTED for primary workflow \u2014 exceeds Colab T4 16GB VRAM and local CPU RAM."
+    },
+    {
+      "method": "LoRA (FP16 base + r=16 adapters)",
+      "trainable_params_pct": "~0.8% - 1.2%",
+      "approx_vram_3b_gb": "9.5 - 12.5 GB",
+      "colab_t4_16gb_feasible": true,
+      "local_cpu_feasible": false,
+      "decision": "SECONDARY fallback \u2014 fits T4 at seq_len<=1024 only with tight memory margin."
+    },
+    {
+      "method": "QLoRA (4-bit NF4 double-quant + LoRA r=16, alpha=32 + grad checkpointing)",
+      "trainable_params_pct": "~0.95% (~29.9M / 3.09B on Qwen2.5-3B)",
+      "approx_vram_3b_gb": "4.5 - 6.2 GB at seq_len=1536, batch_size=2, grad_accum=8",
+      "colab_t4_16gb_feasible": true,
+      "local_cpu_feasible": false,
+      "decision": "SELECTED \u2014 preserves near-FP16 convergence within free Colab T4 16GB VRAM."
+    }
+  ],
+  "selected_base_model": "Qwen/Qwen2.5-3B-Instruct",
+  "selected_finetuning_method": "QLoRA (4-bit NF4 + LoRA r=16, alpha=32)",
+  "test_file": "C:\\Users\\shaisty priya\\Music\\coding-assessment-platform\\coding-assessment-platform\\slm_pipeline\\processed\\curated_5k\\test.jsonl",
+  "samples_prepared": 40,
+  "candidates": [
+    {
+      "family": "Qwen",
+      "model_id": "Qwen/Qwen2.5-3B-Instruct",
+      "params": "3.09B",
+      "context_window": 32768,
+      "license": "Apache-2.0 (commercial permitted, no gated approval)",
+      "gated_access": false,
+      "approx_fp16_ram_gb": 6.5,
+      "approx_4bit_vram_gb": 2.4,
+      "finetuning_support": "LoRA / QLoRA 4-bit NF4 via PEFT + bitsandbytes",
+      "strength": "Best overall balance across Programming, Math reasoning, Aptitude steps, and structured ChatML/JSON output on 3B budget",
+      "tradeoffs": "Slightly higher latency and memory than 1.5B variants on CPU",
+      "selected_for_codeassess": true,
+      "status": "PENDING_GPU_BENCHMARK",
+      "reason": "CUDA GPU not detected on local host; hardware metrics measured, GPU latency/VRAM/accuracy deferred to Colab T4/L4 run."
+    },
+    {
+      "family": "Qwen-Coder",
+      "model_id": "Qwen/Qwen2.5-Coder-1.5B-Instruct",
+      "params": "1.54B",
+      "context_window": 32768,
+      "license": "Apache-2.0",
+      "gated_access": false,
+      "approx_fp16_ram_gb": 3.3,
+      "approx_4bit_vram_gb": 1.4,
+      "finetuning_support": "LoRA / QLoRA 4-bit NF4 via PEFT + bitsandbytes",
+      "strength": "Fast code synthesis and bug fixing with half the VRAM footprint",
+      "tradeoffs": "Weaker on Verbal Ability, Puzzles, and multi-step Quantitative Aptitude word problems than 3B",
+      "selected_for_codeassess": false,
+      "status": "PENDING_GPU_BENCHMARK",
+      "reason": "CUDA GPU not detected on local host; hardware metrics measured, GPU latency/VRAM/accuracy deferred to Colab T4/L4 run."
+    },
+    {
+      "family": "Qwen",
+      "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+      "params": "1.54B",
+      "context_window": 32768,
+      "license": "Apache-2.0",
+      "gated_access": false,
+      "approx_fp16_ram_gb": 3.3,
+      "approx_4bit_vram_gb": 1.4,
+      "finetuning_support": "LoRA / QLoRA 4-bit NF4 via PEFT + bitsandbytes",
+      "strength": "Ultra-compact CPU/edge fallback baseline with permissive license",
+      "tradeoffs": "Lower mathematical derivation consistency and multi-file code reasoning than 3B",
+      "selected_for_codeassess": false,
+      "status": "PENDING_GPU_BENCHMARK",
+      "reason": "CUDA GPU not detected on local host; hardware metrics measured, GPU latency/VRAM/accuracy deferred to Colab T4/L4 run."
+    },
+    {
+      "family": "Llama",
+      "model_id": "meta-llama/Llama-3.2-3B-Instruct",
+      "params": "3.21B",
+      "context_window": 131072,
+      "license": "Llama 3.2 Community License (custom, gated HuggingFace agreement required)",
+      "gated_access": true,
+      "approx_fp16_ram_gb": 6.8,
+      "approx_4bit_vram_gb": 2.5,
+      "finetuning_support": "LoRA / QLoRA 4-bit NF4 via PEFT + bitsandbytes (requires HF token)",
+      "strength": "Strong 128K context window and general conversational / verbal fluency",
+      "tradeoffs": "Gated HF license check complicates automated CI/Colab runs; trails Qwen2.5-3B slightly on dense coding/math benchmarks",
+      "selected_for_codeassess": false,
+      "status": "PENDING_GPU_BENCHMARK",
+      "reason": "CUDA GPU not detected on local host; hardware metrics measured, GPU latency/VRAM/accuracy deferred to Colab T4/L4 run."
+    },
+    {
+      "family": "Gemma",
+      "model_id": "google/gemma-2-2b-it",
+      "params": "2.61B",
+      "context_window": 8192,
+      "license": "Gemma Terms of Use (gated HuggingFace agreement required)",
+      "gated_access": true,
+      "approx_fp16_ram_gb": 5.5,
+      "approx_4bit_vram_gb": 2.1,
+      "finetuning_support": "LoRA / QLoRA via PEFT (recommended attn_implementation='eager' for logit softcapping)",
+      "strength": "Strong reasoning efficiency at 2.6B size",
+      "tradeoffs": "Smaller 8K context window (tight for long multi-file RAG contexts + code) and gated license agreement",
+      "selected_for_codeassess": false,
+      "status": "PENDING_GPU_BENCHMARK",
+      "reason": "CUDA GPU not detected on local host; hardware metrics measured, GPU latency/VRAM/accuracy deferred to Colab T4/L4 run."
+    },
+    {
+      "family": "Phi",
+      "model_id": "microsoft/Phi-3.5-mini-instruct",
+      "params": "3.82B",
+      "context_window": 131072,
+      "license": "MIT License",
+      "gated_access": false,
+      "approx_fp16_ram_gb": 7.8,
+      "approx_4bit_vram_gb": 2.9,
+      "finetuning_support": "LoRA / QLoRA 4-bit NF4 via PEFT + bitsandbytes",
+      "strength": "Strong synthetic math/logic density and MIT permissive license",
+      "tradeoffs": "24% more parameters and higher memory/latency than Qwen2.5-3B-Instruct",
+      "selected_for_codeassess": false,
+      "status": "PENDING_GPU_BENCHMARK",
+      "reason": "CUDA GPU not detected on local host; hardware metrics measured, GPU latency/VRAM/accuracy deferred to Colab T4/L4 run."
+    }
+  ]
+}

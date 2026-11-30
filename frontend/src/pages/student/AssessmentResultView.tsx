@@ -13,6 +13,11 @@ import {
   X,
   AlertCircle,
   Play,
+  Brain,
+  BarChart2,
+  Sparkles,
+  Target,
+  Layers,
 } from 'lucide-react';
 
 export const AssessmentResultView: React.FC = () => {
@@ -83,8 +88,29 @@ export const AssessmentResultView: React.FC = () => {
     );
   }
 
-  const { result, submissions } = data;
+  const { result, submissions = [] } = data;
   const isPassed = result.isPassed;
+
+  let sectionScores: Record<string, any> | null = null;
+  try {
+    if (result.sectionScoresJson) {
+      sectionScores = JSON.parse(result.sectionScoresJson);
+    }
+  } catch (e) {
+    // ignore
+  }
+
+  const hasAptitudeData =
+    result.aptitudeAttempted > 0 ||
+    (result.aptitudeScore !== undefined && result.aptitudeScore !== null);
+  const hasCodingData =
+    submissions.length > 0 ||
+    result.questionsAttempted > 0 ||
+    (result.codingScore !== undefined && result.codingScore !== null);
+
+  const aptitudeAccuracy = result.aptitudeAttempted
+    ? Math.round(((result.aptitudeCorrect || 0) / result.aptitudeAttempted) * 100)
+    : 0;
 
   return (
     <div className="max-w-4xl mx-auto space-y-6">
@@ -128,6 +154,85 @@ export const AssessmentResultView: React.FC = () => {
         </div>
       </div>
 
+      {/* Dual Competency Section Breakdown (If Combined or Aptitude) */}
+      {(hasAptitudeData || (hasAptitudeData && hasCodingData)) && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {/* Aptitude Section Card */}
+          <div className="bg-slate-900/80 border border-indigo-900/40 rounded-xl p-5 space-y-3">
+            <div className="flex items-center justify-between pb-2 border-b border-slate-800">
+              <div className="flex items-center space-x-2">
+                <div className="w-8 h-8 rounded-lg bg-indigo-500/20 text-indigo-400 flex items-center justify-center">
+                  <Brain className="w-4 h-4" />
+                </div>
+                <div>
+                  <h3 className="text-xs font-bold text-white uppercase tracking-wider">Aptitude Section</h3>
+                  <span className="text-[10px] text-slate-400">Quantitative, Logical & Verbal</span>
+                </div>
+              </div>
+              <span className="text-lg font-extrabold text-indigo-400">
+                {result.aptitudeScore ?? 0} Marks
+              </span>
+            </div>
+
+            <div className="grid grid-cols-4 gap-2 pt-1 text-center">
+              <div className="bg-slate-950/60 p-2 rounded-lg border border-slate-800/80">
+                <span className="text-[10px] text-slate-400 block">Attempted</span>
+                <span className="text-xs font-bold text-white">{result.aptitudeAttempted || 0}</span>
+              </div>
+              <div className="bg-emerald-950/30 p-2 rounded-lg border border-emerald-900/40">
+                <span className="text-[10px] text-emerald-400 block">Correct</span>
+                <span className="text-xs font-bold text-emerald-300">{result.aptitudeCorrect || 0}</span>
+              </div>
+              <div className="bg-rose-950/30 p-2 rounded-lg border border-rose-900/40">
+                <span className="text-[10px] text-rose-400 block">Wrong</span>
+                <span className="text-xs font-bold text-rose-300">{result.aptitudeIncorrect || 0}</span>
+              </div>
+              <div className="bg-slate-950/60 p-2 rounded-lg border border-slate-800/80">
+                <span className="text-[10px] text-slate-400 block">Accuracy</span>
+                <span className="text-xs font-bold text-indigo-400">{aptitudeAccuracy}%</span>
+              </div>
+            </div>
+          </div>
+
+          {/* Coding Section Card */}
+          <div className="bg-slate-900/80 border border-amber-900/40 rounded-xl p-5 space-y-3">
+            <div className="flex items-center justify-between pb-2 border-b border-slate-800">
+              <div className="flex items-center space-x-2">
+                <div className="w-8 h-8 rounded-lg bg-amber-500/20 text-amber-400 flex items-center justify-center">
+                  <Code2 className="w-4 h-4" />
+                </div>
+                <div>
+                  <h3 className="text-xs font-bold text-white uppercase tracking-wider">Coding Section</h3>
+                  <span className="text-[10px] text-slate-400">Algorithmic Problems & Tests</span>
+                </div>
+              </div>
+              <span className="text-lg font-extrabold text-amber-400">
+                {result.codingScore ?? (hasAptitudeData ? (result.obtainedMarks - (result.aptitudeScore || 0)) : result.obtainedMarks)} Marks
+              </span>
+            </div>
+
+            <div className="grid grid-cols-3 gap-2 pt-1 text-center">
+              <div className="bg-slate-950/60 p-2 rounded-lg border border-slate-800/80">
+                <span className="text-[10px] text-slate-400 block">Solved</span>
+                <span className="text-xs font-bold text-white">
+                  {result.questionsSolved} / {result.questionsAttempted}
+                </span>
+              </div>
+              <div className="bg-emerald-950/30 p-2 rounded-lg border border-emerald-900/40">
+                <span className="text-[10px] text-emerald-400 block">Tests Passed</span>
+                <span className="text-xs font-bold text-emerald-300">
+                  {result.testCasesPassed} / {result.totalTestCases}
+                </span>
+              </div>
+              <div className="bg-slate-950/60 p-2 rounded-lg border border-slate-800/80">
+                <span className="text-[10px] text-slate-400 block">Submission</span>
+                <span className="text-xs font-bold text-amber-400">{submissions.length} Logged</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
+
       {/* Metrics Grid */}
       <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
         <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-4 text-center">
@@ -137,15 +242,31 @@ export const AssessmentResultView: React.FC = () => {
         </div>
 
         <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-4 text-center">
-          <span className="text-[11px] text-slate-400 font-medium uppercase tracking-wider block mb-1">Questions Solved</span>
-          <span className="text-2xl font-bold text-white">{result.questionsSolved} <span className="text-sm font-normal text-slate-500">/ {result.questionsAttempted}</span></span>
-          <span className="text-[10px] text-slate-500 block mt-0.5">Accepted Solutions</span>
+          <span className="text-[11px] text-slate-400 font-medium uppercase tracking-wider block mb-1">
+            {hasAptitudeData && !hasCodingData ? 'Questions Attempted' : 'Questions Solved'}
+          </span>
+          <span className="text-2xl font-bold text-white">
+            {hasAptitudeData && !hasCodingData
+              ? `${result.aptitudeCorrect || 0} / ${result.aptitudeAttempted || 0}`
+              : `${result.questionsSolved} / ${result.questionsAttempted}`}
+          </span>
+          <span className="text-[10px] text-slate-500 block mt-0.5">
+            {hasAptitudeData && !hasCodingData ? 'Correct MCQs' : 'Accepted Solutions'}
+          </span>
         </div>
 
         <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-4 text-center">
-          <span className="text-[11px] text-slate-400 font-medium uppercase tracking-wider block mb-1">Test Cases Passed</span>
-          <span className="text-2xl font-bold text-emerald-400">{result.testCasesPassed} <span className="text-sm font-normal text-slate-500">/ {result.totalTestCases}</span></span>
-          <span className="text-[10px] text-slate-500 block mt-0.5">Hidden + Sample</span>
+          <span className="text-[11px] text-slate-400 font-medium uppercase tracking-wider block mb-1">
+            {hasAptitudeData && !hasCodingData ? 'Aptitude Accuracy' : 'Test Cases Passed'}
+          </span>
+          <span className="text-2xl font-bold text-emerald-400">
+            {hasAptitudeData && !hasCodingData
+              ? `${aptitudeAccuracy}%`
+              : `${result.testCasesPassed} / ${result.totalTestCases}`}
+          </span>
+          <span className="text-[10px] text-slate-500 block mt-0.5">
+            {hasAptitudeData && !hasCodingData ? 'Accuracy Ratio' : 'Hidden + Sample'}
+          </span>
         </div>
 
         <div className="bg-slate-900/80 border border-slate-800 rounded-xl p-4 text-center">
@@ -155,48 +276,50 @@ export const AssessmentResultView: React.FC = () => {
         </div>
       </div>
 
-      {/* Submissions Breakdown */}
-      <div className="bg-slate-900/80 border border-slate-800 rounded-xl overflow-hidden">
-        <div className="px-5 py-4 border-b border-slate-800 bg-slate-950 flex items-center justify-between">
-          <h2 className="text-xs font-bold uppercase tracking-wider text-slate-300">Question Evaluation Breakdown</h2>
-          <span className="text-xs text-slate-400">{submissions.length} Submissions Logged</span>
-        </div>
+      {/* Submissions Breakdown (if coding submissions exist) */}
+      {submissions.length > 0 && (
+        <div className="bg-slate-900/80 border border-slate-800 rounded-xl overflow-hidden">
+          <div className="px-5 py-4 border-b border-slate-800 bg-slate-950 flex items-center justify-between">
+            <h2 className="text-xs font-bold uppercase tracking-wider text-slate-300">Question Evaluation Breakdown</h2>
+            <span className="text-xs text-slate-400">{submissions.length} Submissions Logged</span>
+          </div>
 
-        <div className="divide-y divide-slate-800/60">
-          {submissions.map((sub: any) => (
-            <div key={sub.id} className="p-4 hover:bg-slate-800/20 transition flex items-center justify-between">
-              <div className="flex items-center space-x-3">
-                <div className={`p-2 rounded-lg ${
-                  sub.status === 'ACCEPTED' ? 'bg-emerald-500/10 text-emerald-400' : 'bg-rose-500/10 text-rose-400'
-                }`}>
-                  {sub.status === 'ACCEPTED' ? <Check className="w-4 h-4" /> : <X className="w-4 h-4" />}
-                </div>
-                <div>
-                  <h3 className="text-xs font-bold text-white">{sub.question?.title}</h3>
-                  <div className="flex items-center space-x-2 text-[11px] text-slate-400 mt-0.5 font-mono">
-                    <span className="uppercase">{sub.language}</span>
-                    <span>•</span>
-                    <span>{sub.testCasesPassed}/{sub.totalTestCases} Test Cases</span>
-                    <span>•</span>
-                    <span>{sub.executionTime}ms avg</span>
+          <div className="divide-y divide-slate-800/60">
+            {submissions.map((sub: any) => (
+              <div key={sub.id} className="p-4 hover:bg-slate-800/20 transition flex items-center justify-between">
+                <div className="flex items-center space-x-3">
+                  <div className={`p-2 rounded-lg ${
+                    sub.status === 'ACCEPTED' ? 'bg-emerald-500/10 text-emerald-400' : 'bg-rose-500/10 text-rose-400'
+                  }`}>
+                    {sub.status === 'ACCEPTED' ? <Check className="w-4 h-4" /> : <X className="w-4 h-4" />}
+                  </div>
+                  <div>
+                    <h3 className="text-xs font-bold text-white">{sub.question?.title}</h3>
+                    <div className="flex items-center space-x-2 text-[11px] text-slate-400 mt-0.5 font-mono">
+                      <span className="uppercase">{sub.language}</span>
+                      <span>•</span>
+                      <span>{sub.testCasesPassed}/{sub.totalTestCases} Test Cases</span>
+                      <span>•</span>
+                      <span>{sub.executionTime}ms avg</span>
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <div className="text-right">
-                <span className="text-xs font-bold text-slate-200">
-                  {sub.marks} / {sub.question?.marks} Marks
-                </span>
-                <span className={`block text-[10px] font-semibold ${
-                  sub.status === 'ACCEPTED' ? 'text-emerald-400' : 'text-rose-400'
-                }`}>
-                  {sub.status.replace(/_/g, ' ')}
-                </span>
+                <div className="text-right">
+                  <span className="text-xs font-bold text-slate-200">
+                    {sub.marks} / {sub.question?.marks} Marks
+                  </span>
+                  <span className={`block text-[10px] font-semibold ${
+                    sub.status === 'ACCEPTED' ? 'text-emerald-400' : 'text-rose-400'
+                  }`}>
+                    {sub.status.replace(/_/g, ' ')}
+                  </span>
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
-      </div>
+      )}
     </div>
   );
 };

@@ -1,0 +1,8 @@
+# CodeAssess-SLM Ollama Modelfile (codeassess-slm-v1.0.0-week5)
+# After merging LoRA adapter into Qwen/Qwen2.5-3B-Instruct and converting to GGUF (Q4_K_M):
+# ollama create codeassess-slm -f Modelfile
+FROM ./codeassess-slm-q4_k_m.gguf
+SYSTEM """You are CodeAssess AI, a specialized programming and aptitude tutor. Explain concepts clearly step-by-step, verify calculations, and state time/space complexity."""
+PARAMETER temperature 0.2
+PARAMETER top_p 0.9
+PARAMETER num_ctx 4096
