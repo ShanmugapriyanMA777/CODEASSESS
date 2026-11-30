@@ -7,31 +7,46 @@ import { logAuditEvent } from '../utils/audit.js';
 import { isCannedSolution, cleanStarterTemplates } from '../utils/starterCodeUtils.js';
 
 export async function resolveStudentDetails(studentId: string, email?: string) {
-  let profile = await prisma.studentProfile.findFirst({
-    where: {
-      OR: [
-        { userId: studentId },
-        ...(studentId.startsWith('u-std-') ? [{ rollNumber: studentId.replace('u-std-', '') }] : []),
-        ...(email ? [{ user: { email: email.toLowerCase() } }] : []),
-      ],
-    },
-    include: { batch: true, user: true },
-  });
-
-  // Ensure default batch if student has no batch assigned
-  if (!profile?.batchId) {
-    const defaultBatch = await prisma.batch.findFirst({
-      where: { OR: [{ code: 'CSE-III-C' }, { name: 'III CSE C' }] },
+  let profile: any = null;
+  try {
+    profile = await prisma.studentProfile.findFirst({
+      where: {
+        OR: [
+          { userId: studentId },
+          ...(studentId.startsWith('u-std-') ? [{ rollNumber: studentId.replace('u-std-', '') }] : []),
+          ...(email ? [{ user: { email: email.toLowerCase() } }] : []),
+        ],
+      },
+      include: { batch: true, user: true },
     });
-    if (defaultBatch && profile) {
-      try {
-        await prisma.studentProfile.update({
-          where: { id: profile.id },
-          data: { batchId: defaultBatch.id },
-        });
-        profile.batchId = defaultBatch.id;
-      } catch (_) {}
+
+    // Ensure default batch if student has no batch assigned
+    if (!profile?.batchId) {
+      const defaultBatch = await prisma.batch.findFirst({
+        where: { OR: [{ code: 'CSE-III-C' }, { name: 'III CSE C' }] },
+      });
+      if (defaultBatch && profile) {
+        try {
+          await prisma.studentProfile.update({
+            where: { id: profile.id },
+            data: { batchId: defaultBatch.id },
+          });
+          profile.batchId = defaultBatch.id;
+        } catch (_) {}
+      }
     }
+  } catch (prismaErr: any) {
+    console.warn('Prisma resolveStudentDetails failed, trying Supabase fallback:', prismaErr?.message);
+    try {
+      const roll = studentId.startsWith('u-std-') ? studentId.replace('u-std-', '') : undefined;
+      const query = roll
+        ? supabase.from('StudentProfile').select('*').eq('rollNumber', roll).maybeSingle()
+        : supabase.from('StudentProfile').select('*').eq('userId', studentId).maybeSingle();
+      const { data: suProfile } = await query;
+      if (suProfile) {
+        profile = suProfile;
+      }
+    } catch (_) {}
   }
 
   const batchIdsToMatch = new Set<string>();
