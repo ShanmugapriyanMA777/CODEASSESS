@@ -46,7 +46,7 @@ export const AptitudeMockExam: React.FC<AptitudeMockExamProps> = ({
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [showSubmitModal, setShowSubmitModal] = useState(false);
   const [startTime] = useState<number>(Date.now());
-  const timerRef = useRef<NodeJS.Timeout | null>(null);
+  const timerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   // Timer countdown
   useEffect(() => {

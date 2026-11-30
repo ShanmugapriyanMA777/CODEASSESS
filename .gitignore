@@ -46,3 +46,6 @@ slm_engine/data/private_videos/
 slm_engine/data/render_work/
 slm_engine/data/demo_render/_ffmpeg_bin/
 slm_engine/data/demo_render/demo_percentage/manim_media/
+
+.vercel
+.env*
