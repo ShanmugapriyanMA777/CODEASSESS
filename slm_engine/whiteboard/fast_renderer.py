@@ -9,6 +9,7 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from PIL import Image, ImageDraw, ImageFont
 
+from slm_engine.whiteboard.lesson_generator import _clean_for_board
 from slm_engine.whiteboard.schemas import LessonPlan, LessonStep
 from slm_engine.whiteboard.tts_engine import synthesize_lesson_audio_sync
 
@@ -93,31 +94,27 @@ def _split_step_visuals(step: LessonStep) -> Tuple[str, List[str], bool]:
     raw_lines = [ln.rstrip() for ln in (step.visual_text or "").replace("\r\n", "\n").split("\n") if ln.strip()]
     is_code = (
         step.visual_kind == "code"
-        or step.scene_template in {"code_execution", "sorting_searching", "data_structure_viz"}
-        or any(tok in (step.visual_text or "") for tok in ("def ", "class ", "return ", "console.log", "SELECT ", "for (", "while ("))
+        or step.scene_template == "code_execution"
+        or any(
+            re.search(pat, step.visual_text or "", re.MULTILINE)
+            for pat in (r"^\s*def\s+", r"^\s*class\s+", r"^\s*return\s+", r"\bconsole\.log\(", r"\bSELECT\s+", r"\bfor\s*\(", r"\bwhile\s*\(")
+        )
     )
 
     if is_code and raw_lines:
-        return "\n".join(raw_lines[:9]), [], True
+        return "\n".join(raw_lines[:12]), [], True
 
-    cleaned_lines: List[str] = []
-    for ln in raw_lines:
-        cl = ln.replace("$$", "").replace("$", "")
-        cl = re.sub(r"\\frac\{([^}]+)\}\{([^}]+)\}", r"(\1)/(\2)", cl)
-        cl = re.sub(r"\^\{([^}]+)\}", r"^\1", cl)
-        cl = cl.replace("\\times", "×").replace("\\div", "÷").replace("\\neq", "≠").strip()
-        if cl:
-            cleaned_lines.append(cl)
-    raw_lines = cleaned_lines
+    cleaned_block = _clean_for_board("\n".join(raw_lines), max_len=2400)
+    raw_lines = [ln.strip() for ln in cleaned_block.splitlines() if ln.strip()]
 
     callout = ""
     bullets: List[str] = []
 
     if len(raw_lines) >= 2:
-        # Promote key formula/rule line to the highlighted amber callout when present
+        # Promote key unnumbered formula/rule line to the highlighted amber callout when present
         formula_idx = None
         for i, ln in enumerate(raw_lines):
-            if any(k in ln for k in ("Formula", "=", "Shortcut", "Rule", "Complexity", "->")):
+            if not re.match(r"^\d+[\.\)]\s+", ln) and any(k in ln for k in ("Formula", "=", "Shortcut", "Rule", "Complexity", "->")):
                 formula_idx = i
                 break
         if formula_idx is not None:
@@ -131,7 +128,7 @@ def _split_step_visuals(step: LessonStep) -> Tuple[str, List[str], bool]:
     if step.scene_data and step.scene_data.get("verified_answer") and not callout:
         callout = f"Verified Result: {step.scene_data['verified_answer']}"
 
-    return callout, [re.sub(r"^[•\-\d\.\)]\s*", "", b).strip() for b in bullets if b.strip()][:6], False
+    return callout, [re.sub(r"^(?:[•\-*]|\d+[\.\)])\s*", "", b).strip() for b in bullets if b.strip()][:6], False
 
 
 def _draw_arrow_h(draw: ImageDraw.ImageDraw, x0: int, y0: int, x1: int, color: Tuple[int, int, int]) -> None:
@@ -444,11 +441,20 @@ def _render_step_frames(
                 )
                 draw.text((74, cursor_y + 14), "CODE WALKTHROUGH & TRACE", font=f_section, fill=(29, 78, 216))
                 cy = cursor_y + 50
+                f_code_draw = _load_font(18, bold=False, mono=True)
                 for c_idx in range(min(show_n, len(code_lines))):
-                    if cy + 30 > avail_bottom - 16:
+                    if cy + 28 > avail_bottom - 14:
                         break
-                    draw.text((74, cy), f"{c_idx + 1:02d}  {code_lines[c_idx][:86]}", font=f_code, fill=(15, 23, 42))
-                    cy += 32
+                    raw_code = code_lines[c_idx]
+                    lead_len = len(raw_code) - len(raw_code.lstrip(" "))
+                    indent_str = " " * min(lead_len, 12)
+                    wrapped_code = _wrap_text(draw, raw_code.lstrip(" "), f_code_draw, WIDTH - 220) or [""]
+                    for w_i, w_ln in enumerate(wrapped_code):
+                        if cy + 26 > avail_bottom - 14:
+                            break
+                        prefix = f"{c_idx + 1:02d}  {indent_str}" if w_i == 0 else f"    {indent_str}"
+                        draw.text((74, cy), f"{prefix}{w_ln}", font=f_code_draw, fill=(15, 23, 42))
+                        cy += 27
         else:
             # Optional highlighted formula/rule callout card
             if callout and stage >= 1:

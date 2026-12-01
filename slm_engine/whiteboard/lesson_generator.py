@@ -329,23 +329,49 @@ def _build_grounded_structured_lesson(
 def _clean_for_speech(text: str) -> str:
     import re
     s = re.sub(r"```[\s\S]*?```", " ", text or "")
+    s = re.sub(r"\\binom\{([^}]+)\}\{([^}]+)\}", r"\1 choose \2", s)
+    s = re.sub(r"\\frac\{([^}]+)\}\{([^}]+)\}", r"\1 divided by \2", s)
+    s = re.sub(r"\\(?:text|mathrm|mathbf|mathit|texttt)\{([^}]+)\}", r"\1", s)
+    s = re.sub(r"\\sqrt\{([^}]+)\}", r"square root of \1", s)
+    s = re.sub(r"\\times", " times ", s)
+    s = re.sub(r"\\div", " divided by ", s)
+    s = re.sub(r"\\(?:le|leq)\b", " less than or equal to ", s)
+    s = re.sub(r"\\(?:ge|geq)\b", " greater than or equal to ", s)
+    s = re.sub(r"\\(?:ne|neq)\b", " not equal to ", s)
+    s = re.sub(r"\\(?:to|rightarrow)\b", " leads to ", s)
     s = re.sub(r"\$\$([\s\S]*?)\$\$", r" \1 ", s)
     s = re.sub(r"\$([^$]+)\$", r" \1 ", s)
-    s = re.sub(r"[*_`#>|]", " ", s)
+    s = re.sub(r"[*_`#>|{}]", " ", s)
     s = re.sub(r"\s+", " ", s).strip()
     return s
 
 
 def _clean_for_board(text: str, max_len: int = 800) -> str:
     import re
-    s = re.sub(r"\*\*(.*?)\*\*", r"\1", text or "")
-    s = re.sub(r"`([^`]+)`", r"\1", s)
+    s = text or ""
+    s = re.sub(r"\\binom\{([^}]+)\}\{([^}]+)\}", r"C(\1, \2)", s)
     s = re.sub(r"\\frac\{([^}]+)\}\{([^}]+)\}", r"(\1)/(\2)", s)
-    s = re.sub(r"\\times", "×", s)
-    s = re.sub(r"\\div", "÷", s)
+    s = re.sub(r"\\(?:text|mathrm|mathbf|mathit|texttt)\{([^}]+)\}", r"\1", s)
+    s = re.sub(r"\\sqrt\{([^}]+)\}", r"sqrt(\1)", s)
+    s = re.sub(r"\^\{([^}]+)\}", r"^\1", s)
+    s = re.sub(r"_\{([^}]+)\}", r"_\1", s)
+    s = re.sub(r"\\(?:times|cdot)\b", "×", s)
+    s = re.sub(r"\\div\b", "÷", s)
+    s = re.sub(r"\\(?:le|leq)\b", "≤", s)
+    s = re.sub(r"\\(?:ge|geq)\b", "≥", s)
+    s = re.sub(r"\\(?:ne|neq)\b", "≠", s)
+    s = re.sub(r"\\(?:to|rightarrow)\b", "->", s)
+    s = re.sub(r"\\(?:left|right)\b", "", s)
+    s = re.sub(r"\*\*(.*?)\*\*", r"\1", s)
+    s = re.sub(r"(?<!\w)\*([^*\n]+)\*(?!\w)", r"\1", s)
+    s = re.sub(r"`([^`]+)`", r"\1", s)
     s = re.sub(r"\$\$|\$|\\\[|\\\]|\\\(|\\\)", "", s)
-    lines = [ln.strip() for ln in s.splitlines() if ln.strip() and not ln.strip().startswith("---")]
-    out = "\n".join(lines)[:max_len]
+    cleaned_lines = []
+    for raw_ln in s.splitlines():
+        ln = re.sub(r"^\s*>\s*", "", raw_ln).strip()
+        if ln and not ln.startswith("---"):
+            cleaned_lines.append(ln)
+    out = "\n".join(cleaned_lines)[:max_len]
     return out or "Step-by-step explanation"
 
 
@@ -512,7 +538,7 @@ def _build_universal_question_lesson(
 
         if code_blocks:
             lang, code_src = code_blocks[0]
-            code_clean = "\n".join(code_src.strip().splitlines()[:9])
+            code_clean = "\n".join(code_src.strip().splitlines()[:12])
             steps.append(
                 LessonStep(
                     heading=f"Code Implementation ({(lang or 'Code').upper()})",
@@ -720,11 +746,27 @@ def _build_universal_question_lesson(
         mid_kind = "diagram"
         mid_scene_data = {"pattern_items": ["T1", "T2", "T3", "T4", "?"]}
 
-    example_visual = (
-        "def solve(input_data):\n    # 1. Validate edge cases first\n    if not input_data: return None\n    # 2. Apply optimal core logic\n    return process(input_data)"
-        if is_code_q
-        else f"Question Focus -> {short_title}\nStep 1: Identify core principle or rule\nStep 2: Apply systematically to inputs\nStep 3: Verify result against constraints"
-    )
+    if "two sum" in q_low:
+        example_visual = (
+            "def two_sum(nums, target):\n"
+            "    seen = {}  # value -> index\n"
+            "    for i, num in enumerate(nums):\n"
+            "        complement = target - num\n"
+            "        if complement in seen:\n"
+            "            return [seen[complement], i]\n"
+            "        seen[num] = i\n"
+            "# Time: O(n) single pass | Space: O(n) hash map"
+        )
+    else:
+        example_visual = (
+            "def solve(input_data):\n"
+            "    # 1. Validate edge cases first\n"
+            "    if not input_data: return None\n"
+            "    # 2. Apply optimal core logic\n"
+            "    return process(input_data)"
+            if is_code_q
+            else f"Question Focus -> {short_title}\nStep 1: Identify core principle or rule\nStep 2: Apply systematically to inputs\nStep 3: Verify result against constraints"
+        )
 
     return LessonPlan(
         topic=topic[:1150],
