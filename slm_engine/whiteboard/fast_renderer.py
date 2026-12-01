@@ -567,13 +567,13 @@ def render_fast_whiteboard_video(
     if progress_cb:
         progress_cb(62)
 
-    # 2. Concatenate per-step audio cleanly into audio_track.mp3 (single thread for 512MB container safety)
+    # 2. Concatenate per-step audio into temporary PCM WAV (avoids double lossy encode & saves ~10s CPU on 0.1-vCPU hosts)
     audio_concat_txt = audio_dir / "concat.txt"
     audio_concat_txt.write_text(
         "\n".join(f"file '{pathlib.Path(t.audio_path).resolve().as_posix()}'" for t in tracks),
         encoding="utf-8",
     )
-    full_audio = job_dir / "audio_track.mp3"
+    full_audio = job_dir / "audio_track.wav"
     subprocess.run(
         [
             ffmpeg_exe,
@@ -591,9 +591,7 @@ def render_fast_whiteboard_video(
             "-ac",
             "2",
             "-c:a",
-            "libmp3lame",
-            "-b:a",
-            "96k",
+            "pcm_s16le",
             str(full_audio),
         ],
         check=True,
@@ -646,7 +644,7 @@ def render_fast_whiteboard_video(
             "-fps_mode",
             "cfr",
             "-r",
-            "4",
+            "2",
             "-c:v",
             "libx264",
             "-preset",

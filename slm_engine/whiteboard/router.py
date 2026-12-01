@@ -159,10 +159,11 @@ def _enrich_job_record(job: Dict[str, Any]) -> Dict[str, Any]:
     status = job.get("status", "")
     prog = int(job.get("progress") or 0)
     if status in {"queued", "retrieving", "generating_script", "validating", "rendering", "uploading"}:
-        # Use measured completed render average when available, else fast_hd baseline (~6s)
+        # Use measured completed render average when available, else host-appropriate baseline
         stats = whiteboard_store.get_admin_stats()
-        avg_ms = float(stats.get("avg_render_time_ms") or 6000.0)
-        est_total_sec = max(4.0, min(45.0, avg_ms / 1000.0))
+        default_ms = 14000.0 if os.getenv("RENDER") else 6000.0
+        avg_ms = float(stats.get("avg_render_time_ms") or default_ms)
+        est_total_sec = max(4.0, min(90.0, avg_ms / 1000.0))
         out["estimated_remaining_sec"] = max(1, int(round(est_total_sec * max(0.05, (100 - prog) / 100.0))))
     else:
         out["estimated_remaining_sec"] = 0
