@@ -1,17 +1,18 @@
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 import {
   Award,
   Clock,
-  CheckCircle2,
-  AlertTriangle,
   PlayCircle,
   FileCheck2,
-  Sparkles,
-  Zap,
-  Target,
+  ArrowLeft,
 } from 'lucide-react';
 import { AptitudeMockExam } from '../../../components/aptitude/AptitudeMockExam';
-import { getGrandAssessmentQuestions, getMockQuestions, BankQuestion } from '../../../data/aptitude';
+import {
+  getGrandAssessmentQuestions,
+  getMockQuestions,
+  BankQuestion,
+} from '../../../data/aptitude';
 
 export const FullAssessment: React.FC = () => {
   const [activeTest, setActiveTest] = useState<{
@@ -25,89 +26,68 @@ export const FullAssessment: React.FC = () => {
   const testSuites = [
     {
       id: 'grand-placement',
-      title: 'Grand Placement Aptitude Assessment (Comprehensive)',
-      description: 'Official 100-question grand assessment covering Quantitative (30), Logical Reasoning (25), Verbal Ability (20), Data Interpretation (15), and Puzzles (10). Modeled after top tier-1 placements.',
-      durationMinutes: 120,
+      title: 'Complete Mastery Mock Exam (Units 1, 2 & 3)',
+      description:
+        'Full 100-question assessment sampling equally from Practice Set A (Unit 1: Logical Reasoning, Ch 1–12) and Practice Set B (Units 2 & 3: Quantitative Aptitude & Engineering Maths, Ch 13–24).',
+      durationMinutes: 100,
       totalQuestions: 100,
-      totalMarks: 300,
-      positiveMarks: 3.0,
-      negativeMarks: 0.75,
-      badge: 'Placement Benchmark',
-      color: 'from-emerald-600 via-teal-600 to-cyan-600',
+      totalMarks: 100,
+      positiveMarks: 1.0,
+      negativeMarks: 0.25,
+      badge: 'Full Syllabus',
       fetchQuestions: () => getGrandAssessmentQuestions(),
     },
     {
-      id: 'tcs-nqt-mock',
-      title: 'TCS NQT Full Aptitude Simulation',
-      description: 'Standard Tata Consultancy Services National Qualifier Test pattern. Focuses heavily on speed arithmetic, series deduction, reading comprehension, and numerical reasoning.',
-      durationMinutes: 80,
-      totalQuestions: 60,
-      totalMarks: 120,
-      positiveMarks: 2.0,
-      negativeMarks: 0.5,
-      badge: 'Company Pattern',
-      color: 'from-indigo-600 via-blue-600 to-sky-600',
-      fetchQuestions: () => [
-        ...getMockQuestions('quantitative', undefined, 24),
-        ...getMockQuestions('logical', undefined, 20),
-        ...getMockQuestions('verbal', undefined, 16),
-      ],
+      id: 'unit-1-logical-mock',
+      title: 'Practice Set A: Unit 1 Logical Reasoning Mock',
+      description:
+        'Covers all 12 Logical Reasoning chapters — Part A Deductive (Coding Logic, Directional Sense, Blood Relations, Syllogisms, Selection Tables, Puzzles) and Part B Inductive (Series, Pattern Recognition, Analogy, Alphabetic, Word Sequence, Data Sufficiency).',
+      durationMinutes: 60,
+      totalQuestions: 61,
+      totalMarks: 61,
+      positiveMarks: 1.0,
+      negativeMarks: 0.25,
+      badge: 'Practice Set A',
+      fetchQuestions: () => getMockQuestions('logical', undefined, 61),
     },
     {
-      id: 'infosys-sp-mock',
-      title: 'Infosys Specialist Programmer Aptitude Mock',
-      description: 'Challenging aptitude assessment matching Infosys recruitment rounds. Heavy emphasis on logical puzzles, syllogisms, and commercial profit-loss scenarios.',
-      durationMinutes: 65,
-      totalQuestions: 50,
-      totalMarks: 150,
-      positiveMarks: 3.0,
-      negativeMarks: 0.75,
-      badge: 'High Difficulty',
-      color: 'from-purple-600 via-violet-600 to-indigo-600',
-      fetchQuestions: () => [
-        ...getMockQuestions('logical', undefined, 20),
-        ...getMockQuestions('quantitative', undefined, 18),
-        ...getMockQuestions('puzzles', undefined, 12),
-      ],
+      id: 'unit-2-3-quant-mock',
+      title: 'Practice Set B: Units 2 & 3 Quantitative Aptitude Mock',
+      description:
+        'Covers all 12 Quantitative chapters — Unit 2 Foundational (Divisibility, HCF/LCM, Numbers, Decimals & Powers, Profit & Loss, SI, CI) and Unit 3 Engineering Maths (Logarithms, P&C, Probability, Advanced Number System, Percentage).',
+      durationMinutes: 60,
+      totalQuestions: 58,
+      totalMarks: 58,
+      positiveMarks: 1.0,
+      negativeMarks: 0.25,
+      badge: 'Practice Set B',
+      fetchQuestions: () => getMockQuestions('quantitative', undefined, 58),
     },
     {
-      id: 'quant-master-mock',
-      title: 'Quantitative Aptitude Master Exam',
-      description: 'Intensive 40-question arithmetic sprint covering percentages, profit & loss, time & work, interest, speed & distance, and probability.',
-      durationMinutes: 50,
-      totalQuestions: 40,
-      totalMarks: 100,
-      positiveMarks: 2.5,
-      negativeMarks: 0.625,
-      badge: 'Category Mastery',
-      color: 'from-amber-600 via-orange-600 to-yellow-600',
-      fetchQuestions: () => getMockQuestions('quantitative', undefined, 40),
-    },
-    {
-      id: 'logical-sprint-mock',
-      title: 'Logical Reasoning Sprint Assessment',
-      description: 'Targeted analytical challenge covering series completion, blood relations, direction tests, seating arrangements, and deduction puzzles.',
-      durationMinutes: 40,
-      totalQuestions: 35,
-      totalMarks: 70,
-      positiveMarks: 2.0,
-      negativeMarks: 0.5,
-      badge: 'Speed & Logic',
-      color: 'from-cyan-600 via-teal-600 to-emerald-600',
-      fetchQuestions: () => getMockQuestions('logical', undefined, 35),
-    },
-    {
-      id: 'verbal-speed-mock',
-      title: 'Verbal Ability & Grammar Sprint',
-      description: 'Fast-paced English proficiency test covering subject-verb agreement, error spotting, vocabulary antonyms, idioms, and para-jumbles.',
+      id: 'unit-3-engg-mock',
+      title: 'Unit 3 Moderate & Engineering Mathematics Sprint',
+      description:
+        'Targeted 25-question drill across Logarithms, Permutations & Combinations, Probability & Bayes Theorem, Modular Arithmetic (Fermat/Wilson), and Percentage problems.',
       durationMinutes: 30,
-      totalQuestions: 30,
-      totalMarks: 60,
-      positiveMarks: 2.0,
-      negativeMarks: 0.5,
-      badge: 'Grammar & Vocab',
-      color: 'from-pink-600 via-rose-600 to-amber-600',
-      fetchQuestions: () => getMockQuestions('verbal', undefined, 30),
+      totalQuestions: 25,
+      totalMarks: 25,
+      positiveMarks: 1.0,
+      negativeMarks: 0.25,
+      badge: 'Engineering Maths',
+      fetchQuestions: () => getMockQuestions('data-interpretation', undefined, 25),
+    },
+    {
+      id: 'puzzles-deduction-sprint',
+      title: 'Deductive & Puzzles Speed Sprint',
+      description:
+        'Timed reasoning sprint focused on Syllogisms, Seating Arrangements, Truth-Teller/Liar Puzzles, Blood Relations, and Selection Tables.',
+      durationMinutes: 25,
+      totalQuestions: 20,
+      totalMarks: 20,
+      positiveMarks: 1.0,
+      negativeMarks: 0.25,
+      badge: 'Speed & Logic',
+      fetchQuestions: () => getMockQuestions('puzzles', undefined, 20),
     },
   ];
 
@@ -126,16 +106,28 @@ export const FullAssessment: React.FC = () => {
   }
 
   return (
-    <div className="space-y-8 p-6 md:p-8 max-w-7xl mx-auto text-slate-100">
-      <div className="space-y-2">
-        <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-bold uppercase tracking-wider">
-          <Award className="w-3.5 h-3.5" />
-          <span>Full Aptitude Assessments Arena</span>
+    <div className="space-y-8 p-6 md:p-8 max-w-7xl mx-auto text-slate-900">
+      <div className="space-y-3">
+        <Link
+          to="/student/aptitude"
+          className="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-500 hover:text-blue-600"
+        >
+          <ArrowLeft className="w-3.5 h-3.5" />
+          Back to Aptitude Academy
+        </Link>
+
+        <div>
+          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-100 text-blue-800 border border-blue-200 text-xs font-bold uppercase tracking-wider mb-2">
+            <Award className="w-3.5 h-3.5" />
+            <span>Timed Practice Sets A & B</span>
+          </div>
+          <h1 className="text-3xl font-black text-slate-900">
+            Aptitude Mastery Guide Mock Examinations
+          </h1>
+          <p className="text-sm text-slate-600 max-w-3xl leading-relaxed mt-1">
+            Aim for under 90 seconds per question with negative marking (1/4th penalty), live question palette, and full step-by-step explanations after submission.
+          </p>
         </div>
-        <h1 className="text-3xl font-black text-white">Placement-Grade Aptitude Examinations</h1>
-        <p className="text-sm text-slate-400 max-w-3xl leading-relaxed">
-          Select an assessment to evaluate your readiness. Every test features a real-time countdown timer, synchronized question palette, negative marking, auto-submission, and deep diagnostic analytics.
-        </p>
       </div>
 
       {/* TEST CARDS GRID */}
@@ -143,28 +135,28 @@ export const FullAssessment: React.FC = () => {
         {testSuites.map((ts) => (
           <div
             key={ts.id}
-            className="p-6 rounded-3xl bg-slate-900/60 border border-slate-800 hover:border-indigo-500/40 transition-all duration-200 flex flex-col justify-between space-y-5 shadow-lg"
+            className="p-6 rounded-3xl bg-white border border-sky-200 hover:border-blue-400 hover:shadow-lg transition-all duration-200 flex flex-col justify-between space-y-5 shadow-xs"
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between">
-                <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-slate-800 text-slate-300 border border-slate-700">
+                <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-sky-100 text-sky-900 border border-sky-200">
                   {ts.badge}
                 </span>
-                <span className="text-xs font-mono font-bold text-amber-400">
+                <span className="text-xs font-mono font-bold text-blue-700">
                   {ts.totalMarks} Marks
                 </span>
               </div>
 
-              <h2 className="text-lg font-bold text-white leading-snug">{ts.title}</h2>
-              <p className="text-xs text-slate-400 leading-relaxed">{ts.description}</p>
+              <h2 className="text-lg font-bold text-slate-900 leading-snug">{ts.title}</h2>
+              <p className="text-xs text-slate-600 leading-relaxed">{ts.description}</p>
 
-              <div className="pt-2 flex items-center space-x-4 text-xs text-slate-300">
+              <div className="pt-2 flex items-center space-x-4 text-xs text-slate-700 font-medium">
                 <div className="flex items-center space-x-1">
-                  <Clock className="w-3.5 h-3.5 text-indigo-400" />
+                  <Clock className="w-3.5 h-3.5 text-blue-600" />
                   <span>{ts.durationMinutes} mins</span>
                 </div>
                 <div className="flex items-center space-x-1">
-                  <FileCheck2 className="w-3.5 h-3.5 text-emerald-400" />
+                  <FileCheck2 className="w-3.5 h-3.5 text-emerald-600" />
                   <span>{ts.totalQuestions} Questions</span>
                 </div>
               </div>
@@ -181,7 +173,7 @@ export const FullAssessment: React.FC = () => {
                   negativeMarks: ts.negativeMarks,
                 });
               }}
-              className="w-full py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold text-xs shadow-md shadow-indigo-600/20 transition flex items-center justify-center space-x-2"
+              className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-sm transition flex items-center justify-center space-x-2"
             >
               <PlayCircle className="w-4 h-4" />
               <span>Launch Assessment</span>

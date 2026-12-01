@@ -1,6 +1,6 @@
 import React from 'react';
-import { LogicalReasoningGuide } from './LogicalReasoningGuide';
+import { AptitudeMasteryGuide } from './LogicalReasoningGuide';
 
 export const LogicalReasoning: React.FC = () => {
-  return <LogicalReasoningGuide />;
+  return <AptitudeMasteryGuide defaultUnit="unit-1" />;
 };

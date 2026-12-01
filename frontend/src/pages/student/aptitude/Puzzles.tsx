@@ -1,6 +1,6 @@
 import React from 'react';
-import { LessonView } from './LessonView';
+import { AptitudeMasteryGuide } from './LogicalReasoningGuide';
 
 export const Puzzles: React.FC = () => {
-  return <LessonView />;
+  return <AptitudeMasteryGuide defaultUnit="unit-1" defaultTopicId="puzzles" />;
 };

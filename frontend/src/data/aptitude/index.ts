@@ -10,6 +10,7 @@ import { AptitudeChapter, AptitudeLesson, AptitudeCategoryKey } from './types';
 export * from './types';
 export * from './categories';
 export * from './questionBank';
+export * from './masteryGuideAll';
 
 export const ALL_CHAPTERS_MAP: Record<AptitudeCategoryKey, AptitudeChapter[]> = {
   quantitative: QUANTITATIVE_CHAPTERS,
@@ -38,14 +39,16 @@ export function getLessonById(lessonId: string): AptitudeLesson | undefined {
   return getAllLessons().find((l) => l.id === lessonId);
 }
 
-export function getChapterById(categoryId: AptitudeCategoryKey, chapterId: string): AptitudeChapter | undefined {
+export function getChapterById(
+  categoryId: AptitudeCategoryKey,
+  chapterId: string
+): AptitudeChapter | undefined {
   const chapters = getCategoryChapters(categoryId);
   return chapters.find((ch) => ch.id === chapterId);
 }
 
 /**
- * Generate a 20-question mock test pool for a topic or category.
- * If the bank has fewer than requested, it repeats or pads logically to guarantee 20 questions.
+ * Generate a mock test pool for a topic, category, or unit from Practice Sets A & B.
  */
 export function getMockQuestions(
   categoryKey?: AptitudeCategoryKey | 'all',
@@ -55,7 +58,17 @@ export function getMockQuestions(
   let filtered = APTITUDE_QUESTION_BANK;
 
   if (categoryKey && categoryKey !== 'all' && categoryKey !== 'full-assessment') {
-    filtered = filtered.filter((q) => q.categoryId === categoryKey);
+    if (categoryKey === 'data-interpretation') {
+      // Maps to Unit 3 Engineering Maths (Ch 20–24)
+      filtered = filtered.filter((q) => {
+        const num = Number(q.id.replace('mastery-q-', ''));
+        return num >= 234;
+      });
+    } else if (categoryKey === 'puzzles') {
+      filtered = filtered.filter((q) => q.categoryId === 'logical' || q.categoryId === 'puzzles');
+    } else {
+      filtered = filtered.filter((q) => q.categoryId === categoryKey);
+    }
   }
 
   if (topicId) {
@@ -69,7 +82,6 @@ export function getMockQuestions(
     filtered = APTITUDE_QUESTION_BANK;
   }
 
-  // Shuffle and expand to target count
   const shuffled = [...filtered].sort(() => 0.5 - Math.random());
   const result: BankQuestion[] = [];
 
@@ -85,15 +97,12 @@ export function getMockQuestions(
 }
 
 /**
- * Generate 100 questions for the Grand Full Assessment
- * Config: 30 Quant, 25 Logical, 20 Verbal, 15 DI, 10 Puzzles = 100 questions
+ * Generate 100 questions across Units 1, 2 & 3 (Practice Sets A & B).
  */
 export function getGrandAssessmentQuestions(): BankQuestion[] {
-  const quant = getMockQuestions('quantitative', undefined, 30);
-  const logical = getMockQuestions('logical', undefined, 25);
-  const verbal = getMockQuestions('verbal', undefined, 20);
-  const di = getMockQuestions('data-interpretation', undefined, 15);
-  const puzzles = getMockQuestions('puzzles', undefined, 10);
-
-  return [...quant, ...logical, ...verbal, ...di, ...puzzles];
+  const unit1 = getMockQuestions('logical', undefined, 50);
+  const unit2And3 = getMockQuestions('quantitative', undefined, 50);
+  return [...unit1, ...unit2And3];
 }
+
+export { APTITUDE_CATEGORIES };

@@ -1,6 +1,6 @@
 import React from 'react';
-import { LessonView } from './LessonView';
+import { AptitudeMasteryGuide } from './LogicalReasoningGuide';
 
 export const Verbal: React.FC = () => {
-  return <LessonView />;
+  return <AptitudeMasteryGuide defaultUnit="all" defaultTopicId="logical-word-sequence" />;
 };

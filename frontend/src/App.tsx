@@ -25,7 +25,10 @@ import { Puzzles } from './pages/student/aptitude/Puzzles';
 import { FullAssessment } from './pages/student/aptitude/FullAssessment';
 import { LessonView } from './pages/student/aptitude/LessonView';
 import { TopicExplanationPage } from './pages/student/aptitude/TopicExplanationPage';
-import { LogicalReasoningGuide } from './pages/student/aptitude/LogicalReasoningGuide';
+import {
+  AptitudeMasteryGuide,
+  LogicalReasoningGuide,
+} from './pages/student/aptitude/LogicalReasoningGuide';
 import { PlacementPrep } from './pages/student/PlacementPrep';
 import { AiTutorPage } from './pages/student/AiTutorPage';
 import { VideoLessonPage } from './pages/student/VideoLessonPage';
@@ -134,6 +137,12 @@ export const App: React.FC = () => {
         <Route path="aptitude/learn/:categoryKey/:lessonId" element={<LessonView />} />
         <Route path="aptitude/explain/:categoryKey" element={<TopicExplanationPage />} />
         <Route path="aptitude/explain/:categoryKey/:lessonId" element={<TopicExplanationPage />} />
+        <Route path="aptitude/guide" element={<AptitudeMasteryGuide defaultUnit="all" />} />
+        <Route path="aptitude/guide/:unitId" element={<AptitudeMasteryGuide />} />
+        <Route path="aptitude/guide/:unitId/:topicId" element={<AptitudeMasteryGuide />} />
+        <Route path="aptitude/unit-1" element={<AptitudeMasteryGuide defaultUnit="unit-1" />} />
+        <Route path="aptitude/unit-2" element={<AptitudeMasteryGuide defaultUnit="unit-2" />} />
+        <Route path="aptitude/unit-3" element={<AptitudeMasteryGuide defaultUnit="unit-3" />} />
         <Route path="aptitude/quantitative" element={<Quantitative />} />
         <Route path="aptitude/logical" element={<LogicalReasoning />} />
         <Route path="aptitude/logical-reasoning" element={<LogicalReasoningGuide />} />
