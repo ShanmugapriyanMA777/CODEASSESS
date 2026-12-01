@@ -24,6 +24,7 @@ import {
 import {
   whiteboardApi,
   resolveWhiteboardMediaUrl,
+  getTerminalJobPollError,
   WhiteboardCategory,
   WhiteboardChapter,
   WhiteboardJobRecord,
@@ -186,14 +187,16 @@ export const WhiteboardVideoPlayer: React.FC<WhiteboardVideoPlayerProps> = ({
     fetchTopicVideos();
   }, [fetchTopicVideos]);
 
-  // Poll active video generation job every 900ms until completed or failed
+  // Poll active video generation job until completed, failed, or unreachable
   useEffect(() => {
     if (!activeJob || !['queued', 'retrieving', 'generating_script', 'validating', 'rendering', 'uploading'].includes(activeJob.status)) {
       return;
     }
+    let consecutiveErrors = 0;
     const timer = window.setInterval(async () => {
       try {
         const updated = await whiteboardApi.getVideoJob(activeJob.id);
+        consecutiveErrors = 0;
         setActiveJob(updated);
         if (updated.status === 'completed') {
           window.clearInterval(timer);
@@ -217,10 +220,16 @@ export const WhiteboardVideoPlayer: React.FC<WhiteboardVideoPlayerProps> = ({
             setError(updated.error_message || 'Video generation cancelled.');
           }
         }
-      } catch {
-        // transient polling skip
+      } catch (err: any) {
+        consecutiveErrors += 1;
+        const terminal = getTerminalJobPollError(err, consecutiveErrors);
+        if (terminal) {
+          window.clearInterval(timer);
+          setIsGenerating(false);
+          setError(terminal);
+        }
       }
-    }, 900);
+    }, 1300);
     return () => window.clearInterval(timer);
   }, [activeJob, fetchTopicVideos]);
 

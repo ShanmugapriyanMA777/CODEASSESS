@@ -13,6 +13,7 @@ import logging
 import os
 import pathlib
 import re
+import shutil
 import subprocess
 import wave
 from abc import ABC, abstractmethod
@@ -135,7 +136,7 @@ def _create_fallback_tone_audio(text: str, mp3_target: pathlib.Path, ffmpeg_exe:
         wf.setframerate(sample_rate)
         wf.writeframes(b"\x00\x00" * n_frames)
     subprocess.run(
-        [ffmpeg_exe, "-y", "-i", str(wav_tmp), "-c:a", "libmp3lame", "-b:a", "128k", str(mp3_target)],
+        [ffmpeg_exe, "-y", "-threads", "1", "-i", str(wav_tmp), "-c:a", "libmp3lame", "-b:a", "96k", str(mp3_target)],
         check=True,
         capture_output=True,
     )
@@ -233,17 +234,24 @@ async def synthesize_lesson_audio(
         mp3_path = audio_dir / f"step_{idx:02d}.mp3"
         narration_text = str(step.get("narration", ""))
         if edge_online or provider is not None:
+            for attempt in range(2):
+                try:
+                    used = await asyncio.wait_for(tts.synthesize(narration_text, mp3_path), timeout=4.5)
+                    if mp3_path.exists() and mp3_path.stat().st_size >= 100:
+                        return used
+                except Exception as exc:
+                    if attempt == 0:
+                        await asyncio.sleep(0.15)
+                    else:
+                        logger.warning("Primary TTS failed for step %s (%s); trying offline voice.", idx, type(exc).__name__)
+
+        has_local_tts = os.name == "nt" or bool(shutil.which("espeak") or shutil.which("espeak-ng"))
+        if has_local_tts:
             try:
-                used = await asyncio.wait_for(tts.synthesize(narration_text, mp3_path), timeout=6.0)
-                if mp3_path.exists() and mp3_path.stat().st_size >= 100:
-                    return used
+                return await asyncio.wait_for(asyncio.to_thread(_create_pyttsx3_audio, narration_text, mp3_path), timeout=5.0)
             except Exception as exc:
-                logger.warning("Primary TTS failed for step %s (%s); trying offline SAPI voice.", idx, exc)
-        try:
-            return await asyncio.to_thread(_create_pyttsx3_audio, narration_text, mp3_path)
-        except Exception as exc:
-            logger.warning("Offline pyttsx3 failed for step %s (%s); using offline timing fallback.", idx, exc)
-            return _create_fallback_tone_audio(narration_text, mp3_path, ffmpeg_exe)
+                logger.warning("Offline pyttsx3 failed for step %s (%s); using offline timing fallback.", idx, type(exc).__name__)
+        return _create_fallback_tone_audio(narration_text, mp3_path, ffmpeg_exe)
 
     synth_results = list(await asyncio.gather(*[_synth_step(i, s) for i, s in enumerate(steps)]))
 

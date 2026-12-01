@@ -17,6 +17,7 @@ import { aiApi } from '../../services/aiApi';
 import {
   whiteboardApi,
   resolveWhiteboardMediaUrl,
+  getTerminalJobPollError,
   WhiteboardChapter,
   WhiteboardJobRecord,
   WhiteboardLessonRecord,
@@ -38,7 +39,7 @@ const STAGE_LABELS: Record<string, string> = {
   retrieving: 'Gathering curriculum formulas & context...',
   generating_script: 'Structuring animated whiteboard steps...',
   validating: 'Verifying math & code logic...',
-  rendering: 'Rendering HD whiteboard & English voiceover (~3-6s)...',
+  rendering: 'Rendering HD whiteboard & English voiceover...',
   uploading: 'Finalizing stream & WebVTT subtitles...',
   completed: 'Whiteboard video ready!',
   failed: 'Generation failed',
@@ -168,7 +169,7 @@ export const AiVideoExplainModal: React.FC<AiVideoExplainModalProps> = ({
     }
   }, [isOpen, initialQuestion, initialAnswerMarkdown, autoStart]);
 
-  // Fast polling (900ms) while active job finishes
+  // Fast polling while active job finishes, failing cleanly if job is lost or worker restarts
   useEffect(() => {
     if (
       !isOpen ||
@@ -177,9 +178,11 @@ export const AiVideoExplainModal: React.FC<AiVideoExplainModalProps> = ({
     ) {
       return;
     }
+    let consecutiveErrors = 0;
     const timer = window.setInterval(async () => {
       try {
         const updated = await whiteboardApi.getVideoJob(job.id);
+        consecutiveErrors = 0;
         setJob(updated);
         if (updated.status === 'completed') {
           window.clearInterval(timer);
@@ -192,10 +195,16 @@ export const AiVideoExplainModal: React.FC<AiVideoExplainModalProps> = ({
           setIsGenerating(false);
           setError(updated.error_message || (updated.status === 'cancelled' ? 'Video generation cancelled.' : 'Video generation failed.'));
         }
-      } catch {
-        // transient poll error
+      } catch (err: any) {
+        consecutiveErrors += 1;
+        const terminal = getTerminalJobPollError(err, consecutiveErrors);
+        if (terminal) {
+          window.clearInterval(timer);
+          setIsGenerating(false);
+          setError(terminal);
+        }
       }
-    }, 900);
+    }, 1300);
     return () => window.clearInterval(timer);
   }, [isOpen, job, loadCompletedLesson]);
 

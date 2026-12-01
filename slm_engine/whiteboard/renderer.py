@@ -18,7 +18,7 @@ import pathlib
 import shutil
 import subprocess
 import sys
-from typing import Any, Dict, List
+from typing import Any, Callable, Dict, List, Optional
 
 from slm_engine.whiteboard.schemas import LessonPlan
 from slm_engine.whiteboard.tts_engine import synthesize_lesson_audio_sync
@@ -70,11 +70,17 @@ def render_lesson_video(
     work_root: pathlib.Path,
     quality_flag: str = "-qh",  # -qh = 1920x1080 60fps or --resolution 1920,1080
     render_engine: str = "auto",
+    progress_cb: Optional[Callable[[int], None]] = None,
 ) -> Dict[str, Any]:
     chosen_engine = select_render_engine(plan, requested_engine=render_engine)
     if chosen_engine != "manim":
         from slm_engine.whiteboard.fast_renderer import render_fast_whiteboard_video
-        out = render_fast_whiteboard_video(plan=plan, job_id=job_id, work_root=work_root)
+        out = render_fast_whiteboard_video(
+            plan=plan,
+            job_id=job_id,
+            work_root=work_root,
+            progress_cb=progress_cb,
+        )
         out["render_engine_used"] = "fast_hd"
         out["resolution"] = "1280x720"
         return out

@@ -12,6 +12,7 @@ Resolution priority (zero hardcoded fake LLM answers):
 from __future__ import annotations
 
 import json
+import os
 import pathlib
 import threading
 import time
@@ -79,29 +80,30 @@ class SlmInferenceClient:
             self._last_probe_ts = now
             return self._cached_backend
 
-        # Quick non-blocking check for local Ollama (cached 15s)
-        try:
-            with httpx.Client(timeout=0.35) as client:
-                r = client.get(f"{settings.ollama_base_url.rstrip('/')}/api/tags")
-                if r.status_code == 200:
-                    models = [m.get("name", "") for m in r.json().get("models", [])]
-                    chosen = next(
-                        (m for m in models if settings.ollama_model in m or "qwen2.5" in m.lower()),
-                        models[0] if models else None,
-                    )
-                    if chosen:
-                        self._cached_backend = {
-                            "mode": "ollama_local",
-                            "provider": f"Ollama Local SLM ({chosen})",
-                            "model": chosen,
-                            "model_version": ver["model_version"],
-                            "adapter_loaded": adapter_weights,
-                            "endpoint": settings.ollama_base_url,
-                        }
-                        self._last_probe_ts = now
-                        return self._cached_backend
-        except Exception:
-            pass
+        # Quick non-blocking check for local Ollama (cached 15s; skip loopback probe in cloud containers unless configured)
+        if not (os.getenv("RENDER") and not os.getenv("OLLAMA_BASE_URL")):
+            try:
+                with httpx.Client(timeout=0.35) as client:
+                    r = client.get(f"{settings.ollama_base_url.rstrip('/')}/api/tags")
+                    if r.status_code == 200:
+                        models = [m.get("name", "") for m in r.json().get("models", [])]
+                        chosen = next(
+                            (m for m in models if settings.ollama_model in m or "qwen2.5" in m.lower()),
+                            models[0] if models else None,
+                        )
+                        if chosen:
+                            self._cached_backend = {
+                                "mode": "ollama_local",
+                                "provider": f"Ollama Local SLM ({chosen})",
+                                "model": chosen,
+                                "model_version": ver["model_version"],
+                                "adapter_loaded": adapter_weights,
+                                "endpoint": settings.ollama_base_url,
+                            }
+                            self._last_probe_ts = now
+                            return self._cached_backend
+            except Exception:
+                pass
 
         # Check CUDA + local trained PEFT weights only when actual weights exist on disk
         if adapter_weights:

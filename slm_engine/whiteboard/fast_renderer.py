@@ -5,7 +5,7 @@ import pathlib
 import re
 import subprocess
 import time
-from typing import Any, Dict, List, Tuple
+from typing import Any, Callable, Dict, List, Optional, Tuple
 
 from PIL import Image, ImageDraw, ImageFont
 
@@ -546,10 +546,11 @@ def render_fast_whiteboard_video(
     plan: LessonPlan,
     job_id: str,
     work_root: pathlib.Path,
+    progress_cb: Optional[Callable[[int], None]] = None,
 ) -> Dict[str, Any]:
     """
     Fast HD (1280x720) animated whiteboard renderer backed by parallel TTS +
-    progressive Pillow keyframes + FFmpeg concat muxing (~2-5s total).
+    progressive Pillow keyframes + low-memory single-thread FFmpeg concat muxing.
     """
     t0 = time.time()
     ffmpeg_exe = _resolve_ffmpeg()
@@ -563,8 +564,10 @@ def render_fast_whiteboard_video(
 
     # 1. Parallel TTS narration synthesis + WebVTT captions
     tracks, vtt_content, segments = synthesize_lesson_audio_sync(step_dicts, audio_dir, ffmpeg_exe)
+    if progress_cb:
+        progress_cb(62)
 
-    # 2. Concatenate per-step audio cleanly into audio_track.mp3
+    # 2. Concatenate per-step audio cleanly into audio_track.mp3 (single thread for 512MB container safety)
     audio_concat_txt = audio_dir / "concat.txt"
     audio_concat_txt.write_text(
         "\n".join(f"file '{pathlib.Path(t.audio_path).resolve().as_posix()}'" for t in tracks),
@@ -575,6 +578,8 @@ def render_fast_whiteboard_video(
         [
             ffmpeg_exe,
             "-y",
+            "-threads",
+            "1",
             "-f",
             "concat",
             "-safe",
@@ -588,13 +593,15 @@ def render_fast_whiteboard_video(
             "-c:a",
             "libmp3lame",
             "-b:a",
-            "128k",
+            "96k",
             str(full_audio),
         ],
         check=True,
         capture_output=True,
         timeout=60,
     )
+    if progress_cb:
+        progress_cb(70)
 
     # 3. Render progressive whiteboard keyframes for every step
     video_concat_entries: List[str] = []
@@ -615,13 +622,19 @@ def render_fast_whiteboard_video(
 
     video_concat_txt = job_dir / "video_concat.txt"
     video_concat_txt.write_text("\n".join(video_concat_entries), encoding="utf-8")
+    if progress_cb:
+        progress_cb(78)
 
-    # 4. Single-pass FFmpeg encode (ultrafast stillimage + AAC audio -> faststart MP4)
+    # 4. Single-pass FFmpeg encode (single-thread stillimage H.264 + AAC -> low RAM, faststart MP4)
     final_mp4 = job_dir / "lesson.mp4"
     subprocess.run(
         [
             ffmpeg_exe,
             "-y",
+            "-threads",
+            "1",
+            "-filter_threads",
+            "1",
             "-f",
             "concat",
             "-safe",
@@ -633,11 +646,15 @@ def render_fast_whiteboard_video(
             "-fps_mode",
             "cfr",
             "-r",
-            "20",
+            "4",
             "-c:v",
             "libx264",
             "-preset",
             "ultrafast",
+            "-tune",
+            "stillimage",
+            "-x264-params",
+            "rc-lookahead=10:ref=1:bframes=0:threads=1",
             "-crf",
             "23",
             "-pix_fmt",

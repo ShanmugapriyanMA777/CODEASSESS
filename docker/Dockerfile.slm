@@ -2,16 +2,22 @@ FROM python:3.11-slim
 
 WORKDIR /app
 
-# Install runtime dependencies, compilers, FFmpeg, Cairo/Pango, and Manim TeX tools
+# Install runtime dependencies, compilers, FFmpeg, fonts, Cairo/Pango, and Manim TeX tools
 RUN apt-get update && apt-get install -y --no-install-recommends \
     gcc \
     g++ \
     curl \
     ffmpeg \
+    fonts-dejavu-core \
     libcairo2-dev \
     libpango1.0-dev \
     pkg-config \
     && rm -rf /var/lib/apt/lists/*
+
+ENV OMP_NUM_THREADS=1 \
+    MKL_NUM_THREADS=1 \
+    OPENBLAS_NUM_THREADS=1 \
+    TOKENIZERS_PARALLELISM=false
 
 COPY slm_engine/requirements.txt ./slm_engine/requirements.txt
 RUN pip install --no-cache-dir torch --index-url https://download.pytorch.org/whl/cpu \

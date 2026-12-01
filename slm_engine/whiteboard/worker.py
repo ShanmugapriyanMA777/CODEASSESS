@@ -130,12 +130,18 @@ def execute_video_job_pipeline(job_id: str, payload: Dict[str, Any]) -> Dict[str
         if whiteboard_store.is_job_cancelled(job_id):
             return {"status": "cancelled", "lesson_id": None}
         whiteboard_store.update_job(job_id, status="rendering", progress=52)
+        def _on_render_progress(pct: int) -> None:
+            if not whiteboard_store.is_job_cancelled(job_id):
+                whiteboard_store.update_job(job_id, status="rendering", progress=pct)
+
         import inspect
         _sig = inspect.signature(render_lesson_video)
+        render_kwargs: Dict[str, Any] = {}
         if "render_engine" in _sig.parameters:
-            render_out = render_lesson_video(validated_plan, job_id, WORK_DIR, render_engine=req.render_engine)
-        else:
-            render_out = render_lesson_video(validated_plan, job_id, WORK_DIR)
+            render_kwargs["render_engine"] = req.render_engine
+        if "progress_cb" in _sig.parameters:
+            render_kwargs["progress_cb"] = _on_render_progress
+        render_out = render_lesson_video(validated_plan, job_id, WORK_DIR, **render_kwargs)
 
         if whiteboard_store.is_job_cancelled(job_id):
             return {"status": "cancelled", "lesson_id": None}

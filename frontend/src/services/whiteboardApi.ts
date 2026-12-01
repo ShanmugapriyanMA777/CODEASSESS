@@ -316,3 +316,18 @@ export const whiteboardApi = {
     return res.data?.data;
   },
 };
+
+export function getTerminalJobPollError(err: any, consecutiveErrors: number): string | null {
+  const status = err?.response?.status;
+  if (status === 404) {
+    return 'Video render job expired or worker restarted. Please click Generate Video again.';
+  }
+  if (consecutiveErrors >= 5) {
+    return (
+      err?.response?.data?.message ||
+      err?.response?.data?.detail ||
+      'Whiteboard worker became unreachable while rendering. Please retry.'
+    );
+  }
+  return null;
+}
