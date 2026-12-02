@@ -35,6 +35,113 @@ export interface MathWordSolution {
   shortcut?: string;
 }
 
+const EXCERPT_STOPWORDS = new Set([
+  'what', 'when', 'where', 'which', 'whom', 'whose', 'why', 'how',
+  'is', 'are', 'was', 'were', 'the', 'a', 'an', 'and', 'or', 'for',
+  'of', 'in', 'on', 'to', 'from', 'with', 'by', 'at', 'as', 'into',
+  'this', 'that', 'these', 'those', 'can', 'could', 'should', 'would',
+  'explain', 'define', 'describe', 'give', 'find', 'solve', 'tell', 'me',
+  'about', 'please', 'book', 'examples', 'example', 'rule', 'rules',
+]);
+
+function escapeRegExp(s: string): string {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+/**
+ * Extracts the highest-scoring paragraphs/lines within a textbook or lecture chunk matching the query,
+ * preventing blind header truncation when relevant rules/examples sit deeper in the chunk.
+ */
+export function extractQueryFocusedExcerpt(query: string, rawContent: string, maxChars = 950): string {
+  const cleaned = cleanSnippetText(rawContent);
+  if (cleaned.length <= maxChars) return cleaned;
+
+  const rawTokens = (query || '').toLowerCase().match(/[a-z0-9_+#]+/g) || [];
+  let terms = rawTokens.filter((t) => t.length >= 2 && !EXCERPT_STOPWORDS.has(t));
+  if (terms.length === 0) terms = rawTokens.filter((t) => t.length >= 2);
+  terms = Array.from(new Set(terms));
+
+  if (terms.length === 0) {
+    return cleaned.slice(0, maxChars).replace(/\s+\S*$/, '') + '...';
+  }
+
+  let paragraphs = cleaned
+    .split(/\n{2,}|(?=\n#{2,4}\s+)/)
+    .map((p) => p.trim())
+    .filter(Boolean);
+
+  if (paragraphs.length <= 1) {
+    const lines = cleaned.split('\n').map((l) => l.trim()).filter(Boolean);
+    paragraphs = [];
+    for (let i = 0; i < lines.length; i += 3) {
+      paragraphs.push(lines.slice(i, i + 3).join('\n'));
+    }
+  }
+
+  const bigrams: string[] = [];
+  for (let i = 0; i < terms.length - 1; i++) {
+    bigrams.push(`${terms[i]} ${terms[i + 1]}`);
+  }
+
+  const scored = paragraphs.map((para, idx) => {
+    const pl = para.toLowerCase();
+    let score = 0;
+    for (const bg of bigrams) {
+      if (pl.includes(bg)) score += 4.5;
+    }
+    for (const term of terms) {
+      const wb = new RegExp(`\\b${escapeRegExp(term)}\\b`, 'i');
+      if (wb.test(pl)) score += 2.6;
+      else if (pl.includes(term)) score += 1.2;
+    }
+    if (score > 0 && /(example|sol\.|formula|rule|shortcut|e\.g\.|=>|=)/i.test(pl)) {
+      score += 1.4;
+    }
+    if (para.startsWith('#') && !para.includes('\n') && para.length < 90) {
+      score *= 0.45;
+    }
+    return { score, idx, para };
+  });
+
+  const bestScore = Math.max(...scored.map((s) => s.score), 0);
+  if (bestScore <= 0) {
+    const lines = cleaned.split('\n').map((l) => l.trim()).filter(Boolean);
+    return lines.slice(0, 14).join('\n').slice(0, maxChars);
+  }
+
+  const picked: string[] = [];
+  const used = new Set<number>();
+  let budget = maxChars;
+
+  if (paragraphs[0]?.startsWith('#') && paragraphs[0].length <= 160) {
+    picked.push(paragraphs[0]);
+    used.add(0);
+    budget -= paragraphs[0].length + 2;
+  }
+
+  const ranked = [...scored].sort((a, b) => b.score - a.score || a.idx - b.idx);
+  for (const item of ranked) {
+    if (item.score <= 0 || used.has(item.idx)) continue;
+    const snip =
+      item.para.length <= budget
+        ? item.para
+        : item.para.slice(0, Math.max(140, budget - 3)).replace(/\n[^\n]*$/, '') + '...';
+    picked.push(snip);
+    used.add(item.idx);
+    budget -= snip.length + 2;
+
+    const nextPara = paragraphs[item.idx + 1];
+    if (nextPara && !used.has(item.idx + 1) && budget >= 180 && nextPara.length <= budget) {
+      picked.push(nextPara);
+      used.add(item.idx + 1);
+      budget -= nextPara.length + 2;
+    }
+    if (budget < 140 || picked.length >= 4) break;
+  }
+
+  return picked.join('\n\n');
+}
+
 export function cleanSnippetText(raw: string): string {
   return (raw || '')
     .replace(/\[Source\s*\d+\][^]*?\n/gi, '')
@@ -443,6 +550,17 @@ export function formatModuleResponse(mod: BuiltinConceptModule, mode: TeachingMo
     .join('\n\n');
 }
 
+function formatFormulaBlock(formula?: string | null, label = 'Core Formula'): string {
+  const f = (formula || '').trim();
+  if (!f) return '';
+  const looksLikeLatexMath =
+    f.length <= 95 &&
+    !/\.\s+[A-Za-z]{2,}/.test(f) &&
+    !/^(ed|in|to|of|by)\s+/i.test(f) &&
+    (f.includes('\\') || /^[A-Za-z0-9\s=+\-*/^()_%.,|[\]×÷–-]+$/.test(f));
+  return looksLikeLatexMath ? `**${label}:**\n$$${f}$$` : `> **${label}:** ${f}`;
+}
+
 export function formatRagSynthesis(
   query: string,
   ragHits: SearchResultItem[],
@@ -457,12 +575,10 @@ export function formatRagSynthesis(
   const combinedBullets: string[] = [];
 
   for (const hit of chosenHits.slice(0, 3)) {
-    const cleaned = cleanSnippetText(hit.content);
-    const lines = cleaned
-      .split('\n')
-      .map((l) => l.trim())
-      .filter((l) => l.length > 0);
-    combinedBullets.push(`#### ${hit.title}${hit.topic ? ` — ${hit.topic}` : ''}\n${lines.slice(0, 14).join('\n')}`);
+    const excerpt = extractQueryFocusedExcerpt(query, hit.content, 980);
+    const titleLabel = hit.topic && hit.topic !== hit.title ? `${hit.title} — ${hit.topic}` : hit.title;
+    const sourceBadge = hit.sourceDocument && hit.sourceDocument !== hit.title ? ` _(${hit.sourceDocument})_` : '';
+    combinedBullets.push(`#### ${titleLabel}${sourceBadge}\n${excerpt}`);
   }
 
   const header =
@@ -477,12 +593,12 @@ export function formatRagSynthesis(
       : `### ${primary.topic || primary.title}`;
 
   if (mode === 'HINT') {
-    const formulaLine = primary.formula ? `**Relevant Formula:**\n$$${primary.formula}$$` : '';
-    const firstHint = cleanSnippetText(primary.content).split('\n').slice(0, 4).join('\n');
+    const formulaLine = formatFormulaBlock(primary.formula, 'Relevant Formula');
+    const firstHint = extractQueryFocusedExcerpt(query, primary.content, 360);
     return [
       header,
       formulaLine,
-      `**First Clue from CodeAssess Curriculum:**\n${firstHint}`,
+      `**First Clue (${primary.sourceDocument || primary.title}):**\n${firstHint}`,
       `*Try working out the next step using this relationship, and let me know your intermediate value!*`,
     ]
       .filter(Boolean)
@@ -491,15 +607,57 @@ export function formatRagSynthesis(
 
   return [
     header,
-    primary.formula ? `**Core Formula:**\n$$${primary.formula}$$` : '',
+    formatFormulaBlock(primary.formula, 'Core Formula'),
     ...combinedBullets,
     secondary.length > 0
-      ? `\n**Related Topics Covered in Sources:** ${secondary.map((s) => s.topic || s.title).join(', ')}.`
+      ? `\n**Related Textbook / Curriculum Sources:** ${secondary.map((s) => s.topic || s.title).join(', ')}.`
       : '',
     pageContext?.topic ? `*Context matched to your current lesson: **${pageContext.topic}**. Switch modes above for **Shortcut**, **Step-by-Step**, or **Practice**!*` : '',
   ]
     .filter(Boolean)
     .join('\n\n');
+}
+
+/**
+ * Combine a built-in curated concept guide with matched textbook RAG excerpts so answers
+ * stay crisp while incorporating exact rules, formulas, and examples from our books.
+ */
+export function combineBuiltinWithBookRag(
+  query: string,
+  builtinMod: BuiltinConceptModule,
+  ragHits: SearchResultItem[],
+  mode: TeachingMode,
+  pageContext?: PageContextPayload
+): string {
+  const baseMd = formatModuleResponse(builtinMod, mode);
+  if (mode === 'HINT' || !ragHits || ragHits.length === 0) return baseMd;
+
+  const extraHits = ragHits.filter((h) => {
+    const t = `${h.title} ${h.sourceDocument}`.toLowerCase();
+    return t.includes('book reference') || t.includes('aggarwal') || t.includes('bakshi') || h.score >= 0.34;
+  });
+  if (extraHits.length === 0) return baseMd;
+
+  // Prefer textbook RAG directly when a book chapter title specifically matches a query topic not in the generic module title
+  const topTitleLow = `${extraHits[0].title} ${extraHits[0].topic || ''}`.toLowerCase();
+  const modTitleLow = builtinMod.title.toLowerCase();
+  const queryTopicTokens = (query.toLowerCase().match(/[a-z]{4,}/g) || []).filter(
+    (t) => !EXCERPT_STOPWORDS.has(t) && !['english', 'grammar', 'quant', 'aptitude', 'reasoning', 'aggarwal', 'bakshi'].includes(t)
+  );
+  const topBookMoreSpecific = queryTopicTokens.some((tok) => topTitleLow.includes(tok) && !modTitleLow.includes(tok));
+  if (topBookMoreSpecific) {
+    return formatRagSynthesis(query, extraHits, mode, pageContext);
+  }
+
+  const bookExcerpts = extraHits.slice(0, 2).map((h) => {
+    const excerpt = extractQueryFocusedExcerpt(query, h.content, 720);
+    return `#### ${h.title}${h.topic && h.topic !== h.title ? ` — ${h.topic}` : ''}\n${excerpt}`;
+  });
+
+  return [
+    baseMd,
+    `### Textbook & Reference Excerpts\n${bookExcerpts.join('\n\n')}`,
+  ].join('\n\n');
 }
 
 export class LocalAiEngine {
@@ -774,16 +932,7 @@ export class LocalAiEngine {
       }
     }
 
-    // 8. Built-in Concept Module Matcher (DSA, Two Sum, Bayes, Grammar, AI/ML, Big-O, SWE)
-    const builtinMod = matchBuiltinModule(message, pageContext);
-    if (builtinMod) {
-      return {
-        content: formatModuleResponse(builtinMod, mode),
-        toolExecutions,
-      };
-    }
-
-    // 9. RAG Knowledge Base Synthesis (existing hits or secondary lookup)
+    // 8 & 9. Built-in Concept Module + Textbook / Curriculum RAG Knowledge Base Synthesis
     let activeHits = ragHits;
     if (activeHits.length === 0) {
       const kbRec = await execAndTrackTool(
@@ -798,6 +947,14 @@ export class LocalAiEngine {
       if (Array.isArray(kbRec.data) && kbRec.data.length > 0) {
         activeHits = kbRec.data;
       }
+    }
+
+    const builtinMod = matchBuiltinModule(message, pageContext);
+    if (builtinMod) {
+      return {
+        content: combineBuiltinWithBookRag(message, builtinMod, activeHits, mode, pageContext),
+        toolExecutions,
+      };
     }
 
     if (activeHits.length > 0) {

@@ -261,15 +261,31 @@ def _keyword_score(query: str, content: str, topic: str = "", title: str = "") -
 
 
 def chunk_educational_text(text: str, max_chars: int = 1350) -> List[str]:
-    raw = (text or "").strip()
+    raw = re.sub(r"(?m)^\s*---+\s*$", "", (text or "").replace("\r\n", "\n")).strip()
     if not raw:
         return []
     sections = re.split(r"\n(?=#{1,3}\s+)", raw)
-    chunks: List[str] = []
+    merged_sections: List[str] = []
+    pending_header = ""
     for sec in sections:
         sec = sec.strip()
         if not sec:
             continue
+        combined_sec = f"{pending_header}\n\n{sec}" if pending_header else sec
+        body_only = re.sub(r"(?m)^#{1,4}\s+.*$", "", combined_sec).strip()
+        if len(body_only) < 60:
+            pending_header = combined_sec
+            continue
+        pending_header = ""
+        merged_sections.append(combined_sec)
+    if pending_header:
+        if merged_sections:
+            merged_sections[-1] = f"{merged_sections[-1]}\n\n{pending_header}"
+        else:
+            merged_sections.append(pending_header)
+
+    chunks: List[str] = []
+    for sec in merged_sections:
         if len(sec) <= max_chars:
             chunks.append(sec)
         else:
@@ -277,7 +293,7 @@ def chunk_educational_text(text: str, max_chars: int = 1350) -> List[str]:
             cur = ""
             for p in paras:
                 p = p.strip()
-                if not p:
+                if not p or re.fullmatch(r"[-*_]{2,}", p):
                     continue
                 if cur and len(cur) + len(p) + 2 > max_chars:
                     chunks.append(cur.strip())
@@ -285,7 +301,11 @@ def chunk_educational_text(text: str, max_chars: int = 1350) -> List[str]:
                 else:
                     cur = f"{cur}\n\n{p}" if cur else p
             if cur.strip():
-                chunks.append(cur.strip())
+                cur_clean = cur.strip()
+                if chunks and len(re.sub(r"(?m)^#{1,4}\s+.*$", "", cur_clean).strip()) < 80:
+                    chunks[-1] = f"{chunks[-1]}\n\n{cur_clean}"
+                else:
+                    chunks.append(cur_clean)
     return chunks
 
 
@@ -627,8 +647,36 @@ class DualRagService:
         self._invalidate_cache(domain)
         return {"document_id": doc_id, "duplicate": False, "chunks": len(chunks), "embedding_model": model_used}
 
+    def _purge_short_seeded_chunks_if_needed(self) -> None:
+        """One-time migration: rebuild seeded DB docs if legacy header-only/`---` chunks exist."""
+        with self._conn() as con:
+            row = con.execute(
+                "SELECT COUNT(*) AS c FROM ai_document_chunks WHERE scope = 'GLOBAL' AND (trim(content) = '---' OR length(trim(content)) < 85)"
+            ).fetchone()
+            bad_count = int(row["c"]) if row else 0
+            if bad_count <= 15:
+                return
+            doc_ids = [
+                r["id"]
+                for r in con.execute(
+                    "SELECT id FROM ai_knowledge_documents WHERE scope = 'GLOBAL' AND source != 'Admin Upload'"
+                ).fetchall()
+            ]
+            if not doc_ids:
+                return
+            placeholders = ",".join("?" * len(doc_ids))
+            if self._fts_ready:
+                con.execute(
+                    f"DELETE FROM ai_document_chunks_fts WHERE chunk_id IN (SELECT id FROM ai_document_chunks WHERE document_id IN ({placeholders}))",
+                    doc_ids,
+                )
+            con.execute(f"DELETE FROM ai_document_chunks WHERE document_id IN ({placeholders})", doc_ids)
+            con.execute(f"DELETE FROM ai_knowledge_documents WHERE id IN ({placeholders})", doc_ids)
+        self._invalidate_cache()
+
     def seed_default_knowledge(self) -> Dict[str, int]:
         """Seed Programming & Aptitude RAG stores from references, 24SD311 curriculum, DB banks, and all 3 Textbooks."""
+        self._purge_short_seeded_chunks_if_needed()
         prog_added = 0
         apt_added = 0
 
@@ -881,6 +929,9 @@ class DualRagService:
         scored: List[Dict[str, Any]] = []
         for idx in candidate_indices:
             m = metas[idx]
+            body_text = re.sub(r"(?m)^#{1,4}\s+.*$|^---+$", "", m["content"]).strip()
+            if len(body_text) < 40:
+                continue
             sem = max(0.0, float(sem_sims[idx])) if m["embedding_model"] == q_model else 0.0
             kw = _keyword_score(query, m["content"], m["topic"], m["title"])
             fts_n = fts_scores.get(m["chunk_id"], 0.0)

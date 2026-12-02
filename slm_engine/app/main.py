@@ -23,6 +23,7 @@ import collections
 import json
 import logging
 import pathlib
+import re
 import sqlite3
 import time
 from typing import Any, Dict, List, Optional
@@ -180,6 +181,107 @@ class IngestRagRequest(BaseModel):
     content: str = Field(..., min_length=20, max_length=100000)
 
 
+class RagSearchRequest(BaseModel):
+    query: str = Field(..., min_length=1, max_length=4000)
+    domain: str = Field(default="auto", description="programming | aptitude | auto")
+    top_k: int = Field(default=5, ge=1, le=12)
+
+
+_EXCERPT_STOPWORDS = {
+    "what", "when", "where", "which", "whom", "whose", "why", "how",
+    "is", "are", "was", "were", "the", "a", "an", "and", "or", "for",
+    "of", "in", "on", "to", "from", "with", "by", "at", "as", "into",
+    "this", "that", "these", "those", "can", "could", "should", "would",
+    "explain", "define", "describe", "give", "find", "solve", "tell", "me",
+    "about", "please", "book", "examples", "example", "rule", "rules",
+}
+
+
+def _extract_relevant_excerpt(query: str, content: str, max_chars: int = 950) -> str:
+    """Return the query-matching rules/examples from a textbook chunk instead of blind prefix truncation."""
+    text = (content or "").strip()
+    if len(text) <= max_chars:
+        return text
+
+    raw_tokens = [t.lower() for t in re.findall(r"[A-Za-z0-9_+#]+", query or "")]
+    terms = [t for t in raw_tokens if len(t) >= 2 and t not in _EXCERPT_STOPWORDS]
+    if not terms:
+        terms = [t for t in raw_tokens if len(t) >= 2]
+    if not terms:
+        return text[:max_chars].rsplit("\n", 1)[0] or text[:max_chars]
+
+    paragraphs = [p.strip() for p in re.split(r"\n{2,}|(?=\n#{2,4}\s+)", text) if p.strip()]
+    if len(paragraphs) <= 1:
+        lines = [ln.strip() for ln in text.splitlines() if ln.strip()]
+        paragraphs = ["\n".join(lines[i : i + 3]) for i in range(0, len(lines), 3)]
+
+    bigrams = [f"{terms[i]} {terms[i + 1]}" for i in range(len(terms) - 1)]
+    scored = []
+    for idx, para in enumerate(paragraphs):
+        pl = para.lower()
+        score = 0.0
+        for bg in bigrams:
+            if bg in pl:
+                score += 4.5
+        for term in terms:
+            if re.search(rf"\b{re.escape(term)}\b", pl):
+                score += 2.6
+            elif term in pl:
+                score += 1.2
+        if score > 0 and any(k in pl for k in ("example", "sol.", "formula", "rule", "shortcut", "e.g.", "=>", "=")):
+            score += 1.4
+        if para.startswith("#") and "\n" not in para and len(para) < 90:
+            score *= 0.45
+        scored.append((score, -idx, idx, para))
+
+    if max((s[0] for s in scored), default=0.0) <= 0.0:
+        return text[:max_chars].rsplit("\n", 1)[0] or text[:max_chars]
+
+    picked: List[str] = []
+    used_idx = set()
+    budget = max_chars
+
+    first_para = paragraphs[0]
+    if first_para.startswith("#") and len(first_para) <= 180:
+        picked.append(first_para)
+        used_idx.add(0)
+        budget -= len(first_para) + 2
+
+    ranked = sorted(scored, key=lambda x: (x[0], x[1]), reverse=True)
+    for sc, _neg_idx, idx, para in ranked:
+        if sc <= 0 or idx in used_idx:
+            continue
+        snippet = para if len(para) <= budget else (para[: max(120, budget - 3)].rsplit("\n", 1)[0] or para[: max(120, budget - 3)]) + "..."
+        picked.append(snippet)
+        used_idx.add(idx)
+        budget -= len(snippet) + 2
+        if idx + 1 < len(paragraphs) and (idx + 1) not in used_idx and budget >= 180 and len(paragraphs[idx + 1]) <= budget:
+            picked.append(paragraphs[idx + 1])
+            used_idx.add(idx + 1)
+            budget -= len(paragraphs[idx + 1]) + 2
+        if budget < 140 or len(picked) >= 4:
+            break
+
+    return "\n\n".join(picked)
+
+
+def _format_rag_grounded_markdown(query: str, rag_hits: List[Dict[str, Any]], route: Any) -> str:
+    """Format multi-passage RAG hits using query-focused excerpts and textbook citations."""
+    supporting = "\n\n".join(
+        f"#### Reference {i + 1}: {h['title']} _({h.get('source', 'Knowledge Base')}, relevance `{h['score']}`)_\n{_extract_relevant_excerpt(query, h['content'], 1100)}"
+        for i, h in enumerate(rag_hits[:3])
+    )
+    out = format_programming_response(
+        understanding=f"Grounded textbook & curriculum explanation for your **{route.domain}** question (`{route.intent}`):",
+        concept=supporting,
+    )
+    if len(rag_hits) > 3:
+        out += "\n\n**Additional Sources Consulted:**\n" + "\n".join(
+            f"- **{h['title']}** ({h.get('source', 'Reference')}, relevance `{h['score']}`)" for h in rag_hits[3:]
+        )
+    return out
+
+
 # ─── Core Synthesis Helper ────────────────────────────────────────────────────
 def _synthesize_chat_turn(req: ChatRequest, user: AuthUser) -> Dict[str, Any]:
     t0 = time.perf_counter()
@@ -195,9 +297,9 @@ def _synthesize_chat_turn(req: ChatRequest, user: AuthUser) -> Dict[str, Any]:
         rag_hits = rag_service.retrieve("programming", req.message, top_k=4, student_id=user.user_id)
     elif route.rag_target == "aptitude":
         rag_hits = rag_service.retrieve("aptitude", req.message, top_k=4, student_id=user.user_id)
-    elif route.rag_target == "both":
-        p_hits = rag_service.retrieve("programming", req.message, top_k=2, student_id=user.user_id)
-        a_hits = rag_service.retrieve("aptitude", req.message, top_k=2, student_id=user.user_id)
+    else:
+        p_hits = rag_service.retrieve("programming", req.message, top_k=3, student_id=user.user_id)
+        a_hits = rag_service.retrieve("aptitude", req.message, top_k=3, student_id=user.user_id)
         rag_hits = sorted(p_hits + a_hits, key=lambda x: x["score"], reverse=True)[:4]
 
     answer_text = ""
@@ -242,19 +344,7 @@ def _synthesize_chat_turn(req: ChatRequest, user: AuthUser) -> Dict[str, Any]:
     # 4. RAG-grounded structured multi-passage synthesis when no GPU/Ollama model server is active
     if not answer_text:
         if rag_hits:
-            top = rag_hits[0]
-            supporting = "\n\n".join(
-                f"#### Reference {i + 1}: {h['title']} *(relevance `{h['score']}`)*\n{h['content'][:950]}"
-                for i, h in enumerate(rag_hits[:2])
-            )
-            answer_text = format_programming_response(
-                understanding=f"Grounded explanation for your **{route.domain}** question (`{route.intent}`):",
-                concept=supporting,
-            )
-            if len(rag_hits) > 2:
-                answer_text += "\n\n**Additional Sources Consulted:**\n" + "\n".join(
-                    f"- **{h['title']}** ({h['source']}, relevance `{h['score']}`)" for h in rag_hits[2:]
-                )
+            answer_text = _format_rag_grounded_markdown(req.message, rag_hits, route)
             tool_used = f"{route.domain}_rag_retriever"
         else:
             answer_text = (
@@ -440,10 +530,7 @@ def generate_endpoint(req: GenerateRequest, user: AuthUser = Depends(enforce_rat
                 output_text = gen["markdown"]
         if not output_text:
             if rag_hits:
-                output_text = format_programming_response(
-                    understanding=f"Grounded response for **{route.domain}** (`{route.intent}`):",
-                    concept=rag_hits[0]["content"],
-                )
+                output_text = _format_rag_grounded_markdown(query_text, rag_hits, route)
             else:
                 output_text = (
                     f"Routed under `{route.intent}` (`{route.domain}`). "
@@ -601,7 +688,11 @@ def solve_aptitude_endpoint(req: SolveAptitudeRequest, user: AuthUser = Depends(
         if slm_out and slm_out.get("text"):
             md = slm_out["text"]
         elif rag_hits:
-            md = f"### Reference Guide ({rag_hits[0]['title']})\n{rag_hits[0]['content']}\n\n_Note: This phrasing did not match a deterministic solver rule; attach a live SLM server for general word-problem reasoning._"
+            excerpts = "\n\n".join(
+                f"#### {h['title']} _({h.get('source', 'Book Reference')})_\n{_extract_relevant_excerpt(req.question, h['content'], 1200)}"
+                for h in rag_hits[:2]
+            )
+            md = f"### Textbook & Concept Guide\n{excerpts}\n\n_Solved using retrieved textbook rules and worked examples (`Dual RAG`)._"
         else:
             md = "This problem did not match a deterministic solver pattern and no live SLM inference server is attached. Please rephrase with explicit numerical quantities or enable Ollama / GPU inference."
     analytics_store.log_interaction_topic(user.user_id, "aptitude", sol.topic or "aptitude_solving")
@@ -827,6 +918,43 @@ def list_saved_explanations(user: AuthUser = Depends(get_current_user)):
 def submit_feedback(req: FeedbackRequest, user: AuthUser = Depends(get_current_user)):
     rec = analytics_store.record_feedback(user.user_id, req.message_id, req.rating, req.comment)
     return {"success": True, "data": rec}
+
+
+@app.post("/api/ai/rag/search")
+def search_rag_endpoint(req: RagSearchRequest, user: AuthUser = Depends(enforce_rate_limit)):
+    t0 = time.perf_counter()
+    dom = (req.domain or "auto").strip().lower()
+    if dom == "programming":
+        hits = rag_service.retrieve("programming", req.query, top_k=req.top_k, student_id=user.user_id)
+    elif dom == "aptitude":
+        hits = rag_service.retrieve("aptitude", req.query, top_k=req.top_k, student_id=user.user_id)
+    else:
+        p_hits = rag_service.retrieve("programming", req.query, top_k=req.top_k, student_id=user.user_id)
+        a_hits = rag_service.retrieve("aptitude", req.query, top_k=req.top_k, student_id=user.user_id)
+        seen_ids = set()
+        merged: List[Dict[str, Any]] = []
+        for item in sorted(p_hits + a_hits, key=lambda x: x["score"], reverse=True):
+            key = item.get("chunk_id") or (item.get("document_id"), item.get("snippet", "")[:60])
+            if key not in seen_ids:
+                seen_ids.add(key)
+                merged.append(item)
+        hits = merged[: req.top_k]
+
+    enriched = []
+    for h in hits:
+        item = dict(h)
+        item["excerpt"] = _extract_relevant_excerpt(req.query, h.get("content", ""), max_chars=1100)
+        enriched.append(item)
+
+    return {
+        "success": True,
+        "data": {
+            "query": req.query,
+            "domain": dom,
+            "hits": enriched,
+            "latency_ms": int((time.perf_counter() - t0) * 1000),
+        },
+    }
 
 
 @app.post("/api/ai/rag/ingest")

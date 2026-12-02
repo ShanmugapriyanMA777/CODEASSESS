@@ -5,10 +5,10 @@ import type { ToolExecutionRecord } from '../agentToolsService.js';
 import { openAiService } from '../openaiService.js';
 import {
   cleanSnippetText,
+  combineBuiltinWithBookRag,
   extractCodeFromMessage,
   formatRagSynthesis,
   matchBuiltinModule,
-  formatModuleResponse,
 } from '../localAiEngine.js';
 import {
   classifyAndDecomposeIntent,
@@ -219,6 +219,28 @@ function dedupeRagHits(hits: SearchResultItem[]): SearchResultItem[] {
 
 export class MultiAgentCoordinator {
   /**
+   * Resolves a response combining curated built-in concept guides with retrieved
+   * textbook & curriculum RAG passages so book rules/examples surface even when a
+   * built-in module exists.
+   */
+  private buildConceptOrRagResponse(
+    query: string,
+    hits: SearchResultItem[],
+    mode: TeachingMode,
+    pageContext?: PageContextPayload,
+    fallbackText = ''
+  ): string {
+    const builtinMod = matchBuiltinModule(query, pageContext);
+    if (builtinMod) {
+      return combineBuiltinWithBookRag(query, builtinMod, hits, mode, pageContext);
+    }
+    if (hits.length > 0) {
+      return formatRagSynthesis(query, hits, mode, pageContext);
+    }
+    return fallbackText;
+  }
+
+  /**
    * Execute RagAgent for GLOBAL or DOCUMENT-scoped hybrid search.
    */
   private async runRagAgent(
@@ -278,7 +300,7 @@ export class MultiAgentCoordinator {
       };
     }
 
-    // Standard Global Knowledge Base Search (Core CS, DBMS, OS, Networks, AI/ML, etc.)
+    // Standard Global Knowledge Base Search (Core CS, Textbooks, DBMS, OS, Networks, AI/ML, etc.)
     const kbRec = await toolRegistry.execute(
       'search_knowledge_base',
       {
@@ -289,16 +311,13 @@ export class MultiAgentCoordinator {
     );
     toolExecutions.push(kbRec);
     const hits: SearchResultItem[] = Array.isArray(kbRec.data) ? kbRec.data : [];
-    const builtinMod = matchBuiltinModule(task.subQuery, pageContext);
-
-    let md = '';
-    if (builtinMod) {
-      md = formatModuleResponse(builtinMod, mode);
-    } else if (hits.length > 0) {
-      md = formatRagSynthesis(task.subQuery, hits, mode, pageContext);
-    } else {
-      md = `### ${task.intentLabel} Guidance\nNo exact verified chunk matched "${task.topicHint || task.subQuery}" in the CodeAssess Knowledge Base; providing structured conceptual guidance where available.`;
-    }
+    const md = this.buildConceptOrRagResponse(
+      task.subQuery,
+      hits,
+      mode,
+      pageContext,
+      `### ${task.intentLabel} Guidance\nNo exact verified chunk matched "${task.topicHint || task.subQuery}" in the CodeAssess Knowledge Base; providing structured conceptual guidance where available.`
+    );
 
     return {
       taskId: task.taskId,
@@ -473,20 +492,22 @@ export class MultiAgentCoordinator {
       };
     }
 
-    // Conceptual aptitude/math -> hybrid RAG + builtin fallback
+    // Conceptual aptitude / reasoning / verbal OR book word problems -> hybrid book RAG + builtin fallback
     const kbRec = await toolRegistry.execute(
       'search_knowledge_base',
-      { query: task.subQuery, topK: 4 },
+      { query: pageContext?.topic ? `${pageContext.topic} ${task.subQuery}` : task.subQuery, topK: 5 },
       ctx
     );
     toolExecutions.push(kbRec);
     const hits: SearchResultItem[] = Array.isArray(kbRec.data) ? kbRec.data : [];
-    const builtinMod = matchBuiltinModule(task.subQuery, pageContext);
-    const md = builtinMod
-      ? formatModuleResponse(builtinMod, mode)
-      : hits.length > 0
-      ? formatRagSynthesis(task.subQuery, hits, mode, pageContext)
-      : `### ${task.intentLabel}\nShare specific numeric values or choose **Practice** mode if you'd like worked examples and verified practice problems.`;
+    const md = this.buildConceptOrRagResponse(
+      task.subQuery,
+      hits,
+      mode,
+      pageContext,
+      solveRec.data?.slmData?.markdown ||
+        `### ${task.intentLabel}\nShare specific numeric values or choose **Practice** mode if you'd like worked examples and verified practice problems.`
+    );
 
     return {
       taskId: task.taskId,
@@ -780,21 +801,22 @@ export class MultiAgentCoordinator {
 
     const kbRec = await toolRegistry.execute(
       'search_knowledge_base',
-      { query: pageContext?.topic ? `${pageContext.topic} ${task.subQuery}` : task.subQuery, topK: 4 },
+      { query: pageContext?.topic ? `${pageContext.topic} ${task.subQuery}` : task.subQuery, topK: 5 },
       ctx
     );
     toolExecutions.push(kbRec);
     const hits: SearchResultItem[] = Array.isArray(kbRec.data) ? kbRec.data : [];
-    const builtinMod = matchBuiltinModule(task.subQuery, pageContext);
 
-    const md = builtinMod
-      ? formatModuleResponse(builtinMod, mode)
-      : hits.length > 0
-      ? formatRagSynthesis(task.subQuery, hits, mode, pageContext)
-      : [
-          `### ${task.intentLabel} Guide (${mode.replace(/_/g, ' ')})`,
-          `For **"${task.subQuery}"**, try specifying the exact topic, formula, code snippet, or ask in **Practice** / **Step-by-Step** mode so I can apply our verified solvers and CodeAssess curriculum references.`,
-        ].join('\n\n');
+    const md = this.buildConceptOrRagResponse(
+      task.subQuery,
+      hits,
+      mode,
+      pageContext,
+      [
+        `### ${task.intentLabel} Guide (${mode.replace(/_/g, ' ')})`,
+        `For **"${task.subQuery}"**, try specifying the exact topic, formula, code snippet, or ask in **Practice** / **Step-by-Step** mode so I can apply our verified solvers and CodeAssess textbook references.`,
+      ].join('\n\n')
+    );
 
     return {
       taskId: task.taskId,

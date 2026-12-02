@@ -1,10 +1,21 @@
 import crypto from 'crypto';
+import fs from 'fs';
+import path from 'path';
 import { prisma } from '../../prisma.js';
 import { openAiService } from './openaiService.js';
+import { createLocalEmbeddings } from './localEmbeddingService.js';
 import { buildSemanticChunks, ChunkingConfig, SemanticChunkInput } from './chunkingService.js';
 import { ParsedPage } from './documentParserService.js';
 import { preprocessAndExpandQuery, scoreCorpusWithBm25 } from './rag/bm25Scorer.js';
 import { fuseAndRerankCandidates } from './rag/rerankerService.js';
+
+const MODULE_DIR = typeof __dirname !== 'undefined' ? __dirname : process.cwd();
+const BUNDLED_KNOWLEDGE_FILES = [
+  'codeassess_curriculum.json',
+  'book_quant_agg_rag.json',
+  'book_reasoning_agg_rag.json',
+  'book_english_bakshi_rag.json',
+];
 
 export interface SearchFilter {
   query: string;
@@ -128,6 +139,9 @@ interface CachedCandidateChunk {
 class VectorSearchService {
   // In-memory decoded vector cache keyed by chunkId + vector string length (read-through, zero DB mutation)
   private parsedVectorCache = new Map<string, { len: number; vec: number[] }>();
+  // Precomputed 384-d vectors for bundled textbook/curriculum JSON knowledge packs
+  private bundledVectorMap = new Map<string, number[]>();
+  private bundledKnowledgeCache: CachedCandidateChunk[] | null = null;
   // Scalable global chunk corpus cache so full textbook/curriculum corpora (1,000-8,000+ chunks) search in <15ms
   private globalCorpusCache: { loadedAt: number; rows: CachedCandidateChunk[] } | null = null;
   private readonly GLOBAL_CACHE_TTL_MS = 5 * 60 * 1000;
@@ -138,22 +152,144 @@ class VectorSearchService {
     else this.parsedVectorCache.clear();
   }
 
+  /**
+   * Load bundled textbook & curriculum knowledge packs (`assets/knowledge/*.json`) into memory
+   * so serverless deployments (e.g. Vercel) and unseeded environments still answer accurately
+   * from R.S. Aggarwal (Quantitative & Reasoning), S.P. Bakshi (English), and CodeAssess guides.
+   */
+  private loadBundledKnowledgeFallbackChunks(): CachedCandidateChunk[] {
+    if (this.bundledKnowledgeCache) return this.bundledKnowledgeCache;
+
+    const pending: { row: CachedCandidateChunk; textForEmbedding: string }[] = [];
+    for (const fileName of BUNDLED_KNOWLEDGE_FILES) {
+      const candidates = [
+        path.resolve(process.cwd(), 'assets/knowledge', fileName),
+        path.resolve(process.cwd(), 'backend/assets/knowledge', fileName),
+        path.resolve(MODULE_DIR, '../../../assets/knowledge', fileName),
+        path.resolve(MODULE_DIR, '../../../../assets/knowledge', fileName),
+      ];
+      const filePath = candidates.find((p) => fs.existsSync(p));
+      if (!filePath) continue;
+
+      try {
+        const items = JSON.parse(fs.readFileSync(filePath, 'utf-8')) as {
+          title: string;
+          category: string;
+          subCategory?: string;
+          difficulty?: string;
+          sourceType?: string;
+          markdown: string;
+        }[];
+        const baseDocSlug = fileName.replace(/\.json$/i, '');
+
+        items.forEach((item, idx) => {
+          if (!item?.markdown) return;
+          const docId = `bundled-${baseDocSlug}-${idx}`;
+          const chunks = buildSemanticChunks({
+            pages: [{ pageNumber: 1, text: item.markdown }],
+            category: item.category || 'General Academics',
+            defaultChapter: item.subCategory || item.category,
+            defaultTopic: item.title,
+            difficulty: item.difficulty || 'Intermediate',
+            sourceDocument: item.title,
+            sourceIdentifier: fileName,
+            contentType: item.sourceType || 'TEXTBOOK_GUIDE',
+            strategy: 'auto',
+          });
+
+          for (const c of chunks) {
+            const chunkId = `${docId}-c${c.chunkIndex}`;
+            const row: CachedCandidateChunk = {
+              id: chunkId,
+              documentId: docId,
+              category: c.category,
+              chapter: c.chapter || null,
+              topic: c.topic || null,
+              subtopic: c.subtopic || null,
+              formula: c.formula || null,
+              example: c.example || null,
+              difficulty: c.difficulty,
+              sourceDocument: item.title,
+              pageNumber: c.pageNumber || 1,
+              content: c.content,
+              keywords: c.keywords || null,
+              document: {
+                id: docId,
+                title: item.title,
+                sourceType: item.sourceType || 'TEXTBOOK_GUIDE',
+                scope: 'GLOBAL',
+              },
+              embedding: null,
+            };
+            pending.push({
+              row,
+              textForEmbedding: `${c.category} ${c.chapter || ''} ${c.topic || ''} ${c.content}`,
+            });
+          }
+        });
+      } catch (err: any) {
+        console.warn(`Bundled knowledge pack fallback skip (${fileName}):`, err?.message || err);
+      }
+    }
+
+    if (pending.length > 0) {
+      try {
+        const embResult = createLocalEmbeddings(pending.map((p) => p.textForEmbedding));
+        pending.forEach((p, idx) => {
+          const vec = embResult.embeddings[idx];
+          if (vec && vec.length > 0) {
+            this.bundledVectorMap.set(p.row.id, vec);
+          }
+        });
+      } catch (err: any) {
+        console.warn('Bundled knowledge local embedding warning:', err?.message || err);
+      }
+    }
+
+    this.bundledKnowledgeCache = pending.map((p) => p.row);
+    return this.bundledKnowledgeCache;
+  }
+
   private async loadGlobalCandidatePool(): Promise<CachedCandidateChunk[]> {
     const now = Date.now();
     if (this.globalCorpusCache && now - this.globalCorpusCache.loadedAt < this.GLOBAL_CACHE_TTL_MS) {
       return this.globalCorpusCache.rows;
     }
-    const rows = await prisma.knowledgeChunk.findMany({
-      where: {
-        document: { isActive: true, scope: 'GLOBAL' },
-      },
-      take: 8000,
-      include: {
-        document: { select: { id: true, title: true, sourceType: true, scope: true } },
-        embedding: { select: { vectorJson: true } },
-      },
-    });
-    this.globalCorpusCache = { loadedAt: now, rows: rows as CachedCandidateChunk[] };
+
+    let dbRows: CachedCandidateChunk[] = [];
+    try {
+      dbRows = (await prisma.knowledgeChunk.findMany({
+        where: {
+          document: { isActive: true, scope: 'GLOBAL' },
+        },
+        take: 8000,
+        include: {
+          document: { select: { id: true, title: true, sourceType: true, scope: true } },
+          embedding: { select: { vectorJson: true } },
+        },
+      })) as CachedCandidateChunk[];
+    } catch (err: any) {
+      console.warn('Global KB DB query failed, using bundled textbook & curriculum fallback:', err?.message || err);
+    }
+
+    const hasBooksInDb = dbRows.some(
+      (r) =>
+        (r.sourceDocument || '').includes('Book Reference') ||
+        (r.document?.title || '').startsWith('Book Reference')
+    );
+
+    let mergedRows = dbRows;
+    if (dbRows.length < 150 || !hasBooksInDb) {
+      const existingTitles = new Set(dbRows.map((r) => r.document?.title).filter(Boolean));
+      const bundled = this.loadBundledKnowledgeFallbackChunks().filter(
+        (b) => !existingTitles.has(b.document.title)
+      );
+      if (bundled.length > 0) {
+        mergedRows = [...dbRows, ...bundled];
+      }
+    }
+
+    this.globalCorpusCache = { loadedAt: now, rows: mergedRows };
     return this.globalCorpusCache.rows;
   }
 
@@ -172,6 +308,8 @@ class VectorSearchService {
   }
 
   private decodeVector(chunkId: string, vectorJson: string | null | undefined): number[] | null {
+    const bundledVec = this.bundledVectorMap.get(chunkId);
+    if (bundledVec) return bundledVec;
     if (!vectorJson) return null;
     const cached = this.parsedVectorCache.get(chunkId);
     if (cached && cached.len === vectorJson.length) return cached.vec;
@@ -182,7 +320,7 @@ class VectorSearchService {
         this.parsedVectorCache.set(chunkId, { len: vectorJson.length, vec });
         return vec;
       }
-    } catch (_) {}
+    } catch (_) { }
     return null;
   }
 
@@ -309,7 +447,6 @@ class VectorSearchService {
 
     if (existing) {
       await prisma.knowledgeChunk.deleteMany({ where: { documentId: existing.id } });
-      this.invalidateVectorCache();
     }
 
     const chunks = buildSemanticChunks({
@@ -582,19 +719,23 @@ class VectorSearchService {
         ? await this.loadGlobalCandidatePool()
         : [];
 
-    let privateRows: CachedCandidateChunk[] = [];
-    if ((scope === 'STUDENT_PRIVATE' || scope === 'ALL_ACCESSIBLE') && studentId) {
-      privateRows = (await prisma.knowledgeChunk.findMany({
-        where: {
-          document: { isActive: true, scope: 'STUDENT_PRIVATE', ownerId: studentId, ...(documentId ? { id: documentId } : {}) },
-        },
-        take: 1500,
-        include: {
-          document: { select: { id: true, title: true, sourceType: true, scope: true } },
-          embedding: { select: { vectorJson: true } },
-        },
-      })) as CachedCandidateChunk[];
-    }
+      let privateRows: CachedCandidateChunk[] = [];
+      if((scope === 'STUDENT_PRIVATE' || scope === 'ALL_ACCESSIBLE') && studentId) {
+        try {
+          privateRows = (await prisma.knowledgeChunk.findMany({
+            where: {
+              document: { isActive: true, scope: 'STUDENT_PRIVATE', ownerId: studentId, ...(documentId ? { id: documentId } : {}) },
+            },
+            take: 1500,
+            include: {
+              document: { select: { id: true, title: true, sourceType: true, scope: true } },
+              embedding: { select: { vectorJson: true } },
+            },
+          })) as CachedCandidateChunk[];
+  } catch(_) {
+    privateRows = [];
+  }
+}
 
     const topicLow = (topic || '').trim().toLowerCase();
     const candidates = [...globalPool, ...privateRows].filter((c) => {
@@ -607,24 +748,34 @@ class VectorSearchService {
 
     if (candidates.length === 0) return [];
 
+const localQueryVec =
+  queryEmbedding && queryEmbedding.length === 384
+    ? queryEmbedding
+    : createLocalEmbeddings([expandedQueryText]).embeddings[0] || null;
+
+    const scoreCandidateVector = (chunkId: string, vectorJson: string | null | undefined): { matched: boolean; sim: number } => {
+      if (pgSemanticMap.has(chunkId)) {
+        return { matched: true, sim: Math.max(0, pgSemanticMap.get(chunkId)!) };
+      }
+      const vec = this.decodeVector(chunkId, vectorJson);
+      if (!vec) return { matched: false, sim: 0 };
+      const qVec =
+        queryEmbedding && vec.length === queryEmbedding.length
+          ? queryEmbedding
+          : localQueryVec && vec.length === localQueryVec.length
+          ? localQueryVec
+          : null;
+      if (!qVec) return { matched: false, sim: 0 };
+      return { matched: true, sim: Math.max(0, cosineSimilarity(qVec, vec)) };
+    };
+
     // Baseline Mode (Week 1 Reference): preserved cleanly for benchmark A/B comparison
     if (mode === 'week1_baseline') {
       const scoredBaseline: SearchResultItem[] = [];
       for (const c of candidates) {
-        let semanticScore = 0;
-        let hasMatchedDimVector = false;
-        if (queryEmbedding) {
-          if (pgSemanticMap.has(c.id)) {
-            semanticScore = Math.max(0, pgSemanticMap.get(c.id)!);
-            hasMatchedDimVector = true;
-          } else {
-            const vec = this.decodeVector(c.id, c.embedding?.vectorJson);
-            if (vec && vec.length === queryEmbedding.length) {
-              hasMatchedDimVector = true;
-              semanticScore = Math.max(0, cosineSimilarity(queryEmbedding, vec));
-            }
-          }
-        }
+        const vecScore = scoreCandidateVector(c.id, c.embedding?.vectorJson);
+        const semanticScore = vecScore.sim;
+        const hasMatchedDimVector = vecScore.matched;
         const keywordScore = computeKeywordScore(cleanQuery, c.content, c.topic, c.keywords);
         const hybridScore = hasMatchedDimVector
           ? openAiService.hasOpenAiKey()
@@ -660,63 +811,53 @@ class VectorSearchService {
     }
 
     // Week 3 Stage 1: Okapi BM25 Scoring + Dense Cosine Scoring
-    const bm25Scores = scoreCorpusWithBm25(
-      processedQuery,
-      candidates.map((c) => ({
-        id: c.id,
-        title: c.document.title,
-        topic: c.topic,
-        subtopic: c.subtopic,
-        chapter: c.chapter,
-        keywords: c.keywords,
-        content: c.content,
-      }))
-    );
+const bm25Scores = scoreCorpusWithBm25(
+  processedQuery,
+  candidates.map((c) => ({
+    id: c.id,
+    title: c.document.title,
+    topic: c.topic,
+    subtopic: c.subtopic,
+    chapter: c.chapter,
+    keywords: c.keywords,
+    content: c.content,
+  }))
+);
 
     const fusionCandidates = candidates.map((c) => {
-      let semanticScore = 0;
-      if (queryEmbedding) {
-        if (pgSemanticMap.has(c.id)) {
-          semanticScore = Math.max(0, pgSemanticMap.get(c.id)!);
-        } else {
-          const vec = this.decodeVector(c.id, c.embedding?.vectorJson);
-          if (vec && vec.length === queryEmbedding.length) {
-            semanticScore = Math.max(0, cosineSimilarity(queryEmbedding, vec));
-          }
-        }
-      }
+      const vecScore = scoreCandidateVector(c.id, c.embedding?.vectorJson);
       const bm = bm25Scores.get(c.id);
       return {
         raw: c,
-        semanticScore,
+        semanticScore: vecScore.sim,
         bm25Score: bm?.normalizedBm25 || 0,
         coreCoverage: bm?.coreCoverage || 0,
       };
     });
 
-    // Week 3 Stage 2: Reciprocal Rank Fusion (RRF k=60) + Compact Pairwise Reranker
-    const rerankedMap = fuseAndRerankCandidates({
-      processedQuery,
-      candidates: fusionCandidates.map((fc) => ({
-        id: fc.raw.id,
-        documentId: fc.raw.documentId,
-        title: fc.raw.document.title,
-        category: fc.raw.category,
-        chapter: fc.raw.chapter,
-        topic: fc.raw.topic,
-        subtopic: fc.raw.subtopic,
-        formula: fc.raw.formula,
-        example: fc.raw.example,
-        content: fc.raw.content,
-        semanticScore: fc.semanticScore,
-        bm25Score: fc.bm25Score,
-        coreCoverage: fc.coreCoverage,
-      })),
-      denseWeight: openAiService.hasOpenAiKey() ? 1.15 : 0.9,
-      bm25Weight: openAiService.hasOpenAiKey() ? 0.95 : 1.15,
-      enableRerank,
-      candidatePoolSize: Math.max(24, topK * 6),
-    });
+// Week 3 Stage 2: Reciprocal Rank Fusion (RRF k=60) + Compact Pairwise Reranker
+const rerankedMap = fuseAndRerankCandidates({
+  processedQuery,
+  candidates: fusionCandidates.map((fc) => ({
+    id: fc.raw.id,
+    documentId: fc.raw.documentId,
+    title: fc.raw.document.title,
+    category: fc.raw.category,
+    chapter: fc.raw.chapter,
+    topic: fc.raw.topic,
+    subtopic: fc.raw.subtopic,
+    formula: fc.raw.formula,
+    example: fc.raw.example,
+    content: fc.raw.content,
+    semanticScore: fc.semanticScore,
+    bm25Score: fc.bm25Score,
+    coreCoverage: fc.coreCoverage,
+  })),
+  denseWeight: openAiService.hasOpenAiKey() ? 1.15 : 0.9,
+  bm25Weight: openAiService.hasOpenAiKey() ? 0.95 : 1.15,
+  enableRerank,
+  candidatePoolSize: Math.max(24, topK * 6),
+});
 
     const effectiveThreshold = Math.max(0.28, minScore);
     const scored: SearchResultItem[] = [];

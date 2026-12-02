@@ -175,6 +175,36 @@ export const slmBridgeService = {
     return { count: items.length, questions: items, fallback: true };
   },
 
+  async searchRag(
+    userId: string,
+    payload: { query: string; domain?: 'programming' | 'aptitude' | 'auto'; top_k?: number }
+  ) {
+    const fast = await callSlm('/api/ai/rag/search', 'POST', userId, payload, 5500);
+    if (!fast.ok || !Array.isArray(fast.data?.hits)) {
+      return [];
+    }
+    return fast.data.hits.map((h: any, idx: number) => ({
+      chunkId: String(h.chunk_id || `${h.document_id || 'slm'}-c${idx}`),
+      documentId: String(h.document_id || `slm-${idx}`),
+      title: String(h.title || 'Book Reference'),
+      category: String(h.category || 'General Academics'),
+      chapter: h.category || null,
+      topic: h.topic || h.title || null,
+      subtopic: null,
+      formula: null,
+      example: null,
+      difficulty: 'Intermediate',
+      sourceDocument: String(h.source || h.title || 'Book Reference'),
+      sourceType: 'SLM_BOOK_RAG',
+      pageNumber: null,
+      content: String(h.excerpt || h.content || ''),
+      snippet: String(h.excerpt || h.content || '').slice(0, 260),
+      semanticScore: Number(h.score || 0),
+      keywordScore: Number(h.score || 0),
+      score: Number(h.score || 0),
+    }));
+  },
+
   async evaluateAnswer(userId: string, payload: { question: string; student_answer: string; expected_answer?: string; question_id?: string; domain?: string; topic?: string }) {
     const fast = await callSlm('/api/ai/evaluate-answer', 'POST', userId, payload, 12000);
     if (fast.ok) return fast.data;

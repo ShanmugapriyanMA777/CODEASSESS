@@ -164,7 +164,54 @@ const TOOL_SPECS: RegisteredToolSpec[] = [
     outputSchema: z.array(z.any()),
     openAiParameters: getLegacyParams('search_knowledge_base'),
     isNativeRegistryTool: false,
-    handler: delegateLegacy('search_knowledge_base'),
+    handler: async (parsedInput, ctx) => {
+      const legacy = await agentToolsService.executeTool('search_knowledge_base', parsedInput, ctx);
+      let hits: any[] = Array.isArray(legacy.data) ? legacy.data : [];
+
+      const needsRemoteBoost =
+        Boolean(process.env.SLM_SERVICE_URL) &&
+        (hits.length === 0 || (Number(hits[0]?.score || 0) < 0.36 && hits.length < 3));
+
+      if (needsRemoteBoost) {
+        const slmRag = await callSlmJson(
+          '/api/ai/rag/search',
+          ctx,
+          { query: parsedInput.query, domain: 'auto', top_k: parsedInput.topK || 5 },
+          3500
+        );
+        if (slmRag.ok && Array.isArray(slmRag.data?.hits) && slmRag.data.hits.length > 0) {
+          const seenTitles = new Set(hits.map((h) => String(h.title || '').toLowerCase()));
+          for (let i = 0; i < slmRag.data.hits.length; i++) {
+            const h = slmRag.data.hits[i];
+            const title = String(h.title || 'Book Reference');
+            if (seenTitles.has(title.toLowerCase())) continue;
+            seenTitles.add(title.toLowerCase());
+            hits.push({
+              chunkId: String(h.chunk_id || `${h.document_id || 'slm'}-c${i}`),
+              title,
+              category: h.category || 'General Academics',
+              topic: h.topic || title,
+              subtopic: null,
+              formula: null,
+              difficulty: 'Intermediate',
+              sourceDocument: h.source || title,
+              pageNumber: null,
+              score: Number(h.score || 0.45),
+              content: String(h.excerpt || h.content || ''),
+            });
+          }
+          hits = hits.slice(0, Math.max(parsedInput.topK || 5, 5));
+        }
+      }
+
+      return {
+        summary:
+          hits.length > 0
+            ? `Retrieved ${hits.length} relevant textbook & curriculum knowledge chunks.`
+            : legacy.summary || 'No matching documents found.',
+        data: hits,
+      };
+    },
   },
   {
     id: 'rag.retrieve_uploaded_document',
@@ -474,15 +521,22 @@ const TOOL_SPECS: RegisteredToolSpec[] = [
         8000
       );
       if (slmRes.ok && slmRes.data) {
+        const resolvedAnswer =
+          slmRes.data.final_answer !== undefined && slmRes.data.final_answer !== null
+            ? String(slmRes.data.final_answer)
+            : slmRes.data.verified_answer !== undefined && slmRes.data.verified_answer !== null
+            ? String(slmRes.data.verified_answer)
+            : undefined;
         return {
           summary: slmRes.data.solved_deterministically
             ? 'Solved deterministically via Python SLM Aptitude Solver.'
             : 'Returned Python SLM aptitude analysis.',
           data: {
             solvedDeterministically: Boolean(slmRes.data.solved_deterministically),
-            title: input.category || 'Aptitude Solver',
-            finalAnswer: slmRes.data.verified_answer !== undefined ? String(slmRes.data.verified_answer) : undefined,
+            title: slmRes.data.topic || input.category || 'Aptitude Solver',
+            finalAnswer: resolvedAnswer,
             steps: Array.isArray(slmRes.data.steps) ? slmRes.data.steps : [],
+            shortcut: slmRes.data.shortcut || undefined,
             slmData: slmRes.data,
           },
         };

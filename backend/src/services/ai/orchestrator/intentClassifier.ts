@@ -428,17 +428,17 @@ function classifySingleClause(
     primary = 'data_interpretation';
     confidence = 0.91;
   } else if (
-    /\b(logical\s+reasoning|syllogism|blood\s+relations?|coding[- ]decoding|direction\s+sense|seating\s+arrangement|venn\s+diagram|number\s+series|letter\s+series|statement\s+and\s+conclusion|odd\s+one\s+out|deductive\s+logic|data\s+sufficiency)\b/i.test(c)
+    /\b(logical\s+reasoning|syllogism|blood\s+relations?|coding[- ]decoding|direction\s+sense|seating\s+arrangement|venn\s+diagram|number\s+series|letter\s+series|statement\s+and\s+(?:conclusion|assumption|argument)|courses?\s+of\s+action|cause\s+and\s+effect|assertion\s+and\s+reason|odd\s+one\s+out|analogy|analogies|classification|mirror\s+image|water\s+image|paper\s+folding|dice|cube|cuboid|deductive\s+logic|data\s+sufficiency|arithmetical\s+reasoning|alphabet\s+test|ranking\s+test)\b/i.test(c)
   ) {
     primary = 'logical_reasoning';
     confidence = 0.92;
   } else if (
-    /\b(verbal\s+ability|grammar|subject[- ]verb|tenses?|prepositions?|synonyms?|antonyms?|para\s*jumbles?|error\s+spotting|grammatical\s+error|neither.*nor|either.*or|idioms?|reading\s+comprehension|vocabulary)\b/i.test(c)
+    /\b(verbal\s+ability|grammar|subject[- ]verb|tenses?|prepositions?|synonyms?|antonyms?|para\s*jumbles?|error\s+spotting|spotting\s+errors?|grammatical\s+error|neither.*nor|either.*or|idioms?|phrases?|reading\s+comprehension|vocabulary|active\s+(?:and\s+passive\s+)?voice|passive\s+voice|voice\s+change|narration|direct\s+(?:and\s+indirect\s+)?speech|indirect\s+speech|modals?|auxiliar(?:y|ies)|gerund|infinitive|participle|conjunctions?|articles?|pronouns?|adjectives?|adverbs?|phrasal\s+verbs?|one[- ]word\s+substitution|paronyms?|homonyms?|sentence\s+improvement|cloze\s+test|conditionals?|determiners?|clauses?|bakshi)\b/i.test(c)
   ) {
     primary = 'verbal_ability';
     confidence = 0.91;
   } else if (
-    /\b(aptitude|quantitative|logarithms?|log_?\d+|percents?|percentages?|discount|profit|loss|simple\s+interest|compound\s+interest|speed\s+and\s+distance|trains?|boats?\s+and\s+streams?|time\s+and\s+work|pipes?\s+and\s+cisterns?|ratio\s+and\s+proportion|partnership|mixture|alligation|permutation|combination|averages?|hcf|lcm)\b/i.test(c)
+    /\b(aptitude|quantitative|logarithms?|log_?\d+|percents?|percentages?|discount|profit|loss|simple\s+interest|compound\s+interest|speed\s+and\s+distance|trains?|boats?\s+and\s+streams?|time\s+and\s+work|pipes?\s+and\s+cisterns?|ratio\s+and\s+proportion|partnership|mixture|alligation|permutations?|combinations?|averages?|hcf|lcm|surds?|indices|simplification|problems?\s+on\s+ages?|chain\s+rule|compound\s+proportion|races?|stocks?\s+and\s+shares?|true\s+discount|banker.?s\s+discount|mensuration|area|volume|surface\s+area|number\s+system|divisibility|remainder|calendar|clocks?|aggarwal)\b/i.test(c)
   ) {
     primary = 'quantitative_aptitude';
     confidence = 0.93;
@@ -494,6 +494,12 @@ export function splitMultiIntentClauses(message: string): string[] {
     [/\bpermutations?\s+and\s+combinations?\b/gi, 'permutations_AND_combinations'],
     [/\bboats?\s+and\s+streams?\b/gi, 'boats_AND_streams'],
     [/\bpipes?\s+and\s+cisterns?\b/gi, 'pipes_AND_cisterns'],
+    [/\bactive\s+and\s+passive\b/gi, 'active_AND_passive'],
+    [/\bdirect\s+and\s+indirect\b/gi, 'direct_AND_indirect'],
+    [/\bstocks?\s+and\s+shares?\b/gi, 'stocks_AND_shares'],
+    [/\bsurds?\s+and\s+indices\b/gi, 'surds_AND_indices'],
+    [/\bstatement\s+and\s+conclusion\b/gi, 'statement_AND_conclusion'],
+    [/\bstatement\s+and\s+assumption\b/gi, 'statement_AND_assumption'],
     [/\bdata\s+structures?\s+and\s+algorithms?\b/gi, 'dsa_AND_combined'],
     [/\btrees?\s+and\s+graphs?\b/gi, 'trees_AND_graphs'],
     [/\barrays?\s+and\s+strings?\b/gi, 'arrays_AND_strings'],
@@ -519,6 +525,12 @@ export function splitMultiIntentClauses(message: string): string[] {
       .replace(/permutations_AND_combinations/g, 'permutations and combinations')
       .replace(/boats_AND_streams/g, 'boats and streams')
       .replace(/pipes_AND_cisterns/g, 'pipes and cisterns')
+      .replace(/active_AND_passive/g, 'active and passive')
+      .replace(/direct_AND_indirect/g, 'direct and indirect')
+      .replace(/stocks_AND_shares/g, 'stocks and shares')
+      .replace(/surds_AND_indices/g, 'surds and indices')
+      .replace(/statement_AND_conclusion/g, 'statement and conclusion')
+      .replace(/statement_AND_assumption/g, 'statement and assumption')
       .replace(/dsa_AND_combined/g, 'data structures and algorithms')
       .replace(/trees_AND_graphs/g, 'trees and graphs')
       .replace(/arrays_AND_strings/g, 'arrays and strings')
