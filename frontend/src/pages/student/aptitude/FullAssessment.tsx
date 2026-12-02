@@ -28,7 +28,7 @@ export const FullAssessment: React.FC = () => {
       id: 'grand-placement',
       title: 'Complete Mastery Mock Exam (Units 1, 2 & 3)',
       description:
-        'Full 100-question assessment sampling equally from Practice Set A (Unit 1: Logical Reasoning, Ch 1–12) and Practice Set B (Units 2 & 3: Quantitative Aptitude & Engineering Maths, Ch 13–24).',
+        'Full 100-question assessment sampling equally from Practice Set A (Unit 1: 24SD311 Logical Reasoning, Topics 1–9) and Practice Set B (Units 2 & 3: Quantitative Aptitude & Engineering Maths, Topics 10–21).',
       durationMinutes: 100,
       totalQuestions: 100,
       totalMarks: 100,
@@ -39,9 +39,9 @@ export const FullAssessment: React.FC = () => {
     },
     {
       id: 'unit-1-logical-mock',
-      title: 'Practice Set A: Unit 1 Logical Reasoning Mock',
+      title: 'Practice Set A: Unit 1 Logical Reasoning Mock (24SD311)',
       description:
-        'Covers all 12 Logical Reasoning chapters — Part A Deductive (Coding Logic, Directional Sense, Blood Relations, Syllogisms, Selection Tables, Puzzles) and Part B Inductive (Series, Pattern Recognition, Analogy, Alphabetic, Word Sequence, Data Sufficiency).',
+        'Covers all 9 Unit 1 Topics — Deductive Reasoning, Blood Relations, Directional Sense, Puzzles, Selection Tables, Coding, Inductive Reasoning, Logical Word Sequence & Data Sufficiency.',
       durationMinutes: 60,
       totalQuestions: 61,
       totalMarks: 61,
@@ -54,7 +54,7 @@ export const FullAssessment: React.FC = () => {
       id: 'unit-2-3-quant-mock',
       title: 'Practice Set B: Units 2 & 3 Quantitative Aptitude Mock',
       description:
-        'Covers all 12 Quantitative chapters — Unit 2 Foundational (Divisibility, HCF/LCM, Numbers, Decimals & Powers, Profit & Loss, SI, CI) and Unit 3 Engineering Maths (Logarithms, P&C, Probability, Advanced Number System, Percentage).',
+        'Covers all 12 Quantitative Topics — Unit 2 Foundational (Topics 10–16: Divisibility, HCF/LCM, Numbers, Decimals & Powers, Profit & Loss, SI, CI) and Unit 3 Engineering Maths (Topics 17–21: Logarithms, P&C, Probability, Advanced Number System, Percentage).',
       durationMinutes: 60,
       totalQuestions: 58,
       totalMarks: 58,

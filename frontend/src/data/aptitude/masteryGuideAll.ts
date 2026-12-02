@@ -3,11 +3,13 @@ import {
   MasteryPracticeQuestion,
   MasteryTopic,
   QuickRevisionRow,
+  TopicVisualSpec,
 } from './masteryGuideTypes';
 import { UNIT1_DEDUCTIVE_TOPICS } from './unit1DeductiveData';
 import { UNIT1_INDUCTIVE_TOPICS } from './unit1InductiveData';
 import { UNIT2_FOUNDATIONAL_TOPICS } from './unit2FoundationalData';
 import { UNIT3_MODERATE_TOPICS } from './unit3ModerateData';
+import { TOPIC_VISUAL_SPECS } from './topicVisualSpecs';
 import {
   MASTERY_UNITS,
   GUIDE_OVERVIEW_STEPS,
@@ -25,14 +27,22 @@ export * from './masteryGuideTypes';
 export * from './masteryRevisionData';
 export * from './practiceSetAData';
 export * from './practiceSetBData';
+export { TOPIC_VISUAL_SPECS };
 
-export const UNIT1_TOPICS: MasteryTopic[] = [
+function attachVisuals(topics: MasteryTopic[]): MasteryTopic[] {
+  return topics.map((t) => ({
+    ...t,
+    visual: TOPIC_VISUAL_SPECS[t.id],
+  }));
+}
+
+export const UNIT1_TOPICS: MasteryTopic[] = attachVisuals([
   ...UNIT1_DEDUCTIVE_TOPICS,
   ...UNIT1_INDUCTIVE_TOPICS,
-];
+]);
 
-export const UNIT2_TOPICS: MasteryTopic[] = UNIT2_FOUNDATIONAL_TOPICS;
-export const UNIT3_TOPICS: MasteryTopic[] = UNIT3_MODERATE_TOPICS;
+export const UNIT2_TOPICS: MasteryTopic[] = attachVisuals(UNIT2_FOUNDATIONAL_TOPICS);
+export const UNIT3_TOPICS: MasteryTopic[] = attachVisuals(UNIT3_MODERATE_TOPICS);
 
 export const ALL_MASTERY_TOPICS: MasteryTopic[] = [
   ...UNIT1_TOPICS,
@@ -57,13 +67,34 @@ export const UNIT_TOPICS_MAP: Record<GuideUnitKey | 'all', MasteryTopic[]> = {
   'unit-3': UNIT3_TOPICS,
 };
 
+const LEGACY_TOPIC_ALIASES: Record<string, string> = {
+  'coding-deductive': 'deductive-reasoning',
+  'objective-reasoning': 'deductive-reasoning',
+  'coding-logic': 'coding',
+  'coding-patterns-series': 'inductive-reasoning',
+  'pattern-recognition': 'inductive-reasoning',
+  'analytical-classification': 'inductive-reasoning',
+  'alphabetic-reasoning': 'inductive-reasoning',
+};
+
+export function resolveTopicId(rawId?: string): string | undefined {
+  if (!rawId) return undefined;
+  return LEGACY_TOPIC_ALIASES[rawId] || rawId;
+}
+
 export function getTopicsForUnit(unitScope: GuideUnitKey | 'all'): MasteryTopic[] {
   return UNIT_TOPICS_MAP[unitScope] || ALL_MASTERY_TOPICS;
 }
 
 export function getMasteryTopicById(topicId?: string): MasteryTopic | undefined {
-  if (!topicId) return undefined;
-  return ALL_MASTERY_TOPICS.find((t) => t.id === topicId);
+  const canonical = resolveTopicId(topicId);
+  if (!canonical) return undefined;
+  return ALL_MASTERY_TOPICS.find((t) => t.id === canonical);
+}
+
+export function getVisualForTopic(topicId: string): TopicVisualSpec | undefined {
+  const canonical = resolveTopicId(topicId) || topicId;
+  return TOPIC_VISUAL_SPECS[canonical];
 }
 
 export function getRevisionRowsForUnit(unitScope: GuideUnitKey | 'all'): QuickRevisionRow[] {

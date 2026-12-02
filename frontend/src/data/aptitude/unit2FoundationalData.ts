@@ -5,26 +5,26 @@ export const UNIT2_FOUNDATIONAL_TOPICS: MasteryTopic[] = [
     id: 'divisibility',
     unitId: 'unit-2',
     partLabel: 'Part A: Basic Mathematics',
-    number: 13,
-    title: '13. Divisibility',
+    number: 10,
+    title: '10. Divisibility',
     shortTitle: 'Divisibility',
     difficulty: 'Foundational',
     subtopics: [
-      makeSubTopic('13.1 What is tested'),
-      makeSubTopic('13.2 Divisibility rules'),
-      makeSubTopic('13.3 Seven worked examples'),
-      makeSubTopic('13.4 Tricks and tips'),
-      makeSubTopic('13.5 Common traps'),
+      makeSubTopic('10.1 What is tested'),
+      makeSubTopic('10.2 Divisibility rules'),
+      makeSubTopic('10.3 Seven worked examples'),
+      makeSubTopic('10.4 Tricks and tips'),
+      makeSubTopic('10.5 Common traps'),
     ],
-    markdown: `## **13. Divisibility**
+    markdown: `## **10. Divisibility**
 
 Unit 2 builds the number sense on which every later quantitative topic depends. A student who is fast with divisibility, factors, powers and percentages-as-fractions will finish a quantitative section in half the time of a student who computes everything from scratch.
 
-### **13.1 What is tested**
+### **10.1 What is tested**
 
 You are asked whether a number is divisible by another, to find a missing digit that makes a number divisible, or to find the largest or smallest number satisfying a divisibility condition. The aim is to decide **without long division**.
 
-### **13.2 Divisibility rules**
+### **10.2 Divisibility rules**
 
 | Divisor | Rule |
 | --- | --- |
@@ -45,7 +45,7 @@ You are asked whether a number is divisible by another, to find a missing digit 
 
 **Composite divisors rule:** a number is divisible by a composite number if it is divisible by each of its **co-prime** factors. For example, divisible by 12 means divisible by 3 and 4 (co-prime). Do **not** test 12 by checking 2 and 6, because they are not co-prime.
 
-### **13.3 Seven worked examples**
+### **10.3 Seven worked examples**
 
 **Example 1.** Is 52,416 divisible by 12?
 
@@ -89,7 +89,7 @@ Answer: Yes
 
 Answer: 9997
 
-### **13.4 Tricks and tips**
+### **10.4 Tricks and tips**
 
 - **Largest n-digit number divisible by d:** take the largest n-digit number, divide by d and subtract the remainder.
 - **Smallest n-digit number divisible by d:** take the smallest n-digit number, divide by d; if the remainder is r ≠ 0, add (d − r).
@@ -97,7 +97,7 @@ Answer: 9997
 - **Product rule:** the product of *k* consecutive integers is divisible by k!. For example, n(n+1)(n+2) is always divisible by 6.
 - **Digit-sum test is a check:** the digit sum of a product equals the digit sum of the product of the digit sums (modulo 9). It is a fast way to catch arithmetic mistakes.
 
-### **13.5 Common traps**
+### **10.5 Common traps**
 
 - Using non-co-prime factors for composite divisors (testing 2 and 6 for 12).
 - Forgetting that 0 counts as a multiple of 11 for the alternating sum.
@@ -107,27 +107,27 @@ Answer: 9997
     id: 'hcf-and-lcm',
     unitId: 'unit-2',
     partLabel: 'Part A: Basic Mathematics',
-    number: 14,
-    title: '14. HCF and LCM',
+    number: 11,
+    title: '11. HCF and LCM',
     shortTitle: 'HCF and LCM',
     difficulty: 'Foundational',
     subtopics: [
-      makeSubTopic('14.1 What is tested'),
-      makeSubTopic('14.2 Methods and formulas'),
-      makeSubTopic('14.3 Seven worked examples'),
-      makeSubTopic('14.4 Tricks and tips'),
-      makeSubTopic('14.5 Common traps'),
+      makeSubTopic('11.1 What is tested'),
+      makeSubTopic('11.2 Methods and formulas'),
+      makeSubTopic('11.3 Seven worked examples'),
+      makeSubTopic('11.4 Tricks and tips'),
+      makeSubTopic('11.5 Common traps'),
     ],
-    markdown: `## **14. HCF and LCM**
+    markdown: `## **11. HCF and LCM**
 
-### **14.1 What is tested**
+### **11.1 What is tested**
 
 - **HCF (Highest Common Factor / GCD)** is the largest number that divides all given numbers exactly.
 - **LCM (Least Common Multiple)** is the smallest number that is a multiple of all given numbers.
 
 Typical problems: direct computation, finding an unknown number, remainder problems, rings/bells/events that coincide again, and tile or rope cutting.
 
-### **14.2 Methods and formulas**
+### **11.2 Methods and formulas**
 
 - **Prime factorisation:** HCF takes the *lowest* power of each common prime; LCM takes the *highest* power of every prime present.
 - **Euclid's algorithm:** HCF(a, b) = HCF(b, a mod b); repeat until the remainder is 0.
@@ -139,7 +139,7 @@ Typical problems: direct computation, finding an unknown number, remainder probl
   - Smallest number that leaves the **same** remainder r when divided by a, b, c: **LCM(a, b, c) + r**.
   - Smallest number that leaves remainder (d − r) pattern "short by r" each time: **LCM(a, b, c) − r**.
 
-### **14.3 Seven worked examples**
+### **11.3 Seven worked examples**
 
 **Example 1.** Find the HCF and LCM of 12, 18 and 24.
 
@@ -183,7 +183,7 @@ Answer: HCF = 2/81, LCM = 16/3
 
 Answer: 63
 
-### **14.4 Tricks and tips**
+### **11.4 Tricks and tips**
 
 - **Euclid's algorithm for big numbers.** Example: HCF(1071, 462). 1071 = 2×462 + 147; 462 = 3×147 + 21; 147 = 7×21 + 0. **HCF = 21**. It needs no factorisation.
 - **Largest / greatest** wording points to **HCF**; **smallest / least / together again** points to **LCM**.
@@ -191,7 +191,7 @@ Answer: 63
 - **Three numbers in ratio a:b:c with HCF h:** the numbers are ah, bh, ch and the LCM is h × LCM(a, b, c).
 - **Sanity check:** HCF always divides LCM, and LCM is always a multiple of the largest number.
 
-### **14.5 Common traps**
+### **11.5 Common traps**
 
 - Using LCM when the problem needs HCF (and vice versa).
 - Forgetting to add or subtract the remainder at the end.
@@ -201,20 +201,20 @@ Answer: 63
     id: 'numbers-basics',
     unitId: 'unit-2',
     partLabel: 'Part A: Basic Mathematics',
-    number: 15,
-    title: '15. Numbers (Classification, Factors, Cyclicity and Remainders)',
+    number: 12,
+    title: '12. Numbers (Classification, Factors, Cyclicity and Remainders)',
     shortTitle: 'Numbers (Factors & Cyclicity)',
     difficulty: 'Foundational',
     subtopics: [
-      makeSubTopic('15.1 Classification'),
-      makeSubTopic('15.2 Essential formulas'),
-      makeSubTopic('15.3 Seven worked examples'),
-      makeSubTopic('15.4 Tricks and tips'),
-      makeSubTopic('15.5 Common traps'),
+      makeSubTopic('12.1 Classification'),
+      makeSubTopic('12.2 Essential formulas'),
+      makeSubTopic('12.3 Seven worked examples'),
+      makeSubTopic('12.4 Tricks and tips'),
+      makeSubTopic('12.5 Common traps'),
     ],
-    markdown: `## **15. Numbers (Classification, Factors, Cyclicity and Remainders)**
+    markdown: `## **12. Numbers (Classification, Factors, Cyclicity and Remainders)**
 
-### **15.1 Classification**
+### **12.1 Classification**
 
 - **Natural numbers** (1, 2, 3 ...), **whole numbers** (0, 1, 2 ...), **integers** (... −2, −1, 0, 1, 2 ...), **rational** (p/q) and **irrational** (√2, π).
 - **Prime numbers:** exactly two factors (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, ...). 2 is the only even prime.
@@ -222,7 +222,7 @@ Answer: 63
 - **Co-prime numbers:** HCF = 1 (they need not be prime themselves, such as 8 and 15).
 - **Perfect numbers:** equal to the sum of proper divisors (6, 28, 496).
 
-### **15.2 Essential formulas**
+### **12.2 Essential formulas**
 
 If N = pᵃ × qᵇ × rᶜ (prime factorisation):
 
@@ -245,7 +245,7 @@ If N = pᵃ × qᵇ × rᶜ (prime factorisation):
 | 8 | 8, 4, 2, 6 | 4 |
 | 9 | 9, 1 | 2 |
 
-### **15.3 Seven worked examples**
+### **12.3 Seven worked examples**
 
 **Example 1.** Find the number of factors of 360.
 
@@ -289,7 +289,7 @@ Answer: 28
 
 Answer: No (Composite: 17 × 23)
 
-### **15.4 Tricks and tips**
+### **12.4 Tricks and tips**
 
 - **Prime test:** a number n is prime if no prime up to √n divides it.
 - **Square detection:** a number has an odd number of factors if and only if it is a perfect square.
@@ -298,7 +298,7 @@ Answer: No (Composite: 17 × 23)
 - **Last two digits of large powers:** use cyclicity with period 20 for many bases; for example, any number ending in 1 raised to any power ends in 1.
 - **Divisibility of aⁿ − bⁿ:** aⁿ − bⁿ is always divisible by (a − b); and aⁿ + bⁿ is divisible by (a + b) when n is odd.
 
-### **15.5 Common traps**
+### **12.5 Common traps**
 
 - Treating 1 as a prime number.
 - Using the cycle length incorrectly: when the exponent is a multiple of the cycle length, take the *last* entry of the cycle, not the first.
@@ -308,26 +308,26 @@ Answer: No (Composite: 17 × 23)
     id: 'decimals-and-powers',
     unitId: 'unit-2',
     partLabel: 'Part A: Basic Mathematics',
-    number: 16,
-    title: '16. Decimals and Powers (Indices, Surds and Recurring Decimals)',
+    number: 13,
+    title: '13. Decimals and Powers (Indices, Surds and Recurring Decimals)',
     shortTitle: 'Decimals, Indices & Surds',
     difficulty: 'Foundational',
     subtopics: [
-      makeSubTopic('16.1 What is tested'),
-      makeSubTopic('16.2 Laws of indices'),
-      makeSubTopic('16.3 Recurring decimals to fractions'),
-      makeSubTopic('16.4 Surds'),
-      makeSubTopic('16.5 Seven worked examples'),
-      makeSubTopic('16.6 Tricks and tips'),
-      makeSubTopic('16.7 Common traps'),
+      makeSubTopic('13.1 What is tested'),
+      makeSubTopic('13.2 Laws of indices'),
+      makeSubTopic('13.3 Recurring decimals to fractions'),
+      makeSubTopic('13.4 Surds'),
+      makeSubTopic('13.5 Seven worked examples'),
+      makeSubTopic('13.6 Tricks and tips'),
+      makeSubTopic('13.7 Common traps'),
     ],
-    markdown: `## **16. Decimals and Powers (Indices, Surds and Recurring Decimals)**
+    markdown: `## **13. Decimals and Powers (Indices, Surds and Recurring Decimals)**
 
-### **16.1 What is tested**
+### **13.1 What is tested**
 
 Conversions between decimals and fractions, recurring decimals, laws of indices, surds and rationalisation, and comparison of powers and roots. These are building blocks for logarithms, compound interest and all algebra.
 
-### **16.2 Laws of indices**
+### **13.2 Laws of indices**
 
 For a, b > 0 and real m, n:
 
@@ -336,18 +336,18 @@ For a, b > 0 and real m, n:
 - a⁰ = 1; a^(−n) = 1/aⁿ; a^(1/n) = n-th root of a
 - If aˣ = aʸ (a ≠ 0, 1, −1), then x = y
 
-### **16.3 Recurring decimals to fractions**
+### **13.3 Recurring decimals to fractions**
 
 - **Pure recurring** (all digits repeat): 0.abab... = ab/99 (as many 9s as repeating digits). Example: 0.363636... = 36/99 = 4/11.
 - **Mixed recurring** (some non-repeating digits first): value = (whole digit string − non-repeating part) / (9s for repeating digits followed by 0s for non-repeating digits).
 
-### **16.4 Surds**
+### **13.4 Surds**
 
 - √a × √b = √(ab); √a / √b = √(a/b).
 - Rationalising: 1/(√a − √b) = (√a + √b)/(a − b).
 - (a + √b)(a − √b) = a² − b.
 
-### **16.5 Seven worked examples**
+### **13.5 Seven worked examples**
 
 **Example 1.** Convert 0.363636... to a fraction.
 
@@ -391,7 +391,7 @@ Answer: x = 3
 
 Answer: 2√3
 
-### **16.6 Tricks and tips**
+### **13.6 Tricks and tips**
 
 - **Count decimal places:** when multiplying decimals, multiply as integers and place the decimal point so that total decimal places equal the sum of the factors' decimal places.
 - Multiplying and dividing by powers of 10 just shifts the decimal point.
@@ -400,7 +400,7 @@ Answer: 2√3
 - **Memorise frequently used decimals:** 1/2 = 0.5, 1/4 = 0.25, 1/8 = 0.125, 1/5 = 0.2, 1/3 = 0.333..., 1/6 = 0.1666..., 1/7 = 0.142857 (repeating), 1/9 = 0.111...
 - **Negative exponents** often turn a daunting expression into a simple fraction; always rewrite them first.
 
-### **16.7 Common traps**
+### **13.7 Common traps**
 
 - Forgetting that (a + b)ⁿ ≠ aⁿ + bⁿ.
 - Mis-handling the denominator of mixed recurring decimals (9s first, then 0s).
@@ -410,24 +410,24 @@ Answer: 2√3
     id: 'profit-and-loss',
     unitId: 'unit-2',
     partLabel: 'Part B: Applied Mathematics',
-    number: 17,
-    title: '17. Profit and Loss',
+    number: 14,
+    title: '14. Profit and Loss',
     shortTitle: 'Profit and Loss',
     difficulty: 'Foundational',
     subtopics: [
-      makeSubTopic('17.1 What is tested'),
-      makeSubTopic('17.2 Core formulas'),
-      makeSubTopic('17.3 Seven worked examples'),
-      makeSubTopic('17.4 Tricks and tips'),
-      makeSubTopic('17.5 Common traps'),
+      makeSubTopic('14.1 What is tested'),
+      makeSubTopic('14.2 Core formulas'),
+      makeSubTopic('14.3 Seven worked examples'),
+      makeSubTopic('14.4 Tricks and tips'),
+      makeSubTopic('14.5 Common traps'),
     ],
-    markdown: `## **17. Profit and Loss**
+    markdown: `## **14. Profit and Loss**
 
-### **17.1 What is tested**
+### **14.1 What is tested**
 
 Buying, selling, marking up, discounting and dishonest-dealer problems. The whole topic rests on one idea: **percentages are always taken on the cost price (CP) unless the question says otherwise, and discounts are always taken on the marked price (MP)**.
 
-### **17.2 Core formulas**
+### **14.2 Core formulas**
 
 - \`Profit = SP − CP\`; \`Loss = CP − SP\`.
 - \`Profit % = (Profit / CP) × 100\`; \`Loss % = (Loss / CP) × 100\`.
@@ -441,7 +441,7 @@ Buying, selling, marking up, discounting and dishonest-dealer problems. The whol
 
 **Fraction-percentage table for fast work:** 1/2 = 50%, 1/3 = 33.33%, 1/4 = 25%, 1/5 = 20%, 1/6 = 16.67%, 1/7 = 14.28%, 1/8 = 12.5%, 1/9 = 11.11%, 1/10 = 10%, 1/11 = 9.09%, 1/12 = 8.33%, 1/16 = 6.25%.
 
-### **17.3 Seven worked examples**
+### **14.3 Seven worked examples**
 
 **Example 1 (basic).** An article is bought for ₹500 and sold for ₹575. Find the profit percentage.
 
@@ -485,7 +485,7 @@ Answer: 11.11%
 
 Answer: 5%
 
-### **17.4 Tricks and tips**
+### **14.4 Tricks and tips**
 
 - **Assume CP = 100** (or 1000) in percentage-only problems; the answer will not change.
 - **Multiplier method:** profit of 20% means ×1.2; discount of 10% means ×0.9. Chain them: marked up 40%, then discounted 25% gives ×1.4 × 0.75 = ×1.05.
@@ -494,7 +494,7 @@ Answer: 5%
 - **Dishonest dealer** who also uses a false weight and a mark-up: combine multipliers.
 - **Percentage-to-fraction conversion** shortens calculations: a 12.5% profit means SP = 9/8 of CP.
 
-### **17.5 Common traps**
+### **14.5 Common traps**
 
 - Computing profit percentage on SP instead of CP.
 - Adding successive discounts directly (20% + 10% is not 30%).
@@ -504,24 +504,24 @@ Answer: 5%
     id: 'simple-interest',
     unitId: 'unit-2',
     partLabel: 'Part B: Applied Mathematics',
-    number: 18,
-    title: '18. Simple Interest',
+    number: 15,
+    title: '15. Simple Interest',
     shortTitle: 'Simple Interest',
     difficulty: 'Foundational',
     subtopics: [
-      makeSubTopic('18.1 What is tested'),
-      makeSubTopic('18.2 Core formulas'),
-      makeSubTopic('18.3 Seven worked examples'),
-      makeSubTopic('18.4 Tricks and tips'),
-      makeSubTopic('18.5 Common traps'),
+      makeSubTopic('15.1 What is tested'),
+      makeSubTopic('15.2 Core formulas'),
+      makeSubTopic('15.3 Seven worked examples'),
+      makeSubTopic('15.4 Tricks and tips'),
+      makeSubTopic('15.5 Common traps'),
     ],
-    markdown: `## **18. Simple Interest**
+    markdown: `## **15. Simple Interest**
 
-### **18.1 What is tested**
+### **15.1 What is tested**
 
 Interest is earned on the original principal only. Problems cover direct computation, finding the rate, time or principal, money that doubles or triples, splitting sums between two rates and borrow-and-lend gain.
 
-### **18.2 Core formulas**
+### **15.2 Core formulas**
 
 - \`SI = P × R × T / 100\` (R in % per annum, T in years).
 - \`Amount A = P + SI = P(1 + RT/100)\`.
@@ -530,7 +530,7 @@ Interest is earned on the original principal only. Problems cover direct computa
 - **Borrow and lend:** annual gain = \`P × (difference in rates)/100\`.
 - **Equal interest problems:** \`P₁ R₁ T₁ = P₂ R₂ T₂\`.
 
-### **18.3 Seven worked examples**
+### **15.3 Seven worked examples**
 
 **Example 1.** Find the simple interest on ₹8,000 at 7.5% per annum for 3 years.
 
@@ -574,7 +574,7 @@ Answer: 10%
 
 Answer: 6 years
 
-### **18.4 Tricks and tips**
+### **15.4 Tricks and tips**
 
 - **Rate and time are interchangeable:** 5% for 4 years gives the same SI as 4% for 5 years or 10% for 2 years. Only the product R × T matters.
 - **Doubling rule at SI:** R × T = 100 for a sum to double. For tripling, R × T = 200.
@@ -582,7 +582,7 @@ Answer: 6 years
 - Equal annual instalments at SI need care: each instalment earns interest for the remaining years.
 - **Percentages of increase by SI:** if interest for T years is x% of the principal, then R = x/T.
 
-### **18.5 Common traps**
+### **15.5 Common traps**
 
 - Forgetting to convert months to years.
 - Treating "amount" as interest, or using amount in place of principal.
@@ -592,24 +592,24 @@ Answer: 6 years
     id: 'compound-interest',
     unitId: 'unit-2',
     partLabel: 'Part B: Applied Mathematics',
-    number: 19,
-    title: '19. Compound Interest',
+    number: 16,
+    title: '16. Compound Interest',
     shortTitle: 'Compound Interest',
     difficulty: 'Foundational',
     subtopics: [
-      makeSubTopic('19.1 What is tested'),
-      makeSubTopic('19.2 Core formulas'),
-      makeSubTopic('19.3 Seven worked examples'),
-      makeSubTopic('19.4 Tricks and tips'),
-      makeSubTopic('19.5 Common traps'),
+      makeSubTopic('16.1 What is tested'),
+      makeSubTopic('16.2 Core formulas'),
+      makeSubTopic('16.3 Seven worked examples'),
+      makeSubTopic('16.4 Tricks and tips'),
+      makeSubTopic('16.5 Common traps'),
     ],
-    markdown: `## **19. Compound Interest**
+    markdown: `## **16. Compound Interest**
 
-### **19.1 What is tested**
+### **16.1 What is tested**
 
 Interest is added to the principal at regular intervals and then earns interest itself. Problems include yearly, half-yearly and quarterly compounding, differences between compound and simple interest, growth and depreciation, and equal instalments.
 
-### **19.2 Core formulas**
+### **16.2 Core formulas**
 
 - **Amount** \`A = P(1 + R/100)ⁿ\` (annual compounding). \`CI = A − P\`.
 - **Half-yearly:** \`A = P(1 + R/200)^(2n)\`. **Quarterly:** \`A = P(1 + R/400)^(4n)\`.
@@ -620,7 +620,7 @@ Interest is added to the principal at regular intervals and then earns interest 
 - **Equal instalments (annual compounding):** if a loan L is repaid in equal annual instalments x, then \`L = x/(1+r) + x/(1+r)² + ...\` where r = R/100.
 - **Compound effective rate for 2 years:** \`Rₑ = 2R + R²/100\` (as a percentage).
 
-### **19.3 Seven worked examples**
+### **16.3 Seven worked examples**
 
 **Example 1.** Find the compound interest on ₹10,000 at 10% p.a. for 2 years.
 
@@ -664,7 +664,7 @@ Answer: 9 years
 
 Answer: ₹1,210
 
-### **19.4 Tricks and tips**
+### **16.4 Tricks and tips**
 
 - **Two-year compound shortcut:** 10% p.a. for 2 years gives an effective **21%** (2×10 + 100/100). So CI on 10,000 is 2,100 directly.
 - **Successive multiplier method:** chain multipliers (1.1 × 1.1 × 1.1) instead of expanding binomials.
@@ -673,7 +673,7 @@ Answer: ₹1,210
 - **Memorise key powers:** 1.05² = 1.1025, 1.1² = 1.21, 1.1³ = 1.331, 1.2² = 1.44, 1.2³ = 1.728.
 - **CI − SI memory:** for two years the difference equals interest on the first year's interest.
 
-### **19.5 Common traps**
+### **16.5 Common traps**
 
 - Forgetting to subtract the principal when asked for compound *interest* (as opposed to amount).
 - Using R instead of R/2 for half-yearly compounding (or n instead of 2n).

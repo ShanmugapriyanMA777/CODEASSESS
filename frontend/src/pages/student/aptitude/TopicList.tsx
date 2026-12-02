@@ -128,10 +128,10 @@ export const TopicList: React.FC = () => {
             </h1>
 
             <p className="text-sm md:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-              A complete 24-chapter, example-driven study guide covering{' '}
-              <strong className="text-slate-900 dark:text-white">Unit 1 (Logical Reasoning)</strong>,{' '}
+              Complete 21-topic interactive study material covering{' '}
+              <strong className="text-slate-900 dark:text-white">Unit 1 (24SD311 Logical Reasoning)</strong>,{' '}
               <strong className="text-slate-900 dark:text-white">Unit 2 (Foundational Quant)</strong>, and{' '}
-              <strong className="text-slate-900 dark:text-white">Unit 3 (Engineering Maths)</strong> — with 7 worked examples per chapter, shortcuts, common traps, formula sheets, and Practice Sets A & B.
+              <strong className="text-slate-900 dark:text-white">Unit 3 (Engineering Maths)</strong> — with colourful Mind Maps, Solving Flowcharts, Visual Diagrams, Worked Examples, Completion Tracker, and Practice Sets A & B.
             </p>
 
             <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-4">
@@ -140,7 +140,7 @@ export const TopicList: React.FC = () => {
                 className="px-6 py-3 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-xs md:text-sm shadow-xl shadow-blue-600/25 transition flex items-center space-x-2"
               >
                 <BookOpen className="w-4 h-4" />
-                <span>Open 24-Chapter Study Guide</span>
+                <span>Open 21-Topic Study Guide</span>
               </Link>
 
               <button
@@ -156,9 +156,9 @@ export const TopicList: React.FC = () => {
           {/* KPI Dashboard Box */}
           <div className="grid grid-cols-2 gap-3 w-full lg:w-auto flex-shrink-0">
             <div className="p-4 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-sky-200 dark:border-slate-800 text-center space-y-1 shadow-sm">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Chapters Done</span>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Topics Done</span>
               <p className="text-2xl font-black text-emerald-600 dark:text-emerald-400">
-                {completedLessonsCount}/24
+                {completedLessonsCount}/21
               </p>
             </div>
             <div className="p-4 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-sky-200 dark:border-slate-800 text-center space-y-1 shadow-sm">
@@ -168,8 +168,8 @@ export const TopicList: React.FC = () => {
               </p>
             </div>
             <div className="p-4 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-sky-200 dark:border-slate-800 text-center space-y-1 shadow-sm">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Worked Examples</span>
-              <p className="text-2xl font-black text-blue-600 dark:text-indigo-400">168</p>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Mind Maps & Flows</span>
+              <p className="text-2xl font-black text-blue-600 dark:text-indigo-400">21 Sets</p>
             </div>
             <div className="p-4 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-sky-200 dark:border-slate-800 text-center space-y-1 shadow-sm">
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Practice Set A & B</span>

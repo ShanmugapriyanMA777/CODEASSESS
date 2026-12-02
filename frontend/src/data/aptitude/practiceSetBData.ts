@@ -2,11 +2,11 @@ import { MasteryPracticeQuestion } from './masteryGuideTypes';
 
 // Practice Set B: Quantitative Aptitude (Units 2 & 3 — Sections B1 to B12, Pages 57-59 of PDF)
 export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
-  // B1. Divisibility (Topic 13, Unit 2)
+  // B1. Divisibility (Topic 10, Unit 2)
   {
     id: 201,
     unitId: 'unit-2',
-    topicNumber: 13,
+    topicNumber: 10,
     topicTag: 'B1 · Divisibility',
     question: 'Is 7,182 divisible by 9?',
     options: ['No (remainder 3)', 'Yes (digit sum 18)', 'No (odd last digit)', 'Yes (digit sum 27)'],
@@ -16,7 +16,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 202,
     unitId: 'unit-2',
-    topicNumber: 13,
+    topicNumber: 10,
     topicTag: 'B1 · Divisibility',
     question: 'Find the smallest digit x so that 4x56 is divisible by 3.',
     options: ['3', '1', '0', '2'],
@@ -26,7 +26,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 203,
     unitId: 'unit-2',
-    topicNumber: 13,
+    topicNumber: 10,
     topicTag: 'B1 · Divisibility',
     question: 'Find the largest 5-digit number divisible by 17.',
     options: ['99,994', '99,987', '99,990', '99,977'],
@@ -36,7 +36,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 204,
     unitId: 'unit-2',
-    topicNumber: 13,
+    topicNumber: 10,
     topicTag: 'B1 · Divisibility',
     question: 'Find the remainder when 12345 is divided by 11.',
     options: ['0', '5', '8', '3'],
@@ -46,7 +46,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 205,
     unitId: 'unit-2',
-    topicNumber: 13,
+    topicNumber: 10,
     topicTag: 'B1 · Divisibility',
     question: 'Find the smallest 4-digit number divisible by 12.',
     options: ['1012', '1008', '1004', '1020'],
@@ -54,11 +54,11 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
     explanation: '1000 ÷ 12 leaves remainder 4, so smallest 4-digit multiple is 1000 + (12 − 4) = 1008.',
   },
 
-  // B2. HCF and LCM (Topic 14, Unit 2)
+  // B2. HCF and LCM (Topic 11, Unit 2)
   {
     id: 206,
     unitId: 'unit-2',
-    topicNumber: 14,
+    topicNumber: 11,
     topicTag: 'B2 · HCF and LCM',
     question: 'Find the HCF and LCM of 36 and 84.',
     options: ['HCF 12, LCM 252', 'HCF 6, LCM 504', 'HCF 18, LCM 168', 'HCF 12, LCM 168'],
@@ -68,7 +68,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 207,
     unitId: 'unit-2',
-    topicNumber: 14,
+    topicNumber: 11,
     topicTag: 'B2 · HCF and LCM',
     question: 'Find the LCM of 15, 20 and 25.',
     options: ['150', '600', '300', '450'],
@@ -78,7 +78,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 208,
     unitId: 'unit-2',
-    topicNumber: 14,
+    topicNumber: 11,
     topicTag: 'B2 · HCF and LCM',
     question: 'Product of two numbers is 2160 and their HCF is 12. Find the LCM.',
     options: ['160', '180', '210', '240'],
@@ -88,7 +88,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 209,
     unitId: 'unit-2',
-    topicNumber: 14,
+    topicNumber: 11,
     topicTag: 'B2 · HCF and LCM',
     question: 'Smallest number leaving remainder 4 when divided by 8, 12 and 16.',
     options: ['48', '44', '96', '52'],
@@ -98,7 +98,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 210,
     unitId: 'unit-2',
-    topicNumber: 14,
+    topicNumber: 11,
     topicTag: 'B2 · HCF and LCM',
     question: 'Find the HCF of fractions 3/4 and 9/10.',
     options: ['3/20', '9/20', '3/40', '9/2'],
@@ -106,11 +106,11 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
     explanation: 'HCF(fractions) = HCF(3, 9) / LCM(4, 10) = 3/20.',
   },
 
-  // B3. Numbers (Topic 15, Unit 2)
+  // B3. Numbers (Topic 12, Unit 2)
   {
     id: 211,
     unitId: 'unit-2',
-    topicNumber: 15,
+    topicNumber: 12,
     topicTag: 'B3 · Numbers',
     question: 'Find the number of factors of 48.',
     options: ['8', '10', '12', '6'],
@@ -120,7 +120,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 212,
     unitId: 'unit-2',
-    topicNumber: 15,
+    topicNumber: 12,
     topicTag: 'B3 · Numbers',
     question: 'Find the unit digit of 3⁵⁷.',
     options: ['9', '7', '3', '1'],
@@ -130,7 +130,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 213,
     unitId: 'unit-2',
-    topicNumber: 15,
+    topicNumber: 12,
     topicTag: 'B3 · Numbers',
     question: 'How many trailing zeros are at the end of 50!?',
     options: ['12', '10', '14', '15'],
@@ -140,7 +140,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 214,
     unitId: 'unit-2',
-    topicNumber: 15,
+    topicNumber: 12,
     topicTag: 'B3 · Numbers',
     question: 'Find the sum of the first 20 odd natural numbers.',
     options: ['420', '210', '380', '400'],
@@ -150,7 +150,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 215,
     unitId: 'unit-2',
-    topicNumber: 15,
+    topicNumber: 12,
     topicTag: 'B3 · Numbers',
     question: 'Is 221 prime?',
     options: ['Yes (no prime up to 15 divides it)', 'No (13 × 17)', 'No (11 × 19)', 'Yes (odd prime)'],
@@ -158,11 +158,11 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
     explanation: '221 = 13 × 17, so it is composite (not prime).',
   },
 
-  // B4. Decimals and Powers (Topic 16, Unit 2)
+  // B4. Decimals and Powers (Topic 13, Unit 2)
   {
     id: 216,
     unitId: 'unit-2',
-    topicNumber: 16,
+    topicNumber: 13,
     topicTag: 'B4 · Decimals and Powers',
     question: 'Convert 0.555... to a fraction.',
     options: ['5/9', '5/11', '1/2', '5/99'],
@@ -172,7 +172,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 217,
     unitId: 'unit-2',
-    topicNumber: 16,
+    topicNumber: 13,
     topicTag: 'B4 · Decimals and Powers',
     question: 'Convert 0.1666... to a fraction.',
     options: ['1/5', '1/6', '4/25', '15/99'],
@@ -182,7 +182,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 218,
     unitId: 'unit-2',
-    topicNumber: 16,
+    topicNumber: 13,
     topicTag: 'B4 · Decimals and Powers',
     question: 'Simplify (2³)² × 2⁻⁴.',
     options: ['2', '8', '4', '16'],
@@ -192,7 +192,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 219,
     unitId: 'unit-2',
-    topicNumber: 16,
+    topicNumber: 13,
     topicTag: 'B4 · Decimals and Powers',
     question: 'Evaluate 0.04 × 0.5.',
     options: ['0.2', '0.002', '0.5', '0.02'],
@@ -202,7 +202,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 220,
     unitId: 'unit-2',
-    topicNumber: 16,
+    topicNumber: 13,
     topicTag: 'B4 · Decimals and Powers',
     question: 'Find √0.0081.',
     options: ['0.09', '0.9', '0.009', '0.081'],
@@ -210,11 +210,11 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
     explanation: '81 has square root 9, and 4 decimal places halve to 2 decimal places → 0.09.',
   },
 
-  // B5. Profit and Loss (Topic 17, Unit 2)
+  // B5. Profit and Loss (Topic 14, Unit 2)
   {
     id: 221,
     unitId: 'unit-2',
-    topicNumber: 17,
+    topicNumber: 14,
     topicTag: 'B5 · Profit and Loss',
     question: 'CP = ₹800, SP = ₹920. Find Profit %.',
     options: ['12%', '15%', '18%', '20%'],
@@ -224,7 +224,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 222,
     unitId: 'unit-2',
-    topicNumber: 17,
+    topicNumber: 14,
     topicTag: 'B5 · Profit and Loss',
     question: 'SP at 25% profit is ₹1,250. Find CP.',
     options: ['₹950', '₹1,100', '₹1,000', '₹900'],
@@ -234,7 +234,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 223,
     unitId: 'unit-2',
-    topicNumber: 17,
+    topicNumber: 14,
     topicTag: 'B5 · Profit and Loss',
     question: 'Two successive discounts of 10% each equal what single discount?',
     options: ['20%', '18%', '21%', '19%'],
@@ -244,7 +244,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 224,
     unitId: 'unit-2',
-    topicNumber: 17,
+    topicNumber: 14,
     topicTag: 'B5 · Profit and Loss',
     question: 'Marked price ₹600, discount 15%. Find the selling price.',
     options: ['₹510', '₹525', '₹490', '₹540'],
@@ -254,7 +254,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 225,
     unitId: 'unit-2',
-    topicNumber: 17,
+    topicNumber: 14,
     topicTag: 'B5 · Profit and Loss',
     question: 'CP ₹2,500 sold at 12% loss. Find SP.',
     options: ['₹2,250', '₹2,200', '₹2,150', '₹2,300'],
@@ -262,11 +262,11 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
     explanation: 'SP = 2500 × 0.88 = ₹2,200.',
   },
 
-  // B6. Simple Interest (Topic 18, Unit 2)
+  // B6. Simple Interest (Topic 15, Unit 2)
   {
     id: 226,
     unitId: 'unit-2',
-    topicNumber: 18,
+    topicNumber: 15,
     topicTag: 'B6 · Simple Interest',
     question: 'Find SI on ₹5,000 at 6% for 3 years.',
     options: ['₹900', '₹800', '₹950', '₹1,000'],
@@ -276,7 +276,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 227,
     unitId: 'unit-2',
-    topicNumber: 18,
+    topicNumber: 15,
     topicTag: 'B6 · Simple Interest',
     question: 'Find the principal that earns ₹600 SI at 5% in 4 years.',
     options: ['₹2,500', '₹3,500', '₹3,000', '₹4,000'],
@@ -286,7 +286,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 228,
     unitId: 'unit-2',
-    topicNumber: 18,
+    topicNumber: 15,
     topicTag: 'B6 · Simple Interest',
     question: 'A sum doubles in 10 years at SI. Find the rate.',
     options: ['10% p.a.', '8% p.a.', '12% p.a.', '5% p.a.'],
@@ -296,7 +296,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 229,
     unitId: 'unit-2',
-    topicNumber: 18,
+    topicNumber: 15,
     topicTag: 'B6 · Simple Interest',
     question: 'Find the amount on ₹2,500 at 8% for 2 years (SI).',
     options: ['₹2,700', '₹2,800', '₹3,000', '₹2,900'],
@@ -304,11 +304,11 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
     explanation: 'SI = (2500 × 8 × 2)/100 = ₹400. Amount = 2500 + 400 = ₹2,900.',
   },
 
-  // B7. Compound Interest (Topic 19, Unit 2)
+  // B7. Compound Interest (Topic 16, Unit 2)
   {
     id: 230,
     unitId: 'unit-2',
-    topicNumber: 19,
+    topicNumber: 16,
     topicTag: 'B7 · Compound Interest',
     question: 'Find CI on ₹5,000 at 8% for 2 years.',
     options: ['₹800', '₹832', '₹816', '₹864'],
@@ -318,7 +318,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 231,
     unitId: 'unit-2',
-    topicNumber: 19,
+    topicNumber: 16,
     topicTag: 'B7 · Compound Interest',
     question: 'Amount on ₹2,000 at 10% p.a. for 1 year compounded half-yearly.',
     options: ['₹2,200', '₹2,210', '₹2,205', '₹2,100'],
@@ -328,7 +328,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 232,
     unitId: 'unit-2',
-    topicNumber: 19,
+    topicNumber: 16,
     topicTag: 'B7 · Compound Interest',
     question: 'Find CI − SI on ₹5,000 at 10% for 2 years.',
     options: ['₹50', '₹100', '₹25', '₹500'],
@@ -338,7 +338,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 233,
     unitId: 'unit-2',
-    topicNumber: 19,
+    topicNumber: 16,
     topicTag: 'B7 · Compound Interest',
     question: 'A machine worth ₹50,000 depreciates 20% a year. Find its value after 3 years.',
     options: ['₹20,000', '₹25,000', '₹28,800', '₹25,600'],
@@ -346,11 +346,11 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
     explanation: 'V = 50000 × 0.8³ = 50000 × 0.512 = ₹25,600.',
   },
 
-  // B8. Logarithms (Topic 20, Unit 3)
+  // B8. Logarithms (Topic 17, Unit 3)
   {
     id: 234,
     unitId: 'unit-3',
-    topicNumber: 20,
+    topicNumber: 17,
     topicTag: 'B8 · Logarithms',
     question: 'Evaluate log₂ 32.',
     options: ['4', '5', '6', '16'],
@@ -360,7 +360,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 235,
     unitId: 'unit-3',
-    topicNumber: 20,
+    topicNumber: 17,
     topicTag: 'B8 · Logarithms',
     question: 'Evaluate log 4 + log 25 (base 10).',
     options: ['1', '10', '2', '100'],
@@ -370,7 +370,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 236,
     unitId: 'unit-3',
-    topicNumber: 20,
+    topicNumber: 17,
     topicTag: 'B8 · Logarithms',
     question: 'Evaluate log₃ 27 + log₂ 8.',
     options: ['6', '5', '7', '9'],
@@ -380,7 +380,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 237,
     unitId: 'unit-3',
-    topicNumber: 20,
+    topicNumber: 17,
     topicTag: 'B8 · Logarithms',
     question: 'Find the number of digits in 2²⁰ (given log 2 = 0.3010).',
     options: ['6', '8', '10', '7'],
@@ -390,7 +390,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 238,
     unitId: 'unit-3',
-    topicNumber: 20,
+    topicNumber: 17,
     topicTag: 'B8 · Logarithms',
     question: 'Solve log₂ x = 5.',
     options: ['10', '32', '25', '64'],
@@ -398,11 +398,11 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
     explanation: 'Converting to exponential form: x = 2⁵ = 32.',
   },
 
-  // B9. Permutations and Combinations (Topic 21, Unit 3)
+  // B9. Permutations and Combinations (Topic 18, Unit 3)
   {
     id: 239,
     unitId: 'unit-3',
-    topicNumber: 21,
+    topicNumber: 18,
     topicTag: 'B9 · P and C',
     question: 'Evaluate ⁶P₂.',
     options: ['30', '15', '12', '36'],
@@ -412,7 +412,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 240,
     unitId: 'unit-3',
-    topicNumber: 21,
+    topicNumber: 18,
     topicTag: 'B9 · P and C',
     question: 'Evaluate ⁸C₃.',
     options: ['336', '56', '64', '48'],
@@ -422,7 +422,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 241,
     unitId: 'unit-3',
-    topicNumber: 21,
+    topicNumber: 18,
     topicTag: 'B9 · P and C',
     question: 'Arrangements of the letters of LEVEL.',
     options: ['60', '120', '30', '15'],
@@ -432,7 +432,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 242,
     unitId: 'unit-3',
-    topicNumber: 21,
+    topicNumber: 18,
     topicTag: 'B9 · P and C',
     question: 'Ways for 5 people to sit around a round table.',
     options: ['120', '12', '60', '24'],
@@ -442,7 +442,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 243,
     unitId: 'unit-3',
-    topicNumber: 21,
+    topicNumber: 18,
     topicTag: 'B9 · P and C',
     question: 'Ways to choose a committee of 3 from 7 people.',
     options: ['35', '210', '21', '42'],
@@ -450,11 +450,11 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
     explanation: 'Order does not matter → ⁷C₃ = (7 × 6 × 5) / 6 = 35.',
   },
 
-  // B10. Probability (Topic 22, Unit 3)
+  // B10. Probability (Topic 19, Unit 3)
   {
     id: 244,
     unitId: 'unit-3',
-    topicNumber: 22,
+    topicNumber: 19,
     topicTag: 'B10 · Probability',
     question: 'Probability of getting a head in one toss of a fair coin.',
     options: ['1/4', '1/2', '2/3', '1'],
@@ -464,7 +464,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 245,
     unitId: 'unit-3',
-    topicNumber: 22,
+    topicNumber: 19,
     topicTag: 'B10 · Probability',
     question: 'Probability that two dice sum to 7.',
     options: ['5/36', '1/12', '1/6', '7/36'],
@@ -474,7 +474,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 246,
     unitId: 'unit-3',
-    topicNumber: 22,
+    topicNumber: 19,
     topicTag: 'B10 · Probability',
     question: 'A bag has 3 red and 2 blue balls. Probability of drawing a red ball.',
     options: ['3/5', '2/5', '1/2', '1/3'],
@@ -484,7 +484,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 247,
     unitId: 'unit-3',
-    topicNumber: 22,
+    topicNumber: 19,
     topicTag: 'B10 · Probability',
     question: 'Probability of two heads in two tosses of a coin.',
     options: ['1/2', '1/3', '3/4', '1/4'],
@@ -494,7 +494,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 248,
     unitId: 'unit-3',
-    topicNumber: 22,
+    topicNumber: 19,
     topicTag: 'B10 · Probability',
     question: 'Probability of at least one head in three tosses.',
     options: ['3/8', '7/8', '5/8', '1/8'],
@@ -502,11 +502,11 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
     explanation: 'P(at least one head) = 1 − P(TTT) = 1 − 1/8 = 7/8.',
   },
 
-  // B11. Number System (Topic 23, Unit 3)
+  // B11. Number System (Topic 20, Unit 3)
   {
     id: 249,
     unitId: 'unit-3',
-    topicNumber: 23,
+    topicNumber: 20,
     topicTag: 'B11 · Number System',
     question: 'Convert 1010 (binary) to decimal.',
     options: ['10', '8', '12', '14'],
@@ -516,7 +516,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 250,
     unitId: 'unit-3',
-    topicNumber: 23,
+    topicNumber: 20,
     topicTag: 'B11 · Number System',
     question: 'Find the remainder when 2¹⁰ is divided by 7.',
     options: ['1', '4', '2', '6'],
@@ -526,7 +526,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 251,
     unitId: 'unit-3',
-    topicNumber: 23,
+    topicNumber: 20,
     topicTag: 'B11 · Number System',
     question: 'Find the remainder when 5! is divided by 7.',
     options: ['0', '1', '6', '2'],
@@ -536,7 +536,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 252,
     unitId: 'unit-3',
-    topicNumber: 23,
+    topicNumber: 20,
     topicTag: 'B11 · Number System',
     question: 'Convert 25 (decimal) to binary.',
     options: ['10101', '11011', '10011', '11001'],
@@ -546,7 +546,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 253,
     unitId: 'unit-3',
-    topicNumber: 23,
+    topicNumber: 20,
     topicTag: 'B11 · Number System',
     question: 'Find the last digit of 9¹⁰⁰.',
     options: ['1', '9', '3', '7'],
@@ -554,11 +554,11 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
     explanation: 'Cycle of 9 is 9, 1 (length 2). Since 100 is even, the last digit is 1.',
   },
 
-  // B12. Percentage (Topic 24, Unit 3)
+  // B12. Percentage (Topic 21, Unit 3)
   {
     id: 254,
     unitId: 'unit-3',
-    topicNumber: 24,
+    topicNumber: 21,
     topicTag: 'B12 · Percentage',
     question: 'Find 15% of 600.',
     options: ['75', '90', '85', '95'],
@@ -568,7 +568,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 255,
     unitId: 'unit-3',
-    topicNumber: 24,
+    topicNumber: 21,
     topicTag: 'B12 · Percentage',
     question: 'Find the percentage increase from 40 to 50.',
     options: ['20%', '10%', '25%', '30%'],
@@ -578,7 +578,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 256,
     unitId: 'unit-3',
-    topicNumber: 24,
+    topicNumber: 21,
     topicTag: 'B12 · Percentage',
     question: 'A population of 10,000 grows 20% and then 10%. Find the final figure.',
     options: ['13,200', '13,000', '12,800', '13,500'],
@@ -588,7 +588,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 257,
     unitId: 'unit-3',
-    topicNumber: 24,
+    topicNumber: 21,
     topicTag: 'B12 · Percentage',
     question: 'If x is 20% less than y, by what percentage is y more than x?',
     options: ['20%', '16⅔%', '30%', '25%'],
@@ -598,7 +598,7 @@ export const PRACTICE_SET_B_QUESTIONS: MasteryPracticeQuestion[] = [
   {
     id: 258,
     unitId: 'unit-3',
-    topicNumber: 24,
+    topicNumber: 21,
     topicTag: 'B12 · Percentage',
     question: 'A man earning ₹30,000 spends 12% on rent. Find the rent amount.',
     options: ['₹3,200', '₹3,600', '₹3,800', '₹3,400'],

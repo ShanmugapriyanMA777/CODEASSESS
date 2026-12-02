@@ -5,26 +5,26 @@ export const UNIT3_MODERATE_TOPICS: MasteryTopic[] = [
     id: 'logarithms',
     unitId: 'unit-3',
     partLabel: 'Engineering Mathematics',
-    number: 20,
-    title: '20. Logarithms',
+    number: 17,
+    title: '17. Logarithms',
     shortTitle: 'Logarithms',
     difficulty: 'Moderate',
     subtopics: [
-      makeSubTopic('20.1 What is tested'),
-      makeSubTopic('20.2 Definition and laws'),
-      makeSubTopic('20.3 Seven worked examples'),
-      makeSubTopic('20.4 Tricks and tips'),
-      makeSubTopic('20.5 Common traps'),
+      makeSubTopic('17.1 What is tested'),
+      makeSubTopic('17.2 Definition and laws'),
+      makeSubTopic('17.3 Seven worked examples'),
+      makeSubTopic('17.4 Tricks and tips'),
+      makeSubTopic('17.5 Common traps'),
     ],
-    markdown: `## **20. Logarithms**
+    markdown: `## **17. Logarithms**
 
 Unit 3 moves from arithmetic to the mathematics that engineering students use most: logarithms, counting, probability, deeper number theory and percentage analysis. Problems here usually combine two or three ideas, so the focus is on choosing the right tool and structuring the solution.
 
-### **20.1 What is tested**
+### **17.1 What is tested**
 
 Evaluating and simplifying logarithmic expressions, solving logarithmic and exponential equations, using the change of base formula, and using logarithms to count digits or compare very large numbers.
 
-### **20.2 Definition and laws**
+### **17.2 Definition and laws**
 
 **Definition:** \`logₐ x = y\` means \`aʸ = x\`, where a > 0, a ≠ 1 and x > 0.
 
@@ -43,7 +43,7 @@ Evaluating and simplifying logarithmic expressions, solving logarithmic and expo
 
 **Characteristic and mantissa:** for a number N, log₁₀ N = (integer part, the characteristic) + (decimal part, the mantissa). The number of digits in N (when N ≥ 1) = **characteristic + 1**.
 
-### **20.3 Seven worked examples**
+### **17.3 Seven worked examples**
 
 **Example 1.** Find log₂ 64.
 
@@ -87,7 +87,7 @@ Answer: x = 5
 
 Answer: 2.322
 
-### **20.4 Tricks and tips**
+### **17.4 Tricks and tips**
 
 - **Always check the domain.** Every argument of a logarithm must be positive and the base must be positive and not 1. Rejecting invalid roots is a classic exam trap.
 - **Convert to exponent form** when the equation has a single logarithm: \`logₐ x = y → x = aʸ\`.
@@ -97,7 +97,7 @@ Answer: 2.322
 - **Comparing large numbers:** compare logarithms instead. For 3¹⁰⁰ vs 2¹⁵⁰: 100 log 3 = 47.71, 150 log 2 = 45.15, so 3¹⁰⁰ is larger.
 - **Log 6, 12, 15 etc. from the basics:** log 6 = log 2 + log 3 = 0.7781; log 15 = log 3 + log 5 = 1.1761.
 
-### **20.5 Common traps**
+### **17.5 Common traps**
 
 - Writing log(m + n) = log m + log n (false; the product law is log(mn)).
 - Forgetting to reject extraneous roots.
@@ -107,24 +107,24 @@ Answer: 2.322
     id: 'permutations-and-combinations',
     unitId: 'unit-3',
     partLabel: 'Engineering Mathematics',
-    number: 21,
-    title: '21. Permutations and Combinations',
+    number: 18,
+    title: '18. Permutations and Combinations',
     shortTitle: 'Permutations & Combinations',
     difficulty: 'Moderate',
     subtopics: [
-      makeSubTopic('21.1 What is tested'),
-      makeSubTopic('21.2 Fundamental principles'),
-      makeSubTopic('21.3 Seven worked examples'),
-      makeSubTopic('21.4 Tricks and tips'),
-      makeSubTopic('21.5 Common traps'),
+      makeSubTopic('18.1 What is tested'),
+      makeSubTopic('18.2 Fundamental principles'),
+      makeSubTopic('18.3 Seven worked examples'),
+      makeSubTopic('18.4 Tricks and tips'),
+      makeSubTopic('18.5 Common traps'),
     ],
-    markdown: `## **21. Permutations and Combinations**
+    markdown: `## **18. Permutations and Combinations**
 
-### **21.1 What is tested**
+### **18.1 What is tested**
 
 Counting the number of ways to select (**combination**) or arrange (**permutation**) objects under given conditions. The skill is translating the story into a model: is order important? Are repetitions allowed? Are there restrictions?
 
-### **21.2 Fundamental principles**
+### **18.2 Fundamental principles**
 
 - **Multiplication principle (AND):** if one task can be done in m ways and a second in n ways, both together can be done in \`m × n\` ways.
 - **Addition principle (OR):** if the tasks are mutually exclusive alternatives, add the ways: \`m + n\`.
@@ -137,7 +137,7 @@ Counting the number of ways to select (**combination**) or arrange (**permutatio
 - **Stars and bars:** the number of non-negative integer solutions of x₁ + x₂ + ... + xᵣ = n is \`ⁿ⁺ʳ⁻¹Cᵣ₋₁\`. For positive solutions use \`ⁿ⁻¹Cᵣ₋₁\`.
 - **Derangements (no object in its original place):** D₁ = 0, D₂ = 1, D₃ = 2, D₄ = 9, D₅ = 44.
 
-### **21.3 Seven worked examples**
+### **18.3 Seven worked examples**
 
 **Example 1 (permutation).** How many 3-digit numbers can be formed from the digits 1 to 5 with no repetition?
 
@@ -181,7 +181,7 @@ Answer: (a) 45 handshakes, (b) 54 diagonals
 
 Answer: Non-negative: 66, Positive: 36
 
-### **21.4 Tricks and tips**
+### **18.4 Tricks and tips**
 
 - **Ask: order or no order?** "Select, choose, form a committee, pick" means combination. "Arrange, seat, form numbers, rank" means permutation.
 - **"At least" and "at most" problems:** compute the complement (total minus the unwanted cases).
@@ -191,7 +191,7 @@ Answer: Non-negative: 66, Positive: 36
 - **Chessboard results:** rectangles in an 8×8 board = ⁹C₂ × ⁹C₂ = 36² = **1,296**. Squares = 1² + 2² + ... + 8² = **204**.
 - **Number-forming problems:** handle restricted positions first (for example, the first digit cannot be 0, the last digit must be even for an even number).
 
-### **21.5 Common traps**
+### **18.5 Common traps**
 
 - Using permutation when order is irrelevant (or the other way around).
 - Forgetting to divide by the factorials of repeated items.
@@ -201,24 +201,24 @@ Answer: Non-negative: 66, Positive: 36
     id: 'probability',
     unitId: 'unit-3',
     partLabel: 'Engineering Mathematics',
-    number: 22,
-    title: '22. Probability',
+    number: 19,
+    title: '19. Probability',
     shortTitle: 'Probability',
     difficulty: 'Moderate',
     subtopics: [
-      makeSubTopic('22.1 What is tested'),
-      makeSubTopic('22.2 Core ideas and formulas'),
-      makeSubTopic('22.3 Seven worked examples'),
-      makeSubTopic('22.4 Tricks and tips'),
-      makeSubTopic('22.5 Common traps'),
+      makeSubTopic('19.1 What is tested'),
+      makeSubTopic('19.2 Core ideas and formulas'),
+      makeSubTopic('19.3 Seven worked examples'),
+      makeSubTopic('19.4 Tricks and tips'),
+      makeSubTopic('19.5 Common traps'),
     ],
-    markdown: `## **22. Probability**
+    markdown: `## **19. Probability**
 
-### **22.1 What is tested**
+### **19.1 What is tested**
 
 Probability measures how likely an event is. Problems use coins, dice, cards, bags of coloured balls, committees, and "at least one" events. At the advanced end you meet conditional probability and Bayes' theorem.
 
-### **22.2 Core ideas and formulas**
+### **19.2 Core ideas and formulas**
 
 - **Classical definition:** \`P(E) = (number of favourable outcomes)/(total number of equally likely outcomes)\`. \`0 ≤ P(E) ≤ 1\`.
 - **Complement:** \`P(not E) = 1 − P(E)\`. Use it for "at least one" problems.
@@ -241,7 +241,7 @@ Probability measures how likely an event is. Problems use coins, dice, cards, ba
 
 **Sum of two dice:** the number of ways to get sums 2 to 12 are **1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1**.
 
-### **22.3 Seven worked examples**
+### **19.3 Seven worked examples**
 
 **Example 1 (two dice).** Two dice are thrown. Find the probability that the sum is 8.
 
@@ -285,7 +285,7 @@ Answer: 1/221
 
 Answer: 5/8 (0.625)
 
-### **22.4 Tricks and tips**
+### **19.4 Tricks and tips**
 
 - **"At least one" means 1 minus "none".** This is the most useful shortcut in the chapter.
 - **With replacement** keeps the probabilities the same each draw (independent). **Without replacement** changes them.
@@ -295,7 +295,7 @@ Answer: 5/8 (0.625)
 - **Tree diagrams** keep multi-stage and Bayes problems organised: multiply along branches, add across branches.
 - **Expected value:** E = Σ (value × probability). For one die, E = 3.5.
 
-### **22.5 Common traps**
+### **19.5 Common traps**
 
 - Treating events as independent when drawing without replacement.
 - Adding probabilities of events that are not mutually exclusive without subtracting the overlap.
@@ -305,24 +305,24 @@ Answer: 5/8 (0.625)
     id: 'number-system-advanced',
     unitId: 'unit-3',
     partLabel: 'Engineering Mathematics',
-    number: 23,
-    title: '23. Number System (Advanced)',
+    number: 20,
+    title: '20. Number System (Advanced)',
     shortTitle: 'Number System (Advanced)',
     difficulty: 'Moderate',
     subtopics: [
-      makeSubTopic('23.1 What is tested'),
-      makeSubTopic('23.2 Core tools'),
-      makeSubTopic('23.3 Seven worked examples'),
-      makeSubTopic('23.4 Tricks and tips'),
-      makeSubTopic('23.5 Common traps'),
+      makeSubTopic('20.1 What is tested'),
+      makeSubTopic('20.2 Core tools'),
+      makeSubTopic('20.3 Seven worked examples'),
+      makeSubTopic('20.4 Tricks and tips'),
+      makeSubTopic('20.5 Common traps'),
     ],
-    markdown: `## **23. Number System (Advanced)**
+    markdown: `## **20. Number System (Advanced)**
 
-### **23.1 What is tested**
+### **20.1 What is tested**
 
 This chapter extends the basics in Unit 2 with number bases, remainder theorems, last-digit and last-two-digit techniques, and congruence reasoning. These are favourite topics for engineering-placement tests.
 
-### **23.2 Core tools**
+### **20.2 Core tools**
 
 - **Base conversion:** to convert decimal to base *b*, divide repeatedly by *b* and read remainders from bottom to top. To convert from base *b* to decimal, multiply each digit by its place value bⁿ.
 - **Remainder arithmetic:** (a + b) mod n, (a × b) mod n and aᵏ mod n can be done term by term. Use negative remainders: \`17 ≡ −1 (mod 18)\`.
@@ -331,9 +331,9 @@ This chapter extends the basics in Unit 2 with number bases, remainder theorems,
 - **Wilson's theorem:** if p is prime, \`(p − 1)! ≡ −1 (mod p)\`.
 - **Remainder theorem for polynomials:** the remainder of f(x) divided by (x − a) is \`f(a)\`.
 - **Chinese-remainder style problems:** list numbers satisfying one condition and test them against the other.
-- **Cyclicity:** the last digit of powers repeats (see Chapter 15). For the last two digits, the cycle can be found using powers close to 100 (for example 7⁴ = 2401 ≡ 01).
+- **Cyclicity:** the last digit of powers repeats (see Chapter 12). For the last two digits, the cycle can be found using powers close to 100 (for example 7⁴ = 2401 ≡ 01).
 
-### **23.3 Seven worked examples**
+### **20.3 Seven worked examples**
 
 **Example 1 (decimal to binary).** Convert 156 to binary.
 
@@ -377,7 +377,7 @@ Answer: 10
 
 Answer: 17
 
-### **23.4 Tricks and tips**
+### **20.4 Tricks and tips**
 
 - **Use −1 whenever the base is one less than the modulus** (17 mod 18, 9 mod 10, 99 mod 100). Powers collapse immediately.
 - **For modulus n composite,** split into prime-power factors, solve each and combine.
@@ -386,7 +386,7 @@ Answer: 17
 - **Divisibility of expressions:** n³ − n is always divisible by 6; n⁵ − n by 30; n² − 1 is divisible by 24 for any prime n > 3.
 - **Hexadecimal:** digits 0–9 and A–F (A = 10 ... F = 15). Binary-to-hex conversion groups bits in fours.
 
-### **23.5 Common traps**
+### **20.5 Common traps**
 
 - Applying Fermat's theorem when the base and the modulus share a factor.
 - Forgetting to reduce the exponent modulo the *correct* cycle length.
@@ -396,24 +396,24 @@ Answer: 17
     id: 'percentage',
     unitId: 'unit-3',
     partLabel: 'Engineering Mathematics',
-    number: 24,
-    title: '24. Percentage',
+    number: 21,
+    title: '21. Percentage',
     shortTitle: 'Percentage',
     difficulty: 'Moderate',
     subtopics: [
-      makeSubTopic('24.1 What is tested'),
-      makeSubTopic('24.2 Core formulas'),
-      makeSubTopic('24.3 Seven worked examples'),
-      makeSubTopic('24.4 Tricks and tips'),
-      makeSubTopic('24.5 Common traps'),
+      makeSubTopic('21.1 What is tested'),
+      makeSubTopic('21.2 Core formulas'),
+      makeSubTopic('21.3 Seven worked examples'),
+      makeSubTopic('21.4 Tricks and tips'),
+      makeSubTopic('21.5 Common traps'),
     ],
-    markdown: `## **24. Percentage**
+    markdown: `## **21. Percentage**
 
-### **24.1 What is tested**
+### **21.1 What is tested**
 
 "Per cent" means "per hundred". Problems involve percentage of a quantity, percentage change, successive changes, population and election problems, expenditure and consumption, and mixtures. Percentage is the language of data interpretation, profit and loss, and almost every word problem.
 
-### **24.2 Core formulas**
+### **21.2 Core formulas**
 
 - \`x% of y = (x/100) × y = y% of x\`.
 - \`Percentage change = (change/original) × 100\`.
@@ -426,7 +426,7 @@ Answer: 17
 
 **Fraction anchors:** 1/2 = 50%, 1/3 = 33⅓%, 1/4 = 25%, 1/5 = 20%, 1/6 = 16⅔%, 1/8 = 12.5%, 1/9 = 11¹⁄₉%, 1/10 = 10%, 1/12 = 8⅓%.
 
-### **24.3 Seven worked examples**
+### **21.3 Seven worked examples**
 
 **Example 1.** Find 35% of 240.
 
@@ -470,7 +470,7 @@ Answer: 450
 
 Answer: 36%
 
-### **24.4 Tricks and tips**
+### **21.4 Tricks and tips**
 
 - **Use multipliers:** +20% is ×1.2, −25% is ×0.75. Chain them for successive changes.
 - **x% of y equals y% of x.** Choose the easier one: 8% of 50 = 50% of 8 = 4.
@@ -479,7 +479,7 @@ Answer: 36%
 - **Assume 100** (or 1000 for tricky decimals) as the starting value in change problems.
 - **Mixture and alloy problems** reduce to weighted percentages: the final percentage lies between the two components' percentages.
 
-### **24.5 Common traps**
+### **21.5 Common traps**
 
 - Using the wrong base in a reverse-percentage question.
 - Treating a 20% rise followed by a 20% fall as no net change.

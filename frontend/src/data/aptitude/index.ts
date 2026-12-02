@@ -5,6 +5,7 @@ import { VERBAL_CHAPTERS } from './chapters/verbal';
 import { DATA_INTERPRETATION_CHAPTERS } from './chapters/dataInterpretation';
 import { PUZZLES_CHAPTERS } from './chapters/puzzles';
 import { APTITUDE_QUESTION_BANK, BankQuestion } from './questionBank';
+import { resolveTopicId } from './masteryGuideAll';
 import { AptitudeChapter, AptitudeLesson, AptitudeCategoryKey } from './types';
 
 export * from './types';
@@ -72,7 +73,8 @@ export function getMockQuestions(
   }
 
   if (topicId) {
-    const topicFiltered = filtered.filter((q) => q.topicId === topicId || q.chapterId === topicId);
+    const canonId = resolveTopicId(topicId) || topicId;
+    const topicFiltered = filtered.filter((q) => q.topicId === canonId || q.chapterId === canonId);
     if (topicFiltered.length > 0) {
       filtered = topicFiltered;
     }

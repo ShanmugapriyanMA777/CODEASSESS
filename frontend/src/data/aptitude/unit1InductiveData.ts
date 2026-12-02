@@ -2,548 +2,421 @@ import { MasteryTopic, makeSubTopic } from './masteryGuideTypes';
 
 export const UNIT1_INDUCTIVE_TOPICS: MasteryTopic[] = [
   {
-    id: 'coding-patterns-series',
+    id: 'coding',
     unitId: 'unit-1',
-    partLabel: 'Part B: Inductive Reasoning',
-    number: 7,
-    title: '7. Coding Patterns and Number Series',
-    shortTitle: 'Coding Patterns & Number Series',
+    partLabel: '24SD311 · Unit 1: Logical Reasoning',
+    number: 6,
+    title: '6. Coding (Coding-Decoding)',
+    shortTitle: 'Coding',
     difficulty: 'Foundational',
     subtopics: [
-      makeSubTopic('7.1 What is tested'),
-      makeSubTopic('7.2 The catalogue of series rules'),
-      makeSubTopic('7.3 The attack plan'),
-      makeSubTopic('7.4 Seven worked examples'),
-      makeSubTopic('7.5 Tricks and tips'),
-      makeSubTopic('7.6 Common traps'),
+      makeSubTopic('6.1 Meaning'),
+      makeSubTopic('6.2 Alphabet positions'),
+      makeSubTopic('6.3 Letter shifting'),
+      makeSubTopic('6.4 Reverse alphabet coding'),
+      makeSubTopic('6.5 Number coding'),
+      makeSubTopic('6.6 Word coding'),
+      makeSubTopic('6.7 Advanced coding types'),
+      makeSubTopic('6.8 Example – Alternating shifts & extra examples'),
+      makeSubTopic('6.9 Shortcuts & common traps'),
     ],
-    markdown: `## **7. Coding Patterns and Number Series**
+    markdown: `## **6. Coding (Coding-Decoding)**
 
-**Inductive reasoning** is about **spotting the rule from examples**. You are shown a sequence, a pattern or a set of items and must work out what comes next, what does not belong or what is missing. The key skill is to test hypotheses quickly: try the simplest rule first (add, multiply, square), then move to combined rules.
+### **6.1 Meaning**
 
-### **7.1 What is tested**
+Coding-decoding is a reasoning method in which a word, letter, number or sentence is transformed using a hidden rule. You must identify the exact transformation rule and apply it to a target word or number.
 
-A series of numbers follows a hidden rule. You must find the missing term, the wrong term or the next term. Coding patterns are a close cousin: a few input-output pairs are given and you must find the rule that connects them.
+### **6.2 Alphabet positions**
 
-### **7.2 The catalogue of series rules**
+| Letter | Number | Letter | Number |
+| --- | --- | --- | --- |
+| A | 1 | N | 14 |
+| B | 2 | O | 15 |
+| C | 3 | P | 16 |
+| D | 4 | Q | 17 |
+| E | 5 | R | 18 |
+| F | 6 | S | 19 |
+| G | 7 | T | 20 |
+| H | 8 | U | 21 |
+| I | 9 | V | 22 |
+| J | 10 | W | 23 |
+| K | 11 | X | 24 |
+| L | 12 | Y | 25 |
+| M | 13 | Z | 26 |
 
-| Rule | Example | Next terms |
-| --- | --- | --- |
-| Arithmetic progression (constant difference) | 4, 9, 14, 19 | 24, 29 |
-| Geometric progression (constant ratio) | 3, 6, 12, 24 | 48, 96 |
-| Second difference constant | 2, 6, 12, 20, 30 | 42, 56 |
-| Squares / cubes | 1, 4, 9, 16 / 1, 8, 27, 64 | 25 / 125 |
-| Squares ± constant | 2, 5, 10, 17 (n²+1) | 26 |
-| Primes | 2, 3, 5, 7, 11 | 13, 17 |
-| Fibonacci type (sum of previous two) | 1, 2, 3, 5, 8, 13 | 21, 34 |
-| ×a + b | 5, 11, 23, 47 (×2+1) | 95 |
-| Alternating (two interleaved series) | 2, 5, 4, 10, 8, 20 | 16 |
-| n(n+1), n(n−1), n³±n | 2, 6, 12, 20 | 30 |
-| Multiplying by increasing numbers | 1, 2, 6, 24, 120 (×1,×2,×3,×4,×5) | 720 |
+**Memory trick (EJOTY):** Memorise **E(5) – J(10) – O(15) – T(20) – Y(25)**. Count forward or backward from the nearest landmark! And counting *n*th from the right = \`(27 − n)\`th from the left.
 
-### **7.3 The attack plan**
+### **6.3 Letter shifting**
 
-1. **Look at the differences** between consecutive terms. If constant, it is an AP. If the differences themselves form a pattern, go to second differences.
-2. **Look at the ratios.** If constant, it is a GP. If the ratios increase by 1, it is a factorial-type series.
-3. **Compare with squares, cubes and primes.** Memorise squares to 30 and cubes to 15 so that matches jump out.
-4. **Check for two interleaved series** if the terms zig-zag in size.
-5. **Try ×a + b** when the series roughly doubles or triples with a small constant added.
-6. **For wrong-number series**, find the pattern from the clean terms and replace the one that breaks it.
+Letters move forward or backward by a fixed or progressive shift:
 
-### **7.4 Seven worked examples**
+- **Fixed forward (+1):** \`CAT → DBU\` (\`C+1=D, A+1=B, T+1=U\`), so \`DOG → EPH\`.
+- **Fixed backward (−1):** \`DOG → CNF\`, so \`CAT → BZS\` (wrapping backward before A reaches Z).
+- **Wrap-around forward rule:** \`Y + 3 = B\` (\`25 + 3 = 28 → 28 − 26 = 2 = B\`).
 
-**Example 1 (GP).** Find the next term: 3, 6, 12, 24, ?
+Answer: CAT → DBU gives DOG → EPH
 
-*Solution.* Ratio = 2 each time. 24 × 2 = **48**.
+### **6.4 Reverse alphabet coding**
 
-Answer: 48
+Opposite letters are paired symmetrically from both ends of the alphabet:
 
-**Example 2 (second difference).** 2, 6, 12, 20, 30, ?
+| Letter | A | B | C | D | E | F | G | H | I | J | K | L | M |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Opposite | Z | Y | X | W | V | U | T | S | R | Q | P | O | N |
 
-*Solution.* Differences: 4, 6, 8, 10. These increase by 2, so the next difference is 12. 30 + 12 = **42**. (Also n(n+1): 1×2, 2×3, ... 6×7 = 42.)
+**Rule:** \`Original position + Reverse position = 27\`
 
-Answer: 42
+**Example:** Code \`CAT\` using opposite letters: \`C(3)→X(24)\`, \`A(1)→Z(26)\`, \`T(20)→G(7)\` = **XZG**. For \`COMPUTER\` = **XLNKFGVI**.
 
-**Example 3 (cubes).** 1, 8, 27, 64, ?
+Answer: CAT → XZG | COMPUTER → XLNKFGVI
 
-*Solution.* 1³, 2³, 3³, 4³, so the next is 5³ = **125**.
+### **6.5 Number coding**
 
-Answer: 125
+Letters are replaced directly by their alphabet numbers (\`A=1 ... Z=26\`) or arithmetic combinations:
 
-**Example 4 (×a + b).** 5, 11, 23, 47, ?
+**Example:** \`DOG\` → \`D = 4\`, \`O = 15\`, \`G = 7\` = **4-15-7** (digit sum = 26). Similarly \`BAT\` = **2-1-20** (sum = 23).
 
-*Solution.* 5×2+1 = 11, 11×2+1 = 23, 23×2+1 = 47, so 47×2+1 = **95**.
+Answer: 4-15-7 (DOG) and 2-1-20 (BAT)
 
-Answer: 95
+### **6.6 Word coding**
 
-**Example 5 (alternating series).** 2, 5, 4, 10, 8, 20, ?
+A whole word is assigned a multi-digit or foreign code word; compare shared parts across lines!
 
-*Solution.* Odd positions: 2, 4, 8 (doubling). Even positions: 5, 10, 20 (doubling). The 7th term continues the odd series: 8 × 2 = **16**.
+**Example 1 (shared digit block):** If \`CAT = 123\`, \`BAT = 423\`, \`RAT = 723\`, then the common ending **AT** maps to **23**, while the first digit identifies C(1), B(4), R(7).
+
+**Example 2 (sentence coding):** \`'sun rises early' = 'ka mo ti'\`, \`'early bird sings' = 'ti ra pu'\`, \`'sun sings loud' = 'ka pu zu'\`. Comparing (1) & (2) → \`early = ti\`. Comparing (1) & (3) → \`sun = ka\`. Remaining in (1) → **rises = mo**.
+
+Answer: rises = mo
+
+### **6.7 Advanced coding types**
+
+- Letter rearrangement (anagrams / block swaps)
+- Alphabet position addition (sum of positions or position × 2)
+- Alphabet position subtraction
+- Reverse order coding (reverse string first, then shift)
+- Alternating letter shifts (\`+1, −1, +1, −1...\` or \`+2, −1...\`)
+- Progressive shifts (\`+1, +2, +3, +4...\` — e.g. \`LOGIC → MQJMH\`, \`BRAIN → CTDMS\`)
+- Vowel and consonant coding (shift vowels differently from consonants)
+- Symbol coding & Sentence coding & Operator swap coding (\`+\` means \`×\`, apply BODMAS!)
+- Matrix / table coding (row–column index pairs)
+
+### **6.8 Example – Alternating shifts & extra examples**
+
+**Example 1 (Alternating shifts +1, −1, +1, −1).** Encode \`ABCD\`:
+- \`A + 1 → B\`
+- \`B − 1 → A\`
+- \`C + 1 → D\`
+- \`D − 1 → C\`
+
+Answer: BADC
+
+**Example 2 (Progressive shift).** If \`LOGIC\` is \`MQJMH\` (\`+1, +2, +3, +4, +5\`), then \`BRAIN\` becomes **CTDMS**.
+
+**Example 3 (Operator coding).** If \`'×'\` means \`'+'\`, \`'+'\` means \`'−'\`, \`'−'\` means \`'÷'\`, \`'÷'\` means \`'×'\`, evaluate \`12 × 8 + 6 − 3 ÷ 2\`:
+Swap symbols first: \`12 + 8 − 6 ÷ 3 × 2\`. Apply BODMAS left-to-right: \`6 ÷ 3 = 2\`, \`2 × 2 = 4\`, then \`12 + 8 − 4 = 16\`.
 
 Answer: 16
 
-**Example 6 (wrong number).** 2, 3, 5, 7, 11, 14, 17. Find the wrong term.
+### **6.9 Shortcuts & common traps**
 
-*Solution.* The terms are consecutive primes: 2, 3, 5, 7, 11, 13, 17. The wrong term is **14** (it should be 13).
-
-Answer: 14 (should be 13)
-
-**Example 7 (coding pattern).** If 3 → 10, 4 → 17, 5 → 26, what does 6 map to?
-
-*Solution.* 3²+1 = 10, 4²+1 = 17, 5²+1 = 26. So 6²+1 = **37**.
-
-Answer: 37
-
-### **7.5 Tricks and tips**
-
-- **Growth speed tells you the rule:** slow growth suggests addition, doubling suggests ×2 or ×2+k, rapid growth suggests squares, cubes or factorials.
-- **Write terms of squares and cubes alongside the series.** Many series are n² ± n or n³ ± n.
-- **Wrap-up check:** apply the discovered rule to the first term. If it reproduces *all* the given terms, you have the correct rule.
-- **Fractions and decimals:** convert them to a common form before looking for the pattern.
-- **Mixed operations:** differences like +1, +2, +4, +8 point to powers of 2.
-
-### **7.6 Common traps**
-
-- Accepting the first rule that fits only the first two or three terms.
-- Ignoring interleaved patterns when the series zigzags.
-- Arithmetic slips with larger squares and cubes.`,
+- **Always align original above code** letter by letter and write numeric differences (\`+1, +2...\` or \`27−p\`).
+- **Word order in sentence coding is NOT aligned left-to-right** — always intersect two sentences to isolate common words.
+- **Common trap:** Forgetting BODMAS after swapping operators, or forgetting alphabet wrap-around beyond Z / before A.`,
   },
   {
-    id: 'pattern-recognition',
+    id: 'inductive-reasoning',
     unitId: 'unit-1',
-    partLabel: 'Part B: Inductive Reasoning',
-    number: 8,
-    title: '8. Pattern Recognition',
-    shortTitle: 'Pattern Recognition',
+    partLabel: '24SD311 · Unit 1: Logical Reasoning',
+    number: 7,
+    title: '7. Inductive Reasoning',
+    shortTitle: 'Inductive Reasoning',
     difficulty: 'Foundational',
     subtopics: [
-      makeSubTopic('8.1 What is tested'),
-      makeSubTopic('8.2 Common pattern families'),
-      makeSubTopic('8.3 Seven worked examples'),
-      makeSubTopic('8.4 Mirror and water images: quick rules'),
-      makeSubTopic('8.5 Tricks and tips'),
+      makeSubTopic('7.1 Meaning'),
+      makeSubTopic('7.2 Number series'),
+      makeSubTopic('7.3 Alphabet series'),
+      makeSubTopic('7.4 Alternating series'),
+      makeSubTopic('7.5 Analogy'),
+      makeSubTopic('7.6 Classification (Odd one out)'),
+      makeSubTopic('7.7 Data pattern recognition & matrices'),
+      makeSubTopic('7.8 Attack plan & common traps'),
     ],
-    markdown: `## **8. Pattern Recognition**
+    markdown: `## **7. Inductive Reasoning**
 
-### **8.1 What is tested**
+### **7.1 Meaning**
 
-You see numbers, letters or figures arranged in a grid, triangle, circle or sequence and must find the relationship that links the elements. In printed exams the patterns are drawn; here we describe them in words, using the same logic.
+Inductive reasoning involves observing specific examples and identifying a general pattern or rule. Unlike deductive reasoning, an inductive conclusion is **probable rather than logically guaranteed**.
 
-### **8.2 Common pattern families**
+**Example:**
+- The first three observed crows are black.
+- The next five observed crows are black.
+- We infer that crows are generally black. *(Inductive generalisation.)*
 
-- **Row-wise and column-wise relations in matrices:** the third element is the sum, product, square sum or difference of the first two.
-- **Triangle and circle patterns:** the apex or the centre is a function of the surrounding numbers.
-- **Rotation and reflection:** an object turns by a fixed angle at each step.
-- **Growth patterns:** dots or squares increase by a rule (triangular numbers 1, 3, 6, 10, 15).
-- **Mirror and water images:** a mirror image reverses left and right; a water image reverses top and bottom.
+### **7.2 Number series**
 
-### **8.3 Seven worked examples**
+**A. Addition series (AP):** \`2, 5, 8, 11, 14, ?\` → difference \`+3\` → **17**.
 
-**Example 1 (row product).** Rows: (2, 3, 6), (4, 5, 20), (6, 7, ?).
+**B. Subtraction series:** \`50, 45, 40, 35, ?\` → difference \`−5\` → **30**.
 
-*Solution.* 2×3 = 6, 4×5 = 20, so 6×7 = **42**.
+**C. Multiplication series (GP):** \`2, 4, 8, 16, 32, ?\` → multiply by \`2\` → **64**.
 
-Answer: 42
+**D. Division series:** \`128, 64, 32, 16, ?\` → divide by \`2\` → **8**.
 
-**Example 2 (squares).** Rows: (3, 4, 25), (5, 12, 169), (6, 8, ?).
+**E. Square numbers:** \`1, 4, 9, 16, 25, ?\` → \`1², 2², 3², 4², 5²\` → next \`6² = 36\`.
 
-*Solution.* 3²+4² = 25, 5²+12² = 169. So 6²+8² = 36+64 = **100**.
+**F. Cube numbers:** \`1, 8, 27, 64, ?\` → \`1³, 2³, 3³, 4³\` → next \`5³ = 125\`.
 
-Answer: 100
+**G. Prime number series:** \`2, 3, 5, 7, 11, 13, ?\` → next prime = **17** *(a prime has exactly two positive factors: 1 and itself)*.
 
-**Example 3 (triangles).** Triangle 1 has top 8 and bottom numbers 3 and 5. Triangle 2 has top 11 and bottom 4 and 7. Triangle 3 has bottom 6 and 9. Find the top.
+**H. Second-difference & ×a + b patterns:**
+- \`2, 6, 12, 20, 30, ?\` → differences \`+4, +6, +8, +10\`, next \`+12\` → **42** (or \`n(n+1)\`).
+- \`5, 11, 23, 47, ?\` → \`×2 + 1\` → \`47 × 2 + 1\` = **95**.
 
-*Solution.* Top = sum of bottom numbers: 3+5 = 8, 4+7 = 11. So 6+9 = **15**.
+Answer: 17, 30, 64, 8, 36, 125, 17, 42, 95
 
-Answer: 15
+### **7.3 Alphabet series**
 
-**Example 4 (consecutive products).** 12 (3, 4), 30 (5, 6), ? (7, 8).
+**Example 1:** \`A, C, E, G, ?\` → positions \`1, 3, 5, 7\` → next \`9\` = **I**.
 
-*Solution.* 3×4 = 12, 5×6 = 30. 7×8 = **56**.
+**Example 2 (Two-direction pairs):** \`AZ, CX, EV, GT, ?\` → first goes \`+2\` (\`A,C,E,G,I\`), second goes \`−2\` (\`Z,X,V,T,R\`) → **IR**.
 
-Answer: 56
+**Example 3 (Progressive letter jump):** \`B, D, G, K, P, ?\` → positions \`2, 4, 7, 11, 16\` (\`+2, +3, +4, +5\`), next \`+6 = 22\` = **V**.
 
-**Example 5 (letter pairs).** AZ, BY, CX, ?
+Answer: I | IR | V
 
-*Solution.* The first letter moves forward (A, B, C, D) and the second moves backward (Z, Y, X, W). The next is **DW**.
+### **7.4 Alternating series**
 
-Answer: DW
+When numbers rise and fall unpredictably in a zig-zag, separate **odd positions** and **even positions** into two independent sequences:
 
-**Example 6 (rotation).** An arrow points North. At every step it rotates 135° clockwise. In which direction does it point after 3 steps?
+**Example:** \`2, 10, 4, 20, 6, 30, ?\`
+- Odd positions: \`2, 4, 6, ?\` (+2 each) → next is **8**.
+- Even positions: \`10, 20, 30\` (+10 each).
 
-*Solution.* Total rotation = 3 × 135° = 405°. Subtract 360°: 45° clockwise from North, which is **North-East**.
+Answer: 8
 
-Answer: North-East
+### **7.5 Analogy**
 
-**Example 7 (growth pattern).** Pattern of dots: 1, 3, 6, 10, 15, ?
+Analogy questions test whether you can replicate the exact relationship from pair 1 (\`A : B\`) onto pair 2 (\`C : ?\`):
 
-*Solution.* Differences 2, 3, 4, 5 (next 6). So 15 + 6 = **21**. These are triangular numbers n(n+1)/2.
+- **Word analogy:** \`Doctor : Hospital :: Teacher : ?\` (Worker : Workplace) → **School**. \`Book : Library :: Painting : Art Gallery\`.
+- **Number analogy:** \`6 : 36 :: 7 : 49\` (\`n²\`); \`3 : 27 :: 4 : 64\` (\`n³\`).
+- **Letter analogy:** \`ACE : BDF :: GIK : HJL\` (\`+1\` per letter).
 
-Answer: 21
+Answer: School | 49 | HJL
 
-### **8.4 Mirror and water images: quick rules**
+### **7.6 Classification (Odd one out)**
 
-- **Mirror image of a clock time:** subtract the time from **11:60**. Example: mirror image of 4:15 is 11:60 − 4:15 = **7:45**.
-- **Mirror image of letters and words:** the order of characters reverses and each letter is flipped left-to-right. Symmetric letters **(A, H, I, M, O, T, U, V, W, X, Y)** look the same.
-- **Water image:** the figure is flipped top-to-bottom. Letters symmetric about the horizontal axis **(B, C, D, E, H, I, K, O, X)** stay unchanged.
+Identify the single item that breaks the group rule:
+- **Numbers:** \`2, 4, 8, 16, 25\` → First four are powers of 2; **25** does not belong. \`3, 5, 7, 9, 11\` → **9** is composite, others are prime.
+- **Words:** \`Apple, Mango, Potato, Banana\` → **Potato** is a vegetable/tuber, others are fruits.
+- **Pairs:** \`8:64, 5:25, 9:81, 4:20\` → **4:20** is \`n×5\`, others are \`n²\`.
 
-### **8.5 Tricks and tips**
+Answer: 25 | 9 | Potato | 4:20
 
-- Test **row-wise, column-wise and diagonal relations** in that order for every matrix.
-- Check **simple operations first** (sum, product, difference), then squares and cubes, then combinations (a² + b, a × b − a).
-- For **circle problems**, check whether opposite numbers or adjacent numbers are related.
-- **Rotation questions:** reduce the total rotation modulo 360° (or 8 steps of 45°).`,
-  },
-  {
-    id: 'analytical-classification',
-    unitId: 'unit-1',
-    partLabel: 'Part B: Inductive Reasoning',
-    number: 9,
-    title: '9. Analytical and Classification Pattern Recognition',
-    shortTitle: 'Analytical & Classification',
-    difficulty: 'Foundational',
-    subtopics: [
-      makeSubTopic('9.1 What is tested'),
-      makeSubTopic('9.2 Types'),
-      makeSubTopic('9.3 Seven worked examples'),
-      makeSubTopic('9.4 Tricks and tips'),
-      makeSubTopic('9.5 Common traps'),
-    ],
-    markdown: `## **9. Analytical and Classification Pattern Recognition**
+### **7.7 Data pattern recognition & matrices**
 
-### **9.1 What is tested**
+Compare **rows, columns, differences, squares/cubes, and opposite sectors** systematically rather than reading numbers in isolation:
 
-These questions ask you to classify items by a common property (**odd one out**), to find **analogies** (A is to B as C is to ?) or to identify which element does not follow the group pattern. They test conceptual thinking more than calculation.
+- **Matrix rows:** \`(2, 3, 6), (4, 5, 20), (6, 7, ?)\` → product \`a × b\` → **42**.
+- **Pythagorean rows:** \`(3, 4, 25), (5, 12, 169), (6, 8, ?)\` → \`a² + b²\` = \`36 + 64\` = **100**.
+- **Clock mirror time shortcut:** subtract time from \`11:60\`. Mirror image of \`8:20\` = \`11:60 − 8:20\` = **3:40**.
+- **Rotation modulo 360°:** Arrow at North rotating \`135°\` clockwise 3 times = \`405° mod 360° = 45°\` = **North-East**.
 
-### **9.2 Types**
+### **7.8 Attack plan & common traps**
 
-- **Odd one out (classification):** all but one share a property.
-- **Analogy:** the relationship in the first pair must be copied to the second pair. Common relations: object-function, part-whole, cause-effect, worker-tool, number-square or cube, letter-shift.
-- **Odd pair or odd number-group.**
-- **Series classification:** which term does not belong?
-
-### **9.3 Seven worked examples**
-
-**Example 1 (numbers).** Find the odd one out: 3, 5, 7, 9, 11.
-
-*Solution.* 3, 5, 7 and 11 are prime. **9** is composite (3 × 3).
-
-Answer: 9
-
-**Example 2 (words).** Find the odd one out: Apple, Mango, Potato, Banana.
-
-*Solution.* Apple, mango and banana are fruits. **Potato** is a vegetable (a tuber).
-
-Answer: Potato
-
-**Example 3 (word analogy).** Book : Library :: Painting : ?
-
-*Solution.* A book is stored in a library. A painting is displayed in an **art gallery (or museum)**.
-
-Answer: Art gallery / Museum
-
-**Example 4 (number analogy).** 6 : 36 :: 7 : ?
-
-*Solution.* 6² = 36, so 7² = **49**.
-
-Answer: 49
-
-**Example 5 (letter analogy).** ACE : BDF :: GIK : ?
-
-*Solution.* Each letter moves forward by 1: G→H, I→J, K→L.
-
-Answer: HJL
-
-**Example 6 (classification).** Odd one out: 16, 25, 36, 48, 49.
-
-*Solution.* 16 = 4², 25 = 5², 36 = 6², 49 = 7². **48** is not a perfect square.
-
-Answer: 48
-
-**Example 7 (odd pair).** Which pair is different: 8:64, 5:25, 9:81, 4:20?
-
-*Solution.* In 8:64, 5:25 and 9:81, the second number is the square of the first. In 4:20, 4² = 16, not 20 (the second is 4 × 5). **4:20** is the odd pair.
-
-Answer: 4:20
-
-### **9.4 Tricks and tips**
-
-- **State the relationship in one sentence** before you look at the options: "A is the place where B is kept".
-- **Check both directions of the relationship** (worker : tool and tool : worker are different).
-- **For number groups, test:** parity (even/odd), primes, squares, multiples, digit sum.
-- **For word classification, test** category, function, material and origin.
-- **Eliminate options with the wrong grammatical category** (noun vs verb) at once.
-
-### **9.5 Common traps**
-
-- Choosing an option that fits a surface similarity but not the exact relationship.
-- Ignoring digit-level properties (for example, digit sum or reversed digits).
-- Forgetting that more than one classification may exist; pick the one that isolates a single item.`,
-  },
-  {
-    id: 'alphabetic-reasoning',
-    unitId: 'unit-1',
-    partLabel: 'Part B: Inductive Reasoning',
-    number: 10,
-    title: '10. Alphabetic Reasoning',
-    shortTitle: 'Alphabetic Reasoning',
-    difficulty: 'Foundational',
-    subtopics: [
-      makeSubTopic('10.1 What is tested'),
-      makeSubTopic('10.2 Essential tools'),
-      makeSubTopic('10.3 Seven worked examples'),
-      makeSubTopic('10.4 Tricks and tips'),
-      makeSubTopic('10.5 Common traps'),
-    ],
-    markdown: `## **10. Alphabetic Reasoning**
-
-### **10.1 What is tested**
-
-Questions use the position of letters in the alphabet to build series, ask for the letter at a given shift, or test rearrangement of letters of a word.
-
-### **10.2 Essential tools**
-
-- **Position table:** A=1 ... Z=26. Opposite letter = 27 − position.
-- **Left-right position:** the *n*th letter from the right = **(27 − n)**th letter from the left.
-- **EJOTY landmarks:** E5, J10, O15, T20, Y25.
-- **Vowels:** A, E, I, O, U.
-- **Letter series types:** constant shift, alternating shift, progressive shift (+1, +2, +3 ...), two interleaved series.
-
-### **10.3 Seven worked examples**
-
-**Example 1 (two-direction series).** AZ, CX, EV, GT, ?
-
-*Solution.* First letters: A, C, E, G (+2). Second letters: Z, X, V, T (−2). Next: I and R.
-
-Answer: IR
-
-**Example 2 (counting in the alphabet).** Which letter is the 7th to the right of the 12th letter from the left?
-
-*Solution.* The 12th letter is L. Moving 7 places right: 12 + 7 = 19, which is **S**.
-
-Answer: S
-
-**Example 3 (left and right).** Which letter is 5th to the left of the 10th letter from the right of the alphabet?
-
-*Solution.* 10th from the right = position 27 − 10 = 17 = Q. 5th to the left of Q = position 12 = **L**.
-
-Answer: L
-
-**Example 4 (reverse pairs).** ZA, YB, XC, WD, ?
-
-*Solution.* The first letter decreases (Z, Y, X, W, V) and the second increases (A, B, C, D, E).
-
-Answer: VE
-
-**Example 5 (progressive shift).** B, D, G, K, P, ?
-
-*Solution.* Positions 2, 4, 7, 11, 16. Differences: 2, 3, 4, 5. The next is +6, giving 22, which is **V**.
-
-Answer: V
-
-**Example 6 (rearrangement).** In the word PLANET, if letters are arranged alphabetically, how many letters keep their original positions?
-
-*Solution.* Original: P L A N E T. Alphabetical: A E L N P T. Compare by position: P/A, L/E, A/L, **N/N**, E/P, **T/T**. The 4th (N) and 6th (T) match.
-
-Answer: 2 letters (N and T)
-
-**Example 7 (grouped series).** AB, DE, GH, JK, ?
-
-*Solution.* The first letters A, D, G, J go up by 3, so the next is M. Each group is two consecutive letters: **MN**.
-
-Answer: MN
-
-### **10.4 Tricks and tips**
-
-- **Convert letters to numbers** for any series and use the number series tools (differences, ratios).
-- **Remember the complement rule (27 − p)** for "from the right" questions.
-- **Use landmarks.** To find the 18th letter, count back 8 from Z or use T(20) minus 2 = R.
-- **For "how many pairs" questions**, write the word, mark each letter's alphabet position and test each adjacent pair systematically.
-- **For vowel/consonant questions**, mark vowels first; the problem often reduces to counting.
-
-### **10.5 Common traps**
-
-- Mixing "from the left" and "from the right" in the alphabet.
-- Forgetting that wrapping beyond Z requires subtracting 26.
-- Counting the starting letter itself when counting positions.`,
+1. Check **growth speed** first: slow growth → differences (1st then 2nd); steady jump → ×ratio; fast blow-up → squares, cubes, or factorials (\`×1, ×2, ×3...\`); zig-zag → interleaved odd/even sequences.
+2. **Wrong-number trap:** Always verify your candidate rule on *all* remaining clean terms before concluding (e.g., \`2, 3, 5, 7, 11, 14, 17\` → \`14\` breaks consecutive primes, should be \`13\`).
+3. **Analogy trap:** Check direction (\`Worker : Tool\` vs \`Tool : Worker\`) and grammatical type (noun vs verb).`,
   },
   {
     id: 'logical-word-sequence',
     unitId: 'unit-1',
-    partLabel: 'Part B: Inductive Reasoning',
-    number: 11,
-    title: '11. Logical Word Sequence',
+    partLabel: '24SD311 · Unit 1: Logical Reasoning',
+    number: 8,
+    title: '8. Logical Word Sequence',
     shortTitle: 'Logical Word Sequence',
     difficulty: 'Foundational',
     subtopics: [
-      makeSubTopic('11.1 What is tested'),
-      makeSubTopic('11.2 Ordering principles'),
-      makeSubTopic('11.3 Seven worked examples'),
-      makeSubTopic('11.4 Tricks and tips'),
+      makeSubTopic('8.1 Meaning'),
+      makeSubTopic('8.2 Natural progression'),
+      makeSubTopic('8.3 Life-cycle sequence'),
+      makeSubTopic('8.4 Educational sequence'),
+      makeSubTopic('8.5 Manufacturing sequence'),
+      makeSubTopic('8.6 Recruitment sequence'),
+      makeSubTopic('8.7 Ranking and size sequence'),
+      makeSubTopic('8.8 How to solve word sequence questions & dictionary order'),
     ],
-    markdown: `## **11. Logical Word Sequence**
+    markdown: `## **8. Logical Word Sequence**
 
-### **11.1 What is tested**
+### **8.1 Meaning**
 
-You are given a list of words (often numbered) and must arrange them in the most meaningful or logical order. The ordering principle may be natural sequence, size, time, process or dictionary order.
+Logical word sequence means arranging words (usually numbered 1 to 5) in a meaningful order based on their real-world relationship. The sequence may depend on time, biological development, hierarchy/size, process workflow, or dictionary/alphabetical order.
 
-### **11.2 Ordering principles**
+### **8.2 Natural progression**
 
-- **Natural or life-cycle order:** seed → sapling → plant → flower → fruit.
-- **Increasing or decreasing size, quantity or value.**
-- **Time-based:** second, minute, hour, day, week, month, year.
-- **Process or workflow:** browse → select → order → pay → deliver.
-- **Dictionary order:** compare letter by letter from the left; a shorter word comes before the longer word that begins with it.
-- **Hierarchy:** country → state → district → city → street.
+Arrange: \`Seed, Flower, Fruit, Plant\`.
 
-### **11.3 Seven worked examples**
+Correct order: **Seed → Plant → Flower → Fruit** *(adding Sapling gives Seed → Sapling → Plant → Flower → Fruit)*.
 
-**Example 1.** Arrange: 1. Seed 2. Plant 3. Flower 4. Fruit 5. Sapling.
+Answer: Seed → Plant → Flower → Fruit
 
-*Solution.* Seed → Sapling → Plant → Flower → Fruit.
+### **8.3 Life-cycle sequence**
 
-Answer: 1, 5, 2, 3, 4
+Arrange: \`Egg, Butterfly, Pupa, Caterpillar\`.
 
-**Example 2.** Arrange: 1. Child 2. Adult 3. Infant 4. Old man 5. Teenager.
+Correct biological metamorphosis order: **Egg → Caterpillar → Pupa → Butterfly**.
 
-*Solution.* Infant, Child, Teenager, Adult, Old man.
+Answer: Egg → Caterpillar → Pupa → Butterfly
 
-Answer: 3, 1, 5, 2, 4
+### **8.4 Educational sequence**
 
-**Example 3 (dictionary).** Arrange: 1. Reason 2. Reaction 3. Real 4. Reap 5. Reality.
+Arrange: \`College, Primary School, University, High School\`.
 
-*Solution.* Compare the first four letters: REAC (reaction), REAL (real, reality), REAP (reap), REAS (reason). Real comes before Reality because it is a prefix. Order: Reaction, Real, Reality, Reap, Reason.
+Correct general progression: **Primary School → High School → College → University**.
 
-Answer: 2, 3, 5, 4, 1
+Answer: Primary School → High School → College → University
 
-**Example 4 (time units).** Arrange in ascending order of duration: 1. Month 2. Day 3. Year 4. Hour 5. Minute.
+### **8.5 Manufacturing sequence**
 
-*Solution.* Minute < Hour < Day < Month < Year.
+Arrange: \`Packaging, Raw Material, Production, Distribution\`.
 
-Answer: 5, 4, 2, 1, 3
+Correct industrial pipeline: **Raw Material → Production → Packaging → Distribution**. *(Similarly for e-commerce: Browsing → Selection → Order → Payment → Delivery.)*
 
-**Example 5 (process).** Arrange: 1. Order 2. Delivery 3. Payment 4. Selection 5. Browsing.
+Answer: Raw Material → Production → Packaging → Distribution
 
-*Solution.* Browsing → Selection → Order → Payment → Delivery.
+### **8.6 Recruitment sequence**
 
-Answer: 5, 4, 1, 3, 2
+Arrange: \`Joining, Application, Interview, Job Offer, Selection\`.
 
-**Example 6 (medical sequence).** Arrange: 1. Treatment 2. Disease 3. Diagnosis 4. Symptoms 5. Recovery.
+Correct hiring workflow: **Application → Interview → Selection → Job Offer → Joining**.
 
-*Solution.* Disease → Symptoms → Diagnosis → Treatment → Recovery.
+Answer: Application → Interview → Selection → Job Offer → Joining
 
-Answer: 2, 4, 3, 1, 5
+### **8.7 Ranking and size sequence**
 
-**Example 7 (alphabetical).** Arrange alphabetically: 1. Table 2. Chair 3. Desk 4. Bench 5. Lamp.
+Arrange ascending biological hierarchy: \`Atom, Cell, Organ, Organ System, Organism\`.
 
-*Solution.* Bench, Chair, Desk, Lamp, Table.
+Correct order: **Atom → Cell → Organ → Organ System → Organism**. *(Similarly: Millimetre < Centimetre < Metre < Kilometre; Minute < Hour < Day < Month < Year; Infant → Child → Teenager → Adult → Old man.)*
 
-Answer: 4, 2, 3, 5, 1
+Answer: Atom → Cell → Organ → Organ System → Organism
 
-### **11.4 Tricks and tips**
+### **8.8 How to solve word sequence questions & dictionary order**
 
-- **Find the first and last items first.** The beginning (birth, seed, start) and end (death, fruit, finish) are usually obvious.
-- **Use the options.** Compare the first element across answer choices to eliminate quickly.
-- **Dictionary order:** go letter by letter and be strict; do not rely on first impressions.
-- **Ask "what comes before this?"** for each word to detect hidden dependencies.`,
+1. Understand the exact meaning of every word.
+2. Identify the ordering principle (time, scale/hierarchy, cause→effect workflow, or strict alphabetical dictionary order).
+3. **Lock the starting stage and ending stage first** — this immediately eliminates 2–3 MCQ options!
+4. Arrange the middle stages by asking *"Which step must happen before this one?"*
+5. Check whether ascending or descending order is requested!
+
+**Dictionary order example:** Arrange \`1. Reason, 2. Reaction, 3. Real, 4. Reap, 5. Reality\`.
+Compare letter by letter: \`REAC\` (Reaction) < \`REAL\` (Real — shorter prefix always beats Reality) < \`REALITY\` < \`REAP\` < \`REAS\` (Reason) → **2, 3, 5, 4, 1**.
+
+*Important:* Some word sequence questions may have more than one plausible order unless direction/context is specified. Always choose the order best supported by the prompt and options.`,
   },
   {
     id: 'data-sufficiency',
     unitId: 'unit-1',
-    partLabel: 'Part B: Inductive Reasoning',
-    number: 12,
-    title: '12. Data Sufficiency',
+    partLabel: '24SD311 · Unit 1: Logical Reasoning',
+    number: 9,
+    title: '9. Data Sufficiency',
     shortTitle: 'Data Sufficiency',
     difficulty: 'Moderate',
     subtopics: [
-      makeSubTopic('12.1 What is tested'),
-      makeSubTopic('12.2 Standard answer options'),
-      makeSubTopic('12.3 Method'),
-      makeSubTopic('12.4 Seven worked examples'),
-      makeSubTopic('12.5 Tricks and tips'),
-      makeSubTopic('12.6 Common traps'),
+      makeSubTopic('9.1 Meaning'),
+      makeSubTopic('9.2 Standard format'),
+      makeSubTopic('9.3 Five standard answer patterns'),
+      makeSubTopic('9.4 Solved example – Age'),
+      makeSubTopic('9.5 Solved example – Direction'),
+      makeSubTopic('9.6 Solved example – Number'),
+      makeSubTopic('9.7 Types of data sufficiency questions'),
+      makeSubTopic('9.8 Common mistakes & extra examples'),
     ],
-    markdown: `## **12. Data Sufficiency**
+    markdown: `## **9. Data Sufficiency**
 
-### **12.1 What is tested**
+### **9.1 Meaning**
 
-A question is given with two statements. You do **not** solve the problem fully; you decide whether the data given is **sufficient** to answer it. This is a favourite in placement tests because it checks logical judgement without heavy calculation.
+Data sufficiency is the process of determining whether the information provided is **enough to reach a unique, definite answer** to a question. You are not primarily tested on arithmetic calculation speed; you are tested on logical judgement!
 
-### **12.2 Standard answer options**
+### **9.2 Standard format**
 
-| Option | Meaning |
+Every standard data sufficiency prompt has three parts:
+- One main **Question** (value, ratio, or Yes/No question)
+- **Statement I**
+- **Statement II**
+
+### **9.3 Five standard answer patterns**
+
+| Option | Standard Meaning |
 | --- | --- |
-| A | Statement I alone is sufficient; Statement II alone is not |
-| B | Statement II alone is sufficient; Statement I alone is not |
-| C | Both statements together are needed; neither is sufficient alone |
+| A | Statement I alone is sufficient (while Statement II alone is not) |
+| B | Statement II alone is sufficient (while Statement I alone is not) |
+| C | Both statements together are sufficient, but neither alone is sufficient |
 | D | Either statement alone is sufficient |
-| E | Neither alone nor together is sufficient |
+| E | Both statements together are insufficient |
 
-### **12.3 Method**
+*Tip:* Always check the option lettering in your actual exam paper, as some tests swap the order of C, D, or E!
 
-1. **Study the question first.** Decide exactly what value, ratio or yes/no answer is required.
-2. **Evaluate Statement I alone** (ignore II completely). Is a single, definite answer possible?
-3. **Evaluate Statement II alone** (forget I).
-4. **If neither works alone, combine them.**
-5. **Yes/No questions:** a statement is sufficient only if it gives a *definite* yes or a *definite* no; "sometimes yes, sometimes no" is insufficient.
-6. **Do not solve to the final number** if you can already see a unique answer exists.
+### **9.4 Solved example – Age**
 
-### **12.4 Seven worked examples**
+**Question:** What is Ravi's age?
+- **Statement I:** Ravi is 5 years older than Kumar.
+- **Statement II:** Kumar is 20 years old.
 
-**Example 1.** What is x? I. 2x + 3 = 11. II. x² = 16.
+*Analysis:*
+- **Statement I alone:** Gives only the age difference (\`R − K = 5\`); Kumar's age is unknown → **Insufficient**.
+- **Statement II alone:** Gives Kumar's age (\`K = 20\`), but nothing about Ravi → **Insufficient**.
+- **Both together:** \`Ravi = 20 + 5 = 25\` (a unique value!).
 
-*Solution.* I gives x = 4, a unique value. II gives x = 4 or −4, not unique.
+Answer: C (Both statements together are sufficient)
 
-Answer: A
+### **9.5 Solved example – Direction**
 
-**Example 2.** Is x positive? I. x² = 9. II. x³ = 27.
+**Question:** In which direction is Ravi facing?
+- **Statement I:** Ravi turns right from North.
+- **Statement II:** Ravi is facing East.
 
-*Solution.* I gives x = 3 or −3, insufficient. II gives x = 3, definitely positive.
+*Analysis:*
+- **Statement I alone:** Right turn from North = East → **Sufficient**.
+- **Statement II alone:** Facing East is stated explicitly → **Sufficient**.
 
-Answer: B
+Answer: D (Either statement alone is sufficient)
 
-**Example 3.** What is the area of a rectangle? I. The perimeter is 28. II. The length is 3 more than the breadth.
+### **9.6 Solved example – Number**
 
-*Solution.* I alone: l + b = 14, many pairs. II alone: no numbers. Together: l + b = 14 and l − b = 3 give l = 8.5, b = 5.5 and area 46.75.
+**Question:** Is integer X an even number?
+- **Statement I:** X is divisible by 4.
+- **Statement II:** X is divisible by 2.
 
-Answer: C
+*Analysis:*
+- Every integer divisible by 4 is a multiple of 2, hence **definitely even** → Statement I alone is **Sufficient**.
+- Every integer divisible by 2 is by definition **even** → Statement II alone is **Sufficient**.
 
-**Example 4.** How many students are in the class? I. Boys are 60% of the class. II. There are 12 girls.
+Answer: D (Both statements individually are sufficient)
 
-*Solution.* I gives only a percentage. II gives only a count of girls. Together: girls are 40%, so 40% of N = 12, N = 30.
+### **9.7 Types of data sufficiency questions**
 
-Answer: C
+- Age-based sufficiency
+- Number-based sufficiency (\`x²\`, divisibility, parity)
+- Direction-based sufficiency
+- Blood relation sufficiency
+- Ranking-based sufficiency
+- Percentage, profit/loss, and ratio sufficiency
+- Geometry-based sufficiency (area, perimeter, radius/diameter)
+- Logical condition sufficiency
 
-**Example 5.** What is the speed of a train? I. It covers 120 km in 2 hours. II. It covers 60 km in 1 hour.
+### **9.8 Common mistakes & extra examples**
 
-*Solution.* Each statement alone gives 60 km/h (assuming uniform speed).
+**Example (Quadratic ± trap).** Is x positive? \`I. x² = 9.\` \`II. x³ = 27.\`
+*Solution.* I gives \`x = +3\` or \`−3\` (Yes AND No → Insufficient!). II gives uniquely \`x = +3\` (Definitely Yes → Sufficient!). → **Answer: B**.
 
-Answer: D
+**Example (Non-unique pair trap).** Find \`x + y\`. \`I. x − y = 4.\` \`II. xy = 12.\`
+*Solution.* Together \`(6, 2)\` gives \`6 + 2 = 8\`, AND \`(-2, -6)\` gives \`-2 + (-6) = -8\`. Two distinct values → **Answer: E**.
 
-**Example 6.** Is n divisible by 6? I. n is divisible by 3. II. n is divisible by 4.
-
-*Solution.* I alone: n could be 3 (no) or 6 (yes), insufficient. II alone: n could be 4 (no) or 12 (yes), insufficient. Together, n is divisible by 12, hence by 6.
-
-Answer: C
-
-**Example 7.** What is the value of x + y? I. x − y = 4. II. xy = 12.
-
-*Solution.* I alone: infinitely many pairs. II alone: infinitely many pairs. Together: x(x − 4) = 12 gives x = 6 or x = −2, so (6, 2) with sum 8 or (−2, −6) with sum −8. Two values, so not sufficient.
-
-Answer: E
-
-### **12.5 Tricks and tips**
-
-- **Never combine early.** Always test each statement alone first; that is where most marks are lost.
-- **Quadratic and ± traps:** statements containing squares or even powers often hide a second solution.
-- **Count unknowns and independent equations.** To fix *n* unknowns you generally need *n* independent equations (but not always, so check for ± and inequalities).
-- **Yes/No questions** need a consistent answer; "maybe" means insufficient.
-- **Watch the units** and what is actually asked (area vs perimeter, speed vs distance).
-
-### **12.6 Common traps**
-
-- Assuming a unique solution when a quadratic gives two.
-- Using real-world assumptions not stated (for example, that numbers are positive or integers).
-- Solving fully when a quick count of conditions is enough, wasting time.`,
+**Common mistakes to avoid:**
+1. Doing heavy arithmetic when you can already see the equation has a unique solution.
+2. **Combining Statement I and II too early** before testing II completely alone!
+3. Assuming missing constraints (like assuming *x* must be positive or an integer when unstated).
+4. Accepting two possible answers (\`±3\`, \`8 or −8\`) as "sufficient".
+5. Treating a "sometimes Yes, sometimes No" statement as sufficient for a Yes/No question (a statement that always answers "Definitely No" *is* sufficient!).`,
   },
 ];

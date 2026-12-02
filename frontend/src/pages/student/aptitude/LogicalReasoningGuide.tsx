@@ -16,8 +16,10 @@ import {
   getRevisionRowsForUnit,
   getTopicsForUnit,
   getUnitMeta,
+  resolveTopicId,
   slugifyHeading,
 } from '../../../data/aptitude';
+import { TopicVisualShowcase } from '../../../components/aptitude/TopicVisualDiagrams';
 import {
   ChevronDown,
   ChevronRight,
@@ -28,7 +30,6 @@ import {
   Puzzle,
   TrendingUp,
   Layers,
-  GitBranch,
   Database,
   Calculator,
   Percent,
@@ -50,36 +51,34 @@ import {
   HelpCircle,
   Clock,
   Award,
-  BookOpen,
+  Network,
+  RotateCcw,
 } from 'lucide-react';
 import { useAiContext } from '../../../contexts/AiContext';
 
-// Chapter icon map across Chapters 1–24
+// Chapter icon map across Topics 1–21
 const TOPIC_ICONS: Record<number, React.ReactNode> = {
-  1: <Brain className="w-4 h-4" />,
-  2: <Compass className="w-4 h-4" />,
-  3: <Users className="w-4 h-4" />,
-  4: <Target className="w-4 h-4" />,
+  1: <Target className="w-4 h-4" />,
+  2: <Users className="w-4 h-4" />,
+  3: <Compass className="w-4 h-4" />,
+  4: <Puzzle className="w-4 h-4" />,
   5: <Database className="w-4 h-4" />,
-  6: <Puzzle className="w-4 h-4" />,
+  6: <Brain className="w-4 h-4" />,
   7: <TrendingUp className="w-4 h-4" />,
   8: <Layers className="w-4 h-4" />,
-  9: <GitBranch className="w-4 h-4" />,
-  10: <BookOpen className="w-4 h-4" />,
-  11: <Layers className="w-4 h-4" />,
-  12: <HelpCircle className="w-4 h-4" />,
-  13: <Divide className="w-4 h-4" />,
-  14: <Hash className="w-4 h-4" />,
-  15: <Calculator className="w-4 h-4" />,
-  16: <Sigma className="w-4 h-4" />,
-  17: <Coins className="w-4 h-4" />,
-  18: <Percent className="w-4 h-4" />,
-  19: <TrendingUp className="w-4 h-4" />,
-  20: <Sigma className="w-4 h-4" />,
-  21: <Layers className="w-4 h-4" />,
-  22: <Dices className="w-4 h-4" />,
-  23: <Binary className="w-4 h-4" />,
-  24: <Percent className="w-4 h-4" />,
+  9: <HelpCircle className="w-4 h-4" />,
+  10: <Divide className="w-4 h-4" />,
+  11: <Hash className="w-4 h-4" />,
+  12: <Calculator className="w-4 h-4" />,
+  13: <Sigma className="w-4 h-4" />,
+  14: <Coins className="w-4 h-4" />,
+  15: <Percent className="w-4 h-4" />,
+  16: <TrendingUp className="w-4 h-4" />,
+  17: <Sigma className="w-4 h-4" />,
+  18: <Layers className="w-4 h-4" />,
+  19: <Dices className="w-4 h-4" />,
+  20: <Binary className="w-4 h-4" />,
+  21: <Percent className="w-4 h-4" />,
 };
 
 // ─── Markdown Parser to React Nodes ─────────────────────────────────────────
@@ -738,9 +737,9 @@ const QuickRevisionSection: React.FC<{ unitScope: GuideUnitKey | 'all' }> = ({
   const rows = useMemo(() => getRevisionRowsForUnit(unitScope), [unitScope]);
   const title =
     unitScope === 'unit-1'
-      ? 'Reasoning Toolkit at a Glance (Unit 1)'
+      ? 'Unit 1 – Formula and Shortcut Revision Sheet'
       : unitScope === 'all'
-      ? 'Formula Sheet & Reasoning Toolkit at a Glance (All 24 Chapters)'
+      ? 'Formula & Reasoning Shortcut Sheet (All 21 Topics)'
       : `Formula Sheet at a Glance (${getUnitMeta(unitScope).shortTitle})`;
 
   return (
@@ -829,7 +828,7 @@ export const AptitudeMasteryGuide: React.FC<AptitudeMasteryGuideProps> = ({
   const visibleTopics = useMemo(() => getTopicsForUnit(unitScope), [unitScope]);
 
   const [selectedTopic, setSelectedTopic] = useState<MasteryTopic>(() => {
-    const targetId = paramTopicId || defaultTopicId;
+    const targetId = resolveTopicId(paramTopicId || defaultTopicId);
     if (targetId) {
       const found = ALL_MASTERY_TOPICS.find((t) => t.id === targetId);
       if (found) return found;
@@ -844,6 +843,7 @@ export const AptitudeMasteryGuide: React.FC<AptitudeMasteryGuideProps> = ({
 
   const [isCompleted, setIsCompleted] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(false);
+  const [trackerTick, setTrackerTick] = useState(0);
   const articleScrollRef = useRef<HTMLDivElement>(null);
 
   // Sync unit scope when props or URL params change
@@ -853,7 +853,7 @@ export const AptitudeMasteryGuide: React.FC<AptitudeMasteryGuideProps> = ({
 
   // Sync topic when URL param or unit changes
   useEffect(() => {
-    const targetId = paramTopicId || defaultTopicId;
+    const targetId = resolveTopicId(paramTopicId || defaultTopicId);
     if (targetId) {
       const found = ALL_MASTERY_TOPICS.find((t) => t.id === targetId);
       if (found) {
@@ -915,7 +915,19 @@ export const AptitudeMasteryGuide: React.FC<AptitudeMasteryGuideProps> = ({
     setIsCompleted(next);
     if (next) localStorage.setItem(`aptitude_completed_${selectedTopic.id}`, 'true');
     else localStorage.removeItem(`aptitude_completed_${selectedTopic.id}`);
+    setTrackerTick((t) => t + 1);
   };
+
+  const handleResetUnitProgress = () => {
+    visibleTopics.forEach((t) => localStorage.removeItem(`aptitude_completed_${t.id}`));
+    setIsCompleted(false);
+    setTrackerTick((t) => t + 1);
+  };
+
+  const completedInScopeCount = useMemo(
+    () => visibleTopics.filter((t) => Boolean(localStorage.getItem(`aptitude_completed_${t.id}`))).length,
+    [visibleTopics, trackerTick]
+  );
 
   const handleToggleBookmark = () => {
     const next = !isBookmarked;
@@ -942,10 +954,10 @@ export const AptitudeMasteryGuide: React.FC<AptitudeMasteryGuideProps> = ({
       : null;
 
   const sidebarTitle =
-    unitScope === 'all' ? 'All 24 Chapters' : getUnitMeta(unitScope).shortTitle;
+    unitScope === 'all' ? 'All 21 Topics' : getUnitMeta(unitScope).shortTitle;
   const sidebarSubtitle =
     unitScope === 'all'
-      ? 'Units 1, 2 & 3 Complete Mastery Guide'
+      ? 'Units 1, 2 & 3 Complete Study Material'
       : getUnitMeta(unitScope).badge;
 
   // ── Sidebar Inner Content ────────────────────────────────────────────────
@@ -971,7 +983,7 @@ export const AptitudeMasteryGuide: React.FC<AptitudeMasteryGuideProps> = ({
                 { key: 'unit-1', label: 'Unit 1' },
                 { key: 'unit-2', label: 'Unit 2' },
                 { key: 'unit-3', label: 'Unit 3' },
-                { key: 'all', label: 'All 24' },
+                { key: 'all', label: 'All 21' },
               ] as const
             ).map((u) => (
               <button
@@ -1060,6 +1072,23 @@ export const AptitudeMasteryGuide: React.FC<AptitudeMasteryGuideProps> = ({
                     }`}
                   >
                     <div className="pl-9 pr-2 py-1 space-y-0.5 border-l-2 border-sky-100 ml-5 my-0.5">
+                      {topic.visual && (
+                        <button
+                          type="button"
+                          onClick={() => {
+                            if (selectedTopic.id !== topic.id) {
+                              handleSelectTopic(topic);
+                              setTimeout(() => scrollToSubtopic('visual-hub'), 150);
+                            } else {
+                              scrollToSubtopic('visual-hub');
+                            }
+                          }}
+                          className="w-full text-left text-[11px] font-bold text-indigo-700 hover:bg-indigo-50 px-2 py-1.5 rounded-lg truncate transition flex items-center gap-1.5"
+                        >
+                          <Network className="w-3 h-3 text-indigo-500 flex-shrink-0" />
+                          <span className="truncate">Mind Map & Flowchart</span>
+                        </button>
+                      )}
                       {topic.subtopics.map((sub) => (
                         <button
                           key={sub.id}
@@ -1177,8 +1206,8 @@ export const AptitudeMasteryGuide: React.FC<AptitudeMasteryGuideProps> = ({
             <header className="pb-6 border-b border-sky-100 mb-6 space-y-3">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800 border border-blue-200">
-                  Chapter {selectedTopic.number} of 24 ({currentIdxInVisible + 1} of{' '}
-                  {visibleTopics.length} in view)
+                  Topic {selectedTopic.number} of {ALL_MASTERY_TOPICS.length} ({currentIdxInVisible + 1} of{' '}
+                  {visibleTopics.length} in unit)
                 </span>
                 <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-800 border border-sky-200">
                   {selectedTopic.partLabel}
@@ -1222,6 +1251,17 @@ export const AptitudeMasteryGuide: React.FC<AptitudeMasteryGuideProps> = ({
                   <span>{isBookmarked ? 'Bookmarked' : 'Bookmark'}</span>
                 </button>
 
+                {selectedTopic.visual && (
+                  <button
+                    type="button"
+                    onClick={() => scrollToSubtopic('visual-hub')}
+                    className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-indigo-200 bg-gradient-to-r from-sky-50 to-indigo-50 text-indigo-800 hover:from-sky-100 hover:to-indigo-100 text-xs font-bold transition"
+                  >
+                    <Network className="w-3.5 h-3.5 text-indigo-600" />
+                    <span>Mind Map & Flowchart</span>
+                  </button>
+                )}
+
                 <button
                   type="button"
                   onClick={() =>
@@ -1248,17 +1288,20 @@ export const AptitudeMasteryGuide: React.FC<AptitudeMasteryGuideProps> = ({
               </div>
             </header>
 
-            {/* Chapter Content */}
+            {/* Colourful Mind Map, Solving Flowchart & Visual Diagram */}
+            {selectedTopic.visual && <TopicVisualShowcase visual={selectedTopic.visual} />}
+
+            {/* Detailed Topic Explanation Content */}
             <MarkdownRenderer markdown={selectedTopic.markdown} />
 
-            {/* Prev / Next Chapter Navigation */}
+            {/* Prev / Next Topic Navigation */}
             <div className="mt-10 pt-6 border-t border-sky-100 flex items-center justify-between gap-3">
               {prevTopic ? (
                 <button
                   onClick={() => handleSelectTopic(prevTopic)}
                   className="px-4 py-2 rounded-xl bg-white border border-sky-200 text-slate-700 hover:bg-sky-50 text-xs font-semibold transition flex items-center gap-1.5 shadow-xs"
                 >
-                  <span>← Ch {prevTopic.number}: {prevTopic.shortTitle}</span>
+                  <span>← Topic {prevTopic.number}: {prevTopic.shortTitle}</span>
                 </button>
               ) : (
                 <div />
@@ -1269,13 +1312,77 @@ export const AptitudeMasteryGuide: React.FC<AptitudeMasteryGuideProps> = ({
                   onClick={() => handleSelectTopic(nextTopic)}
                   className="px-4 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold transition flex items-center gap-1.5 shadow-xs"
                 >
-                  <span>Ch {nextTopic.number}: {nextTopic.shortTitle} →</span>
+                  <span>Topic {nextTopic.number}: {nextTopic.shortTitle} →</span>
                 </button>
               )}
             </div>
 
             {/* Quick Revision Table */}
             <QuickRevisionSection unitScope={unitScope} />
+
+            {/* Interactive Unit Completion Tracker (0/9 for Unit 1, matching 24SD311 p.20) */}
+            <div className="mt-8 p-6 rounded-3xl bg-white border border-sky-200 shadow-sm space-y-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <div className="text-[10px] font-black uppercase tracking-wider text-sky-600">
+                    {unitScope === 'all' ? 'Complete Guide' : getUnitMeta(unitScope).shortTitle} Completion Tracker
+                  </div>
+                  <h2 className="text-lg font-black text-slate-900">
+                    Your Progress: {completedInScopeCount}/{visibleTopics.length} Topics Completed
+                  </h2>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleResetUnitProgress}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                  <span>Reset progress</span>
+                </button>
+              </div>
+
+              <div className="h-2.5 w-full rounded-full bg-sky-100 overflow-hidden">
+                <div
+                  className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-all duration-300"
+                  style={{
+                    width: `${
+                      visibleTopics.length
+                        ? Math.round((completedInScopeCount / visibleTopics.length) * 100)
+                        : 0
+                    }%`,
+                  }}
+                />
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                {visibleTopics.map((t) => {
+                  const done = Boolean(localStorage.getItem(`aptitude_completed_${t.id}`));
+                  return (
+                    <button
+                      key={t.id}
+                      type="button"
+                      onClick={() => handleSelectTopic(t)}
+                      className={`flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-left text-xs font-semibold transition ${
+                        done
+                          ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
+                          : 'bg-sky-50/40 border-sky-100 text-slate-700 hover:border-sky-300'
+                      }`}
+                    >
+                      <span className="truncate">{t.title}</span>
+                      <CheckCircle2
+                        className={`w-3.5 h-3.5 flex-shrink-0 ${
+                          done ? 'text-emerald-600' : 'text-slate-300'
+                        }`}
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+
+              <p className="text-xs text-slate-600 bg-amber-50/70 border border-amber-200 rounded-xl p-3 font-medium">
+                <strong>Study Suggestion:</strong> Don&apos;t just read these notes. Practise each concept until you can explain why an answer is correct and why the other options are incorrect. Aim for 30–50 placement questions per topic.
+              </p>
+            </div>
 
             {/* Interactive Practice Test */}
             <InteractivePracticeQuiz activeTopic={selectedTopic} unitScope={unitScope} />

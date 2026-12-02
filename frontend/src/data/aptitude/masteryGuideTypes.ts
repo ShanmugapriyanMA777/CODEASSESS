@@ -1,5 +1,73 @@
 export type GuideUnitKey = 'unit-1' | 'unit-2' | 'unit-3';
 
+export type VisualColorKey =
+  | 'sky'
+  | 'blue'
+  | 'indigo'
+  | 'violet'
+  | 'emerald'
+  | 'amber'
+  | 'rose'
+  | 'cyan';
+
+export interface MindMapBranch {
+  title: string;
+  color: VisualColorKey;
+  items: string[];
+}
+
+export interface MindMapSpec {
+  centerTitle: string;
+  centerSubtitle: string;
+  branches: MindMapBranch[];
+}
+
+export interface FlowchartStep {
+  id: string;
+  type: 'start' | 'process' | 'decision' | 'end';
+  title: string;
+  detail: string;
+  color?: VisualColorKey;
+  yesBranch?: { label: string; outcome: string };
+  noBranch?: { label: string; outcome: string };
+}
+
+export interface FlowchartSpec {
+  title: string;
+  subtitle: string;
+  steps: FlowchartStep[];
+}
+
+export type SpecialDiagramType =
+  | 'venn_syllogism'
+  | 'family_tree'
+  | 'compass_rose'
+  | 'puzzle_layouts'
+  | 'selection_gates'
+  | 'coding_cipher'
+  | 'series_ladder'
+  | 'sequence_chains'
+  | 'ds_matrix'
+  | 'quant_divisibility'
+  | 'hcf_lcm_tree'
+  | 'numbers_cyclicity'
+  | 'indices_surds'
+  | 'profit_price_flow'
+  | 'si_ci_growth'
+  | 'log_identities'
+  | 'pnc_decision_tree'
+  | 'probability_paths'
+  | 'modular_arithmetic'
+  | 'percentage_base_flow';
+
+export interface TopicVisualSpec {
+  topicId: string;
+  mindMap: MindMapSpec;
+  flowchart: FlowchartSpec;
+  specialDiagram?: SpecialDiagramType;
+  specialDiagramTitle?: string;
+}
+
 export interface MasterySubTopic {
   id: string;
   title: string;
@@ -15,6 +83,7 @@ export interface MasteryTopic {
   difficulty: 'Foundational' | 'Moderate' | 'Placement Core';
   subtopics: MasterySubTopic[];
   markdown: string;
+  visual?: TopicVisualSpec;
 }
 
 export interface MasteryUnitMeta {
