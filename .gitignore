@@ -46,6 +46,8 @@ slm_engine/data/private_videos/
 slm_engine/data/render_work/
 slm_engine/data/demo_render/_ffmpeg_bin/
 slm_engine/data/demo_render/demo_percentage/manim_media/
+slm_pipeline/books_raw/
+slm_pipeline/processed/book_master_sft/book_sft_master.jsonl
 
 .vercel
 .env*

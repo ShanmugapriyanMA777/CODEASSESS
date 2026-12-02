@@ -42,8 +42,8 @@ class Settings:
 
     # SLM Inference Gateway & Model Versioning
     base_model_name: str = os.getenv("SLM_BASE_MODEL", "Qwen/Qwen2.5-3B-Instruct")
-    model_version: str = os.getenv("SLM_MODEL_VERSION", "codeassess-slm-v1.0.0-week5")
-    fallback_model_name: str = os.getenv("SLM_FALLBACK_MODEL", "codeassess-slm-hybrid-v1")
+    model_version: str = os.getenv("SLM_MODEL_VERSION", "codeassess-slm-v2.0.0-books")
+    fallback_model_name: str = os.getenv("SLM_FALLBACK_MODEL", "codeassess-slm-book-hybrid-v2")
     adapter_path: str = os.getenv(
         "SLM_ADAPTER_PATH",
         str(ROOT_DIR / "slm_training" / "outputs" / "codeassess-slm-adapter" / "final_adapter"),

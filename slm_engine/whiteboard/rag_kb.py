@@ -77,10 +77,10 @@ def ingest_chunks(items: List[Dict[str, Any]]) -> Dict[str, int]:
 
 
 def seed_whiteboard_knowledge_base() -> Dict[str, int]:
-    """Populate `learning_chunks` from authorized CodeAssess materials across all 5 subjects."""
+    """Populate `learning_chunks` from authorized CodeAssess & Textbook materials across all subjects."""
     with whiteboard_store._conn() as con:
         existing = con.execute("SELECT COUNT(*) AS c FROM learning_chunks").fetchone()["c"]
-        if existing >= 15:
+        if existing >= 120:
             return {"inserted": 0, "skipped": int(existing)}
 
     seed_items: List[Dict[str, Any]] = [
@@ -229,11 +229,22 @@ def seed_whiteboard_knowledge_base() -> Dict[str, int]:
         },
     ]
 
-    # Also ingest from codeassess_curriculum.json if present
-    curr = pathlib.Path(settings.curriculum_json_path)
-    if curr.exists():
+    # Also ingest from codeassess_curriculum.json and distilled textbook packs if present
+    curr_dir = pathlib.Path(settings.curriculum_json_path).parent
+    for fname in (
+        "codeassess_curriculum.json",
+        "book_quant_agg_rag.json",
+        "book_reasoning_agg_rag.json",
+        "book_english_bakshi_rag.json",
+    ):
+        pack = curr_dir / fname
+        if not pack.exists():
+            continue
         try:
-            for item in json.loads(curr.read_text(encoding="utf-8")):
+            items = json.loads(pack.read_text(encoding="utf-8"))
+            # For Bakshi's 126 granular sub-docs keep first 35 diverse topic summaries to keep whiteboard table fast
+            subset = items[:35] if "bakshi" in fname else items
+            for item in subset:
                 cat_raw = str(item.get("category") or "").lower()
                 cat = (
                     "quantitative_aptitude"
@@ -252,7 +263,7 @@ def seed_whiteboard_knowledge_base() -> Dict[str, int]:
                     "topic": str(item.get("subCategory") or item.get("title") or "Concept"),
                     "category": cat,
                     "level": str(item.get("difficulty") or "beginner").lower(),
-                    "source": "codeassess_curriculum.json",
+                    "source": str(item.get("source") or fname),
                     "content": str(item.get("markdown") or "")[:3000],
                 })
         except Exception:

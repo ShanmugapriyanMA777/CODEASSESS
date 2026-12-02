@@ -100,13 +100,75 @@ function computeKeywordScore(query: string, chunkText: string, topic?: string | 
   return Math.min(1, coverage * 0.65 + densityBoost * 0.35 + phraseBonus);
 }
 
+interface CachedCandidateChunk {
+  id: string;
+  documentId: string;
+  category: string;
+  chapter: string | null;
+  topic: string | null;
+  subtopic: string | null;
+  formula: string | null;
+  example: string | null;
+  difficulty: string;
+  sourceDocument: string;
+  pageNumber: number | null;
+  content: string;
+  keywords: string | null;
+  document: {
+    id: string;
+    title: string;
+    sourceType: string;
+    scope: string;
+  };
+  embedding: {
+    vectorJson: string | null;
+  } | null;
+}
+
 class VectorSearchService {
   // In-memory decoded vector cache keyed by chunkId + vector string length (read-through, zero DB mutation)
   private parsedVectorCache = new Map<string, { len: number; vec: number[] }>();
+  // Scalable global chunk corpus cache so full textbook/curriculum corpora (1,000-8,000+ chunks) search in <15ms
+  private globalCorpusCache: { loadedAt: number; rows: CachedCandidateChunk[] } | null = null;
+  private readonly GLOBAL_CACHE_TTL_MS = 5 * 60 * 1000;
 
   public invalidateVectorCache(chunkId?: string) {
+    this.globalCorpusCache = null;
     if (chunkId) this.parsedVectorCache.delete(chunkId);
     else this.parsedVectorCache.clear();
+  }
+
+  private async loadGlobalCandidatePool(): Promise<CachedCandidateChunk[]> {
+    const now = Date.now();
+    if (this.globalCorpusCache && now - this.globalCorpusCache.loadedAt < this.GLOBAL_CACHE_TTL_MS) {
+      return this.globalCorpusCache.rows;
+    }
+    const rows = await prisma.knowledgeChunk.findMany({
+      where: {
+        document: { isActive: true, scope: 'GLOBAL' },
+      },
+      take: 8000,
+      include: {
+        document: { select: { id: true, title: true, sourceType: true, scope: true } },
+        embedding: { select: { vectorJson: true } },
+      },
+    });
+    this.globalCorpusCache = { loadedAt: now, rows: rows as CachedCandidateChunk[] };
+    return this.globalCorpusCache.rows;
+  }
+
+  private matchesCategoryFilter(chunkCategory: string, requestedCategory?: string): boolean {
+    if (!requestedCategory || requestedCategory === 'All') return true;
+    const reqLow = requestedCategory.trim().toLowerCase();
+    const chkLow = (chunkCategory || '').trim().toLowerCase();
+    if (chkLow === reqLow) return true;
+    if (
+      (reqLow === 'verbal ability' || reqLow === 'verbal ability & grammar') &&
+      (chkLow === 'verbal ability' || chkLow === 'verbal ability & grammar')
+    ) {
+      return true;
+    }
+    return false;
   }
 
   private decodeVector(chunkId: string, vectorJson: string | null | undefined): number[] | null {
@@ -116,7 +178,7 @@ class VectorSearchService {
     try {
       const vec = JSON.parse(vectorJson) as number[];
       if (Array.isArray(vec) && vec.length > 0) {
-        if (this.parsedVectorCache.size > 4000) this.parsedVectorCache.clear();
+        if (this.parsedVectorCache.size > 12000) this.parsedVectorCache.clear();
         this.parsedVectorCache.set(chunkId, { len: vectorJson.length, vec });
         return vec;
       }
@@ -515,13 +577,32 @@ class VectorSearchService {
       }
     }
 
-    const candidates = await prisma.knowledgeChunk.findMany({
-      where: chunkWhere,
-      take: 600,
-      include: {
-        document: { select: { id: true, title: true, sourceType: true, scope: true } },
-        embedding: { select: { vectorJson: true } },
-      },
+    const globalPool =
+      scope === 'GLOBAL' || scope === 'ALL_ACCESSIBLE'
+        ? await this.loadGlobalCandidatePool()
+        : [];
+
+    let privateRows: CachedCandidateChunk[] = [];
+    if ((scope === 'STUDENT_PRIVATE' || scope === 'ALL_ACCESSIBLE') && studentId) {
+      privateRows = (await prisma.knowledgeChunk.findMany({
+        where: {
+          document: { isActive: true, scope: 'STUDENT_PRIVATE', ownerId: studentId, ...(documentId ? { id: documentId } : {}) },
+        },
+        take: 1500,
+        include: {
+          document: { select: { id: true, title: true, sourceType: true, scope: true } },
+          embedding: { select: { vectorJson: true } },
+        },
+      })) as CachedCandidateChunk[];
+    }
+
+    const topicLow = (topic || '').trim().toLowerCase();
+    const candidates = [...globalPool, ...privateRows].filter((c) => {
+      if (documentId && c.documentId !== documentId) return false;
+      if (!this.matchesCategoryFilter(c.category, category)) return false;
+      if (difficulty && difficulty !== 'All' && c.difficulty !== difficulty) return false;
+      if (topicLow && !(c.topic || '').toLowerCase().includes(topicLow)) return false;
+      return true;
     });
 
     if (candidates.length === 0) return [];

@@ -97,6 +97,21 @@ MATH_REASONING_SUITE = [
     {"q": "Find compound interest on ₹1000 at 10% per annum for 2 years compounded annually.", "expected": 210.0},
     {"q": "Find the sum of the first 10 natural numbers.", "expected": 55.0},
     {"q": "What is the probability of getting at least one head when two fair coins are tossed (as decimal)?", "expected": 0.75},
+    {"q": "A boat travels at 12 km/h in still water and the stream flows at 3 km/h. Find the downstream speed.", "expected": 15.0},
+    {"q": "Find the difference between compound interest and simple interest at 10% per annum for 2 years on ₹5000.", "expected": 50.0},
+    {"q": "Find the angle between the hands of a clock at 3:30.", "expected": 75.0},
+    {"q": "A person walks 3 km East and then 4 km North. Find the shortest distance from the start.", "expected": 5.0},
+]
+
+BOOK_RAG_QUERIES = [
+    {"domain": "aptitude", "query": "tenses present indefinite habitual action grammar bakshi", "must_match": ["tense", "verb", "habit"]},
+    {"domain": "aptitude", "query": "active and passive voice modal auxiliary rules", "must_match": ["voice", "passive"]},
+    {"domain": "aptitude", "query": "boats and streams downstream upstream speed formula", "must_match": ["stream", "speed"]},
+    {"domain": "aptitude", "query": "alligation mixture rule mean price cheaper dearer", "must_match": ["mixture", "alligation"]},
+    {"domain": "aptitude", "query": "blood relations paternal uncle maternal grandfather family tree", "must_match": ["blood", "father"]},
+    {"domain": "aptitude", "query": "syllogism venn diagram conclusion statements deductive reasoning", "must_match": ["statement", "conclusion"]},
+    {"domain": "programming", "query": "binary search time complexity sorted array mid", "must_match": ["binary", "sorted"]},
+    {"domain": "programming", "query": "dbms bcnf 3nf normalization acid atomicity", "must_match": ["3nf", "bcnf"]},
 ]
 
 CONCEPT_AND_HALLUCINATION_PROBES = [
@@ -211,19 +226,34 @@ def evaluate_local_components() -> Dict[str, Any]:
         if sol.solved and sol.numerical_answer is not None and abs(sol.numerical_answer - m_case["expected"]) < 1e-2:
             math_correct += 1
 
-    # 4. Dual RAG Retrieval Separation & Recall
+    # 4. Dual RAG Retrieval Separation, Speed & Book Recall
     rag = DualRagService()
     rag.seed_default_knowledge()
     prog_hits = rag.retrieve("programming", "binary search time complexity sorted array", top_k=3)
     apt_hits = rag.retrieve("aptitude", "successive percentage change shortcut formula", top_k=3)
     cross_leak_prog = rag.retrieve("programming", "simple interest compound interest principal rate", top_k=3, min_score=0.35)
+    book_hits_ok = 0
+    rag_lats_ms: List[float] = []
+    for bq in BOOK_RAG_QUERIES:
+        t_r = time.perf_counter()
+        bh = rag.retrieve(bq["domain"], bq["query"], top_k=3)
+        rag_lats_ms.append((time.perf_counter() - t_r) * 1000.0)
+        combined_txt = " ".join((h.get("title", "") + " " + h.get("content", "")).lower() for h in bh)
+        if bh and any(m in combined_txt for m in bq["must_match"]):
+            book_hits_ok += 1
     rag_stats = {
         "programming_kb_docs": rag.count_documents("programming"),
         "aptitude_kb_docs": rag.count_documents("aptitude"),
+        "programming_kb_chunks": rag.count_chunks("programming"),
+        "aptitude_kb_chunks": rag.count_chunks("aptitude"),
+        "embedding_model": rag.embedder.model_name,
         "prog_query_top_score": prog_hits[0]["score"] if prog_hits else 0.0,
         "prog_query_matched_topic": any("binary" in (h.get("content", "") + h.get("title", "")).lower() for h in prog_hits),
         "apt_query_top_score": apt_hits[0]["score"] if apt_hits else 0.0,
         "apt_query_matched_topic": any("percent" in (h.get("content", "") + h.get("title", "")).lower() for h in apt_hits),
+        "book_rag_recall_at_3": round(book_hits_ok / max(1, len(BOOK_RAG_QUERIES)), 4),
+        "book_rag_matched": f"{book_hits_ok}/{len(BOOK_RAG_QUERIES)}",
+        "avg_rag_query_latency_ms": round(sum(rag_lats_ms) / max(1, len(rag_lats_ms)), 2),
         "cross_domain_contamination_hits": len(cross_leak_prog),
     }
 
@@ -475,13 +505,15 @@ def render_eval_markdown(report: Dict[str, Any]) -> str:
 
 
 def main() -> None:
+    book_test = ROOT_DIR / "slm_pipeline" / "processed" / "book_master_sft" / "test.jsonl"
     curated_test = ROOT_DIR / "slm_pipeline" / "processed" / "curated_5k" / "test.jsonl"
     dedup_test = ROOT_DIR / "slm_pipeline" / "processed" / "dedup_master" / "test.jsonl"
+    default_test = book_test if book_test.exists() else (curated_test if curated_test.exists() else dedup_test)
     parser = argparse.ArgumentParser(description="CodeAssess-SLM Week 5 Evaluation Framework")
     parser.add_argument("--mode", choices=["local", "gpu"], default="local")
     parser.add_argument("--base-model", default="Qwen/Qwen2.5-3B-Instruct")
     parser.add_argument("--adapter-dir", type=pathlib.Path, default=ROOT_DIR / "slm_training" / "outputs" / "codeassess-slm-adapter" / "final_adapter")
-    parser.add_argument("--test-file", type=pathlib.Path, default=curated_test if curated_test.exists() else dedup_test)
+    parser.add_argument("--test-file", type=pathlib.Path, default=default_test)
     parser.add_argument("--out-dir", type=pathlib.Path, default=ROOT_DIR / "slm_training" / "reports")
     args = parser.parse_args()
 

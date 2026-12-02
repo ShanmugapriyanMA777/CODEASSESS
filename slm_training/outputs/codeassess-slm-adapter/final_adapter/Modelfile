@@ -1,4 +1,4 @@
-# CodeAssess-SLM Ollama Modelfile (codeassess-slm-v1.0.0-week5)
+# CodeAssess-SLM Ollama Modelfile (codeassess-slm-v2.0.0-books)
 # After merging LoRA adapter into Qwen/Qwen2.5-3B-Instruct and converting to GGUF (Q4_K_M):
 # ollama create codeassess-slm -f Modelfile
 FROM ./codeassess-slm-q4_k_m.gguf

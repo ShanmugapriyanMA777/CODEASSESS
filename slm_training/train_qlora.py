@@ -19,7 +19,7 @@ import statistics
 from typing import Any, Dict, List
 
 
-DEFAULT_MODEL_VERSION = "codeassess-slm-v1.0.0-week5"
+DEFAULT_MODEL_VERSION = "codeassess-slm-v2.0.0-books"
 TARGET_MODULES = ["q_proj", "k_proj", "v_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
 
 
@@ -456,7 +456,9 @@ def train_slm(
 
 
 def main() -> None:
-    default_data = pathlib.Path(__file__).resolve().parent.parent / "slm_pipeline" / "processed" / "curated_5k"
+    proc_root = pathlib.Path(__file__).resolve().parent.parent / "slm_pipeline" / "processed"
+    book_data = proc_root / "book_master_sft"
+    default_data = book_data if book_data.exists() else (proc_root / "curated_5k")
     default_out = pathlib.Path(__file__).resolve().parent / "outputs" / "codeassess-slm-adapter"
 
     parser = argparse.ArgumentParser(description="CodeAssess-SLM QLoRA Training & Validation Pipeline")
@@ -464,8 +466,8 @@ def main() -> None:
     parser.add_argument("--model-version", default=DEFAULT_MODEL_VERSION)
     parser.add_argument("--data-dir", type=pathlib.Path, default=default_data)
     parser.add_argument("--output-dir", type=pathlib.Path, default=default_out)
-    parser.add_argument("--epochs", type=int, default=2)
-    parser.add_argument("--max-seq-length", type=int, default=1024)
+    parser.add_argument("--epochs", type=int, default=3)
+    parser.add_argument("--max-seq-length", type=int, default=1536)
     parser.add_argument("--lr", type=float, default=1e-4)
     parser.add_argument("--batch-size", type=int, default=2)
     parser.add_argument("--grad-accum", type=int, default=8)

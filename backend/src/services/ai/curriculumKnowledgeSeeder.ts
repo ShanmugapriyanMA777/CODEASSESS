@@ -295,15 +295,25 @@ export async function syncPlatformKnowledgeToRag(uploadedById?: string) {
     });
   }
 
-  // 4. Index Frontend Curriculum Chapters if accessible on local disk or exported JSON asset
-  const possibleSnapshotPaths = [
-    path.resolve(process.cwd(), 'assets/knowledge/codeassess_curriculum.json'),
-    path.resolve(process.cwd(), 'backend/assets/knowledge/codeassess_curriculum.json'),
+  // 4. Index Frontend Curriculum Chapters + Textbook Knowledge Packs (R.S. Aggarwal Quant/Reasoning, S.P. Bakshi English)
+  const knowledgeFiles = [
+    'codeassess_curriculum.json',
+    'book_quant_agg_rag.json',
+    'book_reasoning_agg_rag.json',
+    'book_english_bakshi_rag.json',
   ];
-  const snapshotPath = possibleSnapshotPaths.find((p) => fs.existsSync(p));
-  if (snapshotPath) {
+  let loadedAnyJsonPack = false;
+
+  for (const fileName of knowledgeFiles) {
+    const candidates = [
+      path.resolve(process.cwd(), 'assets/knowledge', fileName),
+      path.resolve(process.cwd(), 'backend/assets/knowledge', fileName),
+    ];
+    const fp = candidates.find((p) => fs.existsSync(p));
+    if (!fp) continue;
+    loadedAnyJsonPack = true;
     try {
-      const items = JSON.parse(fs.readFileSync(snapshotPath, 'utf-8')) as {
+      const items = JSON.parse(fs.readFileSync(fp, 'utf-8')) as {
         title: string;
         category: string;
         subCategory: string;
@@ -319,6 +329,7 @@ export async function syncPlatformKnowledgeToRag(uploadedById?: string) {
           difficulty: item.difficulty || 'Beginner',
           sourceType: item.sourceType || 'LESSON',
           scope: 'GLOBAL',
+          fileName,
           pages: [{ pageNumber: 1, text: item.markdown }],
           uploadedById,
         });
@@ -330,9 +341,11 @@ export async function syncPlatformKnowledgeToRag(uploadedById?: string) {
         });
       }
     } catch (err: any) {
-      console.warn('Curriculum snapshot parse warning:', err.message);
+      console.warn(`Knowledge pack parse warning (${fileName}):`, err.message);
     }
-  } else {
+  }
+
+  if (!loadedAnyJsonPack) {
     // Attempt dynamic import of frontend aptitude study guides if co-located in repo
     const logicalDataCandidates = [
       path.resolve(process.cwd(), '../frontend/src/data/aptitude/logicalReasoningData.ts'),
@@ -347,7 +360,7 @@ export async function syncPlatformKnowledgeToRag(uploadedById?: string) {
               text: t.markdown || t.title,
             }));
             const res = await vectorSearchService.ingestDocument({
-              title: 'Complete Logical Reasoning Study Guide (10 Topics)',
+              title: 'Complete Logical Reasoning Study Guide (24SD311)',
               category: 'Logical Reasoning',
               subCategory: 'Complete Study Guide',
               difficulty: 'Beginner',
@@ -357,7 +370,7 @@ export async function syncPlatformKnowledgeToRag(uploadedById?: string) {
               uploadedById,
             });
             results.push({
-              title: 'Complete Logical Reasoning Study Guide (10 Topics)',
+              title: 'Complete Logical Reasoning Study Guide (24SD311)',
               status: res.duplicate ? 'SKIPPED_DUPLICATE' : res.document.status,
               chunks: res.chunksCreated,
               embedded: res.embeddedCount,

@@ -239,17 +239,21 @@ def _synthesize_chat_turn(req: ChatRequest, user: AuthUser) -> Dict[str, Any]:
             answer_text = slm_out["text"]
             tool_used = f"slm:{slm_out['model']}"
 
-    # 4. RAG-grounded structured fallback when no GPU/Ollama model server is active
+    # 4. RAG-grounded structured multi-passage synthesis when no GPU/Ollama model server is active
     if not answer_text:
         if rag_hits:
             top = rag_hits[0]
-            answer_text = format_programming_response(
-                understanding=f"Here is the relevant educational material for your **{route.domain}** question (`{route.intent}`).",
-                concept=top["content"],
+            supporting = "\n\n".join(
+                f"#### Reference {i + 1}: {h['title']} *(relevance `{h['score']}`)*\n{h['content'][:950]}"
+                for i, h in enumerate(rag_hits[:2])
             )
-            if len(rag_hits) > 1:
-                answer_text += "\n\n**Related Sources:**\n" + "\n".join(
-                    f"- **{h['title']}** ({h['category']}, relevance `{h['score']}`)" for h in rag_hits
+            answer_text = format_programming_response(
+                understanding=f"Grounded explanation for your **{route.domain}** question (`{route.intent}`):",
+                concept=supporting,
+            )
+            if len(rag_hits) > 2:
+                answer_text += "\n\n**Additional Sources Consulted:**\n" + "\n".join(
+                    f"- **{h['title']}** ({h['source']}, relevance `{h['score']}`)" for h in rag_hits[2:]
                 )
             tool_used = f"{route.domain}_rag_retriever"
         else:
@@ -258,7 +262,7 @@ def _synthesize_chat_turn(req: ChatRequest, user: AuthUser) -> Dict[str, Any]:
                 f"{route.fallback_triggered}`, confidence `{route.confidence}`), and no high-confidence RAG document matched directly.\n\n"
                 "For precise step-by-step help, you can:\n"
                 "- Paste your **C, C++, Python, or Java code** in the Programming Tutor to run, explain, or debug it.\n"
-                "- Enter a **Quantitative, Logical, DI, or Puzzle** problem with complete values for exact verified calculation."
+                "- Enter a **Quantitative, Logical Reasoning, Verbal English, or Puzzle** question to search our textbook-trained RAG and deterministic solver."
             )
             tool_used = "confidence_fallback"
 
@@ -670,9 +674,12 @@ def generate_practice_endpoint(req: PracticeRequest, user: AuthUser = Depends(en
         except Exception as exc:
             logger.warning("Practice DB read warning: %s", exc)
 
-    # Supplement from curated deduplicated dataset if DB didn't fill requested count
+    # Supplement from book-trained / curated deduplicated dataset if DB didn't fill requested count
     if len(questions) < req.count:
-        cand_path = pathlib.Path(__file__).resolve().parent.parent.parent / "slm_pipeline" / "processed" / "curated_5k" / "test.jsonl"
+        proc_dir = pathlib.Path(__file__).resolve().parent.parent.parent / "slm_pipeline" / "processed"
+        cand_path = proc_dir / "book_master_sft" / "test.jsonl"
+        if not cand_path.exists():
+            cand_path = proc_dir / "curated_5k" / "test.jsonl"
         if cand_path.exists():
             with open(cand_path, encoding="utf-8") as f:
                 for line in f:

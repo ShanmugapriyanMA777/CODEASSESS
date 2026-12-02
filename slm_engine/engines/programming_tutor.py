@@ -18,6 +18,16 @@ from slm_engine.engines.response_formatter import format_programming_response
 from slm_engine.sandbox.code_runner import SandboxCodeRunner, SandboxResult
 
 
+def extract_code_and_lang(text: str, hint: Optional[str] = None) -> tuple[str, str]:
+    """Extract fenced code block + language tag when user wraps code inside a chat prompt."""
+    m = re.search(r"```(c\+\+|cpp|c|python|py|java)?\s*\n([\s\S]*?)```", text or "", re.I)
+    if m:
+        fence_lang = (m.group(1) or "").strip() or hint
+        inner_code = m.group(2).strip()
+        return inner_code, detect_language(inner_code, fence_lang)
+    return text or "", detect_language(text or "", hint)
+
+
 def detect_language(code: str, hint: Optional[str] = None) -> str:
     if hint and hint.strip().lower() in {"c", "c++", "cpp", "python", "py", "java"}:
         h = hint.strip().lower()
@@ -25,7 +35,7 @@ def detect_language(code: str, hint: Optional[str] = None) -> str:
     c = code or ""
     if "#include <iostream>" in c or "std::" in c or "using namespace std" in c:
         return "cpp"
-    if "#include" in c or "printf(" in c or "scanf(" in c:
+    if "#include" in c or "printf(" in c or "scanf(" in c or re.search(r"\b(?:int|char|float|double|void)\s*\*\s*\w+", c) or "malloc(" in c:
         return "c"
     if "public class " in c or "System.out.print" in c:
         return "java"
@@ -33,7 +43,7 @@ def detect_language(code: str, hint: Optional[str] = None) -> str:
 
 
 def explain_code_line_by_line(code: str, language: Optional[str] = None) -> Dict[str, Any]:
-    lang = detect_language(code, language)
+    code, lang = extract_code_and_lang(code, language)
     lines = [ln for ln in (code or "").splitlines() if ln.strip()]
     explanations: List[str] = []
 
@@ -85,7 +95,7 @@ def explain_code_line_by_line(code: str, language: Optional[str] = None) -> Dict
 
 
 def debug_code_with_sandbox(code: str, language: Optional[str] = None, error_message: str = "", stdin_data: str = "") -> Dict[str, Any]:
-    lang = detect_language(code, language)
+    code, lang = extract_code_and_lang(code, language)
     runner = SandboxCodeRunner()
     exec_res = runner.run(lang, code, stdin_data)
 

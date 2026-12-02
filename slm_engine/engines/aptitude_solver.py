@@ -409,6 +409,255 @@ def solve_aptitude_problem(question: str) -> AptitudeSolution:
                 numerical_answer=avg,
             )
 
+    # 13b. Boats and Streams (Still water u & stream v -> downstream/upstream, or D & U -> u & v)
+    m = re.search(r"boat.*?(\d+(?:\.\d+)?)\s*km/?h.*?still\s+water.*?(?:stream|current).*?(\d+(?:\.\d+)?)\s*km/?h", q, re.I)
+    if m:
+        u, v = fractions.Fraction(m.group(1)), fractions.Fraction(m.group(2))
+        down, up = u + v, u - v
+        if "upstream" in q.lower() and "downstream" not in q.lower():
+            return AptitudeSolution(
+                solved=True,
+                category="quantitative_aptitude",
+                topic="Boats and Streams (Upstream)",
+                given_info=[f"Speed in still water (u) = {_fmt_num(u)} km/h", f"Stream speed (v) = {_fmt_num(v)} km/h"],
+                formula="$$\\text{Upstream Speed} = u - v$$",
+                steps=[f"Subtract stream speed from boat speed: ${_fmt_num(u)} - {_fmt_num(v)} = {_fmt_num(up)}\\text{{ km/h}}$"],
+                final_answer=f"{_fmt_num(up)} km/h",
+                numerical_answer=float(up),
+            )
+        return AptitudeSolution(
+            solved=True,
+            category="quantitative_aptitude",
+            topic="Boats and Streams",
+            given_info=[f"Still water (u) = {_fmt_num(u)} km/h", f"Stream (v) = {_fmt_num(v)} km/h"],
+            formula="$$\\text{Downstream} = u + v, \\quad \\text{Upstream} = u - v$$",
+            steps=[
+                f"Downstream speed = ${_fmt_num(u)} + {_fmt_num(v)} = {_fmt_num(down)}\\text{{ km/h}}$",
+                f"Upstream speed = ${_fmt_num(u)} - {_fmt_num(v)} = {_fmt_num(up)}\\text{{ km/h}}$",
+            ],
+            final_answer=f"Downstream: {_fmt_num(down)} km/h, Upstream: {_fmt_num(up)} km/h",
+            numerical_answer=float(down),
+        )
+
+    m = re.search(r"downstream.*?(\d+(?:\.\d+)?)\s*km/?h.*?upstream.*?(\d+(?:\.\d+)?)\s*km/?h", q, re.I)
+    if m:
+        d_spd, u_spd = fractions.Fraction(m.group(1)), fractions.Fraction(m.group(2))
+        still = (d_spd + u_spd) / 2
+        stream = (d_spd - u_spd) / 2
+        return AptitudeSolution(
+            solved=True,
+            category="quantitative_aptitude",
+            topic="Boats and Streams",
+            given_info=[f"Downstream = {_fmt_num(d_spd)} km/h", f"Upstream = {_fmt_num(u_spd)} km/h"],
+            formula="$$u = \\frac{D + U}{2}, \\quad v = \\frac{D - U}{2}$$",
+            steps=[
+                f"Speed in still water = $\\frac{{{_fmt_num(d_spd)} + {_fmt_num(u_spd)}}}{{2}} = {_fmt_num(still)}\\text{{ km/h}}$",
+                f"Speed of stream = $\\frac{{{_fmt_num(d_spd)} - {_fmt_num(u_spd)}}}{{2}} = {_fmt_num(stream)}\\text{{ km/h}}$",
+            ],
+            final_answer=f"Still water: {_fmt_num(still)} km/h (Stream: {_fmt_num(stream)} km/h)",
+            numerical_answer=float(still),
+        )
+
+    # 13c. CI - SI Difference for 2 or 3 years
+    m = re.search(r"difference.*?compound\s+interest.*?simple\s+interest.*?(\d+(?:\.\d+)?)\s*%.*?(?:for\s+)?(2|3)\s*years?.*?(?:₹|rs\.?)\s*(\d+(?:\.\d+)?)", q, re.I)
+    if m:
+        r, yrs, p = fractions.Fraction(m.group(1)), int(m.group(2)), fractions.Fraction(m.group(3))
+        diff = p * ((r / 100) ** 2) if yrs == 2 else p * ((r / 100) ** 2) * (3 + r / 100)
+        return AptitudeSolution(
+            solved=True,
+            category="quantitative_aptitude",
+            topic="Compound vs Simple Interest Difference",
+            given_info=[f"Principal = ₹{_fmt_num(p)}, Rate = {_fmt_num(r)}%, Time = {yrs} years"],
+            formula="$$D_2 = P\\left(\\frac{R}{100}\\right)^2$$" if yrs == 2 else "$$D_3 = P\\left(\\frac{R}{100}\\right)^2\\left(3 + \\frac{R}{100}\\right)$$",
+            steps=[
+                f"Compute $(R/100)^2 = ({_fmt_num(r)}/100)^2 = {float((r/100)**2):g}$",
+                f"Multiply by Principal (and factor for {yrs} yrs): $D = ₹{_fmt_num(diff)}$",
+            ],
+            final_answer=f"₹{_fmt_num(diff)}",
+            numerical_answer=float(diff),
+        )
+
+    # 13d. Profit & Loss Reverse (Given SP + Gain/Loss % -> find CP)
+    m = re.search(r"(?:sold|selling\s+price(?:\s+is)?)\s*(?:for|at)?\s*(?:₹|rs\.?)\s*(\d+(?:\.\d+)?).*?(\d+(?:\.\d+)?)\s*%\s*(profit|gain|loss)", q, re.I)
+    if m and "cost price" in q.lower():
+        sp, pct = fractions.Fraction(m.group(1)), fractions.Fraction(m.group(2))
+        is_gain = m.group(3).lower() in {"profit", "gain"}
+        denom = (1 + pct / 100) if is_gain else (1 - pct / 100)
+        if denom > 0:
+            cp = sp / denom
+            return AptitudeSolution(
+                solved=True,
+                category="quantitative_aptitude",
+                topic="Profit and Loss (Find Cost Price)",
+                given_info=[f"Selling Price = ₹{_fmt_num(sp)}", f"{'Gain' if is_gain else 'Loss'} = {_fmt_num(pct)}%"],
+                formula="$$\\text{CP} = \\frac{\\text{SP}}{1 \\pm \\frac{\\%}{100}}$$",
+                steps=[
+                    f"SP corresponds to ${(100 + pct if is_gain else 100 - pct)}\\%$ of CP",
+                    f"$\\text{{CP}} = \\frac{{{_fmt_num(sp)}}}{{{_fmt_num(denom)}}} = ₹{_fmt_num(cp)}$",
+                ],
+                final_answer=f"₹{_fmt_num(cp)}",
+                numerical_answer=float(cp),
+            )
+
+    # 13e. Clock Angle at H:MM
+    m = re.search(r"angle.*?(?:between\s+the\s+hands|clock).*?(\d{1,2})\s*:\s*(\d{2})", q, re.I)
+    if m:
+        hh, mm = int(m.group(1)) % 12, int(m.group(2))
+        if 0 <= mm < 60:
+            raw_deg = abs(30 * hh - 5.5 * mm)
+            small_deg = min(raw_deg, 360.0 - raw_deg)
+            return AptitudeSolution(
+                solved=True,
+                category="puzzles",
+                topic="Clocks (Angle Between Hands)",
+                given_info=[f"Time = {hh or 12}:{mm:02d}"],
+                formula="$$\\theta = |30H - 5.5M|, \\quad \\theta_{\\text{min}} = \\min(\\theta, 360^\\circ - \\theta)$$",
+                steps=[
+                    f"Compute $|30({hh}) - 5.5({mm})| = |{30*hh} - {5.5*mm:g}| = {raw_deg:g}^\\circ$",
+                    f"Smaller angle between hands = ${small_deg:g}^\\circ$",
+                ],
+                final_answer=f"{small_deg:g}°",
+                numerical_answer=small_deg,
+            )
+
+    # 13f. Average Speed for Equal Distances: 2xy/(x+y)
+    m = re.search(r"average\s+speed.*?(\d+(?:\.\d+)?)\s*km/?h.*?(\d+(?:\.\d+)?)\s*km/?h", q, re.I)
+    if m and "equal" in q.lower() or (m and "return" in q.lower()):
+        x, y = fractions.Fraction(m.group(1)), fractions.Fraction(m.group(2))
+        if x + y > 0:
+            avg_spd = (2 * x * y) / (x + y)
+            return AptitudeSolution(
+                solved=True,
+                category="quantitative_aptitude",
+                topic="Average Speed (Harmonic Mean)",
+                given_info=[f"Speed₁ = {_fmt_num(x)} km/h", f"Speed₂ = {_fmt_num(y)} km/h"],
+                formula="$$v_{\\text{avg}} = \\frac{2xy}{x + y}$$",
+                steps=[
+                    f"For equal distances, take harmonic mean: $\\frac{{2 \\times {_fmt_num(x)} \\times {_fmt_num(y)}}}{{{_fmt_num(x)} + {_fmt_num(y)}}} = {_fmt_num(avg_spd)}\\text{{ km/h}}$",
+                ],
+                shortcut="Remember: average speed for equal distances is ALWAYS strictly less than the arithmetic mean.",
+                final_answer=f"{_fmt_num(avg_spd)} km/h",
+                numerical_answer=float(avg_spd),
+            )
+
+    # 13g. HCF & LCM Missing Fourth Number: HCF * LCM = a * b
+    m = re.search(r"hcf.*?(\d+).*?lcm.*?(\d+).*?one\s+(?:of\s+the\s+)?number.*?(\d+)", q, re.I)
+    if m:
+        hcf, lcm, first = int(m.group(1)), int(m.group(2)), int(m.group(3))
+        if first > 0 and (hcf * lcm) % first == 0:
+            second = (hcf * lcm) // first
+            return AptitudeSolution(
+                solved=True,
+                category="quantitative_aptitude",
+                topic="HCF and LCM Product Identity",
+                given_info=[f"HCF = {hcf}, LCM = {lcm}, First Number = {first}"],
+                formula="$$a \\times b = \\text{HCF}(a, b) \\times \\text{LCM}(a, b)$$",
+                steps=[f"Other number $= \\frac{{{hcf} \\times {lcm}}}{{{first}}} = \\frac{{{hcf * lcm}}}{{{first}}} = {second}$"],
+                final_answer=str(second),
+                numerical_answer=float(second),
+            )
+
+    # 13h. Direction Sense Multi-Step Displacement Tracker
+    dir_moves = re.findall(r"(\d+(?:\.\d+)?)\s*(?:km|m|metres?|meters?)\s*(?:towards\s+|to\s+(?:the\s+)?)?(north|south|east|west)", q, re.I)
+    if len(dir_moves) >= 2:
+        dx = 0.0
+        dy = 0.0
+        trace_lines: List[str] = []
+        for dist_s, d_name in dir_moves:
+            dist = float(dist_s)
+            dl = d_name.lower()
+            if dl == "north":
+                dy += dist
+            elif dl == "south":
+                dy -= dist
+            elif dl == "east":
+                dx += dist
+            elif dl == "west":
+                dx -= dist
+            trace_lines.append(f"Move {dist:g} towards {d_name.title()} -> coordinate $({dx:g}, {dy:g})$")
+        straight = math.hypot(dx, dy)
+        return AptitudeSolution(
+            solved=True,
+            category="logical_reasoning",
+            topic="Direction Sense (Pythagoras Displacement)",
+            given_info=[f"Detected {len(dir_moves)} directional legs"],
+            formula="$$D = \\sqrt{(\\Delta x)^2 + (\\Delta y)^2}$$",
+            steps=trace_lines + [f"Straight-line distance $= \\sqrt{{({dx:g})^2 + ({dy:g})^2}} = {_fmt_num(straight)}$"],
+            final_answer=_fmt_num(straight),
+            numerical_answer=round(straight, 4),
+        )
+
+    # 13i. Combinations / Permutations nCr / nPr
+    m = re.search(r"\b(\d+)\s*[cC]\s*(\d+)\b|\bcombinations?\s+of\s+(\d+)\s+(?:taken|choose)\s+(\d+)", q)
+    if m:
+        n = int(m.group(1) or m.group(3))
+        r = int(m.group(2) or m.group(4))
+        if 0 <= r <= n <= 100:
+            val = math.comb(n, r)
+            return AptitudeSolution(
+                solved=True,
+                category="quantitative_aptitude",
+                topic="Combinations (nCr)",
+                given_info=[f"n = {n}, r = {r}"],
+                formula="$$\\binom{n}{r} = \\frac{n!}{r!(n - r)!}$$",
+                steps=[f"$\\binom{{{n}}}{{{r}}} = \\frac{{{n}!}}{{{r}!({n - r})!}} = {val}$"],
+                final_answer=str(val),
+                numerical_answer=float(val),
+            )
+
+    # 13j. Sum of first N natural numbers / squares / cubes (R.S. Aggarwal Ch. 1 Number System)
+    m = re.search(r"sum\s+of\s+(?:the\s+)?first\s+(\d+)\s+(natural\s+numbers|squares|cubes)", q, re.I)
+    if m:
+        n = int(m.group(1))
+        kind = m.group(2).lower()
+        if "natural" in kind:
+            ans = n * (n + 1) // 2
+            formula = "$$\\sum_{k=1}^{n} k = \\frac{n(n + 1)}{2}$$"
+            step = f"$\\frac{{{n} \\times {n + 1}}}{{2}} = {ans}$"
+        elif "square" in kind:
+            ans = n * (n + 1) * (2 * n + 1) // 6
+            formula = "$$\\sum_{k=1}^{n} k^2 = \\frac{n(n + 1)(2n + 1)}{6}$$"
+            step = f"$\\frac{{{n} \\times {n + 1} \\times {2 * n + 1}}}{{6}} = {ans}$"
+        else:
+            s = n * (n + 1) // 2
+            ans = s * s
+            formula = "$$\\sum_{k=1}^{n} k^3 = \\left(\\frac{n(n + 1)}{2}\\right)^2$$"
+            step = f"$\\left(\\frac{{{n} \\times {n + 1}}}{{2}}\\right)^2 = {s}^2 = {ans}$"
+        return AptitudeSolution(
+            solved=True,
+            category="quantitative_aptitude",
+            topic="Number Series Summation Formula",
+            given_info=[f"n = {n}"],
+            formula=formula,
+            steps=[step],
+            final_answer=str(ans),
+            numerical_answer=float(ans),
+        )
+
+    # 13k. Fair Coin Tosses: probability of at least one head when N coins tossed
+    m = re.search(r"probability.*?at\s+least\s+one\s+(?:head|tail).*?(\d+|two|three|four|five)\s+(?:fair\s+)?coins?", q, re.I)
+    if m:
+        word_map = {"two": 2, "three": 3, "four": 4, "five": 5}
+        n_tok = m.group(1).lower()
+        n = word_map.get(n_tok, int(n_tok) if n_tok.isdigit() else 0)
+        if 1 <= n <= 12:
+            total = 2 ** n
+            fav = total - 1
+            prob = fractions.Fraction(fav, total)
+            return AptitudeSolution(
+                solved=True,
+                category="quantitative_aptitude",
+                topic="Binomial / Coin Toss Probability",
+                given_info=[f"Fair coins tossed (n) = {n}", f"Total outcomes = 2^{n} = {total}"],
+                formula="$$P(\\text{at least one head}) = 1 - \\left(\\frac{1}{2}\\right)^n$$",
+                steps=[
+                    f"Complement probability of zero heads (all tails) $= \\frac{{1}}{{{total}}}$",
+                    f"$P = 1 - \\frac{{1}}{{{total}}} = \\frac{{{fav}}}{{{total}}} = {float(prob):g}$",
+                ],
+                final_answer=f"{fav}/{total} ({float(prob):g})",
+                numerical_answer=float(prob),
+            )
+
     # 14. Pure Arithmetic / SymPy Symbolic Fallback
     clean_expr = re.sub(r"^(?:calculate|compute|evaluate|solve)\s*[:\-]?\s*", "", q, flags=re.I).strip().rstrip("?.")
     if re.fullmatch(r"[0-9\s\+\-\*\/\^\(\)\.]+", clean_expr):

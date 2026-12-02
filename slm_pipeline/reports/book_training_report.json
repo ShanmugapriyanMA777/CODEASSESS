@@ -1,0 +1,77 @@
+{
+  "generated_at": "2026-12-02T10:05:16.535689+00:00",
+  "book_rag_packs": {
+    "quant_docs": 34,
+    "reasoning_docs": 26,
+    "english_bakshi_docs": 126,
+    "curriculum_docs": 30,
+    "total_rag_docs": 216
+  },
+  "sft_corpus": {
+    "total_unique_rows": 6062,
+    "train": 4852,
+    "validation": 605,
+    "test": 605,
+    "leakage": {
+      "prompt_overlap_train_val": 0,
+      "prompt_overlap_train_test": 0,
+      "prompt_overlap_val_test": 0,
+      "id_overlap_train_val": 0,
+      "id_overlap_train_test": 0,
+      "id_overlap_val_test": 0
+    },
+    "domains": {
+      "aptitude": 3562,
+      "programming": 2500
+    },
+    "categories": {
+      "logical_reasoning": 751,
+      "algorithms": 732,
+      "quantitative_aptitude": 1659,
+      "java_programming": 50,
+      "python_programming": 224,
+      "dbms": 13,
+      "data_interpretation": 661,
+      "c_programming": 184,
+      "operating_systems": 260,
+      "data_structures": 506,
+      "software_engineering": 67,
+      "ai_ml": 264,
+      "puzzles": 146,
+      "computer_networks": 10,
+      "debugging": 63,
+      "javascript": 34,
+      "cpp_programming": 49,
+      "oop": 29,
+      "verbal_ability": 345,
+      "code_explanation": 15
+    },
+    "sources": {
+      "codeassess_deterministic_generator": 3344,
+      "supplied_master_dataset": 1656,
+      "sp_bakshi_general_english": 307,
+      "rs_aggarwal_quantitative_aptitude": 612,
+      "rs_aggarwal_logical_reasoning": 113,
+      "codeassess_24sd311_curriculum": 30
+    }
+  },
+  "trained_models": {
+    "book_lsi_256": {
+      "training_passages": 6124,
+      "vocab_size": 8000,
+      "lsi_dimensions": 256,
+      "explained_variance_ratio": 0.7101,
+      "artifact_path": "C:\\Users\\shaisty priya\\Music\\coding-assessment-platform\\coding-assessment-platform\\slm_engine\\data\\book_lsi_256.npz",
+      "artifact_size_kb": 3697.68
+    },
+    "intent_classifier": {
+      "training_examples": 4924,
+      "num_classes": 13,
+      "vocab_size": 6000,
+      "cv_5fold_accuracy_mean": 0.9831,
+      "cv_5fold_accuracy_std": 0.0035,
+      "artifact_path": "C:\\Users\\shaisty priya\\Music\\coding-assessment-platform\\coding-assessment-platform\\slm_engine\\data\\intent_classifier.npz",
+      "artifact_size_kb": 149.74
+    }
+  }
+}
