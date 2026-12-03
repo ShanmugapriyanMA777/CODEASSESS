@@ -22,7 +22,9 @@ export interface BankQuestion {
 const OPTION_IDS = ['A', 'B', 'C', 'D'];
 
 export const APTITUDE_QUESTION_BANK: BankQuestion[] = ALL_MASTERY_PRACTICE_QUESTIONS.map((q) => {
-  const topicMeta = ALL_MASTERY_TOPICS.find((t) => t.number === q.topicNumber);
+  const topicMeta = ALL_MASTERY_TOPICS.find((t) =>
+    q.topicId ? t.id === q.topicId : t.unitId === q.unitId && t.number === q.topicNumber
+  );
   const categoryId: BankQuestion['categoryId'] =
     q.topicNumber === 6
       ? 'puzzles'

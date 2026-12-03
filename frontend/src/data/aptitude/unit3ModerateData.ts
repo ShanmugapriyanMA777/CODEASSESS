@@ -485,4 +485,227 @@ Answer: 36%
 - Treating a 20% rise followed by a 20% fall as no net change.
 - Confusing percentage points with percentage change.`,
   },
+  {
+    id: 'profit-and-loss',
+    unitId: 'unit-3',
+    partLabel: 'Applied Arithmetic (Bonus Placement Modules)',
+    number: 14,
+    title: '14. Profit and Loss',
+    shortTitle: 'Profit and Loss',
+    difficulty: 'Foundational',
+    subtopics: [
+      makeSubTopic('14.1 What is tested'),
+      makeSubTopic('14.2 Core formulas'),
+      makeSubTopic('14.3 Seven worked examples'),
+      makeSubTopic('14.4 Tricks and tips'),
+      makeSubTopic('14.5 Common traps'),
+    ],
+    markdown: `## **14. Profit and Loss**
+
+### **14.1 What is tested**
+
+Buying, selling, marking up, discounting and dishonest-dealer problems. The whole topic rests on one idea: **percentages are always taken on the cost price (CP) unless the question says otherwise, and discounts are always taken on the marked price (MP)**.
+
+### **14.2 Core formulas**
+
+- \`Profit = SP − CP\`; \`Loss = CP − SP\`.
+- \`Profit % = (Profit / CP) × 100\`; \`Loss % = (Loss / CP) × 100\`.
+- \`SP = CP × (100 + P%)/100\` for a profit; \`SP = CP × (100 − L%)/100\` for a loss.
+- \`CP = SP × 100/(100 + P%)\` or \`SP × 100/(100 − L%)\`.
+- \`Discount = MP − SP\`; \`Discount % = (Discount / MP) × 100\`; \`SP = MP × (100 − D%)/100\`.
+- **Successive discounts of a% and b%:** single equivalent = \`a + b − ab/100\`.
+- **Same selling price, one profit of x% and one loss of x%:** net loss = \`x²/100 %\`.
+- **Dishonest weights:** gain % = \`[(true weight − false weight)/false weight] × 100\` when sold at cost price.
+- **Mark-up and discount:** if goods are marked x% above CP and a discount of y% is given, net profit % = \`x − y − xy/100\`.
+
+### **14.3 Seven worked examples**
+
+**Example 1 (basic).** An article is bought for ₹500 and sold for ₹575. Find the profit percentage.
+
+*Solution.* Profit = 75. Profit % = 75/500 × 100 = **15%**.
+
+Answer: 15%
+
+**Example 2 (find CP).** A man sells a watch for ₹640 at a loss of 20%. Find the cost price.
+
+*Solution.* SP = 80% of CP, so CP = 640 × 100/80 = **₹800**.
+
+Answer: ₹800
+
+**Example 3 (marked price).** A shopkeeper marks an item at ₹1,500 and offers a 20% discount, still earning a 20% profit. Find the cost price.
+
+*Solution.* SP = 80% of 1500 = 1200. CP = 1200 × 100/120 = **₹1,000**.
+
+Answer: ₹1,000
+
+**Example 4 (successive discounts).** Find the single discount equivalent to successive discounts of 20% and 10%.
+
+*Solution.* 20 + 10 − (20×10)/100 = 30 − 2 = **28%**.
+
+Answer: 28%
+
+**Example 5 (two articles).** Two articles are sold at ₹1,980 each. One gains 10% and the other loses 10%. Find the overall gain or loss.
+
+*Solution.* Net loss = x²/100 = 10²/100 = **1% loss** (CP total = 1800 + 2200 = 4000 vs SP = 3960 → ₹40 loss).
+
+Answer: 1% loss (₹40)
+
+**Example 6 (false weight).** A shopkeeper uses a 900 g weight instead of 1 kg and sells at cost price. Find the gain percentage.
+
+*Solution.* Gain = 100/900 × 100 = **11.11%**.
+
+Answer: 11.11%
+
+**Example 7 (mark-up and discount).** A shopkeeper marks goods 40% above cost and allows a 25% discount. Find the profit percentage.
+
+*Solution.* Take CP = 100. MP = 140. SP = 140 × 0.75 = 105. Profit = **5%**.
+
+Answer: 5%
+
+### **14.4 Tricks and tips**
+
+- **Assume CP = 100** in percentage-only problems.
+- **Multiplier method:** +20% means ×1.2; −25% discount means ×0.75. Chain them: ×1.4 × 0.75 = ×1.05.
+- **Same SP at ±x%:** loss is always \`x²/100 %\`.
+
+### **14.5 Common traps**
+
+- Computing profit percentage on SP instead of CP.
+- Adding successive discounts directly (20% + 10% is not 30%).`,
+  },
+  {
+    id: 'simple-interest',
+    unitId: 'unit-3',
+    partLabel: 'Applied Arithmetic (Bonus Placement Modules)',
+    number: 15,
+    title: '15. Simple Interest',
+    shortTitle: 'Simple Interest',
+    difficulty: 'Foundational',
+    subtopics: [
+      makeSubTopic('15.1 What is tested'),
+      makeSubTopic('15.2 Core formulas'),
+      makeSubTopic('15.3 Seven worked examples'),
+      makeSubTopic('15.4 Tricks and tips'),
+      makeSubTopic('15.5 Common traps'),
+    ],
+    markdown: `## **15. Simple Interest**
+
+### **15.1 What is tested**
+
+Interest is earned on the original principal only: direct computation, finding rate/time/principal, doubling sums, splitting sums between two rates and borrow-and-lend gain.
+
+### **15.2 Core formulas**
+
+- \`SI = P × R × T / 100\` (\`R\` in % p.a., \`T\` in years).
+- \`Amount A = P + SI = P(1 + RT/100)\`.
+- Months: \`T = months/12\`; Days: \`T = days/365\`.
+- Sum becomes *n* times in *T* years: \`R = (n − 1) × 100 / T\`.
+- Equal interest split: \`P₁R₁T₁ = P₂R₂T₂\`.
+
+### **15.3 Seven worked examples**
+
+**Example 1.** Find SI on ₹8,000 at 7.5% p.a. for 3 years → \`8000 × 7.5 × 3 / 100 = ₹1,800\`.
+
+Answer: ₹1,800
+
+**Example 2 (two amounts).** A sum amounts to ₹6,600 in 2 yrs and ₹7,500 in 5 yrs at SI. Extra 3 yrs = 900 → SI/yr = 300 → P = 6600 − 600 = **₹6,000**, Rate = **5%**.
+
+Answer: Sum = ₹6,000, Rate = 5%
+
+**Example 3 (doubling/tripling).** Sum doubles in 8 years → triples in **16 years**.
+
+Answer: 16 years
+
+**Example 4 (borrow & lend).** Borrow ₹5,000 at 6%, lend at 8.5% for 4 years → Gain = \`5000 × 2.5 × 4 / 100 = ₹500\`.
+
+Answer: ₹500
+
+**Example 5 (splitting).** ₹15,000 split at 5% (4 yrs) and 8% (5 yrs) gives equal interest → \`20x = 40(15000−x)\` → **₹10,000 and ₹5,000**.
+
+Answer: ₹10,000 and ₹5,000
+
+**Example 6.** SI on ₹2,500 for 4 years is ₹1,000 → Rate = **10%**.
+
+Answer: 10%
+
+**Example 7.** Years for ₹4,000 to earn ₹1,440 at 6% → \`1440×100/(4000×6) = 6 years\`.
+
+Answer: 6 years
+
+### **15.4 Tricks and tips**
+
+- **R × T interchangeability:** 5% for 4 yrs equals 4% for 5 yrs.
+- **Doubling rule at SI:** \`R × T = 100\`.
+
+### **15.5 Common traps**
+
+- Forgetting to convert months to years (/12).
+- Treating total Amount as Interest.`,
+  },
+  {
+    id: 'compound-interest',
+    unitId: 'unit-3',
+    partLabel: 'Applied Arithmetic (Bonus Placement Modules)',
+    number: 16,
+    title: '16. Compound Interest',
+    shortTitle: 'Compound Interest',
+    difficulty: 'Foundational',
+    subtopics: [
+      makeSubTopic('16.1 What is tested'),
+      makeSubTopic('16.2 Core formulas'),
+      makeSubTopic('16.3 Seven worked examples'),
+      makeSubTopic('16.4 Tricks and tips'),
+      makeSubTopic('16.5 Common traps'),
+    ],
+    markdown: `## **16. Compound Interest**
+
+### **16.1 What is tested**
+
+Yearly, half-yearly & quarterly compounding, CI − SI differences, growth/depreciation and equal instalments.
+
+### **16.2 Core formulas**
+
+- **Annual:** \`A = P(1 + R/100)ⁿ\`, \`CI = A − P\`.
+- **Half-yearly:** \`A = P(1 + R/200)^(2n)\` · **Quarterly:** \`A = P(1 + R/400)^(4n)\`.
+- **CI − SI (2 years)** = \`P(R/100)²\` · **CI − SI (3 years)** = \`P(R/100)²(3 + R/100)\`.
+- **Depreciation:** \`V = P(1 − R/100)ⁿ\`.
+
+### **16.3 Seven worked examples**
+
+**Example 1.** CI on ₹10,000 at 10% for 2 years → \`10000 × 1.1² − 10000 = ₹2,100\`.
+
+Answer: ₹2,100
+
+**Example 2 (half-yearly).** CI on ₹8,000 at 10% for 1.5 yrs half-yearly → \`8000 × 1.05³ − 8000 = ₹1,261\`.
+
+Answer: ₹1,261
+
+**Example 3 (difference CI − SI).** Difference at 5% for 2 years is ₹25 → \`P(0.05)² = 25\` → **₹10,000**.
+
+Answer: ₹10,000
+
+**Example 4 (growth).** Population 50,000 grows 10%/yr for 3 yrs → \`50000 × 1.331 = 66,550\`.
+
+Answer: 66,550
+
+**Example 5 (depreciation).** Machine ₹1,00,000 depreciates 10%/yr for 2 yrs → **₹81,000**.
+
+Answer: ₹81,000
+
+**Example 6 (tripling).** Sum triples in 3 years → becomes 27 = 3³ times in \`3 × 3 = 9 years\`.
+
+Answer: 9 years
+
+**Example 7 (instalments).** Loan ₹2,100 in 2 equal annual instalments at 10% → **₹1,210**.
+
+Answer: ₹1,210
+
+### **16.4 Tricks and tips**
+
+- Memorise \`1.1² = 1.21\`, \`1.1³ = 1.331\`, \`1.05² = 1.1025\`, \`1.2² = 1.44\`, \`1.2³ = 1.728\`.
+
+### **16.5 Common traps**
+
+- Returning Amount A when CI is asked, or forgetting R/2 and 2n for half-yearly.`,
+  },
 ];

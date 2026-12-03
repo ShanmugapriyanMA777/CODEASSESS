@@ -49,6 +49,11 @@ export type SpecialDiagramType =
   | 'sequence_chains'
   | 'ds_matrix'
   | 'quant_divisibility'
+  | 'quant_hcf'
+  | 'quant_lcm'
+  | 'quant_number_system'
+  | 'quant_decimal_fractions'
+  | 'quant_powers_exponents'
   | 'hcf_lcm_tree'
   | 'numbers_cyclicity'
   | 'indices_surds'
@@ -109,6 +114,7 @@ export interface QuickRevisionRow {
 export interface MasteryPracticeQuestion {
   id: number;
   unitId: GuideUnitKey;
+  topicId?: string;
   topicNumber: number;
   topicTag: string;
   question: string;

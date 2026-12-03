@@ -645,112 +645,454 @@ export const TOPIC_VISUAL_SPECS: Record<string, TopicVisualSpec> = {
   },
 
   // ═══════════════════════════════════════════════════════════════════════════
-  // UNIT 2: QUANTITATIVE APTITUDE — FOUNDATIONAL (CHAPTERS 10 TO 16)
+  // UNIT 2: 24SD311 QUANTITATIVE APTITUDE — FOUNDATION (TOPICS 1 TO 6)
   // ═══════════════════════════════════════════════════════════════════════════
   divisibility: {
     topicId: 'divisibility',
     specialDiagram: 'quant_divisibility',
-    specialDiagramTitle: 'Divisibility Rules Quick-Lookup Chart (Co-Prime Split)',
+    specialDiagramTitle: 'Division Algorithm Bar & Divisibility Rules Matrix (2 to 12)',
     mindMap: {
       centerTitle: 'Divisibility',
-      centerSubtitle: 'Test Factors Instantly Without Long Division',
+      centerSubtitle: 'A = B × K · Zero Remainder Without Long Division',
       branches: [
-        { title: 'Trailing Digits Rules', color: 'sky', items: ['2: Even last digit', '4: Last 2 digits ÷ 4', '8: Last 3 digits ÷ 8', '5/10/25: End digits'] },
-        { title: 'Digit Sum Rules', color: 'emerald', items: ['3: Sum of digits ÷ 3', '9: Sum of digits ÷ 9', 'Mod-9 Arithmetic Check'] },
-        { title: 'Alternating & Osculators', color: 'amber', items: ['11: (Odd − Even places from right) = 0 or 11k', '7: Rest − 2×(last digit)', '13: Rest + 4×(last digit)'] },
-        { title: 'Composite Divisors', color: 'violet', items: ['Use CO-PRIME pairs only!', '6 → (2, 3) · 12 → (3, 4)', '15 → (3, 5) · NOT (2, 6) for 12'] },
+        {
+          title: 'Division Algorithm',
+          color: 'sky',
+          items: ['Dividend = Divisor × Q + R', '25 = 4 × 6 + 1 (R=1 ⇒ No)', '24 ÷ 6 = 4 (R=0 ⇒ Divisible)'],
+        },
+        {
+          title: 'Trailing Digit Rules',
+          color: 'indigo',
+          items: ['2: Even last digit (0,2,4,6,8)', '4: Last 2 digits ÷ 4 (5316)', '8: Last 3 digits ÷ 8 (1232)', '5: Ends 0 or 5 · 10: Ends 0'],
+        },
+        {
+          title: 'Digit Sum & 11 Rule',
+          color: 'emerald',
+          items: ['3: Sum of digits ÷ 3 (1236→12)', '9: Sum of digits ÷ 9 (729→18)', '11: Alt sum diff = 0 or 11k (121)'],
+        },
+        {
+          title: 'Rule of 7 & Co-Primes',
+          color: 'amber',
+          items: ['7: Rest − 2×(last) → repeat (203)', '6: Both 2 & 3 (234)', '12: Both 3 & 4 Co-Prime! (312)'],
+        },
+        {
+          title: 'Exam Problems & Traps',
+          color: 'rose',
+          items: ['45X ÷ 3 ⇒ min X = 0 (0,3,6,9)', '52X ÷ 9 ⇒ X = 2 (7+X=9)', 'Add to N = Divisor − Remainder (100÷7 ⇒ add 5)'],
+        },
       ],
     },
     flowchart: {
-      title: 'Divisibility & Missing-Digit Solving Flowchart',
-      subtitle: 'Pick trailing checks first, then digit sums & co-prime splits',
+      title: 'Divisibility, Missing-Digit & Remainder Flowchart',
+      subtitle: 'Pick trailing checks first, then digit sums & co-prime composite pairs',
       steps: [
-        { id: 'dv1', type: 'start', title: 'Inspect Divisor Structure', detail: 'Check if divisor d is prime, power of 2/5, 3/9/11, or composite.', color: 'emerald' },
-        { id: 'dv2', type: 'decision', title: 'Is Divisor Composite (e.g. 6, 12, 15, 72)?', detail: 'Factor d into co-prime integers with HCF = 1.', color: 'amber', yesBranch: { label: 'YES → Co-Prime Split', outcome: 'Split 12→(3,4), 72→(8,9), 88→(8,11)' }, noBranch: { label: 'NO → Direct Rule', outcome: 'Apply trailing digits (4,8,25) or digit sum (3,9) or 11 rule' } },
-        { id: 'dv3', type: 'process', title: 'Solve Bounded Digits First', detail: 'Use trailing conditions (last digit/2 digits) to restrict variables before digit sum.', color: 'sky' },
-        { id: 'dv4', type: 'end', title: 'Verify Boundary (Smallest / Largest N-Digit)', detail: 'Largest: 99..9 − rem. Smallest: 100..0 + (d − rem).', color: 'emerald' },
+        {
+          id: 'dv1',
+          type: 'start',
+          title: 'Inspect Divisor Structure',
+          detail: 'Check whether divisor is a power of 2/5 (2,4,5,8,10), sum rule (3,9), 7/11, or composite (6,12).',
+          color: 'emerald',
+        },
+        {
+          id: 'dv2',
+          type: 'process',
+          title: 'Apply Direct Last-Digit / Digit-Sum Rule',
+          detail: 'Trailing digits need no addition; 3 & 9 sum all digits; 11 alternates (Odd − Even).',
+          color: 'sky',
+        },
+        {
+          id: 'dv3',
+          type: 'decision',
+          title: 'Is Divisor Composite (6 or 12) OR Finding Smallest Add?',
+          detail: 'Choose co-prime factor test vs remainder deficit calculation.',
+          color: 'amber',
+          yesBranch: { label: 'COMPOSITE → Co-Prime Split', outcome: '6 → (2, 3) · 12 → (3, 4) — NEVER test non-coprime (2, 6)!' },
+          noBranch: { label: 'ADDITION / MISSING X', outcome: 'Missing X: align sum mod 3/9 · Smallest Add = Divisor − R' },
+        },
+        {
+          id: 'dv4',
+          type: 'end',
+          title: 'Confirm Zero Remainder Condition',
+          detail: 'Verify Dividend = Divisor × Quotient + 0 holds cleanly.',
+          color: 'emerald',
+        },
       ],
     },
   },
 
-  'hcf-and-lcm': {
-    topicId: 'hcf-and-lcm',
-    specialDiagram: 'hcf_lcm_tree',
-    specialDiagramTitle: 'HCF vs LCM Remainder Patterns & Fraction Rules',
+  hcf: {
+    topicId: 'hcf',
+    specialDiagram: 'quant_hcf',
+    specialDiagramTitle: 'Factor Venn Overlap, Euclid Division Ladder & Tile Grid',
     mindMap: {
-      centerTitle: 'HCF & LCM',
-      centerSubtitle: 'Highest Common Factor vs Least Common Multiple',
+      centerTitle: 'HCF (GCD)',
+      centerSubtitle: 'Largest Positive Integer Dividing All Given Numbers',
       branches: [
-        { title: 'Core Methods', color: 'sky', items: ['Prime Power: HCF=Min, LCM=Max', 'Euclid Algorithm: HCF(a,b)=HCF(b, a%b)', 'HCF × LCM = a × b (2 numbers only)'] },
-        { title: 'Word Problem Clues', color: 'emerald', items: ['Largest / Tile side / Cut equal → HCF', 'Smallest / Bells ring together → LCM'] },
-        { title: 'Remainder Formulas', color: 'amber', items: ['Divides a,b,c w/ r1,r2,r3 → HCF(a−r1, b−r2, c−r3)', 'Same rem r on div by a,b,c → LCM + r', 'Short by r → LCM − r'] },
-        { title: 'Fractions', color: 'violet', items: ['HCF = HCF(num)/LCM(den)', 'LCM = LCM(num)/HCF(den)', 'Reduce fractions to lowest terms first'] },
+        {
+          title: 'Method 1: Factor Listing',
+          color: 'sky',
+          items: ['12: {1,2,3,4,6,12}', '18: {1,2,3,6,9,18}', 'Common {1,2,3,6} → HCF = 6', 'Best for small integers'],
+        },
+        {
+          title: 'Method 2: Prime Factorization',
+          color: 'indigo',
+          items: ['24 = 2³ × 3 · 36 = 2² × 3²', 'Pick SMALLEST common powers', 'HCF = 2² × 3 = 12', 'Multi-num (24,36,60) → 12'],
+        },
+        {
+          title: 'Method 3: Division (Euclid)',
+          color: 'emerald',
+          items: ['Fastest for large numbers', '48 = 18×2 + 12', '18 = 12×1 + 6 → 12 = 6×2 + 0', 'Last non-zero rem = 6'],
+        },
+        {
+          title: 'Real-Life Applications',
+          color: 'amber',
+          items: ['Identical fruit groups: (24,36)→12', 'Max rope pieces: (24,36,48)→12 m', 'Largest square tile: (120×180)→60 cm'],
+        },
+        {
+          title: 'HCF Properties & Traps',
+          color: 'rose',
+          items: ['Co-prime HCF(15,16) = 1', 'HCF ≤ smallest number given', 'Never confuse with LCM (min vs max)'],
+        },
       ],
     },
     flowchart: {
-      title: 'HCF vs LCM Word-Problem Selector Flowchart',
-      subtitle: 'Never confuse LCM and HCF on remainder questions',
+      title: 'Step-by-Step HCF Computation & Word-Problem Flowchart',
+      subtitle: 'Pick Prime Power Min vs Euclidean Division in seconds',
       steps: [
-        { id: 'h1', type: 'start', title: 'Read Problem Objective', detail: 'Are we dividing numbers (largest divisor / tile size) or finding a common multiple?', color: 'emerald' },
-        { id: 'h2', type: 'decision', title: 'Need Largest Divisor OR Smallest Common Multiple?', detail: 'Look for keywords: "divides X and Y" (HCF) vs "when divided by X, Y" (LCM).', color: 'amber', yesBranch: { label: 'LARGEST DIVISOR (HCF)', outcome: 'Subtract remainders first → compute HCF(a−r1, b−r2)' }, noBranch: { label: 'COMMON MULTIPLE (LCM)', outcome: 'Find LCM(a, b, c) first → add r (or subtract shortfall k)' } },
-        { id: 'h3', type: 'process', title: 'Check Extra Divisibility Constraint', detail: 'If multiple + r must divide by d (e.g. 60k+3 ≡ 0 mod 7), test smallest k ≥ 1.', color: 'indigo' },
-        { id: 'h4', type: 'end', title: 'Sanity Verify', detail: 'HCF always divides all inputs and divides LCM; remainder < divisor.', color: 'emerald' },
+        {
+          id: 'hcf1',
+          type: 'start',
+          title: 'Spot HCF Trigger Words',
+          detail: 'Look for "largest equal piece", "maximum groups", "greatest divisor", or "largest square tile".',
+          color: 'emerald',
+        },
+        {
+          id: 'hcf2',
+          type: 'decision',
+          title: 'Are Numbers Small/Medium OR Large Pair?',
+          detail: 'Choose Prime Power Comparison vs Euclidean Repeated Division.',
+          color: 'amber',
+          yesBranch: { label: 'SMALL/MULTI → Prime Powers', outcome: 'Factorize each N; multiply ONLY common primes with SMALLEST exponents' },
+          noBranch: { label: 'LARGE PAIR → Division Method', outcome: 'Divide larger by smaller (a = bq + r); shift divisor ← rem until r = 0' },
+        },
+        {
+          id: 'hcf3',
+          type: 'process',
+          title: 'Interpret Word-Problem Items',
+          detail: 'If splitting fruits/groups, compute items per group = Count ÷ HCF (e.g. 2 apples, 3 oranges).',
+          color: 'sky',
+        },
+        {
+          id: 'hcf4',
+          type: 'end',
+          title: 'Verify HCF Divides Every Input',
+          detail: 'Confirm HCF ≤ min(inputs) and no remainder remains.',
+          color: 'emerald',
+        },
+      ],
+    },
+  },
+
+  lcm: {
+    topicId: 'lcm',
+    specialDiagram: 'quant_lcm',
+    specialDiagramTitle: 'Coinciding Multiples Timeline, Division Ladder & HCF×LCM Identity',
+    mindMap: {
+      centerTitle: 'LCM',
+      centerSubtitle: 'Smallest Positive Multiple Divisible by All Given Numbers',
+      branches: [
+        {
+          title: 'Method 1: Listing Multiples',
+          color: 'sky',
+          items: ['4: 4, 8, 12, 16, 20, 24...', '6: 6, 12, 18, 24...', 'First shared match: 12'],
+        },
+        {
+          title: 'Method 2: Prime Factorization',
+          color: 'violet',
+          items: ['12 = 2² × 3 · 18 = 2 × 3²', 'Take HIGHEST power of ALL primes', 'LCM = 2² × 3² = 36', 'Opposite of HCF!'],
+        },
+        {
+          title: 'Method 3: Division Ladder',
+          color: 'emerald',
+          items: ['12, 18, 24 ÷ 2 → 6, 9, 12', '÷ 2 → 3, 9, 6 · ÷ 3 → 1, 3, 2...', 'Multiply divisors: 2×2×3×3 = 36'],
+        },
+        {
+          title: 'HCF × LCM Relationship',
+          color: 'amber',
+          items: ['HCF × LCM = a × b', '6 × LCM = 12 × 18 ⇒ 36', 'Strict for TWO numbers only!'],
+        },
+        {
+          title: 'Applications & HCF Diff',
+          color: 'rose',
+          items: ['Bells (6 & 8m) → 24 min', 'Signals (30,45,60s) → 180s = 3m', 'Least div by 4,6,10 → 60'],
+        },
+      ],
+    },
+    flowchart: {
+      title: 'LCM & Coinciding-Event Solving Flowchart',
+      subtitle: 'Distinguish HCF vs LCM cleanly and convert seconds to minutes',
+      steps: [
+        {
+          id: 'lcm1',
+          type: 'start',
+          title: 'Spot LCM Trigger Words',
+          detail: 'Look for "ring together again", "change simultaneously", "least number divisible by all".',
+          color: 'emerald',
+        },
+        {
+          id: 'lcm2',
+          type: 'decision',
+          title: 'Is This a 2-Number Problem With Known HCF?',
+          detail: 'Example: HCF(12, 18) = 6, find LCM.',
+          color: 'amber',
+          yesBranch: { label: 'YES → Product Formula', outcome: 'Compute LCM = (a × b) / HCF immediately (warning: 2 numbers only!)' },
+          noBranch: { label: 'NO → Prime Power / Ladder', outcome: 'Take HIGHEST power of ALL primes across 2+ numbers (e.g. 30,45,60 → 180)' },
+        },
+        {
+          id: 'lcm3',
+          type: 'process',
+          title: 'Align Output Units Cleanly',
+          detail: 'Convert 180 seconds → 3 minutes when time-interval options use minutes.',
+          color: 'sky',
+        },
+        {
+          id: 'lcm4',
+          type: 'end',
+          title: 'Verify LCM Is a Multiple of Every Input',
+          detail: 'Confirm LCM ≥ max(inputs) and every given number divides it cleanly.',
+          color: 'emerald',
+        },
       ],
     },
   },
 
   'numbers-basics': {
     topicId: 'numbers-basics',
-    specialDiagram: 'numbers_cyclicity',
-    specialDiagramTitle: 'Unit-Digit Cyclicity Wheels & Factor Counting Formulas',
+    specialDiagram: 'quant_number_system',
+    specialDiagramTitle: 'Number Set Hierarchy (N⊂W⊂Z⊂Q⊂R), Parity Rules & Place Value',
     mindMap: {
-      centerTitle: 'Numbers Basics',
-      centerSubtitle: 'Primes, Factors, Unit Cyclicity & Trailing Zeros',
+      centerTitle: 'Number System',
+      centerSubtitle: 'Classification, Parity, Primes, Remainders & Master Sums',
       branches: [
-        { title: 'Number Taxonomy', color: 'sky', items: ['Prime (2 only even; 1 is neither)', 'Co-prime: HCF = 1', 'Perfect Numbers: 6, 28, 496'] },
-        { title: 'Factor Formulas (pᵃqᵇrᶜ)', color: 'emerald', items: ['Count = (a+1)(b+1)(c+1)', 'Sum = [(pᵃ⁺¹−1)/(p−1)] × ...', 'Odd factors ⇔ Perfect square'] },
-        { title: 'Unit-Digit Cyclicity', color: 'amber', items: ['Cycle 1: 0, 1, 5, 6', 'Cycle 2: 4 (4,6) & 9 (9,1)', 'Cycle 4: 2, 3, 7, 8'] },
-        { title: 'Series & Factorial Zeros', color: 'violet', items: ['Sum 1..n = n(n+1)/2', 'Sum n odd = n²', 'Zeros in n! = ⌊n/5⌋ + ⌊n/25⌋ + ...'] },
+        {
+          title: 'Taxonomy (N, W, Z, Q, I, R)',
+          color: 'sky',
+          items: ['N={1,2,3...} · W={0,1,2...}', 'Z={...,-2,-1,0,1,2...}', 'Q = p/q (0.5, 0.333...)', 'I: √2, √3, π (√9=3 is Rational!)'],
+        },
+        {
+          title: 'Even & Odd Operations',
+          color: 'emerald',
+          items: ['Even=2n, Odd=2n+1', 'E+E=E, O+O=E, E+O=O', 'O×O=O, E×E=E, E×O=E'],
+        },
+        {
+          title: 'Primes & Co-Primes',
+          color: 'violet',
+          items: ['2 = smallest & only even prime', '1 = neither prime nor composite', 'Co-prime HCF = 1 (8 & 15, 8 & 9)'],
+        },
+        {
+          title: 'Consecutive & Place Value',
+          color: 'amber',
+          items: ['Int: n, n+1, n+2 (sum 72 ⇒ 23,24,25)', '5832 Face=8, Place=800', 'Even/Odd consecutive: +2 steps'],
+        },
+        {
+          title: 'Modular Remainders',
+          color: 'indigo',
+          items: ['Always 0 ≤ r < d (29÷5 = 5R4)', 'A+B, A−B, AB mod m', '27×14 mod 5 ≡ 2×4 = 8 ≡ 3'],
+        },
+        {
+          title: 'Master Series Formulas',
+          color: 'rose',
+          items: ['Sum 1..n = n(n+1)/2 (n=20→210)', 'First n odd = n² (n=10→100)', 'Even: n(n+1) · Avg: (First+Last)/2', 'Squares: n(n+1)(2n+1)/6'],
+        },
       ],
     },
     flowchart: {
-      title: 'Factor Count & Unit-Digit Power Flowchart',
-      subtitle: 'Compute large power unit digits and divisor counts rapidly',
+      title: 'Number System Classification, Remainder & Series Flowchart',
+      subtitle: 'Route quickly between set properties, mod arithmetic, and series sums',
       steps: [
-        { id: 'n1', type: 'start', title: 'Identify Problem Goal', detail: 'Prime check, Factor count/sum, Unit digit of a^k, or Zeros in n!.', color: 'emerald' },
-        { id: 'n2', type: 'decision', title: 'Finding Unit Digit of Large Power?', detail: 'Look ONLY at last digit d of the base and power k.', color: 'amber', yesBranch: { label: 'YES → Reduce k mod L', outcome: 'Find cycle length L ∈ {1,2,4}; if k % L == 0 take LAST item!' }, noBranch: { label: 'NO → Prime Factorise N', outcome: 'Express N = pᵃqᵇrᶜ; test primes up to √N for primality' } },
-        { id: 'n3', type: 'process', title: 'Apply Exact Counting Identity', detail: 'Divisors = Π(aᵢ+1); Factorial trailing zeros count powers of 5 (not 2).', color: 'sky' },
-        { id: 'n4', type: 'end', title: 'Verify Common Edge Cases', detail: 'Confirm 1 was not counted as prime & mod=0 mapped to cycle end.', color: 'emerald' },
+        {
+          id: 'ns_f1',
+          type: 'start',
+          title: 'Identify Question Category',
+          detail: 'Taxonomy (Rational vs Irrational), Prime/Co-prime check, Consecutive equation, Remainder, or Sum Sₙ.',
+          color: 'emerald',
+        },
+        {
+          id: 'ns_f2',
+          type: 'decision',
+          title: 'Remainder / Modulo Problem OR Series Sum / Consecutive?',
+          detail: 'Avoid brute-force multiplication on remainders like 27 × 14 mod 5.',
+          color: 'amber',
+          yesBranch: { label: 'REMAINDER → Reduce First!', outcome: 'Replace A mod m, B mod m → multiply/add small remainders, keep 0 ≤ r < d' },
+          noBranch: { label: 'SERIES / TAXONOMY', outcome: 'Pick n(n+1)/2, n², or algebra x+(x+1)+(x+2); simplify √9=3 before judging I!' },
+        },
+        {
+          id: 'ns_f3',
+          type: 'process',
+          title: 'Check Boundary Traps',
+          detail: 'Confirm 1 was NOT treated as prime, 0 NOT in N, and Face vs Place value distinction holds.',
+          color: 'sky',
+        },
+        {
+          id: 'ns_f4',
+          type: 'end',
+          title: 'Verify Parity & Answer Range',
+          detail: 'Check parity (E/O table) or remainder bounds (0 ≤ r < divisor).',
+          color: 'emerald',
+        },
       ],
     },
   },
 
-  'decimals-and-powers': {
-    topicId: 'decimals-and-powers',
-    specialDiagram: 'indices_surds',
-    specialDiagramTitle: 'Recurring Decimals, Indices Laws & Surd Rationalisation',
+  'decimal-fractions': {
+    topicId: 'decimal-fractions',
+    specialDiagram: 'quant_decimal_fractions',
+    specialDiagramTitle: 'Place-Value Scale, Fraction Anchor Bridge & Shift Mechanics',
     mindMap: {
-      centerTitle: 'Decimals, Indices & Surds',
-      centerSubtitle: 'Fractional Conversions + Exponent Algebra + Root Ordering',
+      centerTitle: 'Decimal Fractions',
+      centerSubtitle: 'Place Value, Exact Arithmetic & Recurring Bar Algebra',
       branches: [
-        { title: 'Recurring Decimals', color: 'emerald', items: ['Pure: 0.abab.. = ab/99', 'Mixed: (Whole − NonRep) / (9s then 0s)', '0.21717.. = (217−2)/990 = 43/198'] },
-        { title: 'Laws of Indices', color: 'sky', items: ['aᵐ × aⁿ = aᵐ⁺ⁿ', '(aᵐ)ⁿ = aᵐⁿ ≠ a^(mⁿ)', 'a⁰ = 1, a⁻ⁿ = 1/aⁿ', 'aˣ = aʸ ⇒ x = y'] },
-        { title: 'Surds & Rationalising', color: 'amber', items: ['√a × √b = √(ab)', '1/(√a − √b) = (√a + √b)/(a − b)', 'Compare roots via LCM power'] },
-        { title: 'Key Anchors', color: 'rose', items: ['(a+b)ⁿ ≠ aⁿ + bⁿ', '1/8 = 0.125, 1/7 = 0.142857..', 'Shift decimals in pairs for √'] },
+        {
+          title: 'Place Values & 3 Types',
+          color: 'sky',
+          items: ['0.583: Tenths(5), Hundredths(8), Thousandths(3)', 'Terminating: 0.5, 0.25, 1.75', 'Recurring: 0.333..., 0.2727...', 'Non-Rec: √2, π'],
+        },
+        {
+          title: 'Fraction ↔ Decimal Chart',
+          color: 'emerald',
+          items: ['1/2=0.5, 1/4=0.25, 3/4=0.75', '1/5=0.2, 1/8=0.125, 3/8=0.375', '1/10=0.1, 1/20=0.05, 1/25=0.04'],
+        },
+        {
+          title: 'Align vs Count (+/−/×)',
+          color: 'indigo',
+          items: ['+/−: Align dots (25.75+12.50=38.25)', '×: Multiply integers, sum dot places', '2.5×1.2→3.00 · 1.25×0.4→0.500'],
+        },
+        {
+          title: 'Decimal Division & Compare',
+          color: 'amber',
+          items: ['÷: Multiply both by 10ⁿ to clear divisor', '4.8÷0.12 = 480÷12 = 40', 'Compare by padding zeros: 0.50 > 0.45'],
+        },
+        {
+          title: 'Recurring Algebra',
+          color: 'rose',
+          items: ['0.333.. ⇒ 10x−x=3 ⇒ 1/3', '0.2727.. ⇒ 100x−x=27 ⇒ 3/11', 'Money: ₹125.50 + ₹75.25 = ₹200.75'],
+        },
       ],
     },
     flowchart: {
-      title: 'Indices, Surds & Recurring Decimal Flowchart',
-      subtitle: 'Simplify expressions and order radical terms systematically',
+      title: 'Decimal Operation & Recurring-Fraction Flowchart',
+      subtitle: 'Zero decimal-point placement errors across ×, ÷, and bar conversions',
       steps: [
-        { id: 'ip1', type: 'start', title: 'Identify Expression Type', detail: 'Repeating decimal, exponential equation, or surd comparison/rationalisation.', color: 'emerald' },
-        { id: 'ip2', type: 'decision', title: 'Comparing Mixed Surds (e.g. √2, ³√3, ⁴√5)?', detail: 'Find LCM of the root indices.', color: 'amber', yesBranch: { label: 'YES → Raise to LCM Power', outcome: 'Raise every term to power LCM(2,3,4)=12 and compare integers' }, noBranch: { label: 'NO → Match Bases / 9s-0s', outcome: 'Indices: rewrite to same prime base; Decimals: use 9s first, 0s after' } },
-        { id: 'ip3', type: 'process', title: 'Rationalise Conjugates Cleanly', detail: 'Multiply numerator & denominator by (√a ± √b) to clear square roots.', color: 'indigo' },
-        { id: 'ip4', type: 'end', title: 'Reduce Fraction / Decimal Places', detail: 'Count total decimal places carefully; verify power stacking vs parentheses.', color: 'emerald' },
+        {
+          id: 'df1',
+          type: 'start',
+          title: 'Inspect Decimal Format',
+          detail: 'Terminating arithmetic (+, −, ×, ÷), comparison, or non-terminating recurring bar (...).',
+          color: 'emerald',
+        },
+        {
+          id: 'df2',
+          type: 'decision',
+          title: 'Dividing by a Decimal OR Converting Recurring Decimal?',
+          detail: 'Never divide directly with a decimal point left inside the divisor!',
+          color: 'amber',
+          yesBranch: { label: 'DIVIDE / RECURRING', outcome: 'Divide: ×10/100 to clear divisor dot · Recurring: solve 10ˣx − x (k digits ⇒ /9s)' },
+          noBranch: { label: '+ / − / × / COMPARE', outcome: '+/− & Compare: align decimal points & pad 0s · ×: count sum of dot places' },
+        },
+        {
+          id: 'df3',
+          type: 'process',
+          title: 'Simplify Resulting Fractions by HCF',
+          detail: 'E.g. 0.625 = 625/1000 ÷ 125 = 5/8; 0.125 = 125/1000 = 1/8.',
+          color: 'sky',
+        },
+        {
+          id: 'df4',
+          type: 'end',
+          title: 'Verify Magnitude Estimate',
+          detail: 'Sanity check: 4.8 ÷ 0.12 increases (≈40), while 1.25 × 0.4 shrinks (0.5).',
+          color: 'emerald',
+        },
       ],
     },
   },
 
+  'powers-exponents': {
+    topicId: 'powers-exponents',
+    specialDiagram: 'quant_powers_exponents',
+    specialDiagramTitle: 'Power Anatomy (2⁴=16), Powers-of-2 Chart & 9 Exponent Laws',
+    mindMap: {
+      centerTitle: 'Powers & Exponents',
+      centerSubtitle: 'Repeated Multiplication, 9 Laws, Roots & Lookup Tables',
+      branches: [
+        {
+          title: 'Anatomy & Basic Powers',
+          color: 'sky',
+          items: ['2⁴ = 2×2×2×2 = 16', 'Base = 2, Exponent = 4', '3⁴ = 81 · 10³ = 1000', '2³=8, 3³=27, 4²=16, 5²=25'],
+        },
+        {
+          title: 'Core Combining Laws',
+          color: 'indigo',
+          items: ['aᵐ×aⁿ = aᵐ⁺ⁿ (2³×2⁵ = 2⁸=256)', 'aᵐ/aⁿ = aᵐ⁻ⁿ (3⁷/3⁴ = 3³=27)', '(aᵐ)ⁿ = aᵐⁿ ((2³)² = 64)', '(2⁴×2³)/2⁵ = 2² = 4'],
+        },
+        {
+          title: 'Distribute, 0 & 1 Laws',
+          color: 'emerald',
+          items: ['(ab)ⁿ = aⁿbⁿ ((2×3)² = 36)', '(a/b)ⁿ = aⁿ/bⁿ ((2/3)² = 4/9)', 'a⁰ = 1 (25⁰=1, 0⁰ undefined)', 'a¹ = a (12¹ = 12)'],
+        },
+        {
+          title: 'Negative & Fractional',
+          color: 'amber',
+          items: ['a⁻ⁿ = 1/aⁿ (5⁻² = 1/25)', '2⁻² + 3⁻¹ = 1/4 + 1/3 = 7/12', 'a^(1/n) = ⁿ√a (27^(1/3) = 3)', '81^(3/4) → 3³ = 27'],
+        },
+        {
+          title: 'Speed Memory Tables',
+          color: 'rose',
+          items: ['Squares 1–20 (16²=256, 20²=400)', 'Cubes 1–10 (7³=343, 10³=1000)', 'Powers of 2: 2⁰=1 .. 2¹⁰=1024', 'Solve 5ˣ×5³=5⁸ ⇒ x=5'],
+        },
+      ],
+    },
+    flowchart: {
+      title: 'Exponent Simplification & Equation Flowchart',
+      subtitle: 'Apply the 9 Laws cleanly without negative/tower mistakes',
+      steps: [
+        {
+          id: 'pe_1',
+          type: 'start',
+          title: 'Inspect Bases & Exponent Signs',
+          detail: 'Check for matching bases, parentheses vs tower, negative signs, or fractional roots p/q.',
+          color: 'emerald',
+        },
+        {
+          id: 'pe_2',
+          type: 'decision',
+          title: 'Contains Negative or Fractional Exponents (e.g. 5⁻², 81^(3/4))?',
+          detail: 'Handle reciprocal and root steps BEFORE combining across addition (+).',
+          color: 'amber',
+          yesBranch: { label: 'YES → Invert / Root First', outcome: 'a⁻ⁿ → 1/aⁿ (e.g. 2⁻²+3⁻¹ = 1/4+1/3) · a^(p/q) → (ⁿ√a)ᵖ (81^(1/4)=3 → 27)' },
+          noBranch: { label: 'SAME BASE → Combine Powers', outcome: 'Add exponents for ×, subtract for ÷, multiply across parentheses (aᵐ)ⁿ' },
+        },
+        {
+          id: 'pe_3',
+          type: 'process',
+          title: 'Equate Exponents if Solving Unknown x',
+          detail: 'Once rewritten as aᶠ⁽ˣ⁾ = aᵍ, set f(x) = g cleanly (e.g. 5^(x+3) = 5⁸ ⇒ x = 5).',
+          color: 'sky',
+        },
+        {
+          id: 'pe_4',
+          type: 'end',
+          title: 'Confirm Edge Constraints & Tables',
+          detail: 'Check a ≠ 0 for a⁰=1, 0⁰ undefined, and recall 2⁰..2¹⁰ / squares 1–20.',
+          color: 'emerald',
+        },
+      ],
+    },
+  },
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // UNIT 3: APPLIED & ENGINEERING MATHEMATICS
+  // ═══════════════════════════════════════════════════════════════════════════
   'profit-and-loss': {
     topicId: 'profit-and-loss',
     specialDiagram: 'profit_price_flow',

@@ -54,14 +54,14 @@ export const FullAssessment: React.FC = () => {
       id: 'unit-2-3-quant-mock',
       title: 'Practice Set B: Units 2 & 3 Quantitative Aptitude Mock',
       description:
-        'Covers all 12 Quantitative Topics — Unit 2 Foundational (Topics 10–16: Divisibility, HCF/LCM, Numbers, Decimals & Powers, Profit & Loss, SI, CI) and Unit 3 Engineering Maths (Topics 17–21: Logarithms, P&C, Probability, Advanced Number System, Percentage).',
+        'Covers all 14 Quantitative Topics — Unit 2 Foundation (Topics 1–6: Divisibility, HCF, LCM, Number System, Decimal Fractions, Powers) and Unit 3 Applied & Engg Maths (Profit & Loss, SI, CI, Logarithms, P&C, Probability, Modular Math, Percentage).',
       durationMinutes: 60,
-      totalQuestions: 58,
-      totalMarks: 58,
+      totalQuestions: 64,
+      totalMarks: 64,
       positiveMarks: 1.0,
       negativeMarks: 0.25,
       badge: 'Practice Set B',
-      fetchQuestions: () => getMockQuestions('quantitative', undefined, 58),
+      fetchQuestions: () => getMockQuestions('quantitative', undefined, 64),
     },
     {
       id: 'unit-3-engg-mock',

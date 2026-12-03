@@ -665,6 +665,375 @@ export const TopicSpecialDiagram: React.FC<{
           </div>
         );
 
+      case 'quant_divisibility':
+        return (
+          <div className="space-y-3.5">
+            {/* Division Algorithm Bar SVG */}
+            <div className="rounded-2xl border border-sky-200 bg-white p-3.5 shadow-2xs space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-black text-slate-900">
+                  Division Algorithm Visual: Dividend = (Divisor × Quotient) + Remainder
+                </span>
+                <span className="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-200 text-[10px] font-black">
+                  R = 0 ⇒ Divisible · R &gt; 0 ⇒ Not Divisible
+                </span>
+              </div>
+              <svg viewBox="0 0 600 72" className="w-full h-16">
+                <rect x="8" y="8" width="584" height="22" rx="6" fill="#e0f2fe" stroke="#0284c7" strokeWidth="1.5" />
+                <text x="300" y="23" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#0369a1">
+                  Dividend = 25 (A = B × K + R)
+                </text>
+                {[0, 1, 2, 3, 4, 5].map((i) => (
+                  <g key={i}>
+                    <rect
+                      x={8 + i * 88}
+                      y="38"
+                      width="84"
+                      height="26"
+                      rx="6"
+                      fill="#d1fae5"
+                      stroke="#059669"
+                      strokeWidth="1.5"
+                    />
+                    <text x={50 + i * 88} y="55" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#065f46">
+                      4 (×1)
+                    </text>
+                  </g>
+                ))}
+                <rect x="536" y="38" width="56" height="26" rx="6" fill="#ffe4e6" stroke="#e11d48" strokeWidth="1.5" />
+                <text x="564" y="55" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#9f1239">
+                  R = 1
+                </text>
+              </svg>
+            </div>
+
+            {/* 4 Divisibility Families */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+              {[
+                { title: 'Trailing Digits', color: 'sky', body: '2: Even ending · 4: Last 2 digits ÷ 4 · 8: Last 3 digits ÷ 8 · 5: Ends 0/5 · 10: Ends 0' },
+                { title: 'Digit Sum (Mod 9)', color: 'emerald', body: '3: Sum of digits ÷ 3 (1236→12) · 9: Sum of digits ÷ 9 (729→18)' },
+                { title: 'Oscillator & Alternate', color: 'amber', body: '7: Rest − 2×(last) → repeat (203→14) · 11: |(Odd − Even)| = 0 or 11k (121)' },
+                { title: 'Co-Prime Composites', color: 'violet', body: '6: Test (2 & 3) · 12: Test (3 & 4) — Never use non-coprime (2 & 6)!' },
+              ].map((card) => (
+                <div key={card.title} className={`rounded-2xl border-2 p-3 ${PALETTE[card.color as VisualColorKey].card}`}>
+                  <span className={`inline-block px-2 py-0.5 rounded-md text-[10px] font-black mb-1.5 ${PALETTE[card.color as VisualColorKey].headerBg}`}>
+                    {card.title}
+                  </span>
+                  <p className="text-[11px] font-semibold text-slate-800 leading-snug">{card.body}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+
+      case 'quant_hcf':
+        return (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 items-center">
+            {/* SVG Factor Overlap Venn Diagram */}
+            <div className="rounded-2xl border border-indigo-200 bg-white p-4 text-center space-y-2 shadow-2xs">
+              <div className="text-xs font-black text-indigo-950">Factor Overlap Venn: HCF(12, 18) = 6</div>
+              <svg viewBox="0 0 280 120" className="w-full h-32 mx-auto">
+                <circle cx="98" cy="60" r="48" fill="#e0f2fe" fillOpacity="0.75" stroke="#0284c7" strokeWidth="2.5" />
+                <circle cx="182" cy="60" r="48" fill="#ede9fe" fillOpacity="0.75" stroke="#7c3aed" strokeWidth="2.5" />
+                <text x="58" y="34" fontSize="10" fontWeight="bold" fill="#0369a1">Factors 12</text>
+                <text x="64" y="64" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#0c4a6e">4, 12</text>
+                <text x="220" y="34" textAnchor="end" fontSize="10" fontWeight="bold" fill="#5b21b6">Factors 18</text>
+                <text x="216" y="64" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#4c1d95">9, 18</text>
+                <text x="140" y="48" textAnchor="middle" fontSize="9.5" fontWeight="black" fill="#065f46">Common</text>
+                <text x="140" y="63" textAnchor="middle" fontSize="10.5" fontWeight="bold" fill="#064e3b">1, 2, 3</text>
+                <rect x="115" y="70" width="50" height="20" rx="6" fill="#10b981" />
+                <text x="140" y="83" textAnchor="middle" fontSize="10" fontWeight="black" fill="#ffffff">HCF = 6</text>
+              </svg>
+              <p className="text-[11px] text-slate-600 font-medium">
+                Intersect common divisors and pick the largest element inside the overlap.
+              </p>
+            </div>
+
+            {/* 3 HCF Methods Visual Pipeline */}
+            <div className="space-y-2.5">
+              <div className="rounded-2xl border border-sky-200 bg-sky-50/70 p-3 text-xs">
+                <div className="font-black text-sky-900">Method 2 · Prime Power Comparison (Lowest Common)</div>
+                <div className="font-mono text-[11px] text-slate-800 mt-1">
+                  24 = 2³ × 3¹ &nbsp;|&nbsp; 36 = 2² × 3² &nbsp;⇒&nbsp; <strong>HCF = 2² × 3¹ = 12</strong>
+                </div>
+              </div>
+              <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3 text-xs">
+                <div className="font-black text-emerald-900">Method 3 · Euclid Division Ladder: HCF(48, 18)</div>
+                <div className="flex flex-wrap items-center gap-1.5 mt-1 font-mono text-[11px] text-emerald-950 font-bold">
+                  <span className="px-2 py-0.5 bg-white rounded border border-emerald-300">48=18×2+12</span>
+                  <ArrowRight className="w-3 h-3 text-emerald-600" />
+                  <span className="px-2 py-0.5 bg-white rounded border border-emerald-300">18=12×1+6</span>
+                  <ArrowRight className="w-3 h-3 text-emerald-600" />
+                  <span className="px-2 py-0.5 bg-emerald-600 text-white rounded">12=6×2+0 ⇒ 6</span>
+                </div>
+              </div>
+              <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-3 text-xs">
+                <div className="font-black text-amber-900">Applications: Equal Packing, Ropes &amp; Tiles</div>
+                <div className="text-[11px] text-amber-950 mt-0.5 font-semibold">
+                  24 apples &amp; 36 oranges → <strong>12 groups</strong> · 120×180 cm floor → <strong>60×60 cm square tiles</strong> · HCF(15,16) = <strong>1</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+
+      case 'quant_lcm':
+        return (
+          <div className="space-y-3.5">
+            {/* Dual Number-Line Collision Timeline */}
+            <div className="rounded-2xl border border-violet-200 bg-white p-3.5 shadow-2xs space-y-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-black text-slate-900">
+                  Coinciding Multiples Number Line: LCM(4, 6) = 12
+                </span>
+                <span className="px-2.5 py-0.5 rounded-full bg-violet-100 text-violet-900 border border-violet-200 text-[10px] font-black">
+                  First Common Ring / Flash Point = LCM
+                </span>
+              </div>
+              <svg viewBox="0 0 600 94" className="w-full h-24">
+                <line x1="25" y1="26" x2="575" y2="26" stroke="#bae6fd" strokeWidth="3" />
+                <line x1="25" y1="68" x2="575" y2="68" stroke="#fde68a" strokeWidth="3" />
+                {/* Highlight vertical collision beams at 12 and 24 */}
+                <rect x="278" y="8" width="44" height="78" rx="8" fill="#d1fae5" fillOpacity="0.65" stroke="#059669" strokeWidth="1.5" strokeDasharray="3 2" />
+                <rect x="526" y="8" width="44" height="78" rx="8" fill="#f1f5f9" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 2" />
+                <text x="300" y="92" textAnchor="middle" fontSize="9.5" fontWeight="black" fill="#065f46">LCM = 12</text>
+                {[
+                  { v: 4, x: 100 }, { v: 8, x: 200 }, { v: 12, x: 300 }, { v: 16, x: 382 }, { v: 20, x: 465 }, { v: 24, x: 548 },
+                ].map((pt) => (
+                  <g key={`m4-${pt.v}`}>
+                    <circle cx={pt.x} cy="26" r="13" fill={pt.v === 12 ? '#059669' : '#0284c7'} />
+                    <text x={pt.x} y="30" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#fff">{pt.v}</text>
+                  </g>
+                ))}
+                {[
+                  { v: 6, x: 150 }, { v: 12, x: 300 }, { v: 18, x: 425 }, { v: 24, x: 548 },
+                ].map((pt) => (
+                  <g key={`m6-${pt.v}`}>
+                    <circle cx={pt.x} cy="68" r="13" fill={pt.v === 12 ? '#059669' : '#d97706'} />
+                    <text x={pt.x} y="72" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#fff">{pt.v}</text>
+                  </g>
+                ))}
+                <text x="16" y="30" fontSize="10" fontWeight="black" fill="#0369a1">4×</text>
+                <text x="16" y="72" fontSize="10" fontWeight="black" fill="#b45309">6×</text>
+              </svg>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+              <div className="rounded-2xl border-2 p-3 bg-gradient-to-br from-sky-50 to-white border-sky-300">
+                <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-black bg-sky-600 text-white mb-1.5">
+                  Division Ladder (12, 18, 24)
+                </span>
+                <div className="font-mono text-[11px] text-slate-800 leading-relaxed">
+                  ÷2 → 6, 9, 12<br />÷2 → 3, 9, 6<br />÷3 → 1, 3, 1 → ÷3 → <strong>36</strong>
+                </div>
+              </div>
+              <div className="rounded-2xl border-2 p-3 bg-gradient-to-br from-amber-50 to-white border-amber-300">
+                <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-black bg-amber-500 text-white mb-1.5">
+                  2-Number Product Bridge
+                </span>
+                <div className="text-[11px] font-bold text-slate-800 leading-relaxed">
+                  <strong>HCF × LCM = a × b</strong><br />
+                  HCF(12,18)=6 ⇒ LCM = 216÷6 = <strong>36</strong><br />
+                  <span className="text-rose-700">Two numbers ONLY!</span>
+                </div>
+              </div>
+              <div className="rounded-2xl border-2 p-3 bg-gradient-to-br from-emerald-50 to-white border-emerald-300">
+                <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-black bg-emerald-600 text-white mb-1.5">
+                  Repeated Event Benchmarks
+                </span>
+                <div className="text-[11px] font-semibold text-slate-800 leading-relaxed">
+                  Bells (6m, 8m) → <strong>24 min</strong><br />
+                  Signals (30s, 45s, 60s) → <strong>180s = 3m</strong><br />
+                  Least ÷ (4, 6, 10) → <strong>60</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+
+      case 'quant_number_system':
+        return (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 items-stretch">
+            {/* Nested Real Number Taxonomy SVG */}
+            <div className="rounded-2xl border border-indigo-200 bg-white p-4 space-y-2 shadow-2xs">
+              <div className="text-xs font-black text-indigo-950">Number Classification Hierarchy: R = Q ∪ I</div>
+              <svg viewBox="0 0 320 156" className="w-full h-40 mx-auto">
+                {/* Real Numbers R */}
+                <rect x="4" y="4" width="312" height="148" rx="14" fill="#f8fafc" stroke="#334155" strokeWidth="2" />
+                <text x="14" y="20" fontSize="10" fontWeight="black" fill="#0f172a">Real Numbers (R = Q ∪ I)</text>
+                {/* Rational Q */}
+                <rect x="12" y="28" width="212" height="116" rx="12" fill="#e0f2fe" stroke="#0284c7" strokeWidth="2" />
+                <text x="20" y="43" fontSize="9.5" fontWeight="black" fill="#0369a1">Rational Q (p/q: 1/2, 0.75, 0.333...)</text>
+                {/* Integers Z */}
+                <rect x="20" y="50" width="188" height="86" rx="10" fill="#ede9fe" stroke="#7c3aed" strokeWidth="1.8" />
+                <text x="28" y="64" fontSize="9" fontWeight="black" fill="#5b21b6">Integers Z (..., −2, −1, +Z)</text>
+                {/* Whole W */}
+                <rect x="28" y="72" width="164" height="56" rx="8" fill="#d1fae5" stroke="#059669" strokeWidth="1.6" />
+                <text x="36" y="86" fontSize="9" fontWeight="black" fill="#065f46">Whole W (0 + N)</text>
+                {/* Natural N */}
+                <rect x="38" y="92" width="136" height="28" rx="6" fill="#fef3c7" stroke="#d97706" strokeWidth="1.5" />
+                <text x="106" y="110" textAnchor="middle" fontSize="9.5" fontWeight="black" fill="#92400e">Natural N (1, 2, 3...)</text>
+                {/* Irrational I */}
+                <rect x="232" y="28" width="76" height="116" rx="12" fill="#ffe4e6" stroke="#e11d48" strokeWidth="2" />
+                <text x="270" y="48" textAnchor="middle" fontSize="9.5" fontWeight="black" fill="#9f1239">Irrational (I)</text>
+                <text x="270" y="70" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#881337">√2, √3</text>
+                <text x="270" y="88" textAnchor="middle" fontSize="10" fontWeight="bold" fill="#881337">π, e</text>
+                <text x="270" y="118" textAnchor="middle" fontSize="8.5" fontWeight="bold" fill="#be123c">Note: √9 = 3 ∈ Q!</text>
+              </svg>
+            </div>
+
+            {/* Place Value + Even/Odd + Remainder Rules */}
+            <div className="space-y-2.5 flex flex-col justify-between">
+              <div className="rounded-2xl border border-amber-200 bg-amber-50/70 p-3">
+                <div className="text-[11px] font-black text-amber-950 mb-1.5">Place vs Face Value (Number: 5832)</div>
+                <div className="grid grid-cols-4 gap-1.5 text-center">
+                  {[
+                    { d: '5', pv: '5000' },
+                    { d: '8', pv: '800' },
+                    { d: '3', pv: '30' },
+                    { d: '2', pv: '2' },
+                  ].map((item) => (
+                    <div key={item.d} className="rounded-xl bg-white border border-amber-300 py-1.5">
+                      <div className="text-xs font-black text-slate-900">Face: {item.d}</div>
+                      <div className="text-[10px] font-bold text-amber-800">Place: {item.pv}</div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+              <div className="rounded-2xl border border-sky-200 bg-sky-50/70 p-3 text-[11px] font-semibold text-slate-800">
+                <strong className="text-sky-900">Remainder Bounds &amp; Mod:</strong> 0 ≤ r &lt; d &nbsp;|&nbsp;{' '}
+                27×14 mod 5 ≡ (2×4) = 8 ≡ <strong>3</strong>
+              </div>
+              <div className="rounded-2xl border border-emerald-200 bg-emerald-50/70 p-3 text-[11px] font-semibold text-slate-800">
+                <strong className="text-emerald-900">Series &amp; Primes:</strong> 2 = Only even prime · 1 = Neither ·{' '}
+                Σn = n(n+1)/2 · ΣOdd = n² · Consecutive: n, n+1, n+2
+              </div>
+            </div>
+          </div>
+        );
+
+      case 'quant_decimal_fractions':
+        return (
+          <div className="space-y-3.5">
+            {/* Place Value Scale Diagram */}
+            <div className="rounded-2xl border border-sky-200 bg-white p-4 shadow-2xs space-y-2.5">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="text-xs font-black text-slate-900">
+                  Decimal Place-Value Scale Diagram (Example: 25.7583)
+                </span>
+                <span className="px-2 py-0.5 rounded-full bg-sky-100 text-sky-900 text-[10px] font-black">
+                  Align Dots (+/−) · Count Places (×) · Shift Powers of 10 (÷)
+                </span>
+              </div>
+              <div className="grid grid-cols-6 gap-1.5 text-center">
+                {[
+                  { digit: '25', label: 'Whole Part', sub: 'Units / Tens', col: 'indigo' },
+                  { digit: '.', label: 'Decimal Point', sub: 'Separator', col: 'rose' },
+                  { digit: '7', label: 'Tenths', sub: '1/10 (0.7)', col: 'sky' },
+                  { digit: '5', label: 'Hundredths', sub: '1/100 (0.05)', col: 'emerald' },
+                  { digit: '8', label: 'Thousandths', sub: '1/1000', col: 'amber' },
+                  { digit: '3', label: 'Ten-thous.', sub: '1/10000', col: 'violet' },
+                ].map((c) => (
+                  <div key={c.label} className={`rounded-xl border-2 p-2 ${PALETTE[c.col as VisualColorKey].card}`}>
+                    <div className="text-base font-black text-slate-900">{c.digit}</div>
+                    <div className="text-[10px] font-bold text-slate-800">{c.label}</div>
+                    <div className="text-[9px] text-slate-500 font-semibold">{c.sub}</div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+              <div className="rounded-2xl border-2 p-3 bg-gradient-to-br from-emerald-50 to-white border-emerald-300">
+                <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-black bg-emerald-600 text-white mb-1.5">
+                  Decimal Types &amp; Fractions
+                </span>
+                <div className="text-[11px] font-semibold text-slate-800 leading-relaxed">
+                  Terminating: 0.75 = 3/4, 0.625 = 5/8<br />
+                  Recurring: 0.333... = 1/3, 0.2727... = 3/11<br />
+                  Irrational: √2, π (non-repeating)
+                </div>
+              </div>
+              <div className="rounded-2xl border-2 p-3 bg-gradient-to-br from-amber-50 to-white border-amber-300">
+                <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-black bg-amber-500 text-white mb-1.5">
+                  Multiply &amp; Divide Shifts
+                </span>
+                <div className="text-[11px] font-semibold text-slate-800 leading-relaxed">
+                  1.25 × 0.4 → 125×4=500 (3 places) = <strong>0.5</strong><br />
+                  4.8 ÷ 0.12 → (×100) = 480 ÷ 12 = <strong>40</strong>
+                </div>
+              </div>
+              <div className="rounded-2xl border-2 p-3 bg-gradient-to-br from-rose-50 to-white border-rose-300">
+                <span className="inline-block px-2 py-0.5 rounded-md text-[10px] font-black bg-rose-600 text-white mb-1.5">
+                  Recurring Algebra Proof
+                </span>
+                <div className="font-mono text-[11px] font-bold text-rose-950 leading-relaxed">
+                  x = 0.2727... ⇒ 100x = 27.2727...<br />
+                  99x = 27 ⇒ x = 27/99 = <strong>3/11</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+
+      case 'quant_powers_exponents':
+        return (
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5 items-stretch">
+            {/* Power Anatomy + SVG Powers of 2 Bar Chart */}
+            <div className="rounded-2xl border border-sky-200 bg-white p-4 space-y-2.5 shadow-2xs">
+              <div className="flex items-center justify-between gap-2">
+                <span className="text-xs font-black text-slate-900">Power Anatomy (2⁴ = 16) &amp; Doubling Curve</span>
+                <span className="px-2 py-0.5 rounded-full bg-indigo-100 text-indigo-800 text-[10px] font-black">2¹⁰ = 1024</span>
+              </div>
+              <div className="grid grid-cols-3 gap-2 text-center bg-sky-50/70 p-2 rounded-xl border border-sky-200 text-xs">
+                <div><strong className="text-sky-700 text-sm">2</strong><div className="text-[10px] text-slate-600 font-bold">Base Factor</div></div>
+                <div><strong className="text-rose-600 text-sm">⁴</strong><div className="text-[10px] text-slate-600 font-bold">Exponent (×4)</div></div>
+                <div><strong className="text-emerald-700 text-sm">16</strong><div className="text-[10px] text-slate-600 font-bold">Value (2×2×2×2)</div></div>
+              </div>
+              <svg viewBox="0 0 280 96" className="w-full h-24">
+                {[
+                  { p: '2⁰', v: 1, h: 6, x: 10 },
+                  { p: '2²', v: 4, h: 10, x: 54 },
+                  { p: '2⁴', v: 16, h: 18, x: 98 },
+                  { p: '2⁶', v: 64, h: 32, x: 142 },
+                  { p: '2⁸', v: 256, h: 52, x: 186 },
+                  { p: '2¹⁰', v: 1024, h: 72, x: 230 },
+                ].map((bar, i) => (
+                  <g key={bar.p}>
+                    <rect
+                      x={bar.x}
+                      y={78 - bar.h}
+                      width="34"
+                      height={bar.h}
+                      rx="5"
+                      fill={i >= 4 ? '#4f46e5' : '#0284c7'}
+                    />
+                    <text x={bar.x + 17} y={74 - bar.h} textAnchor="middle" fontSize="8.5" fontWeight="bold" fill="#0f172a">{bar.v}</text>
+                    <text x={bar.x + 17} y="92" textAnchor="middle" fontSize="9.5" fontWeight="black" fill="#1e3a8a">{bar.p}</text>
+                  </g>
+                ))}
+              </svg>
+            </div>
+
+            {/* 9 Exponent Laws Color Grid */}
+            <div className="grid grid-cols-2 gap-2">
+              {[
+                { label: 'Multiply Same Base', eq: 'aᵐ × aⁿ = aᵐ⁺ⁿ', col: 'sky' },
+                { label: 'Divide Same Base', eq: 'aᵐ / aⁿ = aᵐ⁻ⁿ', col: 'indigo' },
+                { label: 'Power of Power', eq: '(aᵐ)ⁿ = aᵐⁿ', col: 'violet' },
+                { label: 'Zero & One Power', eq: 'a⁰ = 1 (a≠0), a¹ = a', col: 'emerald' },
+                { label: 'Negative Exponent', eq: 'a⁻ⁿ = 1/aⁿ (5⁻²=1/25)', col: 'rose' },
+                { label: 'Fractional Root', eq: 'a^(1/n)=ⁿ√a (81^(3/4)=27)', col: 'amber' },
+              ].map((law) => (
+                <div key={law.label} className={`rounded-xl border p-2.5 ${PALETTE[law.col as VisualColorKey].card}`}>
+                  <div className="text-[10px] font-black text-slate-900">{law.label}</div>
+                  <div className="font-mono text-[11px] font-bold text-slate-800 mt-1">{law.eq}</div>
+                </div>
+              ))}
+            </div>
+          </div>
+        );
+
       default: {
         const QUANT_VISUAL_CARDS: Record<string, { title: string; color: VisualColorKey; detail: string }[]> = {
           quant_divisibility: [

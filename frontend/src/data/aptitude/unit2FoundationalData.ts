@@ -1,682 +1,1007 @@
 import { MasteryTopic, makeSubTopic } from './masteryGuideTypes';
 
+// Complete 24SD311 Unit 2: Quantitative Aptitude – Foundation (Pages 1–36)
 export const UNIT2_FOUNDATIONAL_TOPICS: MasteryTopic[] = [
   {
     id: 'divisibility',
     unitId: 'unit-2',
-    partLabel: 'Part A: Basic Mathematics',
-    number: 10,
-    title: '10. Divisibility',
+    partLabel: 'Unit 2: Quantitative Aptitude – Foundation',
+    number: 1,
+    title: '1. Divisibility',
     shortTitle: 'Divisibility',
     difficulty: 'Foundational',
     subtopics: [
-      makeSubTopic('10.1 What is tested'),
-      makeSubTopic('10.2 Divisibility rules'),
-      makeSubTopic('10.3 Seven worked examples'),
-      makeSubTopic('10.4 Tricks and tips'),
-      makeSubTopic('10.5 Common traps'),
+      makeSubTopic('1.1 What is divisibility?'),
+      makeSubTopic('1.2 Important division terminology'),
+      makeSubTopic('1.3 Divisibility rules (Rules 1 to 11)'),
+      makeSubTopic('1.4 Divisibility rules revision table'),
+      makeSubTopic('1.5 Divisibility-based examination problems'),
+      makeSubTopic('1.6 Important applications'),
     ],
-    markdown: `## **10. Divisibility**
+    markdown: `## **1. Divisibility**
 
-Unit 2 builds the number sense on which every later quantitative topic depends. A student who is fast with divisibility, factors, powers and percentages-as-fractions will finish a quantitative section in half the time of a student who computes everything from scratch.
+### **1.1 What is divisibility?**
 
-### **10.1 What is tested**
+Divisibility is a mathematical concept used to determine whether one number can be divided by another number without leaving a remainder.
 
-You are asked whether a number is divisible by another, to find a missing digit that makes a number divisible, or to find the largest or smallest number satisfying a divisibility condition. The aim is to decide **without long division**.
+A number **A** is divisible by another number **B** if:
 
-### **10.2 Divisibility rules**
+\\[ A = B \\times K \\]
 
-| Divisor | Rule |
+where **K** is an integer. In simple terms, if the remainder is zero, the number is divisible.
+
+**Example 1:** Is 24 divisible by 6?
+
+\\[ 24 \\div 6 = 4 \\]
+
+Remainder = 0. Therefore, 24 is divisible by 6.
+
+Answer: Yes — 24 is divisible by 6 (Remainder = 0)
+
+**Example 2:** Is 25 divisible by 4?
+
+\\[ 25 \\div 4 = 6 \\text{ remainder } 1 \\]
+
+Remainder is not zero. Therefore, 25 is not divisible by 4.
+
+Answer: No — 25 is not divisible by 4 (Remainder = 1)
+
+### **1.2 Important division terminology**
+
+Consider:
+
+\\[ 25 \\div 4 = 6\\text{R}1 \\]
+
+| Term | Value | Meaning |
+| --- | --- | --- |
+| Dividend | 25 | Number being divided |
+| Divisor | 4 | Number dividing |
+| Quotient | 6 | Whole-number result |
+| Remainder | 1 | Remaining value |
+
+The division algorithm is:
+
+\\[ \\text{Dividend} = \\text{Divisor} \\times \\text{Quotient} + \\text{Remainder} \\]
+
+For our example:
+
+\\[ 25 = 4 \\times 6 + 1 \\]
+
+### **1.3 Divisibility rules (Rules 1 to 11)**
+
+These rules help you identify divisibility without performing complete division.
+
+#### Rule 1: Divisibility by 2
+A number is divisible by 2 if its last digit is **0, 2, 4, 6 or 8**.
+- 124 – Divisible.
+- 356 – Divisible.
+- 789 – Not divisible.
+- 1000 – Divisible.
+- **Reason:** Every integer ending in an even digit is an even number.
+
+#### Rule 2: Divisibility by 3
+A number is divisible by 3 if the **sum of its digits** is divisible by 3.
+
+**Example 3:** Is 1236 divisible by 3?
+1. Add the digits: \`1 + 2 + 3 + 6 = 12\`
+2. Check whether 12 is divisible by 3: \`12 ÷ 3 = 4\`
+
+Answer: Yes
+
+#### Rule 3: Divisibility by 4
+A number is divisible by 4 if the number formed by its **last two digits** is divisible by 4.
+
+**Example 4:** Is 5316 divisible by 4?
+- Last two digits = 16. Since \`16 ÷ 4 = 4\`, 5316 is divisible by 4.
+
+Answer: Yes
+
+#### Rule 4: Divisibility by 5
+A number is divisible by 5 if its last digit is either **0 or 5**.
+- 125 – Yes · 340 – Yes · 789 – No · 1005 – Yes.
+
+#### Rule 5: Divisibility by 6
+A number is divisible by 6 if it is divisible by **both 2 and 3**.
+
+**Example 5:** Is 234 divisible by 6?
+- Last digit is 4, so divisible by 2.
+- Digit sum = \`2 + 3 + 4 = 9\`, divisible by 3.
+- Therefore, 234 is divisible by 6.
+
+Answer: Yes
+
+#### Rule 6: Divisibility by 7
+A useful osculator rule:
+- Take the last digit.
+- Double it.
+- Subtract the result from the remaining number.
+- Repeat if necessary.
+
+**Example 6:** Is 203 divisible by 7?
+- Last digit = 3. Remaining number = 20.
+- Calculate: \`20 − (3 × 2) = 20 − 6 = 14\`.
+- 14 is divisible by 7. Therefore, 203 is divisible by 7.
+
+Answer: Yes
+
+#### Rule 7: Divisibility by 8
+A number is divisible by 8 if the number formed by its **last three digits** is divisible by 8.
+
+**Example 7:** Is 1232 divisible by 8?
+- Last three digits = 232. Since \`232 ÷ 8 = 29\`, 1232 is divisible by 8.
+
+Answer: Yes
+
+#### Rule 8: Divisibility by 9
+A number is divisible by 9 if the **sum of its digits** is divisible by 9.
+
+**Example 8:** Is 729 divisible by 9?
+- Sum of digits: \`7 + 2 + 9 = 18\`, and \`18 ÷ 9 = 2\`. Therefore, 729 is divisible by 9.
+
+Answer: Yes
+
+#### Rule 9: Divisibility by 10
+A number is divisible by 10 if its last digit is **0**.
+- Examples: 100, 250, 4500.
+
+#### Rule 10: Divisibility by 11
+Subtract the sum of alternate digits from the sum of the remaining alternate digits. If the difference is **0 or a multiple of 11**, the number is divisible by 11.
+
+**Example 9:** Is 121 divisible by 11?
+
+\\[ (1 + 1) - 2 = 0 \\]
+
+Answer: Yes — Therefore, 121 is divisible by 11.
+
+#### Rule 11: Divisibility by 12
+A number is divisible by 12 if it is divisible by **both 3 and 4** (co-prime factors).
+
+**Example 10:** Check 312 for divisibility by 12.
+- Digit sum = \`3 + 1 + 2 = 6\`, divisible by 3.
+- Last two digits = 12, divisible by 4.
+- Therefore, 312 is divisible by 12.
+
+Answer: Yes
+
+### **1.4 Divisibility rules revision table**
+
+| Number | Divisibility condition |
 | --- | --- |
-| 2 | Last digit is even (0, 2, 4, 6, 8) |
-| 3 | Sum of digits is divisible by 3 |
-| 4 | Last two digits form a number divisible by 4 |
-| 5 | Last digit is 0 or 5 |
-| 6 | Divisible by both 2 and 3 |
-| 7 | Double the last digit and subtract it from the rest; repeat. If the result is 0 or a multiple of 7, divisible |
-| 8 | Last three digits form a number divisible by 8 |
-| 9 | Sum of digits is divisible by 9 |
+| 2 | Last digit is even |
+| 3 | Sum of digits divisible by 3 |
+| 4 | Last two digits divisible by 4 |
+| 5 | Last digit 0 or 5 |
+| 6 | Divisible by 2 and 3 |
+| 7 | Double last digit and subtract |
+| 8 | Last three digits divisible by 8 |
+| 9 | Sum of digits divisible by 9 |
 | 10 | Last digit is 0 |
-| 11 | (Sum of digits at odd places) − (sum at even places) is 0 or a multiple of 11 |
-| 12 | Divisible by both 3 and 4 |
-| 13 | Multiply the last digit by 4 and add it to the rest; repeat. If a multiple of 13, divisible |
-| 15 | Divisible by both 3 and 5 |
-| 25 | Last two digits are 00, 25, 50 or 75 |
+| 11 | Alternating digit-sum difference is a multiple of 11 |
+| 12 | Divisible by 3 and 4 |
 
-**Composite divisors rule:** a number is divisible by a composite number if it is divisible by each of its **co-prime** factors. For example, divisible by 12 means divisible by 3 and 4 (co-prime). Do **not** test 12 by checking 2 and 6, because they are not co-prime.
+### **1.5 Divisibility-based examination problems**
 
-### **10.3 Seven worked examples**
+**Example 1:** Find the smallest digit to replace X so that 45X is divisible by 3.
+- For divisibility by 3: \`4 + 5 + X = 9 + X\`
+- Possible digits: \`X = 0, 3, 6, 9\`
+- Since the question asks for the smallest digit:
 
-**Example 1.** Is 52,416 divisible by 12?
+Answer: X = 0
 
-*Solution.* Divisible by 4: last two digits 16, and 16 ÷ 4 = 4, yes. Divisible by 3: digit sum 5+2+4+1+6 = 18, yes. 3 and 4 are co-prime, so **yes, divisible by 12**.
+**Example 2:** Find the missing digit in 52X so that the number is divisible by 9.
+- Sum of digits: \`5 + 2 + X = 7 + X\`
+- The digit sum must be a multiple of 9: \`7 + X = 9\`
 
-Answer: Yes
+Answer: X = 2
 
-**Example 2.** Is 286,572 divisible by 11?
+**Example 3:** Find the smallest number that must be added to 100 to make it divisible by 7.
+- Divide 100 by 7: \`100 ÷ 7 = 14 remainder 2\`
+- Remainder is 2, so we need to add: \`7 − 2 = 5\`
 
-*Solution.* Digits from the right: 2, 7, 5, 6, 8, 2. Odd places: 2 + 5 + 8 = 15. Even places: 7 + 6 + 2 = 15. Difference = 0, so **yes**. (Check: 11 × 26,052 = 286,572.)
+Answer: 5
 
-Answer: Yes
+Shortcut / Tip: For composite divisors like 12, always split into co-prime factors (3 × 4), never non-coprime factors (like 2 × 6). For smallest number to add when remainder is r (r ≠ 0), simply add **(Divisor − r)**!
 
-**Example 3.** Is 3,451 divisible by 7?
+### **1.6 Important applications**
 
-*Solution.* 345 − 2×1 = 343. Then 34 − 2×3 = 28. 28 is a multiple of 7, so **yes** (3,451 = 7 × 493).
-
-Answer: Yes
-
-**Example 4.** Find the digit x so that 5x72 is divisible by 9.
-
-*Solution.* Digit sum = 5 + x + 7 + 2 = 14 + x. The next multiple of 9 after 14 is 18, so **x = 4**. (5472 = 9 × 608.)
-
-Answer: x = 4
-
-**Example 5.** Find the digit x so that 76x54 is divisible by 11.
-
-*Solution.* From the right, odd places: 4, x, 7, sum = 11 + x. Even places: 5, 6, sum = 11. Difference = x. It must be 0 or 11, and as a digit **x = 0**. (76054 = 11 × 6914.)
-
-Answer: x = 0
-
-**Example 6.** Is 314,528 divisible by 8?
-
-*Solution.* Last three digits are 528. 528 ÷ 8 = 66.
-
-Answer: Yes
-
-**Example 7.** Find the largest 4-digit number divisible by 13.
-
-*Solution.* 9999 ÷ 13 = 769 remainder 2 (13 × 769 = 9997). The largest 4-digit multiple of 13 is **9997**.
-
-Answer: 9997
-
-### **10.4 Tricks and tips**
-
-- **Largest n-digit number divisible by d:** take the largest n-digit number, divide by d and subtract the remainder.
-- **Smallest n-digit number divisible by d:** take the smallest n-digit number, divide by d; if the remainder is r ≠ 0, add (d − r).
-- **Sum and difference rule:** if two numbers are divisible by d, so are their sum and difference.
-- **Product rule:** the product of *k* consecutive integers is divisible by k!. For example, n(n+1)(n+2) is always divisible by 6.
-- **Digit-sum test is a check:** the digit sum of a product equals the digit sum of the product of the digit sums (modulo 9). It is a fast way to catch arithmetic mistakes.
-
-### **10.5 Common traps**
-
-- Using non-co-prime factors for composite divisors (testing 2 and 6 for 12).
-- Forgetting that 0 counts as a multiple of 11 for the alternating sum.
-- Misplacing odd/even positions: always count from the right (units digit is position 1).`,
+Divisibility rules are useful for:
+- Finding missing digits in examination numbers (like 45X or 52X).
+- Finding the smallest number to add to reach the next multiple.
+- Finding the smallest number to subtract (equals the remainder itself).
+- Identifying factors quickly without full division.
+- Simplifying fractions into lowest terms.
+- Solving HCF and LCM questions accurately.`,
   },
   {
-    id: 'hcf-and-lcm',
+    id: 'hcf',
     unitId: 'unit-2',
-    partLabel: 'Part A: Basic Mathematics',
-    number: 11,
-    title: '11. HCF and LCM',
-    shortTitle: 'HCF and LCM',
+    partLabel: 'Unit 2: Quantitative Aptitude – Foundation',
+    number: 2,
+    title: '2. HCF – Highest Common Factor',
+    shortTitle: 'HCF (GCD)',
     difficulty: 'Foundational',
     subtopics: [
-      makeSubTopic('11.1 What is tested'),
-      makeSubTopic('11.2 Methods and formulas'),
-      makeSubTopic('11.3 Seven worked examples'),
-      makeSubTopic('11.4 Tricks and tips'),
-      makeSubTopic('11.5 Common traps'),
+      makeSubTopic('2.1 What is HCF?'),
+      makeSubTopic('2.2 Understanding factors'),
+      makeSubTopic('2.3 Methods of finding HCF'),
+      makeSubTopic('2.4 HCF of more than two numbers'),
+      makeSubTopic('2.5 Applications of HCF'),
+      makeSubTopic('2.6 Important HCF properties'),
     ],
-    markdown: `## **11. HCF and LCM**
+    markdown: `## **2. HCF – Highest Common Factor**
 
-### **11.1 What is tested**
+### **2.1 What is HCF?**
 
-- **HCF (Highest Common Factor / GCD)** is the largest number that divides all given numbers exactly.
-- **LCM (Least Common Multiple)** is the smallest number that is a multiple of all given numbers.
+**HCF** stands for **Highest Common Factor**. It is the largest positive integer that divides two or more numbers exactly without leaving a remainder. It is also called **GCD (Greatest Common Divisor)**.
 
-Typical problems: direct computation, finding an unknown number, remainder problems, rings/bells/events that coincide again, and tile or rope cutting.
+**Example:** Find the HCF of 12 and 18.
+- Factors of 12: \`1, 2, 3, 4, 6, 12\`
+- Factors of 18: \`1, 2, 3, 6, 9, 18\`
+- Common factors: \`1, 2, 3, 6\`
+- Highest common factor: \`6\`
 
-### **11.2 Methods and formulas**
+Answer: HCF = 6
 
-- **Prime factorisation:** HCF takes the *lowest* power of each common prime; LCM takes the *highest* power of every prime present.
-- **Euclid's algorithm:** HCF(a, b) = HCF(b, a mod b); repeat until the remainder is 0.
-- **Product formula (two numbers):** \`HCF × LCM = a × b\`.
-- **Fractions:** \`HCF of fractions = HCF(numerators) / LCM(denominators)\`. \`LCM of fractions = LCM(numerators) / HCF(denominators)\` (fractions in lowest terms).
-- **Co-prime numbers:** HCF = 1 and LCM = product.
-- **Remainder patterns:**
-  - Largest number that divides a, b, c leaving remainders r1, r2, r3: **HCF of (a − r1), (b − r2), (c − r3)**.
-  - Smallest number that leaves the **same** remainder r when divided by a, b, c: **LCM(a, b, c) + r**.
-  - Smallest number that leaves remainder (d − r) pattern "short by r" each time: **LCM(a, b, c) − r**.
+### **2.2 Understanding factors**
 
-### **11.3 Seven worked examples**
+A **factor** is a number that divides another number exactly without leaving a remainder.
 
-**Example 1.** Find the HCF and LCM of 12, 18 and 24.
+**Example:** Factors of 20
+- Factors of 20: \`1, 2, 4, 5, 10, 20\`
+- Because:
+  - \`20 = 1 × 20\`
+  - \`20 = 2 × 10\`
+  - \`20 = 4 × 5\`
 
-*Solution.* 12 = 2²·3, 18 = 2·3², 24 = 2³·3. HCF = 2¹·3¹ = **6**. LCM = 2³·3² = **72**.
+### **2.3 Methods of finding HCF**
 
-Answer: HCF = 6, LCM = 72
+There are three important methods for computing HCF.
 
-**Example 2.** The HCF of two numbers is 12 and their LCM is 360. If one number is 72, find the other.
+#### Method 1: Factor listing method
+This method is suitable for small numbers.
 
-*Solution.* Other = (HCF × LCM) / 72 = (12 × 360)/72 = **60**.
+**Example:** Find the HCF of 16 and 24.
+- Factors of 16: \`1, 2, 4, 8, 16\`
+- Factors of 24: \`1, 2, 3, 4, 6, 8, 12, 24\`
+- Common factors: \`1, 2, 4, 8\` → Highest common factor = **8**.
+
+Answer: 8
+
+#### Method 2: Prime factorization method
+Prime factorization means expressing a number as a product of prime numbers.
+
+**Example:** Find the HCF of 24 and 36.
+1. Prime factorize 24: \`24 = 2 × 2 × 2 × 3 = 2³ × 3\`
+2. Prime factorize 36: \`36 = 2 × 2 × 3 × 3 = 2² × 3²\`
+3. Identify common prime factors with the **smallest powers**:
+   - Common 2: \`2²\`
+   - Common 3: \`3¹\`
+4. Multiply: \`HCF = 2² × 3 = 4 × 3 = 12\`
+
+| Number | Prime factors |
+| --- | --- |
+| 24 | \`2³ × 3\` |
+| 36 | \`2² × 3²\` |
+
+Common factors with smallest powers:
+
+\\[ \\text{HCF} = 2^2 \\times 3 = 12 \\]
+
+Answer: HCF = 12
+
+#### Method 3: Division method (Euclidean Division)
+This is one of the fastest methods for larger numbers.
+
+**Example:** Find the HCF of 48 and 18.
+1. Step 1: \`48 = 18 × 2 + 12\`
+2. Step 2: \`18 = 12 × 1 + 6\`
+3. Step 3: \`12 = 6 × 2 + 0\`
+
+When the remainder becomes zero, the **last non-zero remainder** is the HCF.
+
+Answer: HCF = 6
+
+### **2.4 HCF of more than two numbers**
+
+**Example:** Find the HCF of 24, 36 and 60.
+- Prime factorization:
+  - \`24 = 2³ × 3\`
+  - \`36 = 2² × 3²\`
+  - \`60 = 2² × 3 × 5\`
+- Common prime factors with smallest powers: \`2² × 3\` (note: 5 is not common to 24 and 36)
+
+Answer: HCF = 12
+
+### **2.5 Applications of HCF**
+
+#### Type 1: Dividing objects into equal groups
+**Example:** There are 24 apples and 36 oranges. They must be divided into identical groups without any fruit remaining. Find the maximum number of groups.
+
+\\[ \\text{HCF}(24, 36) = 12 \\]
+
+- Maximum number of groups: **12 groups**.
+- Each group contains:
+  - Apples = \`24 / 12 = 2\`
+  - Oranges = \`36 / 12 = 3\`
+
+Answer: 12 groups (2 apples & 3 oranges per group)
+
+#### Type 2: Cutting ropes into maximum equal lengths
+**Example:** Three ropes measure 24 m, 36 m and 48 m. Find the maximum possible equal length of each piece.
+
+\\[ \\text{HCF}(24, 36, 48) = 12 \\]
+
+Answer: 12 metres
+
+#### Type 3: Largest tile size
+**Example:** A floor measures 120 cm × 180 cm. Find the largest square tile that can cover the floor without cutting.
+
+\\[ \\text{HCF}(120, 180) = 60 \\]
+
+Answer: 60 cm × 60 cm
+
+### **2.6 Important HCF properties**
+
+- If two numbers have no common prime factor, their HCF is 1 (**co-prime numbers**).
+  - **Example:** \`HCF(15, 16) = 1\` (even though 15 and 16 are both composite!).
+- The HCF of two or more numbers is always less than or equal to the smallest of the given numbers.
+- The HCF always divides every given number AND always divides their LCM.
+- Shortcut / Tip: Whenever a word problem asks for **"maximum equal size", "largest divisor", "greatest container", or "identical groups with zero leftover"**, immediately apply **HCF**.`,
+  },
+  {
+    id: 'lcm',
+    unitId: 'unit-2',
+    partLabel: 'Unit 2: Quantitative Aptitude – Foundation',
+    number: 3,
+    title: '3. LCM – Least Common Multiple',
+    shortTitle: 'LCM (Multiple)',
+    difficulty: 'Foundational',
+    subtopics: [
+      makeSubTopic('3.1 What is LCM?'),
+      makeSubTopic('3.2 Methods of finding LCM'),
+      makeSubTopic('3.3 HCF and LCM relationship'),
+      makeSubTopic('3.4 Applications of LCM'),
+      makeSubTopic('3.5 Difference between HCF and LCM'),
+    ],
+    markdown: `## **3. LCM – Least Common Multiple**
+
+### **3.1 What is LCM?**
+
+**LCM** stands for **Least Common Multiple**. It is the smallest positive number that is exactly divisible by two or more given numbers.
+
+**Example:** Find the LCM of 4 and 6.
+- Multiples of 4: \`4, 8, 12, 16, 20, 24, ...\`
+- Multiples of 6: \`6, 12, 18, 24, 30, ...\`
+- Common multiples: \`12, 24, 36, ...\`
+- Smallest common multiple = **12**.
+
+Answer: LCM = 12
+
+### **3.2 Methods of finding LCM**
+
+#### Method 1: Listing multiples
+**Example:** Find LCM of 5 and 10.
+- Multiples of 5: \`5, 10, 15, 20, ...\`
+- Multiples of 10: \`10, 20, 30, ...\`
+
+Answer: 10
+
+#### Method 2: Prime factorization method
+**Example:** Find LCM of 12 and 18.
+- Prime factors:
+  - \`12 = 2² × 3\`
+  - \`18 = 2 × 3²\`
+- For LCM, take the **highest power of every prime factor**:
+
+\\[ \\text{LCM} = 2^2 \\times 3^2 = 4 \\times 9 = 36 \\]
+
+Answer: LCM = 36
+
+**Important difference:**
+- **HCF:** Take the **lowest** powers of **common** prime factors.
+- **LCM:** Take the **highest** powers of **all** prime factors.
+
+#### Method 3: Division method
+**Example:** Find LCM of 12, 18 and 24.
+
+| Divisor | 12 | 18 | 24 |
+| --- | --- | --- | --- |
+| 2 | 6 | 9 | 12 |
+| 2 | 3 | 9 | 6 |
+| 3 | 1 | 3 | 3 |
+| 3 | 1 | 1 | 1 |
+
+Multiply all divisors:
+
+\\[ 2 \\times 2 \\times 3 \\times 3 = 36 \\]
+
+Answer: LCM = 36
+
+### **3.3 HCF and LCM relationship**
+
+For **two** positive integers:
+
+\\[ \\text{HCF} \\times \\text{LCM} = \\text{Product of the two numbers} \\]
+
+**Example:** Find the LCM of 12 and 18 when HCF is known to be 6.
+- Set up the identity: \`6 × LCM = 12 × 18\`
+- Solve for LCM:
+
+\\[ \\text{LCM} = \\frac{216}{6} = 36 \\]
+
+Answer: 36
+
+Shortcut / Tip: Remember that \`HCF × LCM = Product\` holds strictly for **two numbers**, not generally for three or more numbers!
+
+### **3.4 Applications of LCM**
+
+#### Type 1: Repeated events
+**Example:** A bell rings every 6 minutes and another rings every 8 minutes. If they ring together now, when will they ring together again?
+
+\\[ \\text{LCM}(6, 8) = 24 \\]
+
+Answer: After 24 minutes
+
+#### Type 2: Traffic lights
+**Example:** Three traffic signals change every 30, 45 and 60 seconds. When will they change together again?
+- Prime factorize each period:
+  - \`30 = 2 × 3 × 5\`
+  - \`45 = 3² × 5\`
+  - \`60 = 2² × 3 × 5\`
+- Highest powers of all primes: \`LCM = 2² × 3² × 5 = 4 × 9 × 5 = 180\` seconds.
+
+Answer: After 180 seconds or 3 minutes
+
+#### Type 3: Smallest number divisible by several numbers
+**Example:** Find the smallest number divisible by 4, 6 and 10.
+
+\\[ \\text{LCM}(4, 6, 10) = 60 \\]
 
 Answer: 60
 
-**Example 3.** Find the largest number that divides 245 and 1029 leaving a remainder of 5 in each case.
+### **3.5 Difference between HCF and LCM**
 
-*Solution.* Subtract the remainder: 240 and 1024. 240 = 2⁴·3·5 and 1024 = 2¹⁰. HCF = 2⁴ = **16**. It is greater than the remainder 5, so the answer is 16.
-
-Answer: 16
-
-**Example 4.** Find the smallest number which when divided by 6, 8 and 12 leaves a remainder of 5 each time.
-
-*Solution.* LCM(6, 8, 12) = 24. Number = 24 + 5 = **29**.
-
-Answer: 29
-
-**Example 5 (events).** Three bells ring at intervals of 12, 15 and 20 minutes. They ring together at 8:00 a.m. When will they next ring together?
-
-*Solution.* LCM(12, 15, 20) = 60 minutes. They ring together again at **9:00 a.m.**
-
-Answer: 9:00 a.m.
-
-**Example 6 (fractions).** Find the HCF and LCM of 2/3, 8/9 and 16/81.
-
-*Solution.* HCF = HCF(2, 8, 16) / LCM(3, 9, 81) = **2/81**. LCM = LCM(2, 8, 16) / HCF(3, 9, 81) = **16/3**.
-
-Answer: HCF = 2/81, LCM = 16/3
-
-**Example 7 (combined condition).** Find the least number which leaves a remainder 3 when divided by 4, 5 and 6 and is exactly divisible by 7.
-
-*Solution.* LCM(4, 5, 6) = 60, so the numbers are 60k + 3. We need 60k + 3 ≡ 0 (mod 7). Since 60 ≡ 4 (mod 7), we need 4k + 3 ≡ 0, i.e., 4k ≡ 4, so k ≡ 1 (mod 7). Take k = 1: the number is **63**. Check: 63 = 7 × 9; 63 ÷ 4, 5, 6 leave remainder 3.
-
-Answer: 63
-
-### **11.4 Tricks and tips**
-
-- **Euclid's algorithm for big numbers.** Example: HCF(1071, 462). 1071 = 2×462 + 147; 462 = 3×147 + 21; 147 = 7×21 + 0. **HCF = 21**. It needs no factorisation.
-- **Largest / greatest** wording points to **HCF**; **smallest / least / together again** points to **LCM**.
-- **Tiles and ropes:** the side of the largest square tile that exactly covers a rectangle of length l and breadth b is HCF(l, b); the number of tiles = (l × b)/(side²).
-- **Three numbers in ratio a:b:c with HCF h:** the numbers are ah, bh, ch and the LCM is h × LCM(a, b, c).
-- **Sanity check:** HCF always divides LCM, and LCM is always a multiple of the largest number.
-
-### **11.5 Common traps**
-
-- Using LCM when the problem needs HCF (and vice versa).
-- Forgetting to add or subtract the remainder at the end.
-- Applying the product formula HCF × LCM = product to *three* numbers (it works only for two).`,
+| HCF | LCM |
+| --- | --- |
+| Highest Common Factor | Least Common Multiple |
+| Largest common divisor | Smallest common multiple |
+| Usually used for maximum equal grouping | Usually used for repeated / coinciding events |
+| Takes smallest powers of common primes | Takes highest powers of all primes |`,
   },
   {
     id: 'numbers-basics',
     unitId: 'unit-2',
-    partLabel: 'Part A: Basic Mathematics',
-    number: 12,
-    title: '12. Numbers (Classification, Factors, Cyclicity and Remainders)',
-    shortTitle: 'Numbers (Factors & Cyclicity)',
+    partLabel: 'Unit 2: Quantitative Aptitude – Foundation',
+    number: 4,
+    title: '4. Numbers – Number System',
+    shortTitle: 'Numbers – Number System',
     difficulty: 'Foundational',
     subtopics: [
-      makeSubTopic('12.1 Classification'),
-      makeSubTopic('12.2 Essential formulas'),
-      makeSubTopic('12.3 Seven worked examples'),
-      makeSubTopic('12.4 Tricks and tips'),
-      makeSubTopic('12.5 Common traps'),
+      makeSubTopic('4.1 What is a number system?'),
+      makeSubTopic('4.2 Classification of numbers'),
+      makeSubTopic('4.3 Even and odd numbers'),
+      makeSubTopic('4.4 Prime and composite numbers'),
+      makeSubTopic('4.5 Co-prime numbers'),
+      makeSubTopic('4.6 Consecutive numbers'),
+      makeSubTopic('4.7 Place value and face value'),
+      makeSubTopic('4.8 Remainder concept'),
+      makeSubTopic('4.9 Important number-system formulas'),
     ],
-    markdown: `## **12. Numbers (Classification, Factors, Cyclicity and Remainders)**
+    markdown: `## **4. Numbers – Number System**
 
-### **12.1 Classification**
+### **4.1 What is a number system?**
 
-- **Natural numbers** (1, 2, 3 ...), **whole numbers** (0, 1, 2 ...), **integers** (... −2, −1, 0, 1, 2 ...), **rational** (p/q) and **irrational** (√2, π).
-- **Prime numbers:** exactly two factors (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, ...). 2 is the only even prime.
-- **Composite numbers:** more than two factors. 1 is neither prime nor composite.
-- **Co-prime numbers:** HCF = 1 (they need not be prime themselves, such as 8 and 15).
-- **Perfect numbers:** equal to the sum of proper divisors (6, 28, 496).
+A number system is a way of classifying and representing numbers according to their mathematical properties.
 
-### **12.2 Essential formulas**
+In aptitude, number-system questions involve:
+- Natural numbers & Whole numbers.
+- Integers, Rational numbers & Irrational numbers.
+- Real numbers.
+- Prime and composite numbers.
+- Even and odd numbers.
+- Factors, multiples, remainders & consecutive numbers.
 
-If N = pᵃ × qᵇ × rᶜ (prime factorisation):
+### **4.2 Classification of numbers**
 
-- **Number of factors** = (a + 1)(b + 1)(c + 1).
-- **Sum of factors** = [(p^(a+1) − 1)/(p − 1)] × [(q^(b+1) − 1)/(q − 1)] × ...
-- **Number of ways to write N as a product of two factors** = (number of factors)/2 (if N is not a perfect square).
-- **Sum of first n natural numbers** = n(n+1)/2; of **first n odd numbers** = n²; of **first n even numbers** = n(n+1).
-- **Sum of squares** = n(n+1)(2n+1)/6; **sum of cubes** = [n(n+1)/2]².
-- **Trailing zeros in n!** = ⌊n/5⌋ + ⌊n/25⌋ + ⌊n/125⌋ + ...
+#### A. Natural numbers
+Natural numbers are counting numbers:
 
-**Unit-digit cycles (cyclicity):**
+\\[ N = \\{1, 2, 3, 4, 5, 6, \\ldots\\} \\]
 
-| Last digit of base | Cycle of unit digits | Length |
+- Examples: 1, 5, 10, 100.
+- **Important:** Zero is generally not included in natural numbers.
+
+#### B. Whole numbers
+Whole numbers include zero and all natural numbers:
+
+\\[ W = \\{0, 1, 2, 3, 4, 5, \\ldots\\} \\]
+
+- Examples: 0, 1, 25, 100.
+
+#### C. Integers
+Integers include positive numbers, negative numbers and zero:
+
+\\[ Z = \\{\\ldots, -3, -2, -1, 0, 1, 2, 3, \\ldots\\} \\]
+
+- Positive integer: +5 · Negative integer: −10 · Zero: 0.
+- Fractions and decimal values such as \`2.5\` are **not** integers.
+
+#### D. Rational numbers
+A rational number is a number that can be expressed as \`p / q\` where \`p\` and \`q\` are integers and \`q ≠ 0\`.
+- Examples: \`1/2\`, \`3/4\`, \`−5/2\`.
+- Terminating decimals and repeating decimals are **rational**:
+  - \`0.5 = 1/2\`
+  - \`0.3333... = 1/3\`
+
+#### E. Irrational numbers
+Irrational numbers **cannot** be expressed as a ratio of two integers. Their decimal expansion is non-terminating and non-repeating.
+- Examples: \`√2\`, \`√3\`, \`π\`.
+- **Note:** \`√9 = 3\`, so \`√9\` is **rational**, not irrational!
+
+#### F. Real numbers
+Real numbers include both rational and irrational numbers:
+
+\\[ R = Q \\cup I \\]
+
+Where \`Q\` = Rational numbers and \`I\` = Irrational numbers.
+
+| Set | Examples | Key Property |
 | --- | --- | --- |
-| 0, 1, 5, 6 | stays the same | 1 |
-| 2 | 2, 4, 8, 6 | 4 |
-| 3 | 3, 9, 7, 1 | 4 |
-| 4 | 4, 6 | 2 |
-| 7 | 7, 9, 3, 1 | 4 |
-| 8 | 8, 4, 2, 6 | 4 |
-| 9 | 9, 1 | 2 |
+| Natural Numbers (\`N\`) | 1, 2, 3, ... | Positive counting numbers |
+| Whole Numbers (\`W\`) | 0, 1, 2, 3, ... | Includes 0 |
+| Integers (\`Z\`) | −3, −2, −1, 0, 1, 2 | Signed whole values |
+| Rational (\`Q\`) | 1/2, 3, 0.75, 0.333... | Exact ratio \`p/q\` (\`q ≠ 0\`) |
+| Irrational (\`I\`) | √2, √3, π | Non-terminating, non-repeating |
+| Real Numbers (\`R\`) | All \`Q\` and \`I\` | Complete continuous number line |
 
-### **12.3 Seven worked examples**
+### **4.3 Even and odd numbers**
 
-**Example 1.** Find the number of factors of 360.
+- **Even numbers:** Numbers divisible by 2. General form: \`2n\`. Examples: \`2, 4, 6, 8, 10, 12\`.
+- **Odd numbers:** Numbers not divisible by 2. General form: \`2n + 1\`. Examples: \`1, 3, 5, 7, 9, 11\`.
 
-*Solution.* 360 = 2³ × 3² × 5¹. Factors = (3+1)(2+1)(1+1) = 4 × 3 × 2 = **24**.
+| Operation | Result | Quick Example |
+| --- | --- | --- |
+| Even + Even | Even | \`4 + 6 = 10\` |
+| Odd + Odd | Even | \`5 + 7 = 12\` |
+| Even + Odd | Odd | \`4 + 5 = 9\` |
+| Even × Even | Even | \`4 × 2 = 8\` |
+| Odd × Odd | Odd | \`3 × 5 = 15\` |
+| Even × Odd | Even | \`4 × 3 = 12\` |
 
-Answer: 24
+### **4.4 Prime and composite numbers**
 
-**Example 2.** Find the sum of all factors of 60.
+- **Prime numbers:** A prime number has **exactly two positive factors**: \`1\` and the number itself.
+  - Examples: \`2, 3, 5, 7, 11, 13, 17, 19\`.
+  - **2** is the smallest prime number and the **only even prime number**.
+  - **1 is neither prime nor composite**.
+- **Composite numbers:** Has more than two positive factors.
+  - 4 (1, 2, 4) · 6 (1, 2, 3, 6) · 8 (1, 2, 4, 8) · 9 (1, 3, 9).
 
-*Solution.* 60 = 2² × 3 × 5. Sum = (1+2+4)(1+3)(1+5) = 7 × 4 × 6 = **168**.
+### **4.5 Co-prime numbers**
 
-Answer: 168
+Two numbers are **co-prime** if their **HCF is 1**.
+- **Example:** 8 and 15 → Factors of 8: \`1, 2, 4, 8\`, Factors of 15: \`1, 3, 5, 15\` → Common factor = \`1\` → Co-prime!
+- **Important:** Co-prime numbers need **not** both be prime (8 and 9 are both composite, yet co-prime).
 
-**Example 3 (unit digit).** Find the unit digit of 7¹²³.
+### **4.6 Consecutive numbers**
 
-*Solution.* The cycle for 7 is 7, 9, 3, 1 (length 4). 123 mod 4 = 3, so the third entry of the cycle: **3**.
+Consecutive numbers follow one another in order: \`1, 2, 3, 4, 5\` or \`10, 11, 12, 13\`.
+- Three consecutive integers: \`n, n + 1, n + 2\`
+- Three consecutive even numbers: \`n, n + 2, n + 4\` (n even)
+- Three consecutive odd numbers: \`n, n + 2, n + 4\` (n odd)
+
+**Example 1 (Solved example):** The sum of three consecutive integers is 72. Find the numbers.
+- Let the numbers be \`x, x + 1, x + 2\`.
+- \`x + (x + 1) + (x + 2) = 72\` → \`3x + 3 = 72\` → \`3x = 69\` → \`x = 23\`.
+
+Answer: 23, 24, 25
+
+### **4.7 Place value and face value**
+
+Consider the number **5832**:
+
+| Digit | Face value | Place value |
+| --- | --- | --- |
+| 5 | 5 | 5000 |
+| 8 | 8 | 800 |
+| 3 | 3 | 30 |
+| 2 | 2 | 2 |
+
+- **Face value:** The actual digit itself.
+- **Place value:** The value of the digit according to its position in the number.
+
+### **4.8 Remainder concept**
+
+When a number is divided by another number, the remaining value is called the **remainder**. Example: \`29 ÷ 5 = 5 remainder 4\`.
+
+The remainder must always satisfy:
+
+\\[ 0 \\le r < d \\]
+
+where \`r\` is the remainder and \`d\` is the positive divisor.
+
+**Important remainder rules (Modular Arithmetic):**
+If \`A ≡ a (mod m)\` and \`B ≡ b (mod m)\`, then:
+- \`A + B ≡ a + b (mod m)\`
+- \`A − B ≡ a − b (mod m)\`
+- \`A × B ≡ a × b (mod m)\`
+
+**Example 2:** Find the remainder when \`27 × 14\` is divided by 5.
+- \`27 ≡ 2 (mod 5)\` and \`14 ≡ 4 (mod 5)\`.
+- Multiply remainders: \`2 × 4 = 8\`, and \`8 mod 5 = 3\`.
 
 Answer: 3
 
-**Example 4 (trailing zeros).** How many zeros are at the end of 100!?
+### **4.9 Important number-system formulas**
 
-*Solution.* ⌊100/5⌋ + ⌊100/25⌋ = 20 + 4 = **24**.
+| Concept | Formula |
+| --- | --- |
+| First n natural numbers sum | \`n(n + 1) / 2\` |
+| First n even numbers sum | \`n(n + 1)\` |
+| First n odd numbers sum | \`n²\` |
+| Sum of first n squares | \`n(n + 1)(2n + 1) / 6\` |
+| Sum of first n cubes | \`[n(n + 1) / 2]²\` |
+| Average of consecutive integers | \`(First + Last) / 2\` |
 
-Answer: 24
+**Example 3 (Solved example):** Sum of first 20 natural numbers
 
-**Example 5 (remainder).** Find the remainder when 2¹⁰⁰ is divided by 7.
+\\[ S = \\frac{n(n + 1)}{2} = \\frac{20 \\times 21}{2} = 210 \\]
 
-*Solution.* 2³ = 8 ≡ 1 (mod 7). 100 = 3 × 33 + 1, so 2¹⁰⁰ = (2³)³³ × 2 ≡ 1 × 2 = **2**.
+Answer: 210
 
-Answer: 2
+**Example 4 (Solved example):** Sum of first 10 odd numbers
 
-**Example 6 (counting multiples).** How many numbers between 100 and 300 are divisible by 7?
+\\[ S = n^2 = 10^2 = 100 \\]
 
-*Solution.* The first multiple above 100 is 105 and the last below 300 is 294. Count = (294 − 105)/7 + 1 = 27 + 1 = **28**.
+Answer: 100
 
-Answer: 28
-
-**Example 7 (primality).** Is 391 a prime number?
-
-*Solution.* √391 ≈ 19.8, so test primes up to 19. 391 ÷ 17 = 23 exactly (17 × 23 = 391). **Composite, not prime.**
-
-Answer: No (Composite: 17 × 23)
-
-### **12.4 Tricks and tips**
-
-- **Prime test:** a number n is prime if no prime up to √n divides it.
-- **Square detection:** a number has an odd number of factors if and only if it is a perfect square.
-- **Perfect square endings:** squares end only in 0, 1, 4, 5, 6, 9, never in 2, 3, 7, 8.
-- **Consecutive numbers:** the product of two consecutive integers is always even; the product of three is divisible by 6.
-- **Last two digits of large powers:** use cyclicity with period 20 for many bases; for example, any number ending in 1 raised to any power ends in 1.
-- **Divisibility of aⁿ − bⁿ:** aⁿ − bⁿ is always divisible by (a − b); and aⁿ + bⁿ is divisible by (a + b) when n is odd.
-
-### **12.5 Common traps**
-
-- Treating 1 as a prime number.
-- Using the cycle length incorrectly: when the exponent is a multiple of the cycle length, take the *last* entry of the cycle, not the first.
-- Forgetting that the number of trailing zeros depends on the factor 5, not 2.`,
+Shortcut / Tip: To test if n is prime, divide only by primes up to \`√n\`. Remember also that \`2\` is the ONLY even prime, and \`1\` is neither prime nor composite!`,
   },
   {
-    id: 'decimals-and-powers',
+    id: 'decimal-fractions',
     unitId: 'unit-2',
-    partLabel: 'Part A: Basic Mathematics',
-    number: 13,
-    title: '13. Decimals and Powers (Indices, Surds and Recurring Decimals)',
-    shortTitle: 'Decimals, Indices & Surds',
+    partLabel: 'Unit 2: Quantitative Aptitude – Foundation',
+    number: 5,
+    title: '5. Decimal Fractions',
+    shortTitle: 'Decimal Fractions',
     difficulty: 'Foundational',
     subtopics: [
-      makeSubTopic('13.1 What is tested'),
-      makeSubTopic('13.2 Laws of indices'),
-      makeSubTopic('13.3 Recurring decimals to fractions'),
-      makeSubTopic('13.4 Surds'),
-      makeSubTopic('13.5 Seven worked examples'),
-      makeSubTopic('13.6 Tricks and tips'),
-      makeSubTopic('13.7 Common traps'),
+      makeSubTopic('5.1 What is a decimal fraction?'),
+      makeSubTopic('5.2 Types of decimals'),
+      makeSubTopic('5.3 Conversion of fractions into decimals'),
+      makeSubTopic('5.4 Conversion of decimals into fractions'),
+      makeSubTopic('5.5 Addition of decimal fractions'),
+      makeSubTopic('5.6 Subtraction of decimal fractions'),
+      makeSubTopic('5.7 Multiplication of decimals'),
+      makeSubTopic('5.8 Division of decimal fractions'),
+      makeSubTopic('5.9 Comparing decimals'),
+      makeSubTopic('5.10 Recurring decimals into fractions'),
+      makeSubTopic('5.11 Decimal aptitude applications'),
     ],
-    markdown: `## **13. Decimals and Powers (Indices, Surds and Recurring Decimals)**
+    markdown: `## **5. Decimal Fractions**
 
-### **13.1 What is tested**
+### **5.1 What is a decimal fraction?**
 
-Conversions between decimals and fractions, recurring decimals, laws of indices, surds and rationalisation, and comparison of powers and roots. These are building blocks for logarithms, compound interest and all algebra.
+A **decimal fraction** is a number represented using a decimal point (whose denominator is implicitly a power of 10). The decimal point separates the whole-number portion from the fractional portion.
 
-### **13.2 Laws of indices**
+**Example:** \`25.75\`
+- **25** = Whole-number part.
+- **.75** = Fractional decimal part.
 
-For a, b > 0 and real m, n:
+| Position after decimal point | Place value |
+| --- | --- |
+| First digit | Tenths (\`1/10\`) |
+| Second digit | Hundredths (\`1/100\`) |
+| Third digit | Thousandths (\`1/1000\`) |
+| Fourth digit | Ten-thousandths (\`1/10000\`) |
 
-- aᵐ × aⁿ = a^(m+n); aᵐ ÷ aⁿ = a^(m−n)
-- (aᵐ)ⁿ = a^(mn); (ab)ⁿ = aⁿbⁿ; (a/b)ⁿ = aⁿ/bⁿ
-- a⁰ = 1; a^(−n) = 1/aⁿ; a^(1/n) = n-th root of a
-- If aˣ = aʸ (a ≠ 0, 1, −1), then x = y
+**Example:** \`0.583\` → \`5\` tenths + \`8\` hundredths + \`3\` thousandths.
 
-### **13.3 Recurring decimals to fractions**
+### **5.2 Types of decimals**
 
-- **Pure recurring** (all digits repeat): 0.abab... = ab/99 (as many 9s as repeating digits). Example: 0.363636... = 36/99 = 4/11.
-- **Mixed recurring** (some non-repeating digits first): value = (whole digit string − non-repeating part) / (9s for repeating digits followed by 0s for non-repeating digits).
+#### A. Terminating decimals
+A decimal that ends after a finite number of digits: \`0.5\`, \`0.25\`, \`1.75\`.
 
-### **13.4 Surds**
+#### B. Non-terminating recurring decimals
+Decimals that continue indefinitely while repeating a fixed digit pattern: \`0.3333...\`, \`0.272727...\`.
 
-- √a × √b = √(ab); √a / √b = √(a/b).
-- Rationalising: 1/(√a − √b) = (√a + √b)/(a − b).
-- (a + √b)(a − √b) = a² − b.
+#### C. Non-terminating non-recurring decimals
+Decimals that continue indefinitely without repeating a fixed pattern (irrational numbers):
+- \`π = 3.14159265...\`
+- \`√2 = 1.41421356...\`
 
-### **13.5 Seven worked examples**
+### **5.3 Conversion of fractions into decimals**
 
-**Example 1.** Convert 0.363636... to a fraction.
+To convert a fraction into a decimal, divide the numerator by the denominator.
 
-*Solution.* Two digits repeat: 36/99 = **4/11**.
+**Example 1:** Convert \`3/4\` into a decimal.
+- \`3 ÷ 4 = 0.75\`
 
-Answer: 4/11
+Answer: 0.75
 
-**Example 2 (mixed recurring).** Express 0.2171717... as a fraction.
+| Fraction | Decimal | Fraction | Decimal |
+| --- | --- | --- | --- |
+| \`1/2\` | 0.5 | \`3/8\` | 0.375 |
+| \`1/4\` | 0.25 | \`1/10\` | 0.1 |
+| \`3/4\` | 0.75 | \`1/20\` | 0.05 |
+| \`1/5\` | 0.2 | \`1/25\` | 0.04 |
+| \`1/8\` | 0.125 | \`1/100\` | 0.01 |
 
-*Solution.* The digits are 2 (non-repeating) then 17 (repeating). Numerator = 217 − 2 = 215. Denominator = 990 (two 9s for the repeating part, one 0 for the non-repeating digit). Value = 215/990 = **43/198**.
+### **5.4 Conversion of decimals into fractions**
 
-Answer: 43/198
+Steps:
+1. Remove the decimal point.
+2. Place the number over 10, 100, 1000, etc., depending on the count of decimal places.
+3. Simplify numerator and denominator by their HCF.
 
-**Example 3 (decimal arithmetic).** Evaluate 2.5 × 0.04 ÷ 0.5.
+**Example 2:** Convert \`0.75\` into a fraction.
+- Two decimal places: \`0.75 = 75/100\`. Divide top and bottom by 25 → \`3/4\`.
 
-*Solution.* 2.5 × 0.04 = 0.1. 0.1 ÷ 0.5 = **0.2**.
+Answer: 3/4
 
-Answer: 0.2
+**Example 3:** Convert \`0.125\` into a fraction.
+- Three decimal places: \`0.125 = 125/1000\`. Divide top and bottom by 125 → \`1/8\`.
 
-**Example 4 (indices).** Simplify (3ⁿ⁺¹ + 3ⁿ)/3ⁿ⁻¹.
+Answer: 1/8
 
-*Solution.* Numerator = 3ⁿ(3 + 1) = 4·3ⁿ. Dividing by 3ⁿ⁻¹ = 4 × 3ⁿ/3ⁿ⁻¹ = 4 × 3 = **12**.
+### **5.5 Addition of decimal fractions**
 
-Answer: 12
+**Important rule:** Align the decimal points vertically before adding.
 
-**Example 5 (comparing roots).** Arrange √2, ³√3 and ⁴√5 in ascending order.
+**Example 4:** Evaluate \`25.75 + 12.50\`.
+- Align points: \`25.75\` + \`12.50\` = \`38.25\`.
 
-*Solution.* The LCM of the root indices 2, 3, 4 is 12. Raise each to the power 12: (√2)¹² = 2⁶ = 64; (³√3)¹² = 3⁴ = 81; (⁴√5)¹² = 5³ = 125. Order: **√2 < ³√3 < ⁴√5**.
+Answer: 38.25
 
-Answer: √2 < ³√3 < ⁴√5
+### **5.6 Subtraction of decimal fractions**
 
-**Example 6 (exponent equations).** Solve 9ˣ = 27ˣ⁻¹.
+**Example 5:** Evaluate \`15.75 − 8.25\`.
+- Align decimal points: \`15.75 − 8.25 = 7.50\`.
 
-*Solution.* 3²ˣ = 3³ˣ⁻³, so 2x = 3x − 3, hence **x = 3**.
+Answer: 7.50
 
-Answer: x = 3
+### **5.7 Multiplication of decimals**
 
-**Example 7 (rationalisation).** Evaluate 1/(√3 + √2) + 1/(√3 − √2).
+Steps:
+1. Ignore decimal points initially.
+2. Multiply the whole numbers.
+3. Count total decimal places across both numbers.
+4. Insert the decimal point from the right in the result.
 
-*Solution.* 1/(√3 + √2) = √3 − √2 and 1/(√3 − √2) = √3 + √2 (because 3 − 2 = 1). Sum = **2√3**.
+**Example 6:** Evaluate \`2.5 × 1.2\`.
+- Ignore points: \`25 × 12 = 300\`. Total decimal places = \`1 + 1 = 2\` → \`3.00 = 3\`.
 
-Answer: 2√3
+Answer: 3
 
-### **13.6 Tricks and tips**
+**Example 7:** Evaluate \`1.25 × 0.4\`.
+- Multiply integers: \`125 × 4 = 500\`. Total decimal places = \`2 + 1 = 3\` → \`0.500 = 0.5\`.
 
-- **Count decimal places:** when multiplying decimals, multiply as integers and place the decimal point so that total decimal places equal the sum of the factors' decimal places.
-- Multiplying and dividing by powers of 10 just shifts the decimal point.
-- **Compare surds** by raising to a common power (the LCM of the indices).
-- **Square roots of decimals:** √0.0049 = 0.07 (shift decimals in pairs), √1.44 = 1.2.
-- **Memorise frequently used decimals:** 1/2 = 0.5, 1/4 = 0.25, 1/8 = 0.125, 1/5 = 0.2, 1/3 = 0.333..., 1/6 = 0.1666..., 1/7 = 0.142857 (repeating), 1/9 = 0.111...
-- **Negative exponents** often turn a daunting expression into a simple fraction; always rewrite them first.
+Answer: 0.5
 
-### **13.7 Common traps**
+### **5.8 Division of decimal fractions**
 
-- Forgetting that (a + b)ⁿ ≠ aⁿ + bⁿ.
-- Mis-handling the denominator of mixed recurring decimals (9s first, then 0s).
-- Treating a^(mⁿ) as (aᵐ)ⁿ; they differ: 2^(3²) = 2⁹ = 512, but (2³)² = 64.`,
+When the divisor contains a decimal, multiply both the dividend and divisor by the same power of 10 to make the divisor a whole integer.
+
+**Example 8:** Evaluate \`12.5 ÷ 0.5\`.
+- Multiply both by 10: \`125 ÷ 5 = 25\`.
+
+Answer: 25
+
+**Example 9:** Evaluate \`4.8 ÷ 0.12\`.
+- Multiply both by 100: \`480 ÷ 12 = 40\`.
+
+Answer: 40
+
+### **5.9 Comparing decimals**
+
+To compare decimal numbers, pad with trailing zeros to equalize decimal places.
+
+**Example 10:** Compare \`0.5\` and \`0.45\`.
+- Write \`0.5\` as \`0.50\`. Since \`0.50 > 0.45\`, **0.5 > 0.45**.
+- **Remember:** Adding zeros to the right of a terminating decimal does not change its value.
+
+### **5.10 Recurring decimals into fractions**
+
+**Example 11 (1 repeating digit):** Convert \`x = 0.3333...\` to a fraction.
+1. Multiply by 10: \`10x = 3.3333...\`
+2. Subtract the original equation: \`10x − x = 3\` → \`9x = 3\`
+
+\\[ x = \\frac{3}{9} = \\frac{1}{3} \\]
+
+Answer: x = 1/3
+
+**Example 12 (2 repeating digits):** Convert \`x = 0.272727...\` to a fraction.
+1. Multiply by 100: \`100x = 27.272727...\`
+2. Subtract: \`99x = 27\`
+
+\\[ x = \\frac{27}{99} = \\frac{3}{11} \\]
+
+Answer: x = 3/11
+
+### **5.11 Decimal aptitude applications**
+
+Decimals appear across Money calculations, Measurements, Average calculations, Percentage conversions, Profit & Loss, Time & Distance, and Fractions & Ratios.
+
+**Example 13:** A person buys an item for ₹125.50 and another item for ₹75.25. Find the total cost.
+- Align decimal points: \`125.50 + 75.25 = ₹200.75\`.
+
+Answer: ₹200.75
+
+Shortcut / Tip: To convert a pure repeating decimal fast, put the repeating block over as many **9s** as repeating digits (\`0.2727... = 27/99 = 3/11\`). To divide by \`0.5\` or \`0.12\`, always clear the divisor's decimal point first!`,
   },
   {
-    id: 'profit-and-loss',
+    id: 'powers-exponents',
     unitId: 'unit-2',
-    partLabel: 'Part B: Applied Mathematics',
-    number: 14,
-    title: '14. Profit and Loss',
-    shortTitle: 'Profit and Loss',
+    partLabel: 'Unit 2: Quantitative Aptitude – Foundation',
+    number: 6,
+    title: '6. Powers – Exponents and Indices',
+    shortTitle: 'Powers & Exponents',
     difficulty: 'Foundational',
     subtopics: [
-      makeSubTopic('14.1 What is tested'),
-      makeSubTopic('14.2 Core formulas'),
-      makeSubTopic('14.3 Seven worked examples'),
-      makeSubTopic('14.4 Tricks and tips'),
-      makeSubTopic('14.5 Common traps'),
+      makeSubTopic('6.1 What are powers?'),
+      makeSubTopic('6.2 Basic powers'),
+      makeSubTopic('6.3 Laws of exponents (Rules 1 to 9)'),
+      makeSubTopic('6.4 Complete exponent formula sheet'),
+      makeSubTopic('6.5 Solved examination problems'),
+      makeSubTopic('6.6 Squares, cubes and important values'),
+      makeSubTopic('6.7 Powers of 2'),
     ],
-    markdown: `## **14. Profit and Loss**
+    markdown: `## **6. Powers – Exponents and Indices**
 
-### **14.1 What is tested**
+### **6.1 What are powers?**
 
-Buying, selling, marking up, discounting and dishonest-dealer problems. The whole topic rests on one idea: **percentages are always taken on the cost price (CP) unless the question says otherwise, and discounts are always taken on the marked price (MP)**.
+Powers are a mathematical method of expressing repeated multiplication of the same number.
 
-### **14.2 Core formulas**
+**Example:**
 
-- \`Profit = SP − CP\`; \`Loss = CP − SP\`.
-- \`Profit % = (Profit / CP) × 100\`; \`Loss % = (Loss / CP) × 100\`.
-- \`SP = CP × (100 + P%)/100\` for a profit; \`SP = CP × (100 − L%)/100\` for a loss.
-- \`CP = SP × 100/(100 + P%)\` or \`SP × 100/(100 − L%)\`.
-- \`Discount = MP − SP\`; \`Discount % = (Discount / MP) × 100\`; \`SP = MP × (100 − D%)/100\`.
-- **Successive discounts of a% and b%:** single equivalent = \`a + b − ab/100\`.
-- **Same selling price, one profit of x% and one loss of x%:** net loss = \`x²/100 %\`.
-- **Dishonest weights:** gain % = \`[(true weight − false weight)/false weight] × 100\` when sold at cost price.
-- **Mark-up and discount:** if goods are marked x% above CP and a discount of y% is given, net profit % = \`x − y − xy/100\`.
+\\[ 2 \\times 2 \\times 2 \\times 2 = 2^4 = 16 \\]
 
-**Fraction-percentage table for fast work:** 1/2 = 50%, 1/3 = 33.33%, 1/4 = 25%, 1/5 = 20%, 1/6 = 16.67%, 1/7 = 14.28%, 1/8 = 12.5%, 1/9 = 11.11%, 1/10 = 10%, 1/11 = 9.09%, 1/12 = 8.33%, 1/16 = 6.25%.
+- **Base:** \`2\` (the factor being multiplied)
+- **Exponent / Power:** \`4\` (number of times the base is multiplied)
+- **Value:** \`16\`
 
-### **14.3 Seven worked examples**
+**Understanding an exponent:**
 
-**Example 1 (basic).** An article is bought for ₹500 and sold for ₹575. Find the profit percentage.
+\\[ 3^4 = 81 \\quad (3 = \\text{Base},\\ 4 = \\text{Exponent},\\ 3 \\times 3 \\times 3 \\times 3 = 81) \\]
 
-*Solution.* Profit = 75. Profit % = 75/500 × 100 = **15%**.
+### **6.2 Basic powers**
 
-Answer: 15%
+| Expression | Expansion | Answer |
+| --- | --- | --- |
+| \`2²\` | \`2 × 2\` | 4 |
+| \`2³\` | \`2 × 2 × 2\` | 8 |
+| \`2⁴\` | \`2 × 2 × 2 × 2\` | 16 |
+| \`3²\` | \`3 × 3\` | 9 |
+| \`3³\` | \`3 × 3 × 3\` | 27 |
+| \`4²\` | \`4 × 4\` | 16 |
+| \`5²\` | \`5 × 5\` | 25 |
+| \`10³\` | \`10 × 10 × 10\` | 1000 |
 
-**Example 2 (find CP).** A man sells a watch for ₹640 at a loss of 20%. Find the cost price.
+### **6.3 Laws of exponents (Rules 1 to 9)**
 
-*Solution.* SP = 80% of CP, so CP = 640 × 100/80 = **₹800**.
+#### Rule 1: Multiplication with the same base
+When multiplying powers with the same base, add the exponents: \`aᵐ × aⁿ = aᵐ⁺ⁿ\`
+- **Example:** \`2³ × 2⁴ = 2^(3+4) = 2⁷ = 128\`.
 
-Answer: ₹800
+#### Rule 2: Division with the same base
+When dividing powers with the same base (\`a ≠ 0\`), subtract the exponents: \`aᵐ / aⁿ = aᵐ⁻ⁿ\`
+- **Example:** \`5⁶ / 5² = 5^(6−2) = 5⁴ = 625\`.
 
-**Example 3 (marked price).** A shopkeeper marks an item at ₹1,500 and offers a 20% discount, still earning a 20% profit. Find the cost price.
+#### Rule 3: Power raised to another power
+Multiply the exponents: \`(aᵐ)ⁿ = a^(mn)\`
+- **Example:** \`(2³)² = 2^(3×2) = 2⁶ = 64\`.
 
-*Solution.* SP = 80% of 1500 = 1200. CP = 1200 × 100/120 = **₹1,000**.
+#### Rule 4: Power of a product
+Distribute the exponent across multiplied factors: \`(ab)ⁿ = aⁿ bⁿ\`
+- **Example:** \`(2 × 3)² = 2² × 3² = 4 × 9 = 36\`.
 
-Answer: ₹1,000
+#### Rule 5: Power of a quotient
+Where \`b ≠ 0\`: \`(a/b)ⁿ = aⁿ / bⁿ\`
+- **Example:** \`(2/3)² = 2² / 3² = 4/9\`.
 
-**Example 4 (successive discounts).** Find the single discount equivalent to successive discounts of 20% and 10%.
+#### Rule 6: Zero exponent
+Any non-zero number raised to the power zero equals 1: \`a⁰ = 1\` (\`a ≠ 0\`).
+- **Examples:** \`25⁰ = 1\`, \`100⁰ = 1\`.
+- **Important:** \`0⁰\` is not covered by this rule and is treated as undefined in elementary mathematics.
 
-*Solution.* 20 + 10 − (20×10)/100 = 30 − 2 = **28%**. (Check: 100 → 80 → 72, which is 28% less.)
+#### Rule 7: Negative exponent
+A negative exponent means taking the reciprocal: \`a⁻ⁿ = 1 / aⁿ\`
+- **Examples:** \`2⁻³ = 1/2³ = 1/8\`; \`5⁻² = 1/25\`.
 
-Answer: 28%
+#### Rule 8: Exponent of 1
+\`a¹ = a\` · Example: \`12¹ = 12\`.
 
-**Example 5 (two articles).** Two articles are sold at ₹1,980 each. One gains 10% and the other loses 10%. Find the overall gain or loss.
+#### Rule 9: Fractional exponents
+A fractional exponent represents a root: \`a^(1/n) = ⁿ√a\`
+- **Examples:** \`16^(1/2) = √16 = 4\`, \`27^(1/3) = ³√27 = 3\`.
+- **Two-step example:** \`81^(3/4)\` → First \`81^(1/4) = 3\`, then \`3³ = 27\`.
+- *Note:* For real-valued results, an even root of a negative number is not real.
 
-*Solution.* CP of the first = 1980/1.1 = 1800. CP of the second = 1980/0.9 = 2200. Total CP = 4000, total SP = 3960. Loss = 40, which is **1% loss** (matches x²/100 = 100/100).
+### **6.4 Complete exponent formula sheet**
 
-Answer: 1% loss (₹40)
+| Law | Formula |
+| --- | --- |
+| Same-base multiplication | \`aᵐ × aⁿ = aᵐ⁺ⁿ\` |
+| Same-base division | \`aᵐ / aⁿ = aᵐ⁻ⁿ\` |
+| Power of a power | \`(aᵐ)ⁿ = aᵐⁿ\` |
+| Power of a product | \`(ab)ⁿ = aⁿbⁿ\` |
+| Power of a quotient | \`(a/b)ⁿ = aⁿ/bⁿ\` |
+| Zero power | \`a⁰ = 1 (a ≠ 0)\` |
+| Negative power | \`a⁻ⁿ = 1/aⁿ\` |
+| Power of one | \`a¹ = a\` |
+| Fractional power | \`a^(1/n) = ⁿ√a\` |
 
-**Example 6 (false weight).** A shopkeeper uses a 900 g weight instead of 1 kg and sells at cost price. Find the gain percentage.
+### **6.5 Solved examination problems**
 
-*Solution.* He gives 900 g but charges for 1000 g. Gain = 100/900 × 100 = **11.11%**.
+**Example 1 (Simplification):** Simplify \`2³ × 2⁵\`.
+- Using the multiplication rule: \`= 2^(3+5) = 2⁸ = 256\`.
 
-Answer: 11.11%
+Answer: 256
 
-**Example 7 (mark-up and discount).** A shopkeeper marks goods 40% above cost and allows a 25% discount. Find the profit percentage.
+**Example 2 (Division):** Simplify \`3⁷ / 3⁴\`.
+- Subtract exponents: \`= 3^(7−4) = 3³ = 27\`.
 
-*Solution.* Take CP = 100. MP = 140. SP = 140 × 0.75 = 105. Profit = **5%**.
+Answer: 27
 
-Answer: 5%
+**Example 3 (Mixed powers):** Simplify \`(2⁴ × 2³) / 2⁵\`.
+- First add the numerator exponents: \`= 2⁷ / 2⁵\`.
+- Subtract denominator exponent: \`= 2^(7−5) = 2² = 4\`.
 
-### **14.4 Tricks and tips**
+Answer: 4
 
-- **Assume CP = 100** (or 1000) in percentage-only problems; the answer will not change.
-- **Multiplier method:** profit of 20% means ×1.2; discount of 10% means ×0.9. Chain them: marked up 40%, then discounted 25% gives ×1.4 × 0.75 = ×1.05.
-- **Profit and loss on a fixed SP:** if two items have the same SP, one at +x% and one at −x%, the loss is x²/100 percent regardless of SP.
-- **Ratio method:** if profit on A is p% and on B is q%, with a given overall profit, use alligation (mixture) to find the CP ratio.
-- **Dishonest dealer** who also uses a false weight and a mark-up: combine multipliers.
-- **Percentage-to-fraction conversion** shortens calculations: a 12.5% profit means SP = 9/8 of CP.
+**Example 4 (Negative powers):** Simplify \`2⁻² + 3⁻¹\`.
+- Rewrite negative exponents: \`= 1/2² + 1/3 = 1/4 + 1/3\`.
+- LCM of 4 and 3 = 12: \`= 3/12 + 4/12 = 7/12\`.
 
-### **14.5 Common traps**
+Answer: 7/12
 
-- Computing profit percentage on SP instead of CP.
-- Adding successive discounts directly (20% + 10% is not 30%).
-- Applying the discount on cost price rather than on marked price.`,
-  },
-  {
-    id: 'simple-interest',
-    unitId: 'unit-2',
-    partLabel: 'Part B: Applied Mathematics',
-    number: 15,
-    title: '15. Simple Interest',
-    shortTitle: 'Simple Interest',
-    difficulty: 'Foundational',
-    subtopics: [
-      makeSubTopic('15.1 What is tested'),
-      makeSubTopic('15.2 Core formulas'),
-      makeSubTopic('15.3 Seven worked examples'),
-      makeSubTopic('15.4 Tricks and tips'),
-      makeSubTopic('15.5 Common traps'),
-    ],
-    markdown: `## **15. Simple Interest**
+**Example 5 (Find missing exponent):** Solve \`5ˣ × 5³ = 5⁸\`.
+- Same-base multiplication: \`5^(x+3) = 5⁸\` → Equate exponents: \`x + 3 = 8\` → \`x = 5\`.
 
-### **15.1 What is tested**
+Answer: x = 5
 
-Interest is earned on the original principal only. Problems cover direct computation, finding the rate, time or principal, money that doubles or triples, splitting sums between two rates and borrow-and-lend gain.
+### **6.6 Squares, cubes and important values**
 
-### **15.2 Core formulas**
+Memorize these values for aptitude examinations:
 
-- \`SI = P × R × T / 100\` (R in % per annum, T in years).
-- \`Amount A = P + SI = P(1 + RT/100)\`.
-- For months, use \`T = months/12\`; for days, \`T = days/365\`.
-- If a sum becomes *n* times itself in *T* years at simple interest, then \`R = (n − 1) × 100 / T\`.
-- **Borrow and lend:** annual gain = \`P × (difference in rates)/100\`.
-- **Equal interest problems:** \`P₁ R₁ T₁ = P₂ R₂ T₂\`.
+**Squares (1–20)**
 
-### **15.3 Seven worked examples**
+| Number | Square | Number | Square |
+| --- | --- | --- | --- |
+| 1 | 1 | 11 | 121 |
+| 2 | 4 | 12 | 144 |
+| 3 | 9 | 13 | 169 |
+| 4 | 16 | 14 | 196 |
+| 5 | 25 | 15 | 225 |
+| 6 | 36 | 16 | 256 |
+| 7 | 49 | 17 | 289 |
+| 8 | 64 | 18 | 324 |
+| 9 | 81 | 19 | 361 |
+| 10 | 100 | 20 | 400 |
 
-**Example 1.** Find the simple interest on ₹8,000 at 7.5% per annum for 3 years.
+**Cubes (1–10)**
 
-*Solution.* SI = 8000 × 7.5 × 3/100 = **₹1,800**.
+| Number | Cube | Number | Cube |
+| --- | --- | --- | --- |
+| 1 | 1 | 6 | 216 |
+| 2 | 8 | 7 | 343 |
+| 3 | 27 | 8 | 512 |
+| 4 | 64 | 9 | 729 |
+| 5 | 125 | 10 | 1000 |
 
-Answer: ₹1,800
+### **6.7 Powers of 2**
 
-**Example 2 (two amounts).** A sum amounts to ₹6,600 in 2 years and ₹7,500 in 5 years at simple interest. Find the sum and the rate.
+These are particularly useful in aptitude and computer science:
 
-*Solution.* The extra 3 years produce 7500 − 6600 = 900, so SI per year = 300. SI for 2 years = 600, so P = 6600 − 600 = **₹6,000**. Rate = 300/6000 × 100 = **5%**.
+| Power | Value | Power | Value |
+| --- | --- | --- | --- |
+| \`2⁰\` | 1 | \`2⁶\` | 64 |
+| \`2¹\` | 2 | \`2⁷\` | 128 |
+| \`2²\` | 4 | \`2⁸\` | 256 |
+| \`2³\` | 8 | \`2⁹\` | 512 |
+| \`2⁴\` | 16 | \`2¹⁰\` | 1024 |
+| \`2⁵\` | 32 | | |
 
-Answer: Sum = ₹6,000, Rate = 5%
-
-**Example 3 (doubling and tripling).** A sum doubles in 8 years at simple interest. In how many years will it triple?
-
-*Solution.* Doubling means SI = P in 8 years, so annual SI = P/8. Tripling needs SI = 2P, taking 2P ÷ (P/8) = **16 years**.
-
-Answer: 16 years
-
-**Example 4 (borrow and lend).** A man borrows ₹5,000 at 6% and lends it at 8.5% for 4 years. Find his gain.
-
-*Solution.* Gain per year = 5000 × 2.5/100 = 125. For 4 years: **₹500**.
-
-Answer: ₹500
-
-**Example 5 (splitting).** ₹15,000 is divided into two parts, one lent at 5% for 4 years and the other at 8% for 5 years, so that the interest on both is equal. Find the parts.
-
-*Solution.* Let the first part be x. x × 5 × 4 = (15000 − x) × 8 × 5 → 20x = 40(15000 − x) → 60x = 600000 → x = 10,000. The parts are **₹10,000 and ₹5,000**. (Check: 2,000 each.)
-
-Answer: ₹10,000 and ₹5,000
-
-**Example 6 (find rate).** The SI on ₹2,500 for 4 years is ₹1,000. Find the rate.
-
-*Solution.* R = 1000 × 100/(2500 × 4) = **10%**.
-
-Answer: 10%
-
-**Example 7 (find time).** In how many years will ₹4,000 earn ₹1,440 as interest at 6% p.a.?
-
-*Solution.* T = 1440 × 100/(4000 × 6) = **6 years**.
-
-Answer: 6 years
-
-### **15.4 Tricks and tips**
-
-- **Rate and time are interchangeable:** 5% for 4 years gives the same SI as 4% for 5 years or 10% for 2 years. Only the product R × T matters.
-- **Doubling rule at SI:** R × T = 100 for a sum to double. For tripling, R × T = 200.
-- When two amounts at different times are given, subtract them to find the interest for the extra period, then back-calculate the principal.
-- Equal annual instalments at SI need care: each instalment earns interest for the remaining years.
-- **Percentages of increase by SI:** if interest for T years is x% of the principal, then R = x/T.
-
-### **15.5 Common traps**
-
-- Forgetting to convert months to years.
-- Treating "amount" as interest, or using amount in place of principal.
-- Using simple-interest logic where the question says compound.`,
-  },
-  {
-    id: 'compound-interest',
-    unitId: 'unit-2',
-    partLabel: 'Part B: Applied Mathematics',
-    number: 16,
-    title: '16. Compound Interest',
-    shortTitle: 'Compound Interest',
-    difficulty: 'Foundational',
-    subtopics: [
-      makeSubTopic('16.1 What is tested'),
-      makeSubTopic('16.2 Core formulas'),
-      makeSubTopic('16.3 Seven worked examples'),
-      makeSubTopic('16.4 Tricks and tips'),
-      makeSubTopic('16.5 Common traps'),
-    ],
-    markdown: `## **16. Compound Interest**
-
-### **16.1 What is tested**
-
-Interest is added to the principal at regular intervals and then earns interest itself. Problems include yearly, half-yearly and quarterly compounding, differences between compound and simple interest, growth and depreciation, and equal instalments.
-
-### **16.2 Core formulas**
-
-- **Amount** \`A = P(1 + R/100)ⁿ\` (annual compounding). \`CI = A − P\`.
-- **Half-yearly:** \`A = P(1 + R/200)^(2n)\`. **Quarterly:** \`A = P(1 + R/400)^(4n)\`.
-- **Different rates in successive years:** \`A = P(1 + R₁/100)(1 + R₂/100)(1 + R₃/100)\`.
-- **CI − SI for 2 years** = \`P(R/100)²\`. **For 3 years** = \`P(R/100)²(3 + R/100)\`.
-- **Depreciation:** \`V = P(1 − R/100)ⁿ\`. Population growth: same as compound interest.
-- **Doubling time (Rule of 72):** \`years ≈ 72/R\` for compound interest at R% per annum.
-- **Equal instalments (annual compounding):** if a loan L is repaid in equal annual instalments x, then \`L = x/(1+r) + x/(1+r)² + ...\` where r = R/100.
-- **Compound effective rate for 2 years:** \`Rₑ = 2R + R²/100\` (as a percentage).
-
-### **16.3 Seven worked examples**
-
-**Example 1.** Find the compound interest on ₹10,000 at 10% p.a. for 2 years.
-
-*Solution.* A = 10000 × 1.1² = 12,100. CI = **₹2,100**.
-
-Answer: ₹2,100
-
-**Example 2 (half-yearly).** Find the CI on ₹8,000 at 10% p.a. for 1½ years, compounded half-yearly.
-
-*Solution.* Rate per half-year = 5%, number of periods = 3. A = 8000 × 1.05³ = 8000 × 1.157625 = 9,261. CI = **₹1,261**.
-
-Answer: ₹1,261
-
-**Example 3 (difference CI − SI).** The difference between CI and SI on a sum at 5% for 2 years is ₹25. Find the sum.
-
-*Solution.* P(5/100)² = 25 → P × 0.0025 = 25 → P = **₹10,000**.
-
-Answer: ₹10,000
-
-**Example 4 (growth).** The population of a town is 50,000 and grows 10% annually. Find it after 3 years.
-
-*Solution.* 50000 × 1.1³ = 50000 × 1.331 = **66,550**.
-
-Answer: 66,550
-
-**Example 5 (depreciation).** A machine costing ₹1,00,000 depreciates at 10% per year. Find its value after 2 years.
-
-*Solution.* V = 100000 × 0.9² = 100000 × 0.81 = **₹81,000**.
-
-Answer: ₹81,000
-
-**Example 6 (multiplication of sum).** A sum triples in 3 years at compound interest. In how many years will it become 27 times?
-
-*Solution.* (1 + r)³ = 3. For 27 times, (1 + r)ⁿ = 27 = 3³ = [(1 + r)³]³ = (1 + r)⁹. So **n = 9 years**.
-
-Answer: 9 years
-
-**Example 7 (instalments).** A loan of ₹2,100 is to be repaid in two equal annual instalments at 10% compound interest. Find the instalment.
-
-*Solution.* Let the instalment be x. x/1.1 + x/1.21 = 2100 → x(1.1 + 1)/1.21 = 2100 → x × 2.1/1.21 = 2100 → x = 1.21 × 1000 = **₹1,210**. (Check: 1210/1.1 = 1100 and 1210/1.21 = 1000, total 2,100.)
-
-Answer: ₹1,210
-
-### **16.4 Tricks and tips**
-
-- **Two-year compound shortcut:** 10% p.a. for 2 years gives an effective **21%** (2×10 + 100/100). So CI on 10,000 is 2,100 directly.
-- **Successive multiplier method:** chain multipliers (1.1 × 1.1 × 1.1) instead of expanding binomials.
-- **Half-yearly and quarterly:** halve or quarter the rate and double or quadruple the periods. Do not forget either half.
-- **Time with fractions:** for 2¾ years at annual compounding, compute the whole years by CI and the fractional part by SI on the amount.
-- **Memorise key powers:** 1.05² = 1.1025, 1.1² = 1.21, 1.1³ = 1.331, 1.2² = 1.44, 1.2³ = 1.728.
-- **CI − SI memory:** for two years the difference equals interest on the first year's interest.
-
-### **16.5 Common traps**
-
-- Forgetting to subtract the principal when asked for compound *interest* (as opposed to amount).
-- Using R instead of R/2 for half-yearly compounding (or n instead of 2n).
-- Applying the 2-year CI − SI formula to 3-year problems.`,
+Shortcut / Tip: Watch out for parentheses! \`(2³)² = 2^(3×2) = 2⁶ = 64\`, whereas \`2^(3²) = 2⁹ = 512\`. Also \`(a + b)ⁿ ≠ aⁿ + bⁿ\`.`,
   },
 ];

@@ -42,7 +42,9 @@ export const UNIT1_TOPICS: MasteryTopic[] = attachVisuals([
 ]);
 
 export const UNIT2_TOPICS: MasteryTopic[] = attachVisuals(UNIT2_FOUNDATIONAL_TOPICS);
-export const UNIT3_TOPICS: MasteryTopic[] = attachVisuals(UNIT3_MODERATE_TOPICS);
+export const UNIT3_TOPICS: MasteryTopic[] = attachVisuals(
+  [...UNIT3_MODERATE_TOPICS].sort((a, b) => a.number - b.number)
+);
 
 export const ALL_MASTERY_TOPICS: MasteryTopic[] = [
   ...UNIT1_TOPICS,
@@ -75,6 +77,12 @@ const LEGACY_TOPIC_ALIASES: Record<string, string> = {
   'pattern-recognition': 'inductive-reasoning',
   'analytical-classification': 'inductive-reasoning',
   'alphabetic-reasoning': 'inductive-reasoning',
+  'hcf-and-lcm': 'hcf',
+  'number-system': 'numbers-basics',
+  'decimals-and-powers': 'decimal-fractions',
+  'decimals': 'decimal-fractions',
+  'powers': 'powers-exponents',
+  'exponents': 'powers-exponents',
 };
 
 export function resolveTopicId(rawId?: string): string | undefined {
@@ -104,8 +112,12 @@ export function getRevisionRowsForUnit(unitScope: GuideUnitKey | 'all'): QuickRe
   return ALL_QUICK_REVISION_ROWS;
 }
 
-export function getPracticeForTopic(topicNumber: number): MasteryPracticeQuestion[] {
-  return ALL_MASTERY_PRACTICE_QUESTIONS.filter((q) => q.topicNumber === topicNumber);
+export function getPracticeForTopic(topicNumber: number, topicId?: string): MasteryPracticeQuestion[] {
+  if (topicId) {
+    const byId = ALL_MASTERY_PRACTICE_QUESTIONS.filter((q) => q.topicId === topicId);
+    if (byId.length > 0) return byId;
+  }
+  return ALL_MASTERY_PRACTICE_QUESTIONS.filter((q) => !q.topicId && q.topicNumber === topicNumber);
 }
 
 export function getPracticeForUnit(unitScope: GuideUnitKey | 'all'): MasteryPracticeQuestion[] {

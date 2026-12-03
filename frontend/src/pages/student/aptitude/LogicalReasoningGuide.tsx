@@ -21,6 +21,7 @@ import {
 } from '../../../data/aptitude';
 import { TopicVisualShowcase } from '../../../components/aptitude/TopicVisualDiagrams';
 import {
+  GitBranch,
   ChevronDown,
   ChevronRight,
   Brain,
@@ -57,6 +58,33 @@ import {
 import { useAiContext } from '../../../contexts/AiContext';
 
 // Chapter icon map across Topics 1–21
+// Chapter icon map by canonical topic ID (supports independent 1..N numbering per unit)
+const TOPIC_ICONS_BY_ID: Record<string, React.ReactNode> = {
+  'deductive-reasoning': <Target className="w-4 h-4" />,
+  'blood-relations': <Users className="w-4 h-4" />,
+  'directional-sense': <Compass className="w-4 h-4" />,
+  puzzles: <Puzzle className="w-4 h-4" />,
+  'selection-tables': <Database className="w-4 h-4" />,
+  coding: <Brain className="w-4 h-4" />,
+  'inductive-reasoning': <TrendingUp className="w-4 h-4" />,
+  'logical-word-sequence': <Layers className="w-4 h-4" />,
+  'data-sufficiency': <HelpCircle className="w-4 h-4" />,
+  divisibility: <Divide className="w-4 h-4" />,
+  hcf: <GitBranch className="w-4 h-4" />,
+  lcm: <Layers className="w-4 h-4" />,
+  'numbers-basics': <Hash className="w-4 h-4" />,
+  'decimal-fractions': <Calculator className="w-4 h-4" />,
+  'powers-exponents': <Zap className="w-4 h-4" />,
+  'profit-and-loss': <Coins className="w-4 h-4" />,
+  'simple-interest': <Percent className="w-4 h-4" />,
+  'compound-interest': <TrendingUp className="w-4 h-4" />,
+  logarithms: <Sigma className="w-4 h-4" />,
+  'permutations-and-combinations': <Layers className="w-4 h-4" />,
+  probability: <Dices className="w-4 h-4" />,
+  'number-system-advanced': <Binary className="w-4 h-4" />,
+  percentage: <Percent className="w-4 h-4" />,
+};
+
 const TOPIC_ICONS: Record<number, React.ReactNode> = {
   1: <Target className="w-4 h-4" />,
   2: <Users className="w-4 h-4" />,
@@ -226,6 +254,21 @@ const MarkdownRenderer: React.FC<{ markdown: string }> = ({ markdown }) => {
             </div>
           );
         }
+        continue;
+      }
+
+      // 3a. Nested Subheadings #### ...
+      if (trimmed.startsWith('#### ')) {
+        const textOnly = trimmed.replace(/^####\s+/, '').replace(/\*\*/g, '').trim();
+        nodes.push(
+          <h4
+            key={`h4-${i}`}
+            className="text-xs sm:text-sm font-black text-indigo-800 mt-4 mb-1.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-50/90 border border-indigo-200/80"
+          >
+            {textOnly}
+          </h4>
+        );
+        i++;
         continue;
       }
 
@@ -401,7 +444,7 @@ const InteractivePracticeQuiz: React.FC<InteractivePracticeQuizProps> = ({
 
   const questions: MasteryPracticeQuestion[] = useMemo(() => {
     if (quizMode === 'topic') {
-      const tq = getPracticeForTopic(activeTopic.number);
+      const tq = getPracticeForTopic(activeTopic.number, activeTopic.id);
       if (tq.length > 0) return tq;
     }
     const pool = getPracticeForUnit(unitScope);
@@ -409,7 +452,7 @@ const InteractivePracticeQuiz: React.FC<InteractivePracticeQuizProps> = ({
       return pool.slice(0, 12);
     }
     return pool;
-  }, [quizMode, activeTopic.number, unitScope]);
+  }, [quizMode, activeTopic.number, activeTopic.id, unitScope]);
 
   useEffect(() => {
     setSelectedAnswers({});
@@ -470,7 +513,7 @@ const InteractivePracticeQuiz: React.FC<InteractivePracticeQuizProps> = ({
                   quizMode === 'topic' ? 'bg-white text-blue-700 shadow-xs' : 'text-sky-100 hover:text-white'
                 }`}
               >
-                Chapter {activeTopic.number} ({getPracticeForTopic(activeTopic.number).length} Q)
+                Chapter {activeTopic.number} ({getPracticeForTopic(activeTopic.number, activeTopic.id).length} Q)
               </button>
               <button
                 type="button"
@@ -738,8 +781,10 @@ const QuickRevisionSection: React.FC<{ unitScope: GuideUnitKey | 'all' }> = ({
   const title =
     unitScope === 'unit-1'
       ? 'Unit 1 – Formula and Shortcut Revision Sheet'
+      : unitScope === 'unit-2'
+      ? 'Unit 2 – Complete Revision Formula Sheet'
       : unitScope === 'all'
-      ? 'Formula & Reasoning Shortcut Sheet (All 21 Topics)'
+      ? `Formula & Reasoning Shortcut Sheet (All ${ALL_MASTERY_TOPICS.length} Topics)`
       : `Formula Sheet at a Glance (${getUnitMeta(unitScope).shortTitle})`;
 
   return (
@@ -954,7 +999,7 @@ export const AptitudeMasteryGuide: React.FC<AptitudeMasteryGuideProps> = ({
       : null;
 
   const sidebarTitle =
-    unitScope === 'all' ? 'All 21 Topics' : getUnitMeta(unitScope).shortTitle;
+    unitScope === 'all' ? `All ${ALL_MASTERY_TOPICS.length} Topics` : getUnitMeta(unitScope).shortTitle;
   const sidebarSubtitle =
     unitScope === 'all'
       ? 'Units 1, 2 & 3 Complete Study Material'
@@ -983,7 +1028,7 @@ export const AptitudeMasteryGuide: React.FC<AptitudeMasteryGuideProps> = ({
                 { key: 'unit-1', label: 'Unit 1' },
                 { key: 'unit-2', label: 'Unit 2' },
                 { key: 'unit-3', label: 'Unit 3' },
-                { key: 'all', label: 'All 21' },
+                { key: 'all', label: `All ${ALL_MASTERY_TOPICS.length}` },
               ] as const
             ).map((u) => (
               <button
@@ -1055,7 +1100,7 @@ export const AptitudeMasteryGuide: React.FC<AptitudeMasteryGuideProps> = ({
                           isSelected ? 'text-sky-600' : 'text-slate-400 group-hover:text-sky-600'
                         }`}
                       >
-                        {TOPIC_ICONS[topic.number] || <Brain className="w-4 h-4" />}
+                        {TOPIC_ICONS_BY_ID[topic.id] || TOPIC_ICONS[topic.number] || <Brain className="w-4 h-4" />}
                       </span>
                       <span className="text-xs truncate">{topic.title}</span>
                     </button>
