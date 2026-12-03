@@ -30,7 +30,7 @@ from typing import Any, Dict, List, Optional
 
 from fastapi import Depends, FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import StreamingResponse
+from fastapi.responses import JSONResponse, StreamingResponse
 from pydantic import BaseModel, Field, model_validator
 
 from slm_engine.app.security import AuthUser, enforce_rate_limit, get_current_user
@@ -56,17 +56,45 @@ app = FastAPI(
     title="CodeAssess-SLM Educational AI Engine",
     description="Domain-specialized Programming & Aptitude AI Tutor with Dual RAG, Deterministic Math Verification, and Isolated Code Sandbox.",
     version=settings.version,
-    docs_url="/docs",
-    redoc_url="/redoc",
+    docs_url=None if settings.is_production else "/docs",
+    redoc_url=None if settings.is_production else "/redoc",
+    openapi_url=None if settings.is_production else "/openapi.json",
 )
+
+_CORS_ALLOWLIST = [
+    "https://codeassess-st77.vercel.app",
+    "http://localhost:5173",
+    "http://localhost:5174",
+    "http://localhost:3000",
+    "http://127.0.0.1:5173",
+    "http://127.0.0.1:5174",
+    *[o.strip() for o in (settings.cors_origins or "").split(",") if o.strip() and o.strip() != "*"],
+]
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=list(dict.fromkeys(_CORS_ALLOWLIST)),
+    allow_origin_regex=r"^https://codeassess(-[a-z0-9-]+)?\.vercel\.app$",
     allow_credentials=True,
-    allow_methods=["*"],
-    allow_headers=["*"],
+    allow_methods=["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allow_headers=["Content-Type", "Authorization"],
 )
+
+
+@app.middleware("http")
+async def add_security_headers(request: Request, call_next):
+    response = await call_next(request)
+    response.headers.setdefault("X-Content-Type-Options", "nosniff")
+    response.headers.setdefault("X-Frame-Options", "DENY")
+    response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
+    return response
+
+
+@app.exception_handler(Exception)
+async def global_exception_handler(request: Request, exc: Exception):
+    logger.exception("Unhandled SLM error on %s", request.url.path)
+    detail = "Internal server error" if settings.is_production else str(exc)
+    return JSONResponse(status_code=500, content={"success": False, "detail": detail})
 
 rag_service = DualRagService()
 code_runner = SandboxCodeRunner()
@@ -806,8 +834,16 @@ def evaluate_answer_endpoint(req: EvaluateAnswerRequest, user: AuthUser = Depend
             try:
                 con = sqlite3.connect(str(plat_db))
                 con.row_factory = sqlite3.Row
-                row = con.execute("SELECT * FROM AptitudeQuestion WHERE id = ?", (req.question_id,)).fetchone()
+                is_admin = user.role.upper() in {"ADMIN", "FACULTY"}
+                query_sql = (
+                    "SELECT * FROM AptitudeQuestion WHERE id = ?"
+                    if is_admin
+                    else "SELECT * FROM AptitudeQuestion WHERE id = ? AND isPublished = 1"
+                )
+                row = con.execute(query_sql, (req.question_id,)).fetchone()
                 con.close()
+                if not row and not is_admin:
+                    raise HTTPException(status_code=403, detail="Cannot evaluate unpublished assessment questions.")
                 if row:
                     is_ok = req.student_answer.strip().upper() == str(row["correctOption"]).strip().upper()
                     analytics_store.record_topic_attempt(user.user_id, "aptitude", row["subCategory"], is_ok)

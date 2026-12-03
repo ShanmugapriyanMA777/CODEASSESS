@@ -1,3 +1,4 @@
+import crypto from 'crypto';
 import { prisma } from '../prisma.js';
 import { supabase } from '../config/supabase.js';
 import { codeExecutionService, ExecutionResult } from './codeExecutionService.js';
@@ -311,7 +312,7 @@ export class EvaluationService {
     } catch (prismaErr: any) {
       console.warn('[EvaluationService] Prisma submission creation failed, writing to Supabase Cloud directly:', prismaErr?.message);
       try {
-        const subId = 'sub-' + Date.now() + '-' + Math.random().toString(36).substring(2, 8);
+        const subId = `sub-${crypto.randomUUID()}`;
         const { data: directSub, error: directErr } = await supabase.from('Submission').insert({
           id: subId,
           studentId: validStudentId,
@@ -337,7 +338,7 @@ export class EvaluationService {
         const trRows = allTestCases.map((tc, idx) => {
           const tr = testResults[idx];
           return {
-            id: 'tr-' + Date.now() + '-' + idx + '-' + Math.random().toString(36).substring(2, 6),
+            id: `tr-${idx}-${crypto.randomUUID()}`,
             submissionId: subId,
             testCaseId: tc.id,
             status: tr.status,

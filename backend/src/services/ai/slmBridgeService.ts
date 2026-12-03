@@ -13,9 +13,9 @@ import { agentToolsService } from './agentToolsService.js';
 import { aiTutorAgentService } from './aiTutorAgentService.js';
 import { adaptiveLearningService } from './adaptiveLearningService.js';
 import { prisma } from '../../prisma.js';
+import { getSlmInternalKey } from '../../config/securityConfig.js';
 
 const SLM_URL = (process.env.SLM_SERVICE_URL || 'http://127.0.0.1:8000').replace(/\/$/, '');
-const SLM_INTERNAL_KEY = process.env.SLM_INTERNAL_KEY || 'codeassess-local-dev-key';
 
 async function callSlm(
   path: string,
@@ -31,7 +31,7 @@ async function callSlm(
       method,
       headers: {
         'Content-Type': 'application/json',
-        'x-internal-key': SLM_INTERNAL_KEY,
+        'x-internal-key': getSlmInternalKey(),
         'x-user-id': userId,
       },
       ...(body !== undefined ? { body: JSON.stringify(body) } : {}),
@@ -56,7 +56,7 @@ export const slmBridgeService = {
       slmEngineConnected: false,
       status: 'degraded_node_fallback',
       service: 'Express Built-in AI Fallback',
-      note: `FastAPI SLM service not reachable at ${SLM_URL}; using built-in Node engine.`,
+      note: 'FastAPI SLM service unavailable; using built-in Node engine.',
     };
   },
 

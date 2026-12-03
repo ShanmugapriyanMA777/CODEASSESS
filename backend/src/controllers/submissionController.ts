@@ -5,13 +5,70 @@ import { AuthRequest } from '../middleware/authMiddleware.js';
 import { evaluationService } from '../services/evaluationService.js';
 import { resolveStudentDetails } from './assessmentController.js';
 import { isCannedSolution } from '../utils/starterCodeUtils.js';
+import { getPublicErrorMessage } from '../config/securityConfig.js';
+
+const ALLOWED_CODE_LANGUAGES = new Set(['python', 'py', 'javascript', 'js', 'c', 'cpp', 'c++', 'java']);
+const MAX_SOURCE_CODE_LENGTH = 100000;
+const MAX_CUSTOM_INPUT_LENGTH = 250000;
+
+function validateCodePayload(language: unknown, sourceCode: unknown, customInput?: unknown): string | null {
+  if (typeof language !== 'string' || !ALLOWED_CODE_LANGUAGES.has(language.toLowerCase().trim())) {
+    return 'Unsupported programming language.';
+  }
+  if (typeof sourceCode !== 'string' || !sourceCode.trim()) {
+    return 'sourceCode must be a non-empty string.';
+  }
+  if (sourceCode.length > MAX_SOURCE_CODE_LENGTH) {
+    return 'Source code exceeds the 100KB limit.';
+  }
+  if (customInput !== undefined && customInput !== null) {
+    if (typeof customInput !== 'string' || customInput.length > MAX_CUSTOM_INPUT_LENGTH) {
+      return 'Custom input exceeds the 250KB limit.';
+    }
+  }
+  return null;
+}
 
 export async function runSampleCode(req: AuthRequest, res: Response) {
   try {
-    const { questionId, language, sourceCode, customInput } = req.body;
+    const { questionId, language, sourceCode, customInput, assessmentId } = req.body;
 
     if (!questionId || !language || !sourceCode) {
       return sendError(res, 'questionId, language, and sourceCode are required', 400);
+    }
+
+    const validationError = validateCodePayload(language, sourceCode, customInput);
+    if (validationError) {
+      return sendError(res, validationError, 400);
+    }
+
+    const isAdmin = req.user?.role === 'ADMIN' || req.user?.role === 'FACULTY';
+    if (!isAdmin) {
+      const q = await prisma.question.findUnique({ where: { id: questionId }, select: { id: true, isPublished: true } });
+      if (!q) {
+        return sendError(res, 'Question not found', 404);
+      }
+      if (!q.isPublished) {
+        const { studentIdsToMatch, batchIdsToMatch } = await resolveStudentDetails(req.user!.id, req.user?.email);
+        const linkedAssessment = assessmentId
+          ? await prisma.assessment.findFirst({
+              where: {
+                id: assessmentId,
+                isPublished: true,
+                questions: { some: { questionId } },
+                OR: [
+                  { assignments: { none: {} } },
+                  { assignments: { some: { studentId: { in: studentIdsToMatch } } } },
+                  { assignments: { some: { batchId: { in: batchIdsToMatch } } } },
+                ],
+              },
+              select: { id: true },
+            })
+          : null;
+        if (!linkedAssessment) {
+          return sendError(res, 'Access denied for unpublished question', 403);
+        }
+      }
     }
 
     const evaluation = await evaluationService.runSampleTestCases(
@@ -24,29 +81,53 @@ export async function runSampleCode(req: AuthRequest, res: Response) {
     return sendSuccess(res, evaluation, 'Code executed against sample test cases');
   } catch (err: any) {
     console.error('Run code error:', err);
-    return sendError(res, err.message || 'Execution failed', 500);
+    return sendError(res, getPublicErrorMessage(err, 'Execution failed'), 500);
   }
 }
 
 export async function submitQuestionCode(req: AuthRequest, res: Response) {
   try {
     const studentId = req.user!.id;
-    const { effectiveUserId, studentIdsToMatch } = await resolveStudentDetails(studentId, req.user?.email);
+    const { effectiveUserId, studentIdsToMatch, batchIdsToMatch } = await resolveStudentDetails(studentId, req.user?.email);
     const { questionId, assessmentId, language, sourceCode } = req.body;
 
     if (!questionId || !language || !sourceCode) {
       return sendError(res, 'questionId, language, and sourceCode are required', 400);
     }
 
-    // If assessmentId is provided, validate that the assessment is active and not expired
+    const validationError = validateCodePayload(language, sourceCode);
+    if (validationError) {
+      return sendError(res, validationError, 400);
+    }
+
+    const isAdmin = req.user?.role === 'ADMIN' || req.user?.role === 'FACULTY';
+
+    // If assessmentId is provided, validate publication, assignment authorization, and timer window
     if (assessmentId) {
       const assessment = await prisma.assessment.findUnique({
         where: { id: assessmentId },
-        include: { attempts: { where: { studentId: { in: studentIdsToMatch } } } },
+        include: {
+          assignments: { select: { studentId: true, batchId: true } },
+          attempts: { where: { studentId: { in: studentIdsToMatch } } },
+        },
       });
 
-      if (!assessment) {
+      if (!assessment || (!isAdmin && !assessment.isPublished)) {
         return sendError(res, 'Assessment not found', 404);
+      }
+
+      if (!isAdmin && assessment.assignments.length > 0) {
+        const assigned = assessment.assignments.some((a) =>
+          (a.studentId && studentIdsToMatch.includes(a.studentId)) ||
+          (a.batchId && batchIdsToMatch.includes(a.batchId))
+        );
+        if (!assigned) {
+          return sendError(res, 'Access denied: assessment not assigned to your account', 403);
+        }
+      }
+
+      if (assessment.endDate && Date.now() > new Date(assessment.endDate).getTime() + 60000) {
+        return sendError(res, 'Assessment window has closed.', 400);
       }
 
       const attempt = assessment.attempts?.[0];
@@ -61,6 +142,11 @@ export async function submitQuestionCode(req: AuthRequest, res: Response) {
           return sendError(res, 'Assessment time has expired. Your submission cannot be accepted.', 400);
         }
       }
+    } else if (!isAdmin) {
+      const q = await prisma.question.findUnique({ where: { id: questionId }, select: { isPublished: true } });
+      if (!q || !q.isPublished) {
+        return sendError(res, 'Question not found', 404);
+      }
     }
 
     const summary = await evaluationService.submitCode(
@@ -74,7 +160,7 @@ export async function submitQuestionCode(req: AuthRequest, res: Response) {
     return sendSuccess(res, summary, 'Code submitted and evaluated successfully');
   } catch (err: any) {
     console.error('Submit question error:', err);
-    return sendError(res, err.message || 'Submission failed', 500);
+    return sendError(res, getPublicErrorMessage(err, 'Submission failed'), 500);
   }
 }
 
@@ -88,12 +174,25 @@ export async function autoSaveDraft(req: AuthRequest, res: Response) {
       return sendError(res, 'assessmentId is required', 400);
     }
 
-    let attempt = await prisma.assessmentAttempt.findFirst({
+    let attempt: any = await prisma.assessmentAttempt.findFirst({
       where: {
         assessmentId,
         studentId: { in: studentIdsToMatch },
       },
+      include: {
+        assessment: { select: { duration: true } },
+      },
     });
+
+    if (attempt && attempt.status === 'COMPLETED') {
+      return sendError(res, 'Cannot auto-save after assessment submission is completed.', 409);
+    }
+    if (attempt && attempt.assessment?.duration) {
+      const elapsedSeconds = Math.floor((Date.now() - new Date(attempt.startTime).getTime()) / 1000);
+      if (elapsedSeconds > attempt.assessment.duration * 60 + 60) {
+        return sendError(res, 'Assessment time window has expired.', 400);
+      }
+    }
 
     let currentDrafts: Record<string, { code: string; language: string; updatedAt: string }> = {};
     if (attempt && attempt.currentCodeDraftsJson) {
@@ -210,9 +309,12 @@ export async function getSubmissions(req: AuthRequest, res: Response) {
 
     const where: any = {};
 
-    // If student, only their own submissions
-    if (req.user?.role === 'STUDENT') {
-      where.studentId = req.user.id;
+    const isNonAdmin = req.user?.role !== 'ADMIN' && req.user?.role !== 'FACULTY';
+
+    // If student / non-admin, only their own submissions
+    if (isNonAdmin) {
+      const { studentIdsToMatch } = await resolveStudentDetails(req.user!.id, req.user?.email);
+      where.studentId = { in: studentIdsToMatch };
     } else if (studentId) {
       where.studentId = studentId as string;
     }
@@ -269,13 +371,18 @@ export async function getSubmissionById(req: AuthRequest, res: Response) {
       return sendError(res, 'Submission not found', 404);
     }
 
+    const isNonAdmin = req.user?.role !== 'ADMIN' && req.user?.role !== 'FACULTY';
+
     // Access guard: student can only view their own submission
-    if (req.user?.role === 'STUDENT' && submission.studentId !== req.user.id) {
-      return sendError(res, 'Access denied', 403);
+    if (isNonAdmin) {
+      const { studentIdsToMatch } = await resolveStudentDetails(req.user!.id, req.user?.email);
+      if (!studentIdsToMatch.includes(submission.studentId)) {
+        return sendError(res, 'Access denied', 403);
+      }
     }
 
-    // If student, sanitize hidden test case output details
-    if (req.user?.role === 'STUDENT') {
+    // If non-admin, sanitize hidden test case output details
+    if (isNonAdmin) {
       submission.testResults = submission.testResults.map((tr) => {
         if (tr.isHidden) {
           return {

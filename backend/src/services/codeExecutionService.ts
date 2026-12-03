@@ -258,7 +258,19 @@ ${code}
       try {
         proc = spawn(command, args, {
           cwd,
-          env: { ...process.env, PATH: process.env.PATH },
+          env: {
+            PATH: process.env.PATH || '',
+            TEMP: cwd,
+            TMP: cwd,
+            TMPDIR: cwd,
+            HOME: cwd,
+            LANG: 'C.UTF-8',
+            ...(process.env.SYSTEMROOT ? { SYSTEMROOT: process.env.SYSTEMROOT } : {}),
+            ...(process.env.WINDIR ? { WINDIR: process.env.WINDIR } : {}),
+            ...(process.env.COMSPEC ? { COMSPEC: process.env.COMSPEC } : {}),
+            ...(process.env.PATHEXT ? { PATHEXT: process.env.PATHEXT } : {}),
+            ...(process.env.SystemDrive ? { SystemDrive: process.env.SystemDrive } : {}),
+          },
           stdio: ['pipe', 'pipe', 'pipe'],
         });
       } catch (spawnErr: any) {
@@ -366,6 +378,26 @@ ${code}
    * Executes code authentically and returns real compiler/runtime errors without faking.
    */
   async executeRemote(language: string, sourceCode: string, input = ''): Promise<ExecutionResult> {
+    if (!sourceCode || sourceCode.length > 100000) {
+      return {
+        stdout: '',
+        stderr: 'Source code exceeds maximum 100KB size limit.',
+        executionTime: 0,
+        memoryUsed: 0,
+        status: 'Compilation Error',
+        error: 'Source code too large',
+      };
+    }
+    if (input.length > 250000) {
+      return {
+        stdout: '',
+        stderr: 'Input exceeds maximum 250KB size limit.',
+        executionTime: 0,
+        memoryUsed: 0,
+        status: 'Runtime Error',
+        error: 'Input too large',
+      };
+    }
     const lang = (language || '').toLowerCase().trim();
     let compiler = 'cpython-3.11.10';
     let codeToRun = sourceCode;

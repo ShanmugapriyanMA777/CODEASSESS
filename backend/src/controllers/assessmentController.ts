@@ -5,6 +5,7 @@ import { sendSuccess, sendError } from '../utils/response.js';
 import { AuthRequest } from '../middleware/authMiddleware.js';
 import { logAuditEvent } from '../utils/audit.js';
 import { isCannedSolution, cleanStarterTemplates } from '../utils/starterCodeUtils.js';
+import { getPublicErrorMessage } from '../config/securityConfig.js';
 
 export async function resolveStudentDetails(studentId: string, email?: string) {
   let profile: any = null;
@@ -82,7 +83,7 @@ export async function resolveStudentDetails(studentId: string, email?: string) {
 
 export async function getAssessments(req: AuthRequest, res: Response) {
   try {
-    const isStudent = req.user?.role === 'STUDENT';
+    const isStudent = req.user?.role !== 'ADMIN' && req.user?.role !== 'FACULTY';
     const studentId = req.user?.id;
 
     if (isStudent && studentId) {
@@ -162,7 +163,8 @@ export async function getAssessments(req: AuthRequest, res: Response) {
             });
 
             if (suFiltered.length > 0) {
-              return sendSuccess(res, suFiltered);
+              const sanitizedSu = suFiltered.map(({ assignments, ...rest }: any) => rest);
+              return sendSuccess(res, sanitizedSu);
             }
           }
         } catch (suErr: any) {
@@ -235,12 +237,12 @@ export async function getAssessments(req: AuthRequest, res: Response) {
 export async function getAssessmentById(req: AuthRequest, res: Response) {
   try {
     const { id } = req.params;
-    const isStudent = req.user?.role === 'STUDENT';
-    const studentId = req.user?.id;
+    const isStudentView = req.user?.role !== 'ADMIN' && req.user?.role !== 'FACULTY';
+    const currentUserId = req.user?.id;
 
-    let { profile, effectiveUserId, studentIdsToMatch } = studentId
-      ? await resolveStudentDetails(studentId, req.user?.email)
-      : { profile: null, effectiveUserId: studentId || '', studentIdsToMatch: studentId ? [studentId] : [] };
+    let { profile, effectiveUserId, studentIdsToMatch, batchIdsToMatch } = currentUserId
+      ? await resolveStudentDetails(currentUserId, req.user?.email)
+      : { profile: null, effectiveUserId: currentUserId || '', studentIdsToMatch: currentUserId ? [currentUserId] : [], batchIdsToMatch: [] as string[] };
 
     let assessment: any = null;
 
@@ -253,7 +255,7 @@ export async function getAssessmentById(req: AuthRequest, res: Response) {
               question: {
                 include: {
                   testCases: {
-                    where: isStudent ? { isHidden: false } : undefined,
+                    where: isStudentView ? { isHidden: false } : undefined,
                     orderBy: { orderIndex: 'asc' },
                   },
                 },
@@ -273,12 +275,12 @@ export async function getAssessmentById(req: AuthRequest, res: Response) {
               student: { select: { id: true, name: true, email: true } },
             },
           },
-          attempts: studentId
+          attempts: currentUserId
             ? {
                 where: { studentId: { in: studentIdsToMatch } },
               }
             : false,
-          results: studentId
+          results: currentUserId
             ? {
                 where: { studentId: { in: studentIdsToMatch } },
               }
@@ -327,9 +329,40 @@ export async function getAssessmentById(req: AuthRequest, res: Response) {
       return sendError(res, 'Assessment not found', 404);
     }
 
-    // Sanitize question starter codes so predefined solutions never reach the client
+    if (isStudentView && !assessment.isPublished) {
+      return sendError(res, 'Assessment not found or not published', 404);
+    }
+
+    if (isStudentView && assessment.assignments && assessment.assignments.length > 0) {
+      const hasAccess = assessment.assignments.some((asgn: any) =>
+        (asgn.studentId && studentIdsToMatch.includes(asgn.studentId)) ||
+        (asgn.batchId && batchIdsToMatch.includes(asgn.batchId))
+      );
+      if (!hasAccess) {
+        return sendError(res, 'Access denied: this assessment is not assigned to you', 403);
+      }
+      // Redact peer candidates' PII from student payload
+      assessment.assignments = assessment.assignments
+        .filter((asgn: any) =>
+          (asgn.studentId && studentIdsToMatch.includes(asgn.studentId)) ||
+          (asgn.batchId && batchIdsToMatch.includes(asgn.batchId))
+        )
+        .map((asgn: any) => ({
+          id: asgn.id,
+          assessmentId: asgn.assessmentId,
+          batchId: asgn.batchId,
+          status: asgn.status,
+        }));
+    }
+
+    // Sanitize coding test cases and question starter codes so hidden tests & canned solutions never reach students
     if (assessment.questions && Array.isArray(assessment.questions)) {
       for (const aq of assessment.questions) {
+        if (isStudentView && aq.question && Array.isArray(aq.question.testCases)) {
+          aq.question.testCases = aq.question.testCases
+            .filter((tc: any) => !tc.isHidden)
+            .sort((a: any, b: any) => (a.orderIndex ?? 0) - (b.orderIndex ?? 0));
+        }
         if (aq.question && aq.question.starterCode) {
           try {
             const parsed = JSON.parse(aq.question.starterCode);
@@ -371,7 +404,7 @@ export async function getAssessmentById(req: AuthRequest, res: Response) {
           options,
         };
 
-        if (!isStudent) {
+        if (!isStudentView) {
           sanitizedQuestion.correctOption = aq.question.correctOption;
           sanitizedQuestion.explanation = aq.question.explanation;
           sanitizedQuestion.shortcutMethod = aq.question.shortcutMethod;
@@ -385,7 +418,7 @@ export async function getAssessmentById(req: AuthRequest, res: Response) {
     }
 
     // If student, check if expired or validate attempt
-    if (isStudent && studentId) {
+    if (isStudentView && currentUserId) {
       let attempt = assessment.attempts?.[0];
 
       // Sanitize attempt drafts so old canned solutions are never served
@@ -464,7 +497,7 @@ export async function getAssessmentById(req: AuthRequest, res: Response) {
 
     return sendSuccess(res, assessment);
   } catch (err: any) {
-    return sendError(res, err.message || 'Failed to fetch assessment', 500);
+    return sendError(res, getPublicErrorMessage(err, 'Failed to fetch assessment'), 500);
   }
 }
 

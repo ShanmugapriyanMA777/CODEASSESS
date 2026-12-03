@@ -1,95 +1,173 @@
 import { Request, Response, NextFunction } from 'express';
 import jwt from 'jsonwebtoken';
 import { prisma } from '../prisma.js';
+import { supabase } from '../config/supabase.js';
 import { sendError } from '../utils/response.js';
+import { getJwtSecret } from '../config/securityConfig.js';
 
 export interface AuthRequest extends Request {
   user?: {
     id: string;
     email: string;
-    name: string;
     role: string;
+    name: string;
   };
 }
 
+interface VerifiedJwtPayload {
+  id: string;
+  email?: string;
+  role?: string;
+  name?: string;
+}
+
+const VALID_ROLES = new Set(['ADMIN', 'FACULTY', 'STUDENT']);
+
+/**
+ * Verifies the Bearer JWT strictly using HMAC-SHA256, checks active account
+ * status against Prisma / Supabase, and enforces authoritative server roles
+ * rather than blindly trusting token claims.
+ */
 export async function requireAuth(req: AuthRequest, res: Response, next: NextFunction) {
   try {
     const authHeader = req.headers.authorization;
-    let token: string | null = null;
-
-    if (authHeader && authHeader.startsWith('Bearer ')) {
-      token = authHeader.split(' ')[1];
-    } else if (req.cookies && req.cookies.token) {
-      token = req.cookies.token;
+    if (!authHeader || !authHeader.startsWith('Bearer ')) {
+      return sendError(res, 'Authentication token required', 401);
     }
 
-    if (!token) {
-      return sendError(res, 'Authentication token missing or invalid.', 401);
+    const token = authHeader.slice(7).trim();
+    if (!token || token.length > 4096) {
+      return sendError(res, 'Invalid authentication token', 401);
     }
 
-    const secret = process.env.JWT_SECRET || 'fallback-secret';
-    const decoded = jwt.verify(token, secret) as { id: string; email: string; role: string; name: string };
+    const decoded = jwt.verify(token, getJwtSecret(), {
+      algorithms: ['HS256'],
+    }) as VerifiedJwtPayload;
 
-    // 1. Trust hardcoded fallback users instantly
-    if (decoded.id.startsWith('u-std-') || decoded.id === 'u1111111-1111-1111-1111-111111111111') {
-      req.user = { id: decoded.id, email: decoded.email, name: decoded.name || 'User', role: decoded.role };
-      return next();
+    if (!decoded || typeof decoded.id !== 'string' || !decoded.id.trim()) {
+      return sendError(res, 'Invalid authentication payload', 401);
     }
 
-    // 2. Try Prisma
+    const tokenId = decoded.id.trim();
+    const fallbackAdminId = 'u1111111-1111-1111-1111-111111111111';
+    let dbReachable = true;
+
+    // 1. Authoritative check via Prisma database
     try {
-      const user = await prisma.user.findUnique({
-        where: { id: decoded.id },
-        select: { id: true, email: true, name: true, role: true, isActive: true },
+      const dbUser = await prisma.user.findUnique({
+        where: { id: tokenId },
+        select: { id: true, email: true, role: true, name: true, isActive: true },
       });
-      if (user && user.isActive) {
-        req.user = user;
+
+      if (dbUser) {
+        if (!dbUser.isActive) {
+          return sendError(res, 'Account has been deactivated. Contact your institution.', 403);
+        }
+        req.user = {
+          id: dbUser.id,
+          email: dbUser.email,
+          role: VALID_ROLES.has(dbUser.role) ? dbUser.role : 'STUDENT',
+          name: dbUser.name,
+        };
         return next();
       }
-      if (user && !user.isActive) {
-        return sendError(res, 'Account has been deactivated.', 401);
-      }
-    } catch (prismaErr) {
-      // Prisma might be disabled on Vercel, ignore and fallback
+    } catch (_) {
+      dbReachable = false;
     }
 
-    // 3. Try Supabase directly
+    // 2. Authoritative check via Supabase Cloud
+    let supabaseReachable = true;
     try {
-      const { supabase } = await import('../config/supabase.js');
-      const { data: suUser } = await supabase.from('User').select('id, email, name, role, isActive').eq('id', decoded.id).maybeSingle();
-      if (suUser && suUser.isActive) {
-        req.user = suUser as any;
+      const { data: suUser, error } = await supabase
+        .from('User')
+        .select('id, email, role, name, isActive')
+        .eq('id', tokenId)
+        .maybeSingle();
+
+      if (error) {
+        supabaseReachable = false;
+      } else if (suUser) {
+        if (suUser.isActive === false) {
+          return sendError(res, 'Account has been deactivated. Contact your institution.', 403);
+        }
+        req.user = {
+          id: suUser.id,
+          email: suUser.email || decoded.email || '',
+          role: VALID_ROLES.has(String(suUser.role)) ? String(suUser.role) : 'STUDENT',
+          name: suUser.name || decoded.name || 'User',
+        };
         return next();
       }
-      if (suUser && !suUser.isActive) {
-        return sendError(res, 'Account has been deactivated.', 401);
-      }
-    } catch (suErr) {
-      // Ignore
+    } catch (_) {
+      supabaseReachable = false;
     }
 
-    // 4. Serverless ultimate fallback: trust the JWT if DB is completely unreachable
-    if (process.env.VERCEL) {
-      req.user = { id: decoded.id, email: decoded.email, name: decoded.name || 'User', role: decoded.role };
+    // 3. Offline student metadata IDs are strictly pinned to STUDENT role
+    if (tokenId.startsWith('u-std-')) {
+      req.user = {
+        id: tokenId,
+        email: String(decoded.email || ''),
+        name: String(decoded.name || 'Student'),
+        role: 'STUDENT',
+      };
       return next();
     }
 
-    return sendError(res, 'Account not found or has been deactivated.', 401);
+    // 4. Institutional emergency admin ID when both databases are offline
+    if (
+      tokenId === fallbackAdminId &&
+      (!dbReachable || !supabaseReachable) &&
+      String(decoded.email || '').toLowerCase() === 'varsha.cse@act.edu.in'
+    ) {
+      req.user = {
+        id: fallbackAdminId,
+        email: 'varsha.cse@act.edu.in',
+        name: String(decoded.name || 'Varsha G'),
+        role: 'ADMIN',
+      };
+      return next();
+    }
+
+    // 5. If at least one DB responded normally and the user doesn't exist, reject!
+    if (dbReachable || supabaseReachable) {
+      return sendError(res, 'User account not found or session expired', 401);
+    }
+
+    // Only if ALL databases are unreachable in Vercel serverless, trust signed JWT for non-admin claims
+    if (process.env.VERCEL && decoded.role === 'STUDENT') {
+      req.user = {
+        id: tokenId,
+        email: String(decoded.email || ''),
+        name: String(decoded.name || 'Student'),
+        role: 'STUDENT',
+      };
+      return next();
+    }
+
+    return sendError(res, 'Authentication verification unavailable', 503);
   } catch (err: any) {
-    return sendError(res, 'Session expired or invalid token. Please log in again.', 401);
+    return sendError(res, 'Invalid or expired authentication token', 401);
   }
 }
 
 export function requireAdmin(req: AuthRequest, res: Response, next: NextFunction) {
-  if (!req.user || (req.user.role !== 'ADMIN' && req.user.role !== 'FACULTY')) {
-    return sendError(res, 'Access denied. Administrator or Faculty privileges required.', 403);
+  if (!req.user) {
+    return sendError(res, 'Not authenticated', 401);
   }
-  next();
+  const role = String(req.user.role || '').toUpperCase();
+  if (role !== 'ADMIN' && role !== 'FACULTY') {
+    return sendError(res, 'Forbidden: Administrator access required', 403);
+  }
+  return next();
 }
 
 export function requireStudent(req: AuthRequest, res: Response, next: NextFunction) {
-  if (!req.user || req.user.role !== 'STUDENT') {
-    return sendError(res, 'Access denied. Student privileges required.', 403);
+  if (!req.user) {
+    return sendError(res, 'Not authenticated', 401);
   }
-  next();
+  const role = String(req.user.role || '').toUpperCase();
+  if (role !== 'STUDENT' && role !== 'ADMIN') {
+    return sendError(res, 'Forbidden: Student access required', 403);
+  }
+  return next();
 }

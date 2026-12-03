@@ -6,6 +6,7 @@ for CodeAssess-SLM (Core + Whiteboard Video System).
 from __future__ import annotations
 
 import collections
+import hmac
 import os
 import time
 from typing import Dict, Optional
@@ -17,6 +18,12 @@ from pydantic import BaseModel
 from slm_engine.config import settings
 
 _RATE_BUCKETS: Dict[str, collections.deque] = collections.defaultdict(collections.deque)
+_ALLOWED_ROLES = {"STUDENT", "ADMIN", "FACULTY"}
+
+
+def _sanitize_role(raw_role: Optional[str]) -> str:
+    role = str(raw_role or "STUDENT").strip().upper()
+    return role if role in _ALLOWED_ROLES else "STUDENT"
 
 
 class AuthUser(BaseModel):
@@ -44,12 +51,12 @@ def _verify_supabase_bearer(token: str) -> Optional[AuthUser]:
             if resp.status != 200:
                 return None
             data = json.loads(resp.read().decode("utf-8"))
-            uid = str(data.get("id") or "")
+            uid = str(data.get("id") or "").strip()
             if not uid:
                 return None
             meta = data.get("user_metadata") or data.get("app_metadata") or {}
-            role = str(meta.get("role") or "STUDENT").upper()
-            return AuthUser(user_id=uid, email=str(data.get("email") or ""), role=role)
+            role = _sanitize_role(meta.get("role"))
+            return AuthUser(user_id=uid[:128], email=str(data.get("email") or ""), role=role)
     except Exception:
         return None
 
@@ -60,29 +67,37 @@ def get_current_user(
     x_user_id: Optional[str] = Header(default=None),
     x_user_role: Optional[str] = Header(default=None),
 ) -> AuthUser:
-    if x_internal_key and x_internal_key == settings.service_api_key and x_user_id:
-        role_val = (x_user_role or "STUDENT").strip().upper() or "STUDENT"
-        return AuthUser(user_id=x_user_id, role=role_val)
+    if (
+        x_internal_key
+        and settings.service_api_key
+        and hmac.compare_digest(x_internal_key.encode("utf-8"), settings.service_api_key.encode("utf-8"))
+        and x_user_id
+        and len(x_user_id.strip()) > 0
+        and len(x_user_id.strip()) <= 128
+    ):
+        return AuthUser(user_id=x_user_id.strip(), role=_sanitize_role(x_user_role))
 
     if authorization and authorization.startswith("Bearer "):
         token = authorization.split(" ", 1)[1].strip()
+        if not token or len(token) > 4096:
+            raise HTTPException(status_code=401, detail="Invalid Bearer token format.")
         try:
             payload = jwt.decode(token, settings.jwt_secret, algorithms=["HS256"])
-            uid = str(payload.get("id") or payload.get("sub") or "")
-            if not uid:
+            uid = str(payload.get("id") or payload.get("sub") or "").strip()
+            if not uid or len(uid) > 128:
                 raise HTTPException(status_code=401, detail="Invalid token payload: missing user id.")
             return AuthUser(
                 user_id=uid,
                 email=str(payload.get("email") or ""),
-                role=str(payload.get("role") or "STUDENT").upper(),
+                role=_sanitize_role(payload.get("role")),
             )
-        except jwt.PyJWTError as exc:
+        except jwt.PyJWTError:
             supa_user = _verify_supabase_bearer(token)
             if supa_user is not None:
                 return supa_user
-            raise HTTPException(status_code=401, detail=f"Invalid or expired JWT: {exc}")
+            raise HTTPException(status_code=401, detail="Invalid or expired authentication token.")
 
-    if settings.allow_anonymous_dev:
+    if settings.allow_anonymous_dev and not settings.is_production:
         return AuthUser(user_id="dev-local-user", role="STUDENT")
 
     raise HTTPException(status_code=401, detail="Authentication required (Bearer JWT or internal service key).")

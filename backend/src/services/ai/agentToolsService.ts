@@ -554,8 +554,23 @@ export class AgentToolsService {
         case 'evaluate_student_answer': {
           const args = EvalAnswerSchema.parse(rawArgs);
           const q = await prisma.aptitudeQuestion.findUnique({ where: { id: args.questionId } });
-          if (!q) {
+          const isAdmin = ctx.userRole === 'ADMIN' || ctx.userRole === 'FACULTY';
+          if (!q || (!isAdmin && !q.isPublished)) {
             throw new Error(`Aptitude question ${args.questionId} not found.`);
+          }
+          if (!isAdmin) {
+            const { studentIdsToMatch } = await resolveStudentDetails(ctx.userId, ctx.email);
+            const activeAttempt = await prisma.assessmentAttempt.findFirst({
+              where: {
+                studentId: { in: studentIdsToMatch },
+                status: 'IN_PROGRESS',
+                assessment: { aptitudeQuestions: { some: { questionId: q.id } } },
+              },
+              select: { id: true },
+            });
+            if (activeAttempt) {
+              throw new Error('Cannot reveal or evaluate this answer during an active assessment.');
+            }
           }
           const normalized = args.selectedOption.toUpperCase().trim();
           const isCorrect = q.correctOption.toUpperCase().trim() === normalized;

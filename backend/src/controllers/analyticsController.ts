@@ -2,6 +2,7 @@ import { Response } from 'express';
 import { prisma } from '../prisma.js';
 import { sendSuccess, sendError } from '../utils/response.js';
 import { AuthRequest } from '../middleware/authMiddleware.js';
+import { getPublicErrorMessage } from '../config/securityConfig.js';
 
 export async function getAdminStats(req: AuthRequest, res: Response) {
   try {
@@ -80,7 +81,8 @@ export async function getAdminStats(req: AuthRequest, res: Response) {
 
 export async function getStudentAnalytics(req: AuthRequest, res: Response) {
   try {
-    const studentId = req.user?.role === 'STUDENT' ? req.user.id : (req.query.studentId as string);
+    const isAdmin = req.user?.role === 'ADMIN' || req.user?.role === 'FACULTY';
+    const studentId = isAdmin ? (req.query.studentId as string) : req.user!.id;
 
     if (!studentId) {
       return sendError(res, 'Student ID is required', 400);
@@ -155,7 +157,7 @@ export async function getStudentAnalytics(req: AuthRequest, res: Response) {
       },
     });
   } catch (err: any) {
-    return sendError(res, err.message || 'Failed to fetch student analytics', 500);
+    return sendError(res, getPublicErrorMessage(err, 'Failed to fetch student analytics'), 500);
   }
 }
 

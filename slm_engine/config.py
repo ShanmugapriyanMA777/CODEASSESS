@@ -2,11 +2,58 @@
 
 from __future__ import annotations
 
+import hashlib
+import hmac
 import os
 import pathlib
+import secrets
 from dataclasses import dataclass
 
 ROOT_DIR = pathlib.Path(__file__).resolve().parent.parent
+
+_TRIVIAL_JWT_SECRETS = {
+    "",
+    "replace-with-a-secure-random-secret-key",
+    "fallback-secret",
+    "secret",
+    "changeme",
+}
+
+_TRIVIAL_INTERNAL_KEYS = {
+    "",
+    "codeassess-local-dev-key",
+    "changeme",
+}
+
+_EPHEMERAL_JWT_SECRET = secrets.token_hex(32)
+_EPHEMERAL_INTERNAL_KEY = secrets.token_hex(32)
+
+
+def _is_production_runtime() -> bool:
+    env = (os.getenv("SLM_ENV") or os.getenv("NODE_ENV") or "").strip().lower()
+    return env == "production" or bool(os.getenv("RENDER"))
+
+
+def _resolve_jwt_secret() -> str:
+    val = (os.getenv("JWT_SECRET") or "").strip()
+    if val and val not in _TRIVIAL_JWT_SECRETS and len(val) >= 16:
+        return val
+    seed = os.getenv("SUPABASE_SERVICE_ROLE_KEY") or os.getenv("DATABASE_URL") or ""
+    if seed:
+        return hmac.new(seed.encode("utf-8"), b"codeassess-jwt-derived-v1", hashlib.sha256).hexdigest()
+    return _EPHEMERAL_JWT_SECRET
+
+
+def _resolve_internal_key() -> str:
+    val = (os.getenv("SLM_INTERNAL_KEY") or "").strip()
+    if val and val not in _TRIVIAL_INTERNAL_KEYS:
+        return val
+    if not _is_production_runtime():
+        return val or "codeassess-local-dev-key"
+    seed = os.getenv("JWT_SECRET") or os.getenv("SUPABASE_SERVICE_ROLE_KEY") or os.getenv("DATABASE_URL") or ""
+    if seed:
+        return hmac.new(seed.encode("utf-8"), b"codeassess-slm-internal-v1", hashlib.sha256).hexdigest()
+    return _EPHEMERAL_INTERNAL_KEY
 
 
 @dataclass(frozen=True)
@@ -15,11 +62,15 @@ class Settings:
     version: str = "1.0.0"
     host: str = os.getenv("SLM_HOST", "0.0.0.0")
     port: int = int(os.getenv("SLM_PORT", "8000"))
+    is_production: bool = _is_production_runtime()
 
     # Authentication (shares secret with existing Express backend when integrated)
-    jwt_secret: str = os.getenv("JWT_SECRET") or "replace-with-a-secure-random-secret-key"
-    service_api_key: str = os.getenv("SLM_INTERNAL_KEY") or "codeassess-local-dev-key"
-    allow_anonymous_dev: bool = (os.getenv("SLM_ALLOW_ANON_DEV") or "false").lower() == "true"
+    jwt_secret: str = _resolve_jwt_secret()
+    service_api_key: str = _resolve_internal_key()
+    allow_anonymous_dev: bool = (not _is_production_runtime()) and (
+        (os.getenv("SLM_ALLOW_ANON_DEV") or "false").lower() == "true"
+    )
+    cors_origins: str = os.getenv("CORS_ORIGIN", "")
 
     # Database & Vector Storage
     database_url: str = os.getenv("DATABASE_URL", "")

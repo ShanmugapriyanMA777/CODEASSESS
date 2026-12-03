@@ -331,9 +331,9 @@ class VectorSearchService {
 
   private async upsertPostgresPgVector(embeddingId: string, vector: number[]) {
     // Only write into pgvector(1536) column when vector dimensions match 1536; portable vectorJson always stores all vectors
-    if (!this.isPostgres() || vector.length !== 1536) return;
+    if (!this.isPostgres() || vector.length !== 1536 || !vector.every((n) => typeof n === 'number' && Number.isFinite(n))) return;
     try {
-      const vecLiteral = `[${vector.join(',')}]`;
+      const vecLiteral = `[${vector.map((n) => Number(n)).join(',')}]`;
       await prisma.$executeRawUnsafe(
         `UPDATE "Embedding" SET "embeddingVector" = $1::vector WHERE "id" = $2`,
         vecLiteral,
@@ -692,9 +692,14 @@ class VectorSearchService {
 
     // Fetch candidate chunks (on Postgres with pgvector 1536, accelerate top candidates via raw SQL)
     const pgSemanticMap = new Map<string, number>();
-    if (queryEmbedding && queryEmbedding.length === 1536 && this.isPostgres()) {
+    if (
+      queryEmbedding &&
+      queryEmbedding.length === 1536 &&
+      queryEmbedding.every((n) => typeof n === 'number' && Number.isFinite(n)) &&
+      this.isPostgres()
+    ) {
       try {
-        const vecLiteral = `[${queryEmbedding.join(',')}]`;
+        const vecLiteral = `[${queryEmbedding.map((n) => Number(n)).join(',')}]`;
         const rows: any[] = await prisma.$queryRawUnsafe(
           `SELECT e."chunkId", 1 - (e."embeddingVector" <=> $1::vector) AS sim
            FROM "Embedding" e

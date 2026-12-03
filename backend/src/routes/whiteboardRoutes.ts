@@ -10,9 +10,9 @@
 import { Router, Request, Response } from 'express';
 import { Readable } from 'node:stream';
 import { AuthRequest, requireAuth, requireAdmin } from '../middleware/authMiddleware.js';
+import { getSlmInternalKey, isOriginAllowed } from '../config/securityConfig.js';
 
 const SLM_URL = (process.env.SLM_SERVICE_URL || 'http://127.0.0.1:8000').replace(/\/$/, '');
-const SLM_INTERNAL_KEY = process.env.SLM_INTERNAL_KEY || 'codeassess-local-dev-key';
 
 const router = Router();
 
@@ -23,9 +23,10 @@ async function forwardJson(req: AuthRequest, res: Response, method: string, targ
     const url = `${SLM_URL}/api/v1${targetPath}`;
     const headers: Record<string, string> = {
       'Content-Type': 'application/json',
-      'x-internal-key': SLM_INTERNAL_KEY,
+      'x-internal-key': getSlmInternalKey(),
       'x-user-id': req.user!.id,
       'x-user-role': req.user!.role,
+      ...(req.headers.authorization ? { Authorization: req.headers.authorization } : {}),
     };
 
     const init: RequestInit = {
@@ -53,7 +54,7 @@ async function forwardJson(req: AuthRequest, res: Response, method: string, targ
       success: false,
       message: isAbort
         ? 'Whiteboard engine timed out.'
-        : `Whiteboard AI video service is offline at ${SLM_URL}. Start FastAPI SLM engine on port 8000.`,
+        : 'Whiteboard AI video service is currently unavailable.',
     });
   }
 }
@@ -77,7 +78,11 @@ router.get('/media/signed', async (req: Request, res: Response) => {
       if (v) res.setHeader(h, v);
     }
     res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin');
-    res.setHeader('Access-Control-Allow-Origin', '*');
+    const reqOrigin = typeof req.headers.origin === 'string' ? req.headers.origin : '';
+    if (reqOrigin && isOriginAllowed(reqOrigin)) {
+      res.setHeader('Access-Control-Allow-Origin', reqOrigin);
+      res.setHeader('Vary', 'Origin');
+    }
 
     if (!upstream.body) {
       return res.end();

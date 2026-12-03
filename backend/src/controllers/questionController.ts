@@ -5,6 +5,7 @@ import { AuthRequest } from '../middleware/authMiddleware.js';
 import { logAuditEvent } from '../utils/audit.js';
 import { codeExecutionService } from '../services/codeExecutionService.js';
 import { evaluationService } from '../services/evaluationService.js';
+import { getPublicErrorMessage } from '../config/securityConfig.js';
 
 export async function getQuestions(req: AuthRequest, res: Response) {
   try {
@@ -16,7 +17,7 @@ export async function getQuestions(req: AuthRequest, res: Response) {
     const where: any = {};
 
     // Students only see published questions
-    if (req.user?.role !== 'ADMIN') {
+    if (req.user?.role !== 'ADMIN' && req.user?.role !== 'FACULTY') {
       where.isPublished = true;
     }
 
@@ -44,7 +45,7 @@ export async function getQuestions(req: AuthRequest, res: Response) {
         orderBy: { createdAt: 'desc' },
         include: {
           testCases: {
-            where: req.user?.role === 'ADMIN' ? undefined : { isHidden: false },
+            where: (req.user?.role === 'ADMIN' || req.user?.role === 'FACULTY') ? undefined : { isHidden: false },
             select: {
               id: true,
               input: true,
@@ -75,20 +76,21 @@ export async function getQuestions(req: AuthRequest, res: Response) {
       },
     });
   } catch (err: any) {
-    return sendError(res, err.message || 'Failed to fetch questions', 500);
+    return sendError(res, getPublicErrorMessage(err, 'Failed to fetch questions'), 500);
   }
 }
 
 export async function getQuestionById(req: AuthRequest, res: Response) {
   try {
     const { id } = req.params;
+    const isAdmin = req.user?.role === 'ADMIN' || req.user?.role === 'FACULTY';
 
     const question = await prisma.question.findUnique({
       where: { id },
       include: {
         testCases: {
           // If student, ONLY return sample (non-hidden) test cases
-          where: req.user?.role === 'ADMIN' ? undefined : { isHidden: false },
+          where: isAdmin ? undefined : { isHidden: false },
           orderBy: { orderIndex: 'asc' },
         },
         createdBy: {
@@ -97,13 +99,13 @@ export async function getQuestionById(req: AuthRequest, res: Response) {
       },
     });
 
-    if (!question) {
+    if (!question || (!isAdmin && !question.isPublished)) {
       return sendError(res, 'Question not found', 404);
     }
 
     return sendSuccess(res, question);
   } catch (err: any) {
-    return sendError(res, err.message || 'Failed to fetch question', 500);
+    return sendError(res, getPublicErrorMessage(err, 'Failed to fetch question'), 500);
   }
 }
 

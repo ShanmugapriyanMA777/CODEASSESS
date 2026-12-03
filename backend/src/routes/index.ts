@@ -1,4 +1,5 @@
 import { Router } from 'express';
+import { globalApiLimiter } from '../middleware/rateLimiters.js';
 import authRoutes from './authRoutes.js';
 import questionRoutes from './questionRoutes.js';
 import aptitudeRoutes from './aptitudeRoutes.js';
@@ -14,6 +15,8 @@ import aiRoutes from './aiRoutes.js';
 import whiteboardRoutes from './whiteboardRoutes.js';
 
 const router = Router();
+
+router.use(globalApiLimiter);
 
 router.use('/auth', authRoutes);
 router.use('/questions', questionRoutes);

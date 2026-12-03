@@ -5,12 +5,14 @@ import { sendSuccess, sendError } from '../utils/response.js';
 import { AuthRequest } from '../middleware/authMiddleware.js';
 import { rankingService } from '../services/rankingService.js';
 import { resolveStudentDetails } from './assessmentController.js';
+import { getPublicErrorMessage } from '../config/securityConfig.js';
 
 export async function finishAssessment(req: AuthRequest, res: Response) {
   try {
     const studentId = req.user!.id;
-    const { effectiveUserId, studentIdsToMatch } = await resolveStudentDetails(studentId, req.user?.email);
+    const { effectiveUserId, studentIdsToMatch, batchIdsToMatch } = await resolveStudentDetails(studentId, req.user?.email);
     const { assessmentId } = req.body;
+    const isAdmin = req.user?.role === 'ADMIN' || req.user?.role === 'FACULTY';
 
     if (!assessmentId) {
       return sendError(res, 'assessmentId is required', 400);
@@ -19,6 +21,7 @@ export async function finishAssessment(req: AuthRequest, res: Response) {
     const assessment = await prisma.assessment.findUnique({
       where: { id: assessmentId },
       include: {
+        assignments: { select: { studentId: true, batchId: true } },
         questions: {
           include: {
             question: {
@@ -38,13 +41,37 @@ export async function finishAssessment(req: AuthRequest, res: Response) {
       },
     });
 
-    if (!assessment) {
+    if (!assessment || (!isAdmin && !assessment.isPublished)) {
       return sendError(res, 'Assessment not found', 404);
     }
 
+    if (!isAdmin && assessment.assignments.length > 0) {
+      const assigned = assessment.assignments.some((a) =>
+        (a.studentId && studentIdsToMatch.includes(a.studentId)) ||
+        (a.batchId && batchIdsToMatch.includes(a.batchId))
+      );
+      if (!assigned) {
+        return sendError(res, 'Access denied: this assessment is not assigned to you', 403);
+      }
+    }
+
     const attempt = assessment.attempts?.[0];
+    if (attempt?.status === 'COMPLETED' && !isAdmin) {
+      return sendError(res, 'This assessment has already been finalized and submitted.', 409);
+    }
+
+    const existingResult = await prisma.assessmentResult.findFirst({
+      where: { assessmentId, studentId: { in: studentIdsToMatch } },
+      select: { id: true },
+    });
+    if (existingResult && (assessment.maxAttempts || 1) <= 1 && !isAdmin) {
+      return sendError(res, 'Assessment score is already finalized and cannot be re-submitted.', 409);
+    }
+
     const startTime = attempt ? new Date(attempt.startTime).getTime() : Date.now();
-    const timeTaken = Math.max(10, Math.floor((Date.now() - startTime) / 1000));
+    const rawElapsedSeconds = Math.floor((Date.now() - startTime) / 1000);
+    const timeTaken = Math.max(10, rawElapsedSeconds);
+    const isPastGraceWindow = attempt ? rawElapsedSeconds > assessment.duration * 60 + 120 : false;
 
     // 1. Evaluate Coding Submissions
     const submissions = await prisma.submission.findMany({
@@ -77,9 +104,9 @@ export async function finishAssessment(req: AuthRequest, res: Response) {
       }
     }
 
-    // 2. Evaluate Aptitude MCQs
+    // 2. Evaluate Aptitude MCQs (ignore tampered client answers if well past timer grace deadline)
     let rawAnswers: Record<string, string> = {};
-    if (req.body.answers && typeof req.body.answers === 'object') {
+    if (!isPastGraceWindow && req.body.answers && typeof req.body.answers === 'object') {
       rawAnswers = req.body.answers;
     } else if (attempt && attempt.answersJson) {
       try {
@@ -389,8 +416,10 @@ export async function getResults(req: AuthRequest, res: Response) {
 export async function getStudentResult(req: AuthRequest, res: Response) {
   try {
     const { assessmentId, studentId: requestedStudentId } = req.params;
-    const rawStudentId = req.user?.role === 'STUDENT' ? req.user.id : requestedStudentId;
-    const { effectiveUserId, studentIdsToMatch } = await resolveStudentDetails(rawStudentId, req.user?.email);
+    const isAdmin = req.user?.role === 'ADMIN' || req.user?.role === 'FACULTY';
+    const rawStudentId = isAdmin ? requestedStudentId : req.user!.id;
+    const emailHint = isAdmin ? undefined : req.user?.email;
+    const { studentIdsToMatch } = await resolveStudentDetails(rawStudentId, emailHint);
 
     const result = await prisma.assessmentResult.findFirst({
       where: {
@@ -430,6 +459,6 @@ export async function getStudentResult(req: AuthRequest, res: Response) {
 
     return sendSuccess(res, { result, submissions });
   } catch (err: any) {
-    return sendError(res, err.message || 'Failed to fetch student result', 500);
+    return sendError(res, getPublicErrorMessage(err, 'Failed to fetch student result'), 500);
   }
 }

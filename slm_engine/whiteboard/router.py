@@ -665,6 +665,8 @@ def serve_signed_media(
     sig: str = Query(..., min_length=16),
     range_header: Optional[str] = Header(default=None, alias="Range"),
 ):
+    if ".." in path or path.startswith("/") or "\\" in path:
+        raise HTTPException(status_code=400, detail="Invalid media object path.")
     if not verify_local_media_signature(path, exp, type, sig):
         raise HTTPException(status_code=403, detail="Media URL signature is invalid or expired.")
 
@@ -678,7 +680,7 @@ def serve_signed_media(
             media_type="text/vtt",
             headers={
                 "Cache-Control": "private, max-age=300",
-                "Access-Control-Allow-Origin": "*",
+                "X-Content-Type-Options": "nosniff",
             },
         )
 
@@ -686,7 +688,7 @@ def serve_signed_media(
     headers = {
         "Accept-Ranges": "bytes",
         "Cache-Control": "private, max-age=300",
-        "Access-Control-Allow-Origin": "*",
+        "X-Content-Type-Options": "nosniff",
     }
     if range_header:
         m = re.match(r"bytes=(\d+)-(\d*)", range_header.strip())

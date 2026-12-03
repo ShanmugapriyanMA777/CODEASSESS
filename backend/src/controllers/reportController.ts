@@ -5,6 +5,7 @@ import { sendSuccess, sendError } from '../utils/response.js';
 import { AuthRequest } from '../middleware/authMiddleware.js';
 import { pdfReportService } from '../services/pdfReportService.js';
 import { logAuditEvent } from '../utils/audit.js';
+import { escapeCsvCell, getPublicErrorMessage } from '../config/securityConfig.js';
 
 export async function downloadStudentPdfReport(req: AuthRequest, res: Response) {
   try {
@@ -439,7 +440,14 @@ export async function downloadClassStatementCsv(req: AuthRequest, res: Response)
 
     records.forEach((r) => {
       lines.push(
-        `${r.sNo},${r.registerNumber},"${r.studentName.replace(/"/g, '""')}",${r.testMarks},${r.passFail},${r.attendedHours}`
+        [
+          escapeCsvCell(r.sNo),
+          escapeCsvCell(r.registerNumber),
+          escapeCsvCell(r.studentName, true),
+          escapeCsvCell(r.testMarks),
+          escapeCsvCell(r.passFail),
+          escapeCsvCell(r.attendedHours),
+        ].join(',')
       );
     });
 
@@ -460,7 +468,7 @@ export async function downloadClassStatementCsv(req: AuthRequest, res: Response)
     return res.send(csvContent);
   } catch (err: any) {
     console.error('Error generating class statement CSV:', err);
-    return sendError(res, err.message || 'Failed to generate CSV report', 500);
+    return sendError(res, getPublicErrorMessage(err, 'Failed to generate CSV report'), 500);
   }
 }
 
@@ -830,7 +838,17 @@ export async function downloadClassFeedbackCsv(req: AuthRequest, res: Response) 
 
     records.forEach((r) => {
       lines.push(
-        `${r.sNo},${r.registerNumber},"${r.studentName.replace(/"/g, '""')}",${r.overallSkills},${r.basicConcepts},${r.problemSolving},${r.difficultyLevel},${r.debuggingAbility},"${(r.suggestions || '').replace(/"/g, '""')}"`
+        [
+          escapeCsvCell(r.sNo),
+          escapeCsvCell(r.registerNumber),
+          escapeCsvCell(r.studentName, true),
+          escapeCsvCell(r.overallSkills),
+          escapeCsvCell(r.basicConcepts),
+          escapeCsvCell(r.problemSolving),
+          escapeCsvCell(r.difficultyLevel),
+          escapeCsvCell(r.debuggingAbility),
+          escapeCsvCell(r.suggestions || '', true),
+        ].join(',')
       );
     });
 
@@ -851,7 +869,7 @@ export async function downloadClassFeedbackCsv(req: AuthRequest, res: Response) 
     return res.send(csvContent);
   } catch (err: any) {
     console.error('Error generating class feedback CSV:', err);
-    return sendError(res, err.message || 'Failed to generate CSV report', 500);
+    return sendError(res, getPublicErrorMessage(err, 'Failed to generate CSV report'), 500);
   }
 }
 

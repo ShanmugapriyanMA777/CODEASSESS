@@ -3,6 +3,7 @@ import { prisma } from '../prisma.js';
 import { sendSuccess, sendError } from '../utils/response.js';
 import { AuthRequest } from '../middleware/authMiddleware.js';
 import { logAuditEvent } from '../utils/audit.js';
+import { getPublicErrorMessage } from '../config/securityConfig.js';
 
 /**
  * Get Aptitude questions with filters, search, and pagination
@@ -15,7 +16,7 @@ export async function getAptitudeQuestions(req: AuthRequest, res: Response) {
     const skip = (pageNum - 1) * take;
 
     const where: any = {};
-    const isAdmin = req.user?.role === 'ADMIN';
+    const isAdmin = req.user?.role === 'ADMIN' || req.user?.role === 'FACULTY';
 
     // Students only see published questions
     if (!isAdmin) {
@@ -126,7 +127,7 @@ export async function getAptitudeQuestions(req: AuthRequest, res: Response) {
 export async function getAptitudeQuestionById(req: AuthRequest, res: Response) {
   try {
     const { id } = req.params;
-    const isAdmin = req.user?.role === 'ADMIN';
+    const isAdmin = req.user?.role === 'ADMIN' || req.user?.role === 'FACULTY';
 
     const q = await prisma.aptitudeQuestion.findUnique({
       where: { id },
@@ -142,7 +143,7 @@ export async function getAptitudeQuestionById(req: AuthRequest, res: Response) {
       },
     });
 
-    if (!q) {
+    if (!q || (!isAdmin && !q.isPublished)) {
       return sendError(res, 'Aptitude question not found', 404);
     }
 
@@ -198,8 +199,26 @@ export async function submitPracticeAnswer(req: AuthRequest, res: Response) {
       where: { id: questionId },
     });
 
-    if (!question) {
+    const isAdmin = req.user?.role === 'ADMIN' || req.user?.role === 'FACULTY';
+    if (!question || (!isAdmin && !question.isPublished)) {
       return sendError(res, 'Aptitude question not found', 404);
+    }
+
+    // Anti-cheat: refuse Practice answer-key lookup while student has an active assessment containing this question
+    if (!isAdmin) {
+      const activeAttempt = await prisma.assessmentAttempt.findFirst({
+        where: {
+          studentId,
+          status: 'IN_PROGRESS',
+          assessment: {
+            aptitudeQuestions: { some: { questionId } },
+          },
+        },
+        select: { id: true },
+      });
+      if (activeAttempt) {
+        return sendError(res, 'Practice evaluation is disabled while this question is part of an active assessment', 403);
+      }
     }
 
     const isCorrect = question.correctOption.toUpperCase() === selectedOption.toUpperCase();
@@ -292,6 +311,7 @@ export async function getBookmarks(req: AuthRequest, res: Response) {
         options = [];
       }
 
+      const canReveal = b.question.isPublished || req.user?.role === 'ADMIN' || req.user?.role === 'FACULTY';
       return {
         id: b.id,
         notes: b.notes,
@@ -304,9 +324,13 @@ export async function getBookmarks(req: AuthRequest, res: Response) {
           difficulty: b.question.difficulty,
           marks: b.question.marks,
           options,
-          correctOption: b.question.correctOption,
-          explanation: b.question.explanation,
-          shortcutMethod: b.question.shortcutMethod,
+          ...(canReveal
+            ? {
+                correctOption: b.question.correctOption,
+                explanation: b.question.explanation,
+                shortcutMethod: b.question.shortcutMethod,
+              }
+            : {}),
         },
       };
     });
@@ -352,6 +376,7 @@ export async function getIncorrectReview(req: AuthRequest, res: Response) {
           options = [];
         }
 
+        const canReveal = att.question.isPublished || req.user?.role === 'ADMIN' || req.user?.role === 'FACULTY';
         uniqueMistakes.push({
           attemptId: att.id,
           selectedOption: att.selectedOption,
@@ -365,9 +390,13 @@ export async function getIncorrectReview(req: AuthRequest, res: Response) {
             difficulty: att.question.difficulty,
             marks: att.question.marks,
             options,
-            correctOption: att.question.correctOption,
-            explanation: att.question.explanation,
-            shortcutMethod: att.question.shortcutMethod,
+            ...(canReveal
+              ? {
+                  correctOption: att.question.correctOption,
+                  explanation: att.question.explanation,
+                  shortcutMethod: att.question.shortcutMethod,
+                }
+              : {}),
           },
         });
       }

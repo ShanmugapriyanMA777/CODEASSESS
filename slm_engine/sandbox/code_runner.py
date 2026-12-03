@@ -74,11 +74,16 @@ class SandboxCodeRunner:
         return bool(self._docker_ready)
 
     @staticmethod
-    def _clean_env() -> Dict[str, str]:
+    def _clean_env(sandbox_dir: Optional[str] = None) -> Dict[str, str]:
         safe = {}
-        for k in ("PATH", "SYSTEMROOT", "WINDIR", "TEMP", "TMP", "HOME", "LANG"):
+        for k in ("PATH", "SYSTEMROOT", "WINDIR", "COMSPEC", "PATHEXT", "LANG"):
             if k in os.environ:
                 safe[k] = os.environ[k]
+        if sandbox_dir:
+            safe["HOME"] = sandbox_dir
+            safe["TEMP"] = sandbox_dir
+            safe["TMP"] = sandbox_dir
+            safe["TMPDIR"] = sandbox_dir
         return safe
 
     @staticmethod
@@ -119,6 +124,26 @@ class SandboxCodeRunner:
                 compiled=False,
                 isolation_mode="validation",
                 error="Empty source code",
+            )
+        if len(source_code) > 100_000:
+            return SandboxResult(
+                status="Compilation Error",
+                stdout="",
+                stderr="Source code exceeds 100KB maximum size limit.",
+                execution_time_ms=0,
+                compiled=False,
+                isolation_mode="validation",
+                error="Source code too large",
+            )
+        if len(stdin_data or "") > 250_000:
+            return SandboxResult(
+                status="Runtime Error",
+                stdout="",
+                stderr="Standard input exceeds 250KB maximum size limit.",
+                execution_time_ms=0,
+                compiled=False,
+                isolation_mode="validation",
+                error="Input too large",
             )
 
         if self.is_docker_available():
@@ -216,8 +241,8 @@ class SandboxCodeRunner:
                 )
 
     def _run_in_restricted_subprocess(self, lang: str, source_code: str, stdin_data: str) -> SandboxResult:
-        env = self._clean_env()
         with tempfile.TemporaryDirectory(prefix="ca_sub_") as tmp:
+            env = self._clean_env(tmp)
             if lang == "python":
                 py_bin = shutil.which("python") or shutil.which("python3") or "python"
                 script = os.path.join(tmp, "solution.py")

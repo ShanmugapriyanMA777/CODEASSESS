@@ -42,6 +42,21 @@ interface AiMessageRendererProps {
   compact?: boolean;
 }
 
+function isSafeMarkdownUrl(rawUrl?: string): boolean {
+  if (!rawUrl || typeof rawUrl !== 'string') return false;
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return false;
+  if (trimmed.startsWith('#') || (trimmed.startsWith('/') && !trimmed.startsWith('//'))) {
+    return true;
+  }
+  try {
+    const parsed = new URL(trimmed, 'https://codeassess-st77.vercel.app');
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:' || parsed.protocol === 'mailto:';
+  } catch {
+    return false;
+  }
+}
+
 /**
  * Normalize LaTeX \[...\] and \(...\) delimiters outside fenced code blocks
  * so remark-math + rehype-katex renders equations cleanly.
@@ -251,6 +266,23 @@ export const AiMessageRenderer: React.FC<AiMessageRendererProps> = ({
           remarkPlugins={[remarkGfm, remarkMath]}
           rehypePlugins={[rehypeKatex]}
           components={{
+            a: ({ href, children }) =>
+              isSafeMarkdownUrl(href) ? (
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-blue-600 dark:text-sky-400 underline hover:text-blue-800"
+                >
+                  {children}
+                </a>
+              ) : (
+                <span>{children}</span>
+              ),
+            img: ({ src, alt }) =>
+              isSafeMarkdownUrl(src) ? (
+                <img src={src} alt={alt || ''} className="max-w-full rounded-lg my-2" loading="lazy" />
+              ) : null,
             code: ({ className, children }) => (
               <CodeBlockWithCopy className={className}>{children}</CodeBlockWithCopy>
             ),

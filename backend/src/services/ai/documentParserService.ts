@@ -150,6 +150,34 @@ export function extractDocumentHierarchy(text: string, fileName: string): Docume
   };
 }
 
+export function validateMagicBytes(buffer: Buffer, ext: string) {
+  if (!buffer || buffer.length === 0) {
+    throw new Error('Uploaded file buffer is empty.');
+  }
+  const headHex = buffer.subarray(0, 12).toString('hex').toLowerCase();
+  if (ext === '.pdf' && buffer.subarray(0, 5).toString('latin1') !== '%PDF-') {
+    throw new Error('Invalid PDF signature: uploaded file does not match PDF format.');
+  }
+  if (ext === '.docx' && !headHex.startsWith('504b0304')) {
+    throw new Error('Invalid DOCX signature: uploaded file does not match DOCX archive format.');
+  }
+  if (ext === '.png' && !headHex.startsWith('89504e470d0a1a0a')) {
+    throw new Error('Invalid PNG image signature.');
+  }
+  if ((ext === '.jpg' || ext === '.jpeg') && !headHex.startsWith('ffd8ff')) {
+    throw new Error('Invalid JPEG image signature.');
+  }
+  if (
+    ext === '.webp' &&
+    !(buffer.subarray(0, 4).toString('latin1') === 'RIFF' && buffer.subarray(8, 12).toString('latin1') === 'WEBP')
+  ) {
+    throw new Error('Invalid WEBP image signature.');
+  }
+  if ((ext === '.txt' || ext === '.md' || ext === '.markdown') && buffer.includes(0x00)) {
+    throw new Error('Invalid text file: binary null bytes are not allowed.');
+  }
+}
+
 export function validateUploadFile(fileName: string, mimeType: string, size: number) {
   const ext = path.extname(fileName || '').toLowerCase();
   if (!ALLOWED_EXTENSIONS.has(ext)) {
@@ -167,7 +195,7 @@ export function validateUploadFile(fileName: string, mimeType: string, size: num
 }
 
 async function runPyMuPdfFallback(buffer: Buffer): Promise<{ pages: ParsedPage[]; renderedImages: string[] } | null> {
-  const tempPdf = path.join(os.tmpdir(), `codeassess-pdf-${Date.now()}-${Math.random().toString(36).slice(2)}.pdf`);
+  const tempPdf = path.join(os.tmpdir(), `codeassess-pdf-${crypto.randomBytes(12).toString('hex')}.pdf`);
   try {
     fs.writeFileSync(tempPdf, buffer);
     const pyScript = `
@@ -222,7 +250,7 @@ print(json.dumps({"pages": pages, "rendered": rendered}))
 async function runWindowsLocalOcr(buffer: Buffer, ext = '.png'): Promise<string | null> {
   if (process.platform !== 'win32') return null;
   const safeExt = ['.png', '.jpg', '.jpeg', '.webp', '.bmp'].includes(ext.toLowerCase()) ? ext.toLowerCase() : '.png';
-  const tempImg = path.join(os.tmpdir(), `codeassess-ocr-${Date.now()}-${Math.random().toString(36).slice(2)}${safeExt}`);
+  const tempImg = path.join(os.tmpdir(), `codeassess-ocr-${crypto.randomBytes(12).toString('hex')}${safeExt}`);
   try {
     fs.writeFileSync(tempImg, buffer);
     const psScript = `
@@ -240,7 +268,8 @@ function AwaitOp($op, $resType) {
   $t.Wait()
   return $t.Result
 }
-$file = AwaitOp ([Windows.Storage.StorageFile]::GetFileFromPathAsync('${tempImg.replace(/'/g, "''")}')) ([Windows.Storage.StorageFile])
+$imgPath = $env:CODEASSESS_OCR_PATH
+$file = AwaitOp ([Windows.Storage.StorageFile]::GetFileFromPathAsync($imgPath)) ([Windows.Storage.StorageFile])
 $stream = AwaitOp ($file.OpenAsync([Windows.Storage.FileAccessMode]::Read)) ([Windows.Storage.Streams.IRandomAccessStream])
 $decoder = AwaitOp ([Windows.Graphics.Imaging.BitmapDecoder]::CreateAsync($stream)) ([Windows.Graphics.Imaging.BitmapDecoder])
 $bitmap = AwaitOp ($decoder.GetSoftwareBitmapAsync()) ([Windows.Graphics.Imaging.SoftwareBitmap])
@@ -249,10 +278,24 @@ $ocrRes = AwaitOp ($engine.RecognizeAsync($bitmap)) ([Windows.Media.Ocr.OcrResul
 Write-Output $ocrRes.Text
 `;
     const output = await new Promise<string>((resolve, reject) => {
-      execFile('powershell', ['-NoProfile', '-Command', psScript], { maxBuffer: 10 * 1024 * 1024, timeout: 15000 }, (err, stdout) => {
-        if (err) return reject(err);
-        resolve(stdout);
-      });
+      execFile(
+        'powershell',
+        ['-NoProfile', '-Command', psScript],
+        {
+          maxBuffer: 10 * 1024 * 1024,
+          timeout: 15000,
+          env: {
+            PATH: process.env.PATH || '',
+            SYSTEMROOT: process.env.SYSTEMROOT || '',
+            WINDIR: process.env.WINDIR || '',
+            CODEASSESS_OCR_PATH: tempImg,
+          },
+        },
+        (err, stdout) => {
+          if (err) return reject(err);
+          resolve(stdout);
+        }
+      );
     });
     const cleaned = cleanExtractedText(output || '');
     return cleaned || null;
@@ -271,6 +314,7 @@ export async function parseDocumentBuffer(
   mimeType: string
 ): Promise<ParsedDocumentResult> {
   const { ext } = validateUploadFile(fileName, mimeType, buffer.length);
+  validateMagicBytes(buffer, ext);
   const contentHash = crypto.createHash('sha256').update(buffer).digest('hex');
 
   // 1. Images (Screenshots, Math Photos, Error Captures)

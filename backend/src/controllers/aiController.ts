@@ -5,6 +5,7 @@ import { supabaseStorage } from '../config/supabase.js';
 import { AuthRequest } from '../middleware/authMiddleware.js';
 import { sendSuccess, sendError } from '../utils/response.js';
 import { resolveStudentDetails } from './assessmentController.js';
+import { getPublicErrorMessage, getSlmInternalKey } from '../config/securityConfig.js';
 import { openAiService, AiServiceError } from '../services/ai/openaiService.js';
 import { parseDocumentBuffer } from '../services/ai/documentParserService.js';
 import { vectorSearchService } from '../services/ai/vectorSearchService.js';
@@ -1002,7 +1003,7 @@ export async function explainQuestionAsVideo(req: AuthRequest, res: Response) {
     }
 
     const slmBase = (process.env.SLM_SERVICE_URL || 'http://127.0.0.1:8000').replace(/\/$/, '');
-    const slmKey = process.env.SLM_INTERNAL_KEY || 'codeassess-local-dev-key';
+    const slmKey = getSlmInternalKey();
     const slugHash = cleanQ.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 48) || 'question';
 
     const slmResp = await fetch(`${slmBase}/api/v1/video-jobs`, {
@@ -1012,6 +1013,7 @@ export async function explainQuestionAsVideo(req: AuthRequest, res: Response) {
         'x-internal-key': slmKey,
         'x-user-id': userId,
         'x-user-role': req.user?.role || 'STUDENT',
+        ...(req.headers.authorization ? { Authorization: req.headers.authorization } : {}),
       },
       body: JSON.stringify({
         topic_id: `ai-${slugHash}`,
@@ -1043,7 +1045,7 @@ export async function explainQuestionAsVideo(req: AuthRequest, res: Response) {
     );
   } catch (err: any) {
     console.error('explainQuestionAsVideo error:', err);
-    return sendError(res, err.message || 'Failed to start video explanation', 500);
+    return sendError(res, getPublicErrorMessage(err, 'Failed to start video explanation'), 500);
   }
 }
 
