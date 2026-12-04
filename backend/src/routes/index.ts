@@ -13,6 +13,7 @@ import batchRoutes from './batchRoutes.js';
 import auditRoutes from './auditRoutes.js';
 import aiRoutes from './aiRoutes.js';
 import whiteboardRoutes from './whiteboardRoutes.js';
+import placementRoutes from './placementRoutes.js';
 
 const router = Router();
 
@@ -31,5 +32,6 @@ router.use('/batches', batchRoutes);
 router.use('/audit', auditRoutes);
 router.use('/ai', aiRoutes);
 router.use('/v1', whiteboardRoutes);
+router.use('/placement-training', placementRoutes);
 
 export default router;

@@ -47,6 +47,13 @@ model User {
   learningRecommendations  LearningRecommendation[]
   agentExecutionLogs       AgentExecutionLog[]
   tutorFeedbacks           TutorFeedback[]
+
+  // Placement Training Module (PDF-digitized) relations
+  uploadedPlacementPdfs      PlacementPdfSource[]        @relation("UploadedPlacementPdfs")
+  reviewedPlacementQuestions PlacementQuestion[]         @relation("ReviewedPlacementQuestions")
+  placementProgress          PlacementStudentProgress[]
+  placementPracticeAttempts  PlacementPracticeAttempt[]
+  placementAssessmentResults PlacementAssessmentResult[]
 }
 
 model StudentProfile {
@@ -679,4 +686,257 @@ model TutorFeedback {
   category  String?      // "ACCURACY", "CLARITY", "HELPFUL", "INCORRECT", "OTHER"
   comment   String?
   createdAt DateTime     @default(now())
+}
+
+// =========================================================================
+// PLACEMENT TRAINING MODULE (100% PDF-DIGITIZED HIERARCHICAL CONTENT)
+// =========================================================================
+
+model PlacementSubject {
+  id          String   @id @default(uuid())
+  name        String   @unique
+  slug        String   @unique
+  description String?
+  icon        String?
+  orderIndex  Int      @default(0)
+  isPublished Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  topics            PlacementTopic[]
+  learningMaterials PlacementLearningMaterial[]
+  questions         PlacementQuestion[]
+}
+
+model PlacementTopic {
+  id          String           @id @default(uuid())
+  subjectId   String
+  subject     PlacementSubject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  name        String
+  slug        String
+  description String?
+  orderIndex  Int              @default(0)
+  isPublished Boolean          @default(true)
+  createdAt   DateTime         @default(now())
+  updatedAt   DateTime         @updatedAt
+
+  subtopics         PlacementSubtopic[]
+  learningMaterials PlacementLearningMaterial[]
+  questions         PlacementQuestion[]
+  studentProgress   PlacementStudentProgress[]
+
+  @@unique([subjectId, slug])
+  @@index([subjectId, orderIndex])
+}
+
+model PlacementSubtopic {
+  id          String         @id @default(uuid())
+  topicId     String
+  topic       PlacementTopic @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  name        String
+  slug        String
+  description String?
+  orderIndex  Int            @default(0)
+  isPublished Boolean        @default(true)
+  createdAt   DateTime       @default(now())
+  updatedAt   DateTime       @updatedAt
+
+  learningMaterials PlacementLearningMaterial[]
+  questions         PlacementQuestion[]
+
+  @@unique([topicId, slug])
+  @@index([topicId, orderIndex])
+}
+
+model PlacementPdfSource {
+  id                       String   @id @default(uuid())
+  filename                 String
+  fileHash                 String   @unique
+  fileSizeBytes            Int      @default(0)
+  companyTag               String   @default("General")
+  documentType             String   @default("MCQ_PAPER") // "MCQ_PAPER" | "STUDY_MATERIAL" | "CODING_ROUND" | "INTERVIEW_QA"
+  totalPages               Int      @default(0)
+  pagesProcessed           Int      @default(0)
+  questionsIdentified      Int      @default(0)
+  questionsDigitized       Int      @default(0)
+  questionsVerified        Int      @default(0)
+  questionsNeedingManualFix Int     @default(0)
+  questionsMissingAnswer   Int      @default(0)
+  duplicateCount           Int      @default(0)
+  learningMaterialsCount   Int      @default(0)
+  extractionStatus         String   @default("EXTRACTED") // "PENDING" | "EXTRACTED" | "REVIEWED" | "PUBLISHED"
+  extractionReportJson     String?
+  uploadedById             String?
+  uploadedBy               User?    @relation("UploadedPlacementPdfs", fields: [uploadedById], references: [id], onDelete: SetNull)
+  createdAt                DateTime @default(now())
+  updatedAt                DateTime @updatedAt
+
+  learningMaterials PlacementLearningMaterial[]
+  questions         PlacementQuestion[]
+}
+
+model PlacementLearningMaterial {
+  id                 String             @id @default(uuid())
+  subjectId          String
+  subject            PlacementSubject   @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  topicId            String
+  topic              PlacementTopic     @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  subtopicId         String?
+  subtopic           PlacementSubtopic? @relation(fields: [subtopicId], references: [id], onDelete: SetNull)
+  pdfSourceId        String
+  pdfSource          PlacementPdfSource @relation(fields: [pdfSourceId], references: [id], onDelete: Cascade)
+  title              String
+  materialType       String             @default("CONCEPT") // "INTRODUCTION" | "CONCEPT" | "FORMULA" | "RULE" | "SOLVED_EXAMPLE" | "NOTE" | "EXAM_PATTERN" | "DIRECTION"
+  contentMarkdown    String
+  formulasJson       String?
+  tablesJson         String?
+  examplesJson       String?
+  mediaJson          String?
+  sourceFilename     String
+  sourcePageNumber   Int                @default(1)
+  contentHash        String
+  verificationStatus String             @default("PENDING_REVIEW") // "PENDING_REVIEW" | "VERIFIED" | "NEEDS_VERIFICATION" | "REJECTED"
+  isPublished        Boolean            @default(false)
+  orderIndex         Int                @default(0)
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+
+  @@index([subjectId, topicId])
+  @@index([pdfSourceId])
+  @@index([isPublished, verificationStatus])
+  @@index([contentHash])
+}
+
+model PlacementQuestion {
+  id                     String             @id @default(uuid())
+  uniqueCode             String             @unique
+  subjectId              String
+  subject                PlacementSubject   @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  topicId                String
+  topic                  PlacementTopic     @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  subtopicId             String?
+  subtopic               PlacementSubtopic? @relation(fields: [subtopicId], references: [id], onDelete: SetNull)
+  pdfSourceId            String
+  pdfSource              PlacementPdfSource @relation(fields: [pdfSourceId], references: [id], onDelete: Cascade)
+  questionText           String
+  questionType           String             @default("MCQ") // "MCQ" | "NUMERICAL" | "FILL_IN_BLANK" | "TRUE_FALSE" | "SHORT_ANSWER" | "DESCRIPTIVE" | "LOGICAL_REASONING" | "VERBAL_ABILITY" | "CODING"
+  sharedContext          String?
+  companyTag             String             @default("General")
+  sourceFilename         String
+  sourcePageNumber       Int                @default(1)
+  questionNumberInSource String?
+  formula                String?
+  codeSnippet            String?
+  mediaJson              String?
+  contentHash            String
+  isDuplicate            Boolean            @default(false)
+  duplicateOfId          String?
+  verificationStatus     String             @default("PENDING_REVIEW") // "PENDING_REVIEW" | "VERIFIED" | "NEEDS_VERIFICATION" | "REJECTED"
+  verificationNotes      String?
+  isPublished            Boolean            @default(false)
+  reviewedById           String?
+  reviewedBy             User?              @relation("ReviewedPlacementQuestions", fields: [reviewedById], references: [id], onDelete: SetNull)
+  reviewedAt             DateTime?
+  createdAt              DateTime           @default(now())
+  updatedAt              DateTime           @updatedAt
+
+  options     PlacementQuestionOption[]
+  answer      PlacementQuestionAnswer?
+  explanation PlacementQuestionExplanation?
+  attempts    PlacementPracticeAttempt[]
+
+  @@index([subjectId, topicId, isPublished])
+  @@index([pdfSourceId])
+  @@index([verificationStatus])
+  @@index([contentHash])
+  @@index([companyTag])
+}
+
+model PlacementQuestionOption {
+  id         String            @id @default(uuid())
+  questionId String
+  question   PlacementQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  optionKey  String
+  optionText String
+  isCorrect  Boolean           @default(false)
+  orderIndex Int               @default(0)
+
+  @@unique([questionId, optionKey])
+  @@index([questionId])
+}
+
+model PlacementQuestionAnswer {
+  id                String            @id @default(uuid())
+  questionId        String            @unique
+  question          PlacementQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  answerText        String            @default("Answer Not Available")
+  correctOptionKey  String?
+  isAnswerAvailable Boolean           @default(true)
+  verifiedById      String?
+  updatedAt         DateTime          @updatedAt
+}
+
+model PlacementQuestionExplanation {
+  id                String            @id @default(uuid())
+  questionId        String            @unique
+  question          PlacementQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  explanationText   String
+  formulaUsed       String?
+  shortcutMethod    String?
+  sampleAnswersJson String?
+  updatedAt         DateTime          @updatedAt
+}
+
+model PlacementStudentProgress {
+  id                String         @id @default(uuid())
+  studentId         String
+  student           User           @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  subjectId         String?
+  topicId           String
+  topic             PlacementTopic @relation(fields: [topicId], references: [id], onDelete: Cascade)
+  totalQuestions    Int            @default(0)
+  attemptedCount    Int            @default(0)
+  correctCount      Int            @default(0)
+  incorrectCount    Int            @default(0)
+  completedLearning Boolean        @default(false)
+  lastActivityAt    DateTime       @default(now())
+
+  @@unique([studentId, topicId])
+  @@index([studentId])
+}
+
+model PlacementPracticeAttempt {
+  id               String            @id @default(uuid())
+  studentId        String
+  student          User              @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  questionId       String
+  question         PlacementQuestion @relation(fields: [questionId], references: [id], onDelete: Cascade)
+  selectedAnswer   String
+  mode             String            @default("PRACTICE") // "LEARNING" | "PRACTICE" | "TEST"
+  isCorrect        Boolean?
+  timeSpentSeconds Int               @default(0)
+  attemptedAt      DateTime          @default(now())
+
+  @@index([studentId, questionId])
+  @@index([studentId, attemptedAt])
+}
+
+model PlacementAssessmentResult {
+  id                 String   @id @default(uuid())
+  studentId          String
+  student            User     @relation(fields: [studentId], references: [id], onDelete: Cascade)
+  title              String
+  mode               String   @default("TOPIC_TEST") // "TOPIC_TEST" | "FULL_ASSESSMENT"
+  subjectId          String?
+  topicId            String?
+  totalQuestions     Int
+  attemptedQuestions Int
+  correctAnswers     Int
+  incorrectAnswers   Int
+  scorePercentage    Float    @default(0.0)
+  timeTakenSeconds   Int      @default(0)
+  answersJson        String
+  submittedAt        DateTime @default(now())
+
+  @@index([studentId, submittedAt])
 }

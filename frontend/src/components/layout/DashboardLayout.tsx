@@ -16,7 +16,8 @@ export const DashboardLayout: React.FC = () => {
     if (
       !location.pathname.includes('/aptitude/') &&
       !location.pathname.includes('/practice') &&
-      !location.pathname.includes('/placement-prep')
+      !location.pathname.includes('/placement-prep') &&
+      !location.pathname.includes('/placement-training')
     ) {
       setPageContext(null);
     }

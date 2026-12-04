@@ -18,6 +18,7 @@ import {
   Star,
   Brain,
   Briefcase,
+  GraduationCap,
   Sparkles,
 } from 'lucide-react';
 
@@ -43,6 +44,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
   const adminNav = [
     { label: 'Dashboard', path: '/admin/dashboard', icon: LayoutDashboard },
     { label: 'AI & Knowledge Base', path: '/admin/ai-management', icon: Sparkles },
+    { label: 'Placement Training', path: '/admin/placement-training', icon: GraduationCap },
     { label: 'Aptitude Bank', path: '/admin/aptitude', icon: Brain },
     { label: 'Coding Bank', path: '/admin/questions', icon: Code2 },
     { label: 'Assessments', path: '/admin/assessments', icon: FileCheck2 },
@@ -62,6 +64,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
     { label: 'Coding Arena', path: '/student/practice', icon: Code2 },
     { label: 'Assessments', path: '/student/assessments', icon: FileCheck2 },
     { label: 'Placement Prep', path: '/student/placement-prep', icon: Briefcase },
+    { label: 'Placement Training', path: '/student/placement-training', icon: GraduationCap },
     { label: 'Analytics & Insights', path: '/student/performance', icon: BarChart3 },
     { label: 'My Submissions', path: '/student/submissions', icon: Send },
     { label: 'My Profile', path: '/student/profile', icon: UserCheck },
