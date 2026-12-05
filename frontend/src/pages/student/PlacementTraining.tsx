@@ -16,7 +16,6 @@ import {
   CheckCircle2,
   ChevronRight,
   Clock,
-  FileText,
   Filter,
   GraduationCap,
   Layers,
@@ -247,13 +246,13 @@ export const PlacementTraining: React.FC = () => {
           <div className="space-y-1.5">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-bold tracking-wide">
               <Briefcase className="w-3.5 h-3.5" />
-              DIGITIZED PLACEMENT TRAINING ARCHIVE · {summary.totalPdfSources || 32} VERIFIED SOURCES
+              PLACEMENT TRAINING HUB
             </div>
             <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight">
               Placement Training Hub
             </h1>
             <p className="text-sm text-blue-100 max-w-2xl">
-              Authentic topic-wise study guides, formulas, solved papers, company interview banks, and coding prompts extracted directly from placement PDFs with source page citations.
+              Topic-wise study guides, formulas, solved papers, company interview banks, and coding practice.
             </p>
           </div>
 
@@ -437,7 +436,7 @@ export const PlacementTraining: React.FC = () => {
           <div className="space-y-4">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
               <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-                Subjects & Topic-Wise Modules (Extracted from PDFs)
+                Subjects & Topic-Wise Modules
               </h2>
               <div className="flex flex-wrap gap-2">
                 {subjects.map((sub) => (
@@ -550,7 +549,7 @@ export const PlacementTraining: React.FC = () => {
             ) : (
               <EmptyState
                 title="No Published Subjects Yet"
-                description="Ask your Placement Admin to publish verified content from uploaded PDFs."
+                description="Ask your Placement Admin to publish verified content."
               />
             )}
           </div>
@@ -723,24 +722,17 @@ export const PlacementTraining: React.FC = () => {
                           <div>
                             <div className="flex flex-wrap items-center gap-2 mb-1">
                               <Badge variant="indigo">{mat.materialType}</Badge>
-                              {mat.verificationStatus === 'NEEDS_VERIFICATION' && (
-                                <Badge variant="warning">Pending Formula Review</Badge>
-                              )}
                             </div>
                             <h3 className="text-base font-bold text-slate-900 dark:text-white">
                               {mat.title}
                             </h3>
                           </div>
-                          <span className="inline-flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
-                            <FileText className="w-3.5 h-3.5 text-blue-600" />
-                            {mat.sourceFilename} · Page {mat.sourcePageNumber}
-                          </span>
                         </div>
 
                         {mat.formulas && mat.formulas.length > 0 && (
                           <div className="rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 p-4 space-y-2">
                             <p className="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
-                              Key Formulas & Shortcuts from PDF
+                              Key Formulas & Shortcuts
                             </p>
                             <div className="space-y-1.5">
                               {mat.formulas.map((f, idx) => (
@@ -767,7 +759,7 @@ export const PlacementTraining: React.FC = () => {
                           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                             {mat.media.map((med, idx) => (
                               <div key={idx} className="rounded-xl border border-sky-200 p-2 bg-white">
-                                <img src={med.url} alt={`Diagram p.${mat.sourcePageNumber}`} className="max-h-72 mx-auto rounded" loading="lazy" />
+                                <img src={med.url} alt="Topic diagram" className="max-h-72 mx-auto rounded" loading="lazy" />
                               </div>
                             ))}
                           </div>
@@ -777,7 +769,7 @@ export const PlacementTraining: React.FC = () => {
                   ) : (
                     <EmptyState
                       title="No Standalone Theory Notes in This Topic"
-                      description="This PDF topic contains direct placement problems and solutions. Switch to the Questions tab to practice!"
+                      description="This topic contains direct placement problems and solutions. Switch to the Questions tab to practice!"
                     />
                   )}
                 </div>
@@ -832,7 +824,7 @@ export const PlacementTraining: React.FC = () => {
                             loadTopicWorkspace(selectedTopicId, { search: topicSearch, page: 1 });
                           }
                         }}
-                        placeholder="Search within topic or PDF filename..."
+                        placeholder="Search within topic..."
                         className="w-full px-3 py-1.5 rounded-xl border border-sky-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs"
                       />
                       <Button
@@ -949,7 +941,7 @@ export const PlacementTraining: React.FC = () => {
             </div>
             <div className="lg:col-span-2 flex gap-2">
               <div className="flex-1">
-                <label className="block text-[11px] font-bold text-slate-500 mb-1">Keyword / Source PDF</label>
+                <label className="block text-[11px] font-bold text-slate-500 mb-1">Keyword / Company</label>
                 <input
                   type="text"
                   value={searchKeyword}
@@ -960,7 +952,7 @@ export const PlacementTraining: React.FC = () => {
                       runGlobalSearch({ page: 1 });
                     }
                   }}
-                  placeholder="Search question text, PDF filename..."
+                  placeholder="Search question text or company..."
                   className="w-full px-3 py-2 rounded-xl border border-sky-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs"
                 />
               </div>

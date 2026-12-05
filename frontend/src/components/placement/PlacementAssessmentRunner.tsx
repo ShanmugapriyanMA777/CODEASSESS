@@ -158,7 +158,7 @@ export const PlacementAssessmentRunner: React.FC<PlacementAssessmentRunnerProps>
                 <div className="flex items-center gap-2">
                   <Badge variant="default">Q{idx + 1} · {item.uniqueCode}</Badge>
                   <span className="text-xs font-semibold text-slate-500">
-                    {item.topicName} ({item.sourceFilename}, p.{item.sourcePageNumber})
+                    {item.topicName}
                   </span>
                 </div>
                 {item.isCorrect === true ? (
@@ -228,7 +228,7 @@ export const PlacementAssessmentRunner: React.FC<PlacementAssessmentRunnerProps>
               Question {currIdx + 1} of {activeTest.questions.length} ({q.uniqueCode})
             </span>
             <span>
-              {q.sourceFilename} · Page {q.sourcePageNumber}
+              {q.topicName || q.companyTag}
             </span>
           </div>
 
@@ -314,7 +314,7 @@ export const PlacementAssessmentRunner: React.FC<PlacementAssessmentRunnerProps>
           Topic-wise Tests & Full Placement Assessment
         </h3>
         <p className="text-xs text-slate-500 mt-1">
-          Build timed tests exclusively from verified PDF placement questions. Answers remain locked until test submission.
+          Build timed tests from placement questions. Answers remain locked until test submission.
         </p>
       </div>
 
@@ -328,7 +328,7 @@ export const PlacementAssessmentRunner: React.FC<PlacementAssessmentRunnerProps>
         >
           <div className="text-sm font-bold text-slate-900">Topic-wise Test</div>
           <div className="text-xs text-slate-500 mt-1">
-            Focus on a specific PDF Subject or Topic (e.g. Time & Work, Syllogisms, Reading Comprehension).
+            Focus on a specific Subject or Topic (e.g. Time &amp; Work, Syllogisms, Reading Comprehension).
           </div>
         </button>
 

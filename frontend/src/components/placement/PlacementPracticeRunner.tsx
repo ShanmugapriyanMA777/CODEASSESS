@@ -9,8 +9,6 @@ import {
   BookOpen,
   ChevronLeft,
   ChevronRight,
-  AlertTriangle,
-  FileText,
   Sparkles,
   Code2,
   Send,
@@ -76,8 +74,10 @@ export const PlacementPracticeRunner: React.FC<PlacementPracticeRunnerProps> = (
     submittedResult?.isCorrect !== undefined
       ? submittedResult.isCorrect
       : currentQ.lastAttempt?.isCorrect;
-  const displayAnswerText =
-    submittedResult?.answerText ?? currentQ.answerText ?? 'Answer Not Available';
+  const displayAnswerText = submittedResult?.answerText ?? currentQ.answerText ?? '';
+  const hasRealAnswer = Boolean(
+    displayAnswerText && displayAnswerText !== 'Answer Not Available'
+  );
   const displayCorrectKey =
     submittedResult?.correctOptionKey ?? currentQ.correctOptionKey ?? null;
   const displayExplanation =
@@ -183,24 +183,12 @@ export const PlacementPracticeRunner: React.FC<PlacementPracticeRunnerProps> = (
 
       {/* Main Question Card */}
       <Card className="p-5 sm:p-6 space-y-4">
-        {/* Source Metadata & Badges */}
+        {/* Question Metadata Badges */}
         <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-sky-100 dark:border-slate-800">
           <div className="flex flex-wrap items-center gap-2">
             <Badge variant="indigo">{currentQ.uniqueCode}</Badge>
             <Badge variant="default">{currentQ.questionType.replace(/_/g, ' ')}</Badge>
             <Badge variant="primary">{currentQ.companyTag}</Badge>
-            {!currentQ.isAnswerAvailable && (
-              <Badge variant="warning">Answer Not Available in Source</Badge>
-            )}
-            {currentQ.verificationStatus === 'NEEDS_VERIFICATION' && (
-              <Badge variant="warning">Needs Manual Verification</Badge>
-            )}
-          </div>
-          <div className="flex items-center gap-1.5 text-[11px] font-medium text-slate-500">
-            <FileText className="w-3.5 h-3.5 text-blue-600 flex-shrink-0" />
-            <span>
-              {currentQ.sourceFilename} · Page {currentQ.sourcePageNumber}
-            </span>
           </div>
         </div>
 
@@ -228,19 +216,18 @@ export const PlacementPracticeRunner: React.FC<PlacementPracticeRunnerProps> = (
           </div>
         )}
 
-        {/* Embedded Original PDF Images / Diagrams / Equations */}
+        {/* Embedded Figures / Equations */}
         {currentQ.media && currentQ.media.length > 0 && (
-          <div className="space-y-2 rounded-xl border border-amber-200 bg-amber-50/40 p-3">
-            <p className="text-xs font-bold text-amber-800 flex items-center gap-1.5">
-              <AlertTriangle className="w-3.5 h-3.5" />
-              Original PDF Figure / Equation Reference (Page {currentQ.sourcePageNumber})
+          <div className="space-y-2 rounded-xl border border-sky-200 bg-sky-50/40 p-3">
+            <p className="text-xs font-bold text-blue-800">
+              Diagram / Equation Reference
             </p>
             <div className="flex flex-wrap gap-3">
               {currentQ.media.map((med, i) => (
                 <img
                   key={i}
                   src={med.url}
-                  alt={`PDF Figure page ${med.page || currentQ.sourcePageNumber}`}
+                  alt="Question diagram"
                   className="max-h-72 rounded-lg border border-sky-200 bg-white p-1 shadow-xs"
                   loading="lazy"
                 />
@@ -387,7 +374,7 @@ export const PlacementPracticeRunner: React.FC<PlacementPracticeRunnerProps> = (
         </div>
 
         {/* Verified Answer & Solution Reveal Panel */}
-        {showSolution && (
+        {showSolution && (hasRealAnswer || displayExplanation || displayFormula || displayCode || displaySampleAnswers.length > 0 || submittedResult || hasPreviousAttempt) && (
           <div className="mt-4 rounded-2xl border border-emerald-200 dark:border-emerald-900/60 bg-emerald-50/70 dark:bg-emerald-950/20 p-4 space-y-3">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
@@ -401,18 +388,24 @@ export const PlacementPracticeRunner: React.FC<PlacementPracticeRunnerProps> = (
                     <XCircle className="w-3.5 h-3.5" /> Incorrect
                   </span>
                 )}
-                <span className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 flex items-center gap-1">
-                  <Sparkles className="w-3.5 h-3.5" />
-                  Original Answer Key:
-                </span>
-                <span className="text-sm font-bold text-slate-900 dark:text-white">
-                  {displayCorrectKey ? `Option ${displayCorrectKey} — ` : ''}
-                  {displayAnswerText}
-                </span>
+                {hasRealAnswer ? (
+                  <>
+                    <span className="text-xs font-bold uppercase tracking-wider text-emerald-800 dark:text-emerald-300 flex items-center gap-1">
+                      <Sparkles className="w-3.5 h-3.5" />
+                      Answer:
+                    </span>
+                    <span className="text-sm font-bold text-slate-900 dark:text-white">
+                      {displayCorrectKey ? `Option ${displayCorrectKey} — ` : ''}
+                      {displayAnswerText}
+                    </span>
+                  </>
+                ) : (
+                  <span className="text-xs font-semibold text-emerald-800 dark:text-emerald-300 flex items-center gap-1">
+                    <CheckCircle2 className="w-3.5 h-3.5" />
+                    Response recorded for self-practice
+                  </span>
+                )}
               </div>
-              <span className="text-[11px] font-medium text-slate-500">
-                Source: {currentQ.sourceFilename} (p.{currentQ.sourcePageNumber})
-              </span>
             </div>
 
             {displayFormula && (
@@ -425,7 +418,7 @@ export const PlacementPracticeRunner: React.FC<PlacementPracticeRunnerProps> = (
             {displayExplanation && (
               <div className="p-3 rounded-xl bg-white dark:bg-slate-900 border border-emerald-200/80 dark:border-slate-700 space-y-1">
                 <div className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                  Step-by-Step Solution / Reference Explanation
+                  Step-by-Step Solution
                 </div>
                 <PlacementMathText content={displayExplanation} />
               </div>
@@ -434,7 +427,7 @@ export const PlacementPracticeRunner: React.FC<PlacementPracticeRunnerProps> = (
             {displaySampleAnswers.length > 0 && (
               <div className="space-y-2">
                 <div className="text-xs font-bold uppercase tracking-wider text-indigo-700">
-                  Sample Answers Included in PDF
+                  Sample Answers
                 </div>
                 {displaySampleAnswers.map((sa: string, idx: number) => (
                   <div key={idx} className="p-3 rounded-xl bg-white border border-sky-200 text-xs">
@@ -447,7 +440,7 @@ export const PlacementPracticeRunner: React.FC<PlacementPracticeRunnerProps> = (
             {displayCode && (
               <div className="space-y-1">
                 <div className="text-xs font-bold uppercase tracking-wider text-blue-700 flex items-center gap-1">
-                  <Code2 className="w-3.5 h-3.5" /> Official Program Solution from PDF
+                  <Code2 className="w-3.5 h-3.5" /> Reference Code Solution
                 </div>
                 <PlacementMathText content={`\`\`\`cpp\n${displayCode}\n\`\`\``} />
               </div>
