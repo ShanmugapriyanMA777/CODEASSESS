@@ -73,7 +73,13 @@ export const PlacementTraining: React.FC = () => {
   const [searchPage, setSearchPage] = useState(1);
   const [searchLoading, setSearchLoading] = useState(false);
   const [searchResults, setSearchResults] = useState<PlacementQuestionItem[]>([]);
-  const [searchPagination, setSearchPagination] = useState({ total: 0, page: 1, totalPages: 1, limit: 30 });
+  const [searchPagination, setSearchPagination] = useState<{
+    total: number;
+    page: number;
+    totalPages: number;
+    limit: number;
+    startNumber?: number;
+  }>({ total: 0, page: 1, totalPages: 1, limit: 30, startNumber: 1 });
 
   const loadDashboard = async () => {
     setLoadingDash(true);
@@ -240,7 +246,7 @@ export const PlacementTraining: React.FC = () => {
   }
 
   return (
-    <div className="space-y-6 pb-12">
+    <div className="w-full min-w-0 max-w-full overflow-x-hidden space-y-6 pb-12">
       {/* Header Banner */}
       <div className="rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-700 text-white p-6 shadow-lg border border-blue-400/20">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
@@ -447,25 +453,25 @@ export const PlacementTraining: React.FC = () => {
                 Subjects & Topic-Wise Modules
               </h2>
               <div className="flex flex-wrap gap-2">
-                {subjects.map((sub) => (
+                {subjects.map((sub, sIdx) => (
                   <button
                     key={sub.id}
                     type="button"
                     onClick={() => setSelectedSubjectId(sub.id)}
                     className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
                       activeSubject?.id === sub.id
-                        ? 'bg-blue-600 text-white border-blue-600 shadow-sm'
+                        ? 'bg-blue-600 text-white keep-white border-blue-600 shadow-sm'
                         : 'bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300 border-sky-200 dark:border-slate-700 hover:bg-sky-50'
                     }`}
                   >
-                    {sub.name} ({sub.totalQuestions})
+                    {sIdx + 1}. {sub.name} ({sub.totalQuestions})
                   </button>
                 ))}
               </div>
             </div>
 
             {activeSubject ? (
-              <Card className="p-5 space-y-4">
+              <Card className="w-full min-w-0 max-w-full overflow-hidden p-5 space-y-4">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-sky-100 dark:border-slate-800">
                   <div>
                     <h3 className="text-base font-bold text-slate-900 dark:text-white">
@@ -501,14 +507,17 @@ export const PlacementTraining: React.FC = () => {
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3.5">
-                  {(activeSubject.topics || []).map((topic: any) => (
+                  {(activeSubject.topics || []).map((topic: any, tIdx: number) => (
                     <div
                       key={topic.id}
-                      className="rounded-xl border border-sky-200/80 dark:border-slate-800 bg-sky-50/40 dark:bg-slate-900/70 p-4 flex flex-col justify-between gap-3 hover:border-blue-400 transition"
+                      className="min-w-0 rounded-xl border border-sky-200/80 dark:border-slate-800 bg-sky-50/40 dark:bg-slate-900/70 p-4 flex flex-col justify-between gap-3 hover:border-blue-400 transition"
                     >
                       <div className="space-y-2">
                         <div className="flex items-start justify-between gap-2">
                           <h4 className="text-sm font-bold text-slate-900 dark:text-white leading-snug">
+                            <span className="text-blue-600 dark:text-sky-400 mr-1.5 font-extrabold">
+                              {String(tIdx + 1).padStart(2, '0')}.
+                            </span>
                             {topic.name}
                           </h4>
                           {topic.completedLearning && (
@@ -664,9 +673,9 @@ export const PlacementTraining: React.FC = () => {
                 }}
                 className="px-3 py-2 rounded-xl border border-sky-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold"
               >
-                {subjects.map((s) => (
+                {subjects.map((s, sIdx) => (
                   <option key={s.id} value={s.id}>
-                    {s.name}
+                    {sIdx + 1}. {s.name}
                   </option>
                 ))}
               </select>
@@ -676,9 +685,9 @@ export const PlacementTraining: React.FC = () => {
                 onChange={(e) => openTopic(selectedSubjectId, e.target.value, topicTab)}
                 className="px-3 py-2 rounded-xl border border-sky-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold max-w-xs"
               >
-                {(activeSubject?.topics || []).map((t: any) => (
+                {(activeSubject?.topics || []).map((t: any, tIdx: number) => (
                   <option key={t.id} value={t.id}>
-                    {t.name} ({t.totalQuestions} Qs)
+                    {String(tIdx + 1).padStart(2, '0')}. {t.name} ({t.totalQuestions} Qs)
                   </option>
                 ))}
               </select>
@@ -725,7 +734,7 @@ export const PlacementTraining: React.FC = () => {
                 <div className="space-y-4">
                   {topicDetail?.learningMaterials?.length > 0 ? (
                     topicDetail.learningMaterials.map((mat: PlacementLearningMaterial) => (
-                      <Card key={mat.id} className="p-5 sm:p-6 space-y-4">
+                      <Card key={mat.id} className="w-full min-w-0 max-w-full overflow-hidden p-5 sm:p-6 space-y-4">
                         <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-sky-100 dark:border-slate-800">
                           <div>
                             <div className="flex flex-wrap items-center gap-2 mb-1">
@@ -850,6 +859,8 @@ export const PlacementTraining: React.FC = () => {
                   <PlacementPracticeRunner
                     questions={topicDetail?.questions || []}
                     mode={practiceMode}
+                    startNumber={topicDetail?.pagination?.startNumber || (topicPage - 1) * 40 + 1}
+                    totalCount={topicDetail?.pagination?.total || 0}
                     onModeChange={(nextMode) => {
                       setPracticeMode(nextMode);
                       loadTopicWorkspace(selectedTopicId, { mode: nextMode, page: topicPage });
@@ -911,9 +922,9 @@ export const PlacementTraining: React.FC = () => {
                 className="w-full px-3 py-2 rounded-xl border border-sky-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold"
               >
                 <option value="ALL">All Subjects</option>
-                {subjects.map((s) => (
+                {subjects.map((s, sIdx) => (
                   <option key={s.id} value={s.id}>
-                    {s.name}
+                    {sIdx + 1}. {s.name}
                   </option>
                 ))}
               </select>
@@ -980,6 +991,8 @@ export const PlacementTraining: React.FC = () => {
           <PlacementPracticeRunner
             questions={searchResults}
             mode={searchMode}
+            startNumber={searchPagination?.startNumber || (searchPage - 1) * 30 + 1}
+            totalCount={searchPagination?.total || 0}
             onModeChange={(nextMode) => {
               setSearchMode(nextMode);
               runGlobalSearch({ mode: nextMode, page: searchPage });

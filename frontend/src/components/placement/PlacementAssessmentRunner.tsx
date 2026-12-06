@@ -241,25 +241,43 @@ export const PlacementAssessmentRunner: React.FC<PlacementAssessmentRunnerProps>
           <PlacementMathText content={q.questionText} />
 
           {q.options && q.options.length > 0 ? (
-            <div className="space-y-2">
-              {q.options.map((opt) => {
-                const picked = answers[q.id] === opt.optionKey;
-                return (
-                  <button
-                    key={opt.optionKey}
-                    type="button"
-                    onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: opt.optionKey }))}
-                    className={`w-full flex items-start gap-3 p-3 rounded-xl border text-left text-sm transition cursor-pointer ${
-                      picked ? 'bg-blue-50 border-blue-600 text-blue-900 font-semibold' : 'bg-white border-sky-200 hover:border-blue-400'
-                    }`}
-                  >
-                    <span className="w-6 h-6 rounded bg-sky-100 text-blue-800 font-bold text-xs flex items-center justify-center flex-shrink-0">
-                      {opt.optionKey}
-                    </span>
-                    <span>{opt.optionText}</span>
-                  </button>
-                );
-              })}
+            <div className="space-y-2.5">
+              <p className="text-xs font-bold uppercase tracking-wider text-slate-500">
+                Choose the best option:
+              </p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                {q.options.map((opt) => {
+                  const picked = answers[q.id] === opt.optionKey;
+                  return (
+                    <button
+                      key={opt.optionKey}
+                      type="button"
+                      onClick={() => setAnswers((prev) => ({ ...prev, [q.id]: opt.optionKey }))}
+                      className={`w-full flex items-center justify-between gap-3 p-3.5 rounded-xl border text-left text-sm transition cursor-pointer min-w-0 ${
+                        picked
+                          ? 'bg-blue-50 border-2 border-blue-600 text-blue-950 font-semibold ring-2 ring-blue-500/20'
+                          : 'bg-white border-sky-200 hover:border-blue-400 hover:bg-sky-50/70'
+                      }`}
+                    >
+                      <div className="flex items-start gap-2.5 min-w-0 flex-1">
+                        <span
+                          className={`w-7 h-7 rounded-lg font-bold text-xs flex items-center justify-center flex-shrink-0 ${
+                            picked ? 'bg-blue-600 text-white keep-white' : 'bg-sky-100 text-blue-800'
+                          }`}
+                        >
+                          {opt.optionKey}
+                        </span>
+                        <span className="break-words min-w-0 pt-0.5 leading-relaxed">{opt.optionText}</span>
+                      </div>
+                      {picked && (
+                        <span className="px-2 py-0.5 rounded bg-blue-600 text-white keep-white text-[10px] font-bold uppercase flex-shrink-0">
+                          Selected
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
           ) : (
             <input

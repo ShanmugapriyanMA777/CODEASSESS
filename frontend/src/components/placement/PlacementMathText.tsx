@@ -60,7 +60,7 @@ const CodeFence: React.FC<{ className?: string; children: React.ReactNode }> = (
           <span>{copied ? 'Copied' : 'Copy'}</span>
         </button>
       </div>
-      <pre className="p-3 overflow-x-auto text-xs font-mono leading-relaxed">
+      <pre className="p-3 overflow-x-auto text-xs font-mono leading-relaxed whitespace-pre-wrap break-words max-w-full">
         <code>{codeText}</code>
       </pre>
     </div>
@@ -72,7 +72,7 @@ export const PlacementMathText: React.FC<{ content: string; className?: string }
 
   return (
     <div
-      className={`prose prose-slate dark:prose-invert max-w-none text-sm leading-relaxed break-words whitespace-pre-line [&>p]:my-1.5 [&>ul]:list-disc [&>ul]:pl-5 [&>ol]:list-decimal [&>ol]:pl-5 [&>table]:w-full [&>table]:border-collapse [&>table]:my-2 ${className}`}
+      className={`prose prose-slate dark:prose-invert w-full min-w-0 max-w-full overflow-x-hidden text-sm sm:text-[15px] leading-[1.8] [word-spacing:0.03em] break-words [overflow-wrap:anywhere] [&>p]:my-2 [&>ul]:list-disc [&>ul]:pl-5 [&>ol]:list-decimal [&>ol]:pl-5 [&>table]:w-full [&>table]:border-collapse [&>table]:my-2 ${className}`}
     >
       <ReactMarkdown
         remarkPlugins={[remarkGfm, remarkMath]}

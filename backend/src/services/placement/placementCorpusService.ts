@@ -166,6 +166,67 @@ export function loadBundledPlacementCorpus(): PlacementCorpusBundle | null {
   }
 }
 
+export const CANONICAL_PLACEMENT_SUBJECTS = [
+  'Quantitative Aptitude',
+  'Logical Reasoning',
+  'Verbal Ability',
+  'Data Interpretation',
+  'Puzzles and Brain Teasers',
+  'Coding & Programming',
+  'Technical Interview Preparation',
+  'HR & Managerial Interview Preparation',
+  'Company Placement Patterns',
+];
+
+export const CANONICAL_TOPIC_MERGES: Record<string, string> = {
+  'Average': 'Averages & Problems on Ages',
+  'Percentage': 'Percentages',
+  'Profit And Loss': 'Profit, Loss & Discount',
+  'Simple And Compound Interest': 'Simple & Compound Interest',
+  'Ratio & Proportion': 'Ratio, Mixtures & Partnership',
+  'Time, Distance And Work': 'Time, Speed, Distance & Boats',
+  'Number System': 'Number System, HCF/LCM & Algebra',
+  'Algebra': 'Number System, HCF/LCM & Algebra',
+  'Geometry': 'Geometry, Mensuration & Clocks',
+  'Para Jumbles & Sentence Ordering': 'Sentence Correction & Error Spotting',
+  'Accenture Exam Pattern & Guide': 'Accenture Exam Pattern & Syllabus',
+  'Number & Letter Series': 'Number, Letter Series & Coding',
+};
+
+export const HIDDEN_PLACEMENT_CODES = new Set([
+  'PT-ACCE-0271', 'PT-ACCE-0360', 'PT-ACCE-0361', 'PT-ACCE-0367',
+  'PT-ACCE-0368', 'PT-ACCE-0373', 'PT-ACCE-0377', 'PT-TCS--3286',
+  'PT-TCS-0472', 'PT-TCS-0659', 'PT-WIPR-3556', 'PT-WIPR-3557',
+  'PT-WIPR-3558', 'PT-WIPR-3559', 'PT-WIPR-3561', 'PT-TCS--3400',
+  'PT-TCS--3403', 'PT-TCS--3407', 'PT-TCS--3414', 'PT-TCS--3418',
+  'PT-TCS--3419', 'PT-TCS--3422', 'PT-TCS-2630', 'PT-TCS-2647',
+  'PT-TCS-2648', 'PT-TCS-2649',
+]);
+
+export function parseNumericQNum(raw: any): number {
+  const m = String(raw || '').match(/\d+/);
+  return m ? parseInt(m[0], 10) : 999999;
+}
+
+export function sortPlacementSubjects<T extends { name: string }>(subjects: T[]): T[] {
+  const rankMap = new Map(CANONICAL_PLACEMENT_SUBJECTS.map((name, i) => [name, i]));
+  return [...subjects].sort((a, b) => {
+    const ra = rankMap.has(a.name) ? rankMap.get(a.name)! : 999;
+    const rb = rankMap.has(b.name) ? rankMap.get(b.name)! : 999;
+    if (ra !== rb) return ra - rb;
+    return a.name.localeCompare(b.name);
+  });
+}
+
+export function sortPlacementTopics<T extends { name: string; totalQuestions?: number }>(topics: T[]): T[] {
+  return [...topics].sort((a, b) => {
+    const qa = a.totalQuestions || 0;
+    const qb = b.totalQuestions || 0;
+    if (qb !== qa) return qb - qa;
+    return a.name.localeCompare(b.name);
+  });
+}
+
 export function slugify(text: string): string {
   const s = (text || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 72);
   return s || 'general';
@@ -294,7 +355,7 @@ export function serializeQuestionForStudent(
 
   const media = Array.isArray(q.media) ? q.media : safeJsonParse<any[]>(q.mediaJson, []);
   const optionsRaw = Array.isArray(q.options) ? q.options : [];
-  const options = optionsRaw.map((o: any, idx: number) => ({
+  let options = optionsRaw.map((o: any, idx: number) => ({
     id: o.id,
     optionKey: String(o.optionKey || String.fromCharCode(65 + idx)),
     optionText: String(o.optionText || ''),
@@ -302,14 +363,74 @@ export function serializeQuestionForStudent(
     ...(shouldReveal ? { isCorrect: Boolean(o.isCorrect) } : {}),
   }));
 
+  let questionText = String(q.questionText || '')
+    .replace(/\u00a0/g, ' ')
+    .replace(/(\b\d{1,2}\.)([A-Za-z])/g, '$1 $2')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
+
+  let sharedContext = q.sharedContext
+    ? String(q.sharedContext).replace(/\u00a0/g, ' ').replace(/\n{3,}/g, '\n\n').trim()
+    : null;
+
   const isAnswerAvailable =
     q?.answer?.isAnswerAvailable !== undefined
       ? Boolean(q.answer.isAnswerAvailable)
       : Boolean(q?.isAnswerAvailable);
 
-  const correctOptionKey = q?.answer?.correctOptionKey ?? q?.correctOptionKey ?? null;
-  const answerText = q?.answer?.answerText ?? q?.answerText ?? 'Answer Not Available';
-  const explanationText = q?.explanation?.explanationText ?? q?.explanationText ?? '';
+  let correctOptionKey = q?.answer?.correctOptionKey ?? q?.correctOptionKey ?? null;
+  let answerText = q?.answer?.answerText ?? q?.answerText ?? 'Answer Not Available';
+  let explanationText = q?.explanation?.explanationText ?? q?.explanationText ?? '';
+
+  // Cleanly fix any empty question stems that already carry valid options
+  if (!questionText && options.length > 0) {
+    if (sharedContext && /Identify the part/i.test(sharedContext)) {
+      questionText = 'Identify the segment in the sentence that contains a grammatical error:';
+    } else if (options.length === 5 && sharedContext && /statements/i.test(sharedContext)) {
+      questionText = 'Six statements (A–F) are followed by combinations of three. Choose the option where the third statement logically follows from the first two:';
+    } else {
+      questionText = 'Choose the best option for the sentence/problem below:';
+    }
+  }
+
+  // On-the-fly cleanup for PT-ACCE-0372 or unsplit inline A/B/C/D options if served from older DB
+  if (q.uniqueCode === 'PT-ACCE-0372' && questionText.includes('31-35Q are based on data sufficiency')) {
+    questionText =
+      'Data Sufficiency: A boy has a total of Rs. 4 in 1-rupee and 50-paisa coins.\n' +
+      'How many coins of each type does he have?\n\n' +
+      'Statement I: He has a total of 5 coins.\n' +
+      'Statement II: He has more 1-rupee coins than 50-paisa coins.';
+    options = [
+      { id: 'ds-a', optionKey: 'A', optionText: 'If only Statement I is sufficient to answer the question', orderIndex: 1, ...(shouldReveal ? { isCorrect: true } : {}) },
+      { id: 'ds-b', optionKey: 'B', optionText: 'If only Statement II is sufficient to answer the question', orderIndex: 2, ...(shouldReveal ? { isCorrect: false } : {}) },
+      { id: 'ds-c', optionKey: 'C', optionText: 'If both Statement I and Statement II together are required', orderIndex: 3, ...(shouldReveal ? { isCorrect: false } : {}) },
+      { id: 'ds-d', optionKey: 'D', optionText: 'If neither Statement I nor Statement II is sufficient', orderIndex: 4, ...(shouldReveal ? { isCorrect: false } : {}) },
+    ];
+    correctOptionKey = 'A';
+    answerText = 'A. If only Statement I is sufficient to answer the question';
+    explanationText = 'Let x be 1-rupee coins and y be 50-paisa coins. Value: x + 0.5y = 4. From Statement I: x + y = 5, which uniquely solves to y = 2, x = 3.';
+  } else if (options.length === 0 && /\n+\s*\(?A[\.\)]\s+/i.test(questionText)) {
+    const m = questionText.match(/\n+\s*\(?A[\.\)]\s*([\s\S]*?)\n+\s*\(?B[\.\)]\s*([\s\S]*?)\n+\s*\(?C[\.\)]\s*([\s\S]*?)\n+\s*\(?D[\.\)]\s*([\s\S]*?)(?:\n+\s*(?:Ans(?:wer)?\s*[:\-]+\s*([\s\S]*)))?$/i);
+    if (m && m.index !== undefined) {
+      questionText = questionText.slice(0, m.index).trim();
+      const rawOpts = [m[1], m[2], m[3], m[4]].map((s) => s.replace(/\s+/g, ' ').trim());
+      const rawAns = (m[5] || '').trim();
+      const kMatch = rawAns.match(/^(?:Option\s*)?([ABCD])(?:[\)\.\s]|$)/i);
+      const parsedKey = kMatch ? kMatch[1].toUpperCase() : null;
+      if (parsedKey) correctOptionKey = parsedKey;
+      options = rawOpts.map((txt, idx) => {
+        const key = String.fromCharCode(65 + idx);
+        return {
+          id: `${q.id}-opt-${key}`,
+          optionKey: key,
+          optionText: txt,
+          orderIndex: idx + 1,
+          ...(shouldReveal ? { isCorrect: key === parsedKey } : {}),
+        };
+      });
+    }
+  }
+
   const formulaUsed = q?.explanation?.formulaUsed ?? q?.formulaUsed ?? q?.formula ?? null;
   const sampleAnswers = Array.isArray(q?.sampleAnswers)
     ? q.sampleAnswers
@@ -324,9 +445,9 @@ export function serializeQuestionForStudent(
     topicName: q.topic?.name || q.topic || 'General',
     subtopicId: q.subtopicId || null,
     subtopicName: q.subtopic?.name || q.subtopic || null,
-    questionText: q.questionText,
-    questionType: q.questionType || 'MCQ',
-    sharedContext: q.sharedContext || null,
+    questionText,
+    questionType: options.length >= 2 ? 'MCQ' : (q.questionType || 'MCQ'),
+    sharedContext,
     companyTag: q.companyTag || 'General',
     sourceFilename: q.sourceFilename,
     sourcePageNumber: q.sourcePageNumber || 1,

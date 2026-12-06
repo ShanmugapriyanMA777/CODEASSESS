@@ -20,6 +20,8 @@ interface PlacementPracticeRunnerProps {
   mode: 'learning' | 'practice';
   onModeChange: (m: 'learning' | 'practice') => void;
   onAnswered?: () => void;
+  startNumber?: number;
+  totalCount?: number;
 }
 
 export const PlacementPracticeRunner: React.FC<PlacementPracticeRunnerProps> = ({
@@ -27,6 +29,8 @@ export const PlacementPracticeRunner: React.FC<PlacementPracticeRunnerProps> = (
   mode,
   onModeChange,
   onAnswered,
+  startNumber = 1,
+  totalCount,
 }) => {
   const [currentIdx, setCurrentIdx] = useState(0);
   const [draftAnswer, setDraftAnswer] = useState('');
@@ -123,8 +127,10 @@ export const PlacementPracticeRunner: React.FC<PlacementPracticeRunnerProps> = (
     }
   };
 
+  const displayTotal = totalCount && totalCount > 0 ? totalCount : startNumber - 1 + questions.length;
+
   return (
-    <div className="space-y-4">
+    <div className="w-full min-w-0 max-w-full space-y-4">
       {/* Top Toolbar: Mode Switch + Palette Counter */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-slate-900 border border-sky-200 dark:border-slate-800 rounded-2xl p-3.5 shadow-2xs">
         <div className="flex flex-wrap items-center gap-2">
@@ -156,7 +162,7 @@ export const PlacementPracticeRunner: React.FC<PlacementPracticeRunnerProps> = (
 
         <div className="flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300">
           <span>
-            Question {currentIdx + 1} of {questions.length}
+            Question {startNumber + currentIdx} of {displayTotal}
           </span>
           <div className="flex items-center gap-1">
             <Button
@@ -182,10 +188,11 @@ export const PlacementPracticeRunner: React.FC<PlacementPracticeRunnerProps> = (
       </div>
 
       {/* Main Question Card */}
-      <Card className="p-5 sm:p-6 space-y-4">
+      <Card className="w-full min-w-0 max-w-full overflow-hidden p-5 sm:p-6 space-y-4">
         {/* Question Metadata Badges */}
         <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-sky-100 dark:border-slate-800">
           <div className="flex flex-wrap items-center gap-2">
+            <Badge variant="primary">Q{startNumber + currentIdx}</Badge>
             <Badge variant="indigo">{currentQ.uniqueCode}</Badge>
             <Badge variant="default">{currentQ.questionType.replace(/_/g, ' ')}</Badge>
             <Badge variant="primary">{currentQ.companyTag}</Badge>
@@ -237,7 +244,7 @@ export const PlacementPracticeRunner: React.FC<PlacementPracticeRunnerProps> = (
         )}
 
         {/* Original Question Stem */}
-        <div className="text-slate-900 dark:text-white font-medium">
+        <div className="w-full min-w-0 max-w-full overflow-x-hidden text-slate-900 dark:text-white font-medium">
           <PlacementMathText content={currentQ.questionText} />
         </div>
 
@@ -247,7 +254,7 @@ export const PlacementPracticeRunner: React.FC<PlacementPracticeRunnerProps> = (
             <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               Choose the best option:
             </p>
-            <div className="grid grid-cols-1 gap-2.5">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
               {currentQ.options.map((opt) => {
                 const chosen = draftAnswer.toUpperCase() === opt.optionKey.toUpperCase();
                 const isTrueAns =
@@ -284,12 +291,12 @@ export const PlacementPracticeRunner: React.FC<PlacementPracticeRunnerProps> = (
                         setDraftAnswer(opt.optionKey);
                       }
                     }}
-                    className={`flex items-center gap-3 p-3.5 rounded-xl border text-left text-sm transition cursor-pointer ${cardCls}`}
+                    className={`w-full min-w-0 flex items-center gap-3 p-3.5 rounded-xl border text-left text-sm transition cursor-pointer ${cardCls}`}
                   >
                     <span className={`w-7 h-7 rounded-lg font-bold text-xs flex items-center justify-center flex-shrink-0 transition ${badgeCls}`}>
                       {opt.optionKey}
                     </span>
-                    <span className="flex-1 leading-relaxed">{opt.optionText}</span>
+                    <span className="flex-1 min-w-0 leading-relaxed break-words">{opt.optionText}</span>
                     {!showSolution && chosen && (
                       <span className="px-2 py-0.5 rounded bg-blue-600 text-white keep-white text-[10px] font-bold uppercase flex-shrink-0">
                         Selected
@@ -466,18 +473,18 @@ export const PlacementPracticeRunner: React.FC<PlacementPracticeRunnerProps> = (
 
       {/* Quick Number Navigator Strip */}
       {questions.length > 1 && (
-        <Card className="p-3.5">
+        <Card className="w-full min-w-0 max-w-full overflow-hidden p-3.5">
           <p className="text-xs font-bold text-slate-600 dark:text-slate-400 mb-2">
-            Question Navigator ({questions.length} in current view)
+            Ordered Question Navigator (Q{startNumber}–Q{startNumber + questions.length - 1} of {displayTotal})
           </p>
-          <div className="flex flex-wrap gap-1.5 max-h-28 overflow-y-auto">
+          <div className="flex flex-wrap gap-1.5 max-h-32 overflow-y-auto">
             {questions.map((q, idx) => {
               const rev = revealedMap[q.id];
               const isCurr = idx === currentIdx;
               const isRight = rev?.isCorrect === true || q.lastAttempt?.isCorrect === true;
               const isWrong = rev?.isCorrect === false || q.lastAttempt?.isCorrect === false;
               let btnCls = 'bg-sky-50 text-slate-700 border-sky-200 hover:bg-sky-100';
-              if (isCurr) btnCls = 'bg-blue-600 text-white border-blue-600 font-bold';
+              if (isCurr) btnCls = 'bg-blue-600 text-white keep-white border-blue-600 font-bold';
               else if (isRight) btnCls = 'bg-emerald-100 text-emerald-800 border-emerald-300';
               else if (isWrong) btnCls = 'bg-rose-100 text-rose-800 border-rose-300';
               else if (q.attempted || rev) btnCls = 'bg-indigo-100 text-indigo-800 border-indigo-300';
@@ -487,10 +494,10 @@ export const PlacementPracticeRunner: React.FC<PlacementPracticeRunnerProps> = (
                   key={q.id}
                   type="button"
                   onClick={() => setCurrentIdx(idx)}
-                  className={`w-8 h-8 rounded-lg border text-xs transition cursor-pointer ${btnCls}`}
-                  title={q.uniqueCode}
+                  className={`min-w-[2.25rem] px-1.5 h-8 rounded-lg border text-xs transition cursor-pointer ${btnCls}`}
+                  title={`Q${startNumber + idx} · ${q.uniqueCode}`}
                 >
-                  {idx + 1}
+                  {startNumber + idx}
                 </button>
               );
             })}

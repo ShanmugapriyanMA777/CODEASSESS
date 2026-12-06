@@ -6,14 +6,19 @@ import { sendError, sendSuccess } from '../utils/response.js';
 import { getPublicErrorMessage } from '../config/securityConfig.js';
 import { logAuditEvent } from '../utils/audit.js';
 import {
+  CANONICAL_TOPIC_MERGES,
+  HIDDEN_PLACEMENT_CODES,
   clearPlacementCorpusCache,
   evaluateStudentResponse,
   getMemoryStudentStore,
   isPlacementDbReady,
   loadBundledPlacementCorpus,
+  parseNumericQNum,
   safeJsonParse,
   serializeQuestionForStudent,
   slugifyPlacement,
+  sortPlacementSubjects,
+  sortPlacementTopics,
 } from '../services/placement/placementCorpusService.js';
 import { ensureSubjectHierarchy, processAdminPlacementUpload } from '../services/placement/placementPdfService.js';
 
@@ -23,8 +28,16 @@ import { ensureSubjectHierarchy, processAdminPlacementUpload } from '../services
 
 async function getPublishedCorpusFromFallback() {
   const raw = loadBundledPlacementCorpus();
-  const questions = (raw?.questions || []).filter((q: any) => q.isPublished !== false && q.verificationStatus !== 'REJECTED');
-  const materials = (raw?.learningMaterials || []).filter((m: any) => m.isPublished !== false && m.verificationStatus !== 'REJECTED');
+  const questions = (raw?.questions || []).filter(
+    (q: any) =>
+      q.isPublished !== false &&
+      q.verificationStatus !== 'REJECTED' &&
+      !q.isDuplicate &&
+      !HIDDEN_PLACEMENT_CODES.has(String(q.uniqueCode || ''))
+  );
+  const materials = (raw?.learningMaterials || []).filter(
+    (m: any) => m.isPublished !== false && m.verificationStatus !== 'REJECTED'
+  );
   return { raw, questions, materials };
 }
 
@@ -108,7 +121,17 @@ export async function getPlacementDashboard(req: AuthRequest, res: Response) {
         topicMap.get(tKey).totalMaterials += 1;
       }
 
-      const subjects = Array.from(subjMap.values());
+      const subjects = sortPlacementSubjects(
+        Array.from(subjMap.values())
+          .map((s) => ({
+            ...s,
+            topics: sortPlacementTopics(
+              (s.topics || []).filter((t: any) => t.totalQuestions > 0 || t.totalMaterials > 0)
+            ),
+          }))
+          .filter((s) => s.topics.length > 0)
+      );
+      const totalVisibleTopics = subjects.reduce((sum, s) => sum + s.topics.length, 0);
       const attempted = attemptByQ.size;
       const correct = Array.from(attemptByQ.values()).filter((a) => a.isCorrect === true).length;
       const incorrect = Array.from(attemptByQ.values()).filter((a) => a.isCorrect === false).length;
@@ -116,7 +139,7 @@ export async function getPlacementDashboard(req: AuthRequest, res: Response) {
       return sendSuccess(res, {
         summary: {
           totalSubjects: subjects.length,
-          totalTopics: topicMap.size,
+          totalTopics: totalVisibleTopics,
           totalQuestions: questions.length,
           totalLearningMaterials: materials.length,
           attemptedQuestions: attempted,
@@ -145,7 +168,7 @@ export async function getPlacementDashboard(req: AuthRequest, res: Response) {
             include: {
               _count: {
                 select: {
-                  questions: { where: { isPublished: true } },
+                  questions: { where: { isPublished: true, uniqueCode: { notIn: Array.from(HIDDEN_PLACEMENT_CODES) } } },
                   learningMaterials: { where: { isPublished: true } },
                 },
               },
@@ -153,7 +176,7 @@ export async function getPlacementDashboard(req: AuthRequest, res: Response) {
           },
           _count: {
             select: {
-              questions: { where: { isPublished: true } },
+              questions: { where: { isPublished: true, uniqueCode: { notIn: Array.from(HIDDEN_PLACEMENT_CODES) } } },
               learningMaterials: { where: { isPublished: true } },
             },
           },
@@ -186,7 +209,7 @@ export async function getPlacementDashboard(req: AuthRequest, res: Response) {
 
     const companyRows = await prisma.placementQuestion.groupBy({
       by: ['companyTag'],
-      where: { isPublished: true },
+      where: { isPublished: true, uniqueCode: { notIn: Array.from(HIDDEN_PLACEMENT_CODES) } },
       _count: { id: true },
     });
 
@@ -200,56 +223,86 @@ export async function getPlacementDashboard(req: AuthRequest, res: Response) {
     let totalMaterials = 0;
     let totalTopics = 0;
 
-    const formattedSubjects = subjects
-      .map((s) => {
-        totalQuestions += s._count.questions;
-        totalMaterials += s._count.learningMaterials;
+    const formattedSubjects = sortPlacementSubjects(
+      subjects
+        .map((s) => {
+          totalQuestions += s._count.questions;
+          totalMaterials += s._count.learningMaterials;
 
-        const topics = s.topics
-          .map((t) => {
+          const mergedTopicMap = new Map<string, any>();
+          for (const t of s.topics) {
             const p = progMap.get(t.id);
             const qCount = t._count.questions;
+            const mCount = t._count.learningMaterials;
+            if (qCount === 0 && mCount === 0) continue;
             const attCount = p?.attemptedCount || 0;
             const corrCount = p?.correctCount || 0;
             const incCount = p?.incorrectCount || 0;
-            return {
-              id: t.id,
-              subjectId: s.id,
-              subjectName: s.name,
-              name: t.name,
-              slug: t.slug,
-              description: t.description,
-              totalQuestions: qCount,
-              totalMaterials: t._count.learningMaterials,
-              attemptedCount: attCount,
-              correctCount: corrCount,
-              incorrectCount: incCount,
-              completedLearning: Boolean(p?.completedLearning),
-              completionPercentage: qCount > 0 ? Math.min(100, Math.round((attCount / qCount) * 100)) : p?.completedLearning ? 100 : 0,
-            };
-          })
-          .filter((t) => t.totalQuestions > 0 || t.totalMaterials > 0);
+            const canonicalName = CANONICAL_TOPIC_MERGES[t.name] || t.name;
+            const existing = mergedTopicMap.get(canonicalName);
+            if (!existing) {
+              mergedTopicMap.set(canonicalName, {
+                id: t.id,
+                subjectId: s.id,
+                subjectName: s.name,
+                name: canonicalName,
+                slug: canonicalName === t.name ? t.slug : slugifyPlacement(canonicalName),
+                description: t.description,
+                totalQuestions: qCount,
+                totalMaterials: mCount,
+                attemptedCount: attCount,
+                correctCount: corrCount,
+                incorrectCount: incCount,
+                completedLearning: Boolean(p?.completedLearning),
+                completionPercentage: 0,
+              });
+            } else {
+              existing.id = `${existing.id},${t.id}`;
+              existing.totalQuestions += qCount;
+              existing.totalMaterials += mCount;
+              existing.attemptedCount += attCount;
+              existing.correctCount += corrCount;
+              existing.incorrectCount += incCount;
+              existing.completedLearning = existing.completedLearning || Boolean(p?.completedLearning);
+              if (!existing.description && t.description) existing.description = t.description;
+            }
+          }
 
-        totalTopics += topics.length;
+          const topics = sortPlacementTopics(
+            Array.from(mergedTopicMap.values())
+              .map((t) => ({
+                ...t,
+                completionPercentage:
+                  t.totalQuestions > 0
+                    ? Math.min(100, Math.round((t.attemptedCount / t.totalQuestions) * 100))
+                    : t.completedLearning
+                      ? 100
+                      : 0,
+              }))
+              .filter((t) => t.totalQuestions > 0 || t.totalMaterials > 0)
+          );
 
-        const sAttempted = topics.reduce((sum, t) => sum + t.attemptedCount, 0);
-        const sCorrect = topics.reduce((sum, t) => sum + t.correctCount, 0);
+          totalTopics += topics.length;
 
-        return {
-          id: s.id,
-          name: s.name,
-          slug: s.slug,
-          description: s.description,
-          icon: s.icon,
-          totalQuestions: s._count.questions,
-          totalMaterials: s._count.learningMaterials,
-          attemptedCount: sAttempted,
-          correctCount: sCorrect,
-          completionPercentage: s._count.questions > 0 ? Math.min(100, Math.round((sAttempted / s._count.questions) * 100)) : 0,
-          topics,
-        };
-      })
-      .filter((s) => s.totalQuestions > 0 || s.totalMaterials > 0);
+          const sAttempted = topics.reduce((sum, t) => sum + t.attemptedCount, 0);
+          const sCorrect = topics.reduce((sum, t) => sum + t.correctCount, 0);
+
+          return {
+            id: s.id,
+            name: s.name,
+            slug: s.slug,
+            description: s.description,
+            icon: s.icon,
+            totalQuestions: s._count.questions,
+            totalMaterials: s._count.learningMaterials,
+            attemptedCount: sAttempted,
+            correctCount: sCorrect,
+            completionPercentage: s._count.questions > 0 ? Math.min(100, Math.round((sAttempted / s._count.questions) * 100)) : 0,
+            topics,
+          };
+        })
+        .filter((s) => s.totalQuestions > 0 || s.totalMaterials > 0)
+    );
 
     const uniqueAttempted = latestAttemptByQ.size;
     const totalCorrect = Array.from(latestAttemptByQ.values()).filter((a) => a.isCorrect === true).length;
@@ -309,13 +362,14 @@ export async function getPlacementTopicDetail(req: AuthRequest, res: Response) {
     const dbReady = await isPlacementDbReady();
     if (!dbReady) {
       const { questions, materials } = await getPublishedCorpusFromFallback();
-      const [sSlug, tSlug] = topicId.includes('::') ? topicId.split('::') : ['', slugifyPlacement(topicId)];
-      const topicMaterials = materials.filter(
-        (m: any) => slugifyPlacement(m.topic) === tSlug && (!sSlug || slugifyPlacement(m.subject) === sSlug)
-      );
-      let topicQuestions = questions.filter(
-        (q: any) => slugifyPlacement(q.topic) === tSlug && (!sSlug || slugifyPlacement(q.subject) === sSlug)
-      );
+      const requestedKeys = topicId.split(',').map((s) => s.trim()).filter(Boolean);
+      const matchesTopic = (item: any) =>
+        requestedKeys.some((key) => {
+          const [sSlug, tSlug] = key.includes('::') ? key.split('::') : ['', slugifyPlacement(key)];
+          return slugifyPlacement(item.topic) === tSlug && (!sSlug || slugifyPlacement(item.subject) === sSlug);
+        });
+      const topicMaterials = materials.filter(matchesTopic);
+      let topicQuestions = questions.filter(matchesTopic);
       if (company && company !== 'ALL') topicQuestions = topicQuestions.filter((q: any) => q.companyTag === company);
       if (questionType && questionType !== 'ALL') topicQuestions = topicQuestions.filter((q: any) => q.questionType === questionType);
       if (search) {
@@ -324,8 +378,9 @@ export async function getPlacementTopicDetail(req: AuthRequest, res: Response) {
       }
       topicQuestions.sort(
         (a: any, b: any) =>
-          String(a.sourceFilename || '').localeCompare(String(b.sourceFilename || '')) ||
           Number(a.orderIndex || 0) - Number(b.orderIndex || 0) ||
+          parseNumericQNum(a.questionNumberInSource) - parseNumericQNum(b.questionNumberInSource) ||
+          String(a.sourceFilename || '').localeCompare(String(b.sourceFilename || '')) ||
           Number(a.sourcePageNumber || 0) - Number(b.sourcePageNumber || 0)
       );
 
@@ -335,7 +390,7 @@ export async function getPlacementTopicDetail(req: AuthRequest, res: Response) {
 
       const firstItem = topicQuestions[0] || topicMaterials[0];
       return sendSuccess(res, {
-        subject: { id: sSlug || 'general', name: firstItem?.subject || 'Placement Training' },
+        subject: { id: slugifyPlacement(firstItem?.subject || 'general'), name: firstItem?.subject || 'Placement Training' },
         topic: { id: topicId, name: firstItem?.topic || topicId },
         subtopics: [],
         learningMaterials: topicMaterials.map((m: any, i: number) => ({
@@ -347,13 +402,20 @@ export async function getPlacementTopicDetail(req: AuthRequest, res: Response) {
           media: m.media || [],
         })),
         questions: topicQuestions.slice((page - 1) * limit, page * limit).map((q: any) => serializeQuestionForStudent(q, mode, attemptMap)),
-        pagination: { total: topicQuestions.length, page, totalPages: Math.ceil(topicQuestions.length / limit), limit },
+        pagination: {
+          total: topicQuestions.length,
+          page,
+          totalPages: Math.max(1, Math.ceil(topicQuestions.length / limit)),
+          limit,
+          startNumber: (page - 1) * limit + 1,
+        },
       });
     }
 
-    const topic = await prisma.placementTopic.findFirst({
+    const requestedIds = topicId.split(',').map((s) => s.trim()).filter(Boolean);
+    const matchedTopics = await prisma.placementTopic.findMany({
       where: {
-        OR: [{ id: topicId }, { slug: topicId }],
+        OR: [{ id: { in: requestedIds } }, { slug: { in: requestedIds } }],
         isPublished: true,
       },
       include: {
@@ -362,13 +424,17 @@ export async function getPlacementTopicDetail(req: AuthRequest, res: Response) {
       },
     });
 
-    if (!topic) {
+    if (matchedTopics.length === 0) {
       return sendError(res, 'Placement topic not found', 404);
     }
 
+    const topic = matchedTopics.find((t) => !CANONICAL_TOPIC_MERGES[t.name]) || matchedTopics[0];
+    const topicIds = matchedTopics.map((t) => t.id);
+
     const whereQ: any = {
-      topicId: topic.id,
+      topicId: { in: topicIds },
       isPublished: true,
+      uniqueCode: { notIn: Array.from(HIDDEN_PLACEMENT_CODES) },
     };
     if (company && company !== 'ALL') whereQ.companyTag = company;
     if (questionType && questionType !== 'ALL') whereQ.questionType = questionType;
@@ -382,7 +448,7 @@ export async function getPlacementTopicDetail(req: AuthRequest, res: Response) {
 
     const [learningMaterials, total, rawQuestions, attempts] = await Promise.all([
       prisma.placementLearningMaterial.findMany({
-        where: { topicId: topic.id, isPublished: true },
+        where: { topicId: { in: topicIds }, isPublished: true },
         orderBy: [{ sourcePageNumber: 'asc' }, { orderIndex: 'asc' }],
       }),
       prisma.placementQuestion.count({ where: whereQ }),
@@ -390,7 +456,7 @@ export async function getPlacementTopicDetail(req: AuthRequest, res: Response) {
         where: whereQ,
         skip: (page - 1) * limit,
         take: limit,
-        orderBy: [{ sourceFilename: 'asc' }, { orderIndex: 'asc' }, { sourcePageNumber: 'asc' }, { createdAt: 'asc' }],
+        orderBy: [{ orderIndex: 'asc' }, { sourcePageNumber: 'asc' }, { sourceFilename: 'asc' }, { createdAt: 'asc' }],
         include: {
           subject: { select: { id: true, name: true } },
           topic: { select: { id: true, name: true } },
@@ -401,7 +467,7 @@ export async function getPlacementTopicDetail(req: AuthRequest, res: Response) {
         },
       }),
       prisma.placementPracticeAttempt.findMany({
-        where: { studentId, question: { topicId: topic.id } },
+        where: { studentId, question: { topicId: { in: topicIds } } },
         orderBy: { attemptedAt: 'desc' },
       }),
     ]);
@@ -411,15 +477,16 @@ export async function getPlacementTopicDetail(req: AuthRequest, res: Response) {
       if (!attemptMap.has(a.questionId)) attemptMap.set(a.questionId, a);
     }
 
+    const canonicalTopicName = CANONICAL_TOPIC_MERGES[topic.name] || topic.name;
     return sendSuccess(res, {
       subject: topic.subject,
       topic: {
-        id: topic.id,
-        name: topic.name,
+        id: topicId,
+        name: canonicalTopicName,
         slug: topic.slug,
         description: topic.description,
       },
-      subtopics: topic.subtopics,
+      subtopics: matchedTopics.flatMap((t) => t.subtopics || []),
       learningMaterials: learningMaterials.map((m) => ({
         id: m.id,
         title: m.title,
@@ -439,6 +506,7 @@ export async function getPlacementTopicDetail(req: AuthRequest, res: Response) {
         page,
         totalPages: Math.max(1, Math.ceil(total / limit)),
         limit,
+        startNumber: (page - 1) * limit + 1,
       },
     });
   } catch (err: any) {
@@ -466,7 +534,8 @@ export async function searchPlacementQuestions(req: AuthRequest, res: Response) 
         if (subjectId && subjectId !== 'ALL' && slugifyPlacement(q.subject) !== subjectId && q.subjectId !== subjectId) return false;
         if (topicId && topicId !== 'ALL') {
           const tKey = `${slugifyPlacement(q.subject)}::${slugifyPlacement(q.topic)}`;
-          if (tKey !== topicId && slugifyPlacement(q.topic) !== topicId && q.topicId !== topicId) return false;
+          const tIds = topicId.split(',').map((s) => s.trim()).filter(Boolean);
+          if (!tIds.some((id) => id === tKey || id === slugifyPlacement(q.topic) || id === q.topicId)) return false;
         }
         if (company && company !== 'ALL' && q.companyTag !== company) return false;
         if (questionType && questionType !== 'ALL' && q.questionType !== questionType) return false;
@@ -475,8 +544,9 @@ export async function searchPlacementQuestions(req: AuthRequest, res: Response) 
       });
       filtered.sort(
         (a: any, b: any) =>
-          String(a.sourceFilename || '').localeCompare(String(b.sourceFilename || '')) ||
           Number(a.orderIndex || 0) - Number(b.orderIndex || 0) ||
+          parseNumericQNum(a.questionNumberInSource) - parseNumericQNum(b.questionNumberInSource) ||
+          String(a.sourceFilename || '').localeCompare(String(b.sourceFilename || '')) ||
           Number(a.sourcePageNumber || 0) - Number(b.sourcePageNumber || 0)
       );
       const mem = getMemoryStudentStore(studentId);
@@ -484,13 +554,25 @@ export async function searchPlacementQuestions(req: AuthRequest, res: Response) 
       for (const a of mem.attempts) attemptMap.set(a.questionId, a);
       return sendSuccess(res, {
         questions: filtered.slice((page - 1) * limit, page * limit).map((q: any) => serializeQuestionForStudent(q, mode, attemptMap)),
-        pagination: { total: filtered.length, page, totalPages: Math.max(1, Math.ceil(filtered.length / limit)), limit },
+        pagination: {
+          total: filtered.length,
+          page,
+          totalPages: Math.max(1, Math.ceil(filtered.length / limit)),
+          limit,
+          startNumber: (page - 1) * limit + 1,
+        },
       });
     }
 
-    const where: any = { isPublished: true };
+    const where: any = {
+      isPublished: true,
+      uniqueCode: { notIn: Array.from(HIDDEN_PLACEMENT_CODES) },
+    };
     if (subjectId && subjectId !== 'ALL') where.subjectId = subjectId;
-    if (topicId && topicId !== 'ALL') where.topicId = topicId;
+    if (topicId && topicId !== 'ALL') {
+      const tIds = topicId.split(',').map((s) => s.trim()).filter(Boolean);
+      where.topicId = tIds.length > 1 ? { in: tIds } : tIds[0];
+    }
     if (company && company !== 'ALL') where.companyTag = company;
     if (questionType && questionType !== 'ALL') where.questionType = questionType;
     if (search) {
@@ -509,7 +591,7 @@ export async function searchPlacementQuestions(req: AuthRequest, res: Response) 
         where,
         skip: (page - 1) * limit,
         take: limit,
-        orderBy: [{ sourceFilename: 'asc' }, { orderIndex: 'asc' }, { sourcePageNumber: 'asc' }],
+        orderBy: [{ orderIndex: 'asc' }, { sourcePageNumber: 'asc' }, { sourceFilename: 'asc' }, { createdAt: 'asc' }],
         include: {
           subject: { select: { id: true, name: true } },
           topic: { select: { id: true, name: true } },
@@ -532,7 +614,13 @@ export async function searchPlacementQuestions(req: AuthRequest, res: Response) 
 
     return sendSuccess(res, {
       questions: rows.map((q) => serializeQuestionForStudent(q, mode, attemptMap)),
-      pagination: { total, page, totalPages: Math.max(1, Math.ceil(total / limit)), limit },
+      pagination: {
+        total,
+        page,
+        totalPages: Math.max(1, Math.ceil(total / limit)),
+        limit,
+        startNumber: (page - 1) * limit + 1,
+      },
     });
   } catch (err: any) {
     return sendError(res, getPublicErrorMessage(err, 'Failed to search placement questions'), 500);
@@ -678,17 +766,18 @@ export async function markTopicLearningCompleted(req: AuthRequest, res: Response
       mem.completedTopicIds.add(topicId);
       return sendSuccess(res, { topicId, completedLearning: true }, 'Learning material marked complete');
     }
-    const topic = await prisma.placementTopic.findUnique({ where: { id: topicId } });
+    const primaryTopicId = topicId.split(',').map((s) => s.trim()).filter(Boolean)[0] || topicId;
+    const topic = await prisma.placementTopic.findUnique({ where: { id: primaryTopicId } });
     if (!topic) return sendError(res, 'Topic not found', 404);
 
-    const totalQ = await prisma.placementQuestion.count({ where: { topicId, isPublished: true } });
+    const totalQ = await prisma.placementQuestion.count({ where: { topicId: primaryTopicId, isPublished: true } });
     const progress = await prisma.placementStudentProgress.upsert({
-      where: { studentId_topicId: { studentId, topicId } },
+      where: { studentId_topicId: { studentId, topicId: primaryTopicId } },
       update: { completedLearning: true, totalQuestions: totalQ, lastActivityAt: new Date() },
       create: {
         studentId,
         subjectId: topic.subjectId,
-        topicId,
+        topicId: primaryTopicId,
         totalQuestions: totalQ,
         completedLearning: true,
       },
@@ -714,7 +803,8 @@ export async function startPlacementTest(req: AuthRequest, res: Response) {
         if (subjectId && subjectId !== 'ALL' && slugifyPlacement(q.subject) !== subjectId) return false;
         if (topicId && topicId !== 'ALL') {
           const tKey = `${slugifyPlacement(q.subject)}::${slugifyPlacement(q.topic)}`;
-          if (tKey !== topicId && slugifyPlacement(q.topic) !== topicId) return false;
+          const tIds = String(topicId).split(',').map((s) => s.trim()).filter(Boolean);
+          if (!tIds.some((id) => id === tKey || id === slugifyPlacement(q.topic))) return false;
         }
         if (companyTag && companyTag !== 'ALL' && q.companyTag !== companyTag) return false;
         return true;
@@ -736,11 +826,15 @@ export async function startPlacementTest(req: AuthRequest, res: Response) {
 
     const where: any = {
       isPublished: true,
+      uniqueCode: { notIn: Array.from(HIDDEN_PLACEMENT_CODES) },
       answer: { isAnswerAvailable: true },
       questionType: { in: ['MCQ', 'NUMERICAL', 'FILL_IN_BLANK', 'TRUE_FALSE', 'LOGICAL_REASONING', 'VERBAL_ABILITY'] },
     };
-    if (topicId) where.topicId = String(topicId);
-    if (subjectId) where.subjectId = String(subjectId);
+    if (topicId && topicId !== 'ALL') {
+      const tIds = String(topicId).split(',').map((s) => s.trim()).filter(Boolean);
+      where.topicId = tIds.length > 1 ? { in: tIds } : tIds[0];
+    }
+    if (subjectId && subjectId !== 'ALL') where.subjectId = String(subjectId);
     if (companyTag && companyTag !== 'ALL') where.companyTag = String(companyTag);
 
     const pool = await prisma.placementQuestion.findMany({
