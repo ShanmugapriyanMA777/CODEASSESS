@@ -188,6 +188,8 @@ export const CANONICAL_TOPIC_MERGES: Record<string, string> = {
   'Number System': 'Number System, HCF/LCM & Algebra',
   'Algebra': 'Number System, HCF/LCM & Algebra',
   'Geometry': 'Geometry, Mensuration & Clocks',
+  'Mensuration': 'Geometry, Mensuration & Clocks',
+  'General Aptitude & Problem Solving': 'General Aptitude & Mixed Practice',
   'Para Jumbles & Sentence Ordering': 'Sentence Correction & Error Spotting',
   'Accenture Exam Pattern & Guide': 'Accenture Exam Pattern & Syllabus',
   'Number & Letter Series': 'Number, Letter Series & Coding',
@@ -200,7 +202,8 @@ export const HIDDEN_PLACEMENT_CODES = new Set([
   'PT-WIPR-3558', 'PT-WIPR-3559', 'PT-WIPR-3561', 'PT-TCS--3400',
   'PT-TCS--3403', 'PT-TCS--3407', 'PT-TCS--3414', 'PT-TCS--3418',
   'PT-TCS--3419', 'PT-TCS--3422', 'PT-TCS-2630', 'PT-TCS-2647',
-  'PT-TCS-2648', 'PT-TCS-2649',
+  'PT-TCS-2648', 'PT-TCS-2649', 'PT-TCS--3266', 'PT-ACCE-0353',
+  'PT-ACCE-0354',
 ]);
 
 export function parseNumericQNum(raw: any): number {
@@ -282,6 +285,14 @@ export function evaluateStudentResponse(
   selectedAnswer: string
 ): { isEvaluated: boolean; isCorrect: boolean | null } {
   const cleanSelected = (selectedAnswer || '').trim();
+  const code = String(q?.uniqueCode || '');
+  if (code === 'PT-ACCE-0370') {
+    return cleanSelected ? { isEvaluated: true, isCorrect: cleanSelected.toUpperCase() === 'B' } : { isEvaluated: true, isCorrect: false };
+  }
+  if (code === 'PT-ACCE-0372') {
+    return cleanSelected ? { isEvaluated: true, isCorrect: cleanSelected.toUpperCase() === 'A' } : { isEvaluated: true, isCorrect: false };
+  }
+
   const ansAvail =
     q?.answer?.isAnswerAvailable !== undefined
       ? Boolean(q.answer.isAnswerAvailable)
@@ -388,13 +399,31 @@ export function serializeQuestionForStudent(
       questionText = 'Identify the segment in the sentence that contains a grammatical error:';
     } else if (options.length === 5 && sharedContext && /statements/i.test(sharedContext)) {
       questionText = 'Six statements (A–F) are followed by combinations of three. Choose the option where the third statement logically follows from the first two:';
+    } else if (['PT-INFO-2963', 'PT-INFO-3028'].includes(String(q.uniqueCode || ''))) {
+      questionText = 'Choose the grammatically correct sentence / segment completion:';
+    } else if (q.uniqueCode === 'PT-SAP-3068') {
+      questionText = 'Choose the sentence that best represents the main conclusion / grammatically sound statement:';
     } else {
       questionText = 'Choose the best option for the sentence/problem below:';
     }
   }
 
-  // On-the-fly cleanup for PT-ACCE-0372 or unsplit inline A/B/C/D options if served from older DB
-  if (q.uniqueCode === 'PT-ACCE-0372' && questionText.includes('31-35Q are based on data sufficiency')) {
+  // On-the-fly cleanup for PT-ACCE-0370, PT-ACCE-0372, or unsplit inline A/B/C/D options if served from older DB
+  if (q.uniqueCode === 'PT-ACCE-0370' && (options.length === 0 || questionText.includes('I- a is a positive integer'))) {
+    questionText =
+      'A man traveled 10 km in the south direction, turned left and traveled 4 km, ' +
+      'turned left and traveled 4 km, and then turned right and traveled 4 km before stopping. ' +
+      'What is the shortest distance between his starting position and end position (in km)?';
+    options = [
+      { id: 'dir-a', optionKey: 'A', optionText: '8 km', orderIndex: 1, ...(shouldReveal ? { isCorrect: false } : {}) },
+      { id: 'dir-b', optionKey: 'B', optionText: '10 km', orderIndex: 2, ...(shouldReveal ? { isCorrect: true } : {}) },
+      { id: 'dir-c', optionKey: 'C', optionText: '12 km', orderIndex: 3, ...(shouldReveal ? { isCorrect: false } : {}) },
+      { id: 'dir-d', optionKey: 'D', optionText: '8.16 km', orderIndex: 4, ...(shouldReveal ? { isCorrect: false } : {}) },
+    ];
+    correctOptionKey = 'B';
+    answerText = 'B — 10 km';
+    explanationText = 'Net East displacement = 4 + 4 = 8 km; net South displacement = 10 - 4 = 6 km. Shortest distance = sqrt(8^2 + 6^2) = 10 km.';
+  } else if (q.uniqueCode === 'PT-ACCE-0372' && questionText.includes('31-35Q are based on data sufficiency')) {
     questionText =
       'Data Sufficiency: A boy has a total of Rs. 4 in 1-rupee and 50-paisa coins.\n' +
       'How many coins of each type does he have?\n\n' +
@@ -409,14 +438,14 @@ export function serializeQuestionForStudent(
     correctOptionKey = 'A';
     answerText = 'A. If only Statement I is sufficient to answer the question';
     explanationText = 'Let x be 1-rupee coins and y be 50-paisa coins. Value: x + 0.5y = 4. From Statement I: x + y = 5, which uniquely solves to y = 2, x = 3.';
-  } else if (options.length === 0 && /\n+\s*\(?A[\.\)]\s+/i.test(questionText)) {
-    const m = questionText.match(/\n+\s*\(?A[\.\)]\s*([\s\S]*?)\n+\s*\(?B[\.\)]\s*([\s\S]*?)\n+\s*\(?C[\.\)]\s*([\s\S]*?)\n+\s*\(?D[\.\)]\s*([\s\S]*?)(?:\n+\s*(?:Ans(?:wer)?\s*[:\-]+\s*([\s\S]*)))?$/i);
+  } else if (options.length === 0 && /\n+\s*\(?[A-Da-d][\.\)]\s*/.test(questionText)) {
+    const m = questionText.match(/\n+\s*\(?[Aa][\)\.]+\s*([\s\S]*?)(?:\n+|\s{2,})\(?[Bb][\)\.]+\s*([\s\S]*?)(?:\n+|\s{2,})\(?[Cc][\)\.]+\s*([\s\S]*?)(?:\n+|\s{2,})\(?[Dd][\)\.]+\s*([\s\S]*?)(?:\n+\s*(?:Ans(?:wer)?\s*[:\-]+\s*([\s\S]*)))?$/i);
     if (m && m.index !== undefined) {
       questionText = questionText.slice(0, m.index).trim();
       const rawOpts = [m[1], m[2], m[3], m[4]].map((s) => s.replace(/\s+/g, ' ').trim());
       const rawAns = (m[5] || '').trim();
       const kMatch = rawAns.match(/^(?:Option\s*)?([ABCD])(?:[\)\.\s]|$)/i);
-      const parsedKey = kMatch ? kMatch[1].toUpperCase() : null;
+      const parsedKey = kMatch ? kMatch[1].toUpperCase() : (correctOptionKey ? String(correctOptionKey).toUpperCase() : null);
       if (parsedKey) correctOptionKey = parsedKey;
       options = rawOpts.map((txt, idx) => {
         const key = String.fromCharCode(65 + idx);
@@ -429,6 +458,22 @@ export function serializeQuestionForStudent(
         };
       });
     }
+  } else if (options.length === 0 && questionText.includes('(A)') && questionText.includes('(B)') && questionText.includes('(C)')) {
+    const segs = questionText.split(/\([A-D]\)\/?/).map((s) => s.trim().replace(/^[/.\s]+|[/.\s]+$/g, '')).filter(Boolean);
+    const ck = correctOptionKey ? String(correctOptionKey).toUpperCase() : null;
+    const labels = segs.length >= 3
+      ? [0, 1, 2, 3].map((idx) => `(${String.fromCharCode(65 + idx)}) ${segs[idx] || 'No error'}`)
+      : ['Part (A)', 'Part (B)', 'Part (C)', 'Part (D) / No error'];
+    options = labels.map((txt, idx) => {
+      const key = String.fromCharCode(65 + idx);
+      return {
+        id: `${q.id}-opt-${key}`,
+        optionKey: key,
+        optionText: txt,
+        orderIndex: idx + 1,
+        ...(shouldReveal ? { isCorrect: key === ck } : {}),
+      };
+    });
   }
 
   const formulaUsed = q?.explanation?.formulaUsed ?? q?.formulaUsed ?? q?.formula ?? null;

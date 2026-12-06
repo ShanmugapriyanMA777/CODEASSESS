@@ -41,6 +41,30 @@ async function getPublishedCorpusFromFallback() {
   return { raw, questions, materials };
 }
 
+function dedupeAndCleanMaterials(mats: any[]): any[] {
+  const bundled = loadBundledPlacementCorpus();
+  const cleanMensuration = (bundled?.learningMaterials || []).find(
+    (bm: any) => bm.isPublished !== false && String(bm.title || '').startsWith('Mensuration')
+  );
+  const seen = new Set<string>();
+  const out: any[] = [];
+  for (const m of mats) {
+    let md = String(m.contentMarkdown || '').trim();
+    if (md.length < 80) continue;
+    if (md.startsWith('direction. It also takes a lot of 2.')) continue;
+    let title = String(m.title || '');
+    if (cleanMensuration && title.startsWith('Mensuration') && (md.includes('F\nHG I\nKJ') || md.includes('®'))) {
+      md = cleanMensuration.contentMarkdown;
+      title = cleanMensuration.title;
+    }
+    const sig = md.toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 95);
+    if (!sig || seen.has(sig)) continue;
+    seen.add(sig);
+    out.push({ ...m, title, contentMarkdown: md });
+  }
+  return out;
+}
+
 export async function getPlacementDashboard(req: AuthRequest, res: Response) {
   try {
     const studentId = req.user!.id;
@@ -301,7 +325,7 @@ export async function getPlacementDashboard(req: AuthRequest, res: Response) {
             topics,
           };
         })
-        .filter((s) => s.totalQuestions > 0 || s.totalMaterials > 0)
+        .filter((s) => s.totalQuestions > 0)
     );
 
     const uniqueAttempted = latestAttemptByQ.size;
@@ -393,14 +417,16 @@ export async function getPlacementTopicDetail(req: AuthRequest, res: Response) {
         subject: { id: slugifyPlacement(firstItem?.subject || 'general'), name: firstItem?.subject || 'Placement Training' },
         topic: { id: topicId, name: firstItem?.topic || topicId },
         subtopics: [],
-        learningMaterials: topicMaterials.map((m: any, i: number) => ({
-          ...m,
-          id: m.id || `mat-${i}`,
-          formulas: m.formulas || [],
-          tables: m.tables || [],
-          examples: m.examples || [],
-          media: m.media || [],
-        })),
+        learningMaterials: dedupeAndCleanMaterials(
+          topicMaterials.map((m: any, i: number) => ({
+            ...m,
+            id: m.id || `mat-${i}`,
+            formulas: m.formulas || [],
+            tables: m.tables || [],
+            examples: m.examples || [],
+            media: m.media || [],
+          }))
+        ),
         questions: topicQuestions.slice((page - 1) * limit, page * limit).map((q: any) => serializeQuestionForStudent(q, mode, attemptMap)),
         pagination: {
           total: topicQuestions.length,
@@ -487,19 +513,21 @@ export async function getPlacementTopicDetail(req: AuthRequest, res: Response) {
         description: topic.description,
       },
       subtopics: matchedTopics.flatMap((t) => t.subtopics || []),
-      learningMaterials: learningMaterials.map((m) => ({
-        id: m.id,
-        title: m.title,
-        materialType: m.materialType,
-        contentMarkdown: m.contentMarkdown,
-        formulas: safeJsonParse<string[]>(m.formulasJson, []),
-        tables: safeJsonParse<any[]>(m.tablesJson, []),
-        examples: safeJsonParse<string[]>(m.examplesJson, []),
-        media: safeJsonParse<any[]>(m.mediaJson, []),
-        sourceFilename: m.sourceFilename,
-        sourcePageNumber: m.sourcePageNumber,
-        verificationStatus: m.verificationStatus,
-      })),
+      learningMaterials: dedupeAndCleanMaterials(
+        learningMaterials.map((m) => ({
+          id: m.id,
+          title: m.title,
+          materialType: m.materialType,
+          contentMarkdown: m.contentMarkdown,
+          formulas: safeJsonParse<string[]>(m.formulasJson, []),
+          tables: safeJsonParse<any[]>(m.tablesJson, []),
+          examples: safeJsonParse<string[]>(m.examplesJson, []),
+          media: safeJsonParse<any[]>(m.mediaJson, []),
+          sourceFilename: m.sourceFilename,
+          sourcePageNumber: m.sourcePageNumber,
+          verificationStatus: m.verificationStatus,
+        }))
+      ),
       questions: rawQuestions.map((q) => serializeQuestionForStudent(q, mode, attemptMap)),
       pagination: {
         total,

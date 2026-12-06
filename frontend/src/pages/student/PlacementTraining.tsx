@@ -9,6 +9,7 @@ import {
 import { PlacementMathText } from '../../components/placement/PlacementMathText';
 import { PlacementPracticeRunner } from '../../components/placement/PlacementPracticeRunner';
 import { PlacementAssessmentRunner } from '../../components/placement/PlacementAssessmentRunner';
+import { PlacementStudyGuideBody } from '../../components/placement/PlacementStudyGuideBody';
 import {
   BookOpen,
   Brain,
@@ -733,11 +734,12 @@ export const PlacementTraining: React.FC = () => {
               {topicTab === 'MATERIAL' && (
                 <div className="space-y-4">
                   {topicDetail?.learningMaterials?.length > 0 ? (
-                    topicDetail.learningMaterials.map((mat: PlacementLearningMaterial) => (
+                    topicDetail.learningMaterials.map((mat: PlacementLearningMaterial, mIdx: number) => (
                       <Card key={mat.id} className="w-full min-w-0 max-w-full overflow-hidden p-5 sm:p-6 space-y-4">
                         <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-sky-100 dark:border-slate-800">
                           <div>
                             <div className="flex flex-wrap items-center gap-2 mb-1">
+                              <Badge variant="primary">Guide {String(mIdx + 1).padStart(2, '0')}</Badge>
                               <Badge variant="indigo">{mat.materialType}</Badge>
                             </div>
                             <h3 className="text-base font-bold text-slate-900 dark:text-white">
@@ -759,7 +761,7 @@ export const PlacementTraining: React.FC = () => {
                           </div>
                         )}
 
-                        <PlacementMathText content={mat.contentMarkdown} />
+                        <PlacementStudyGuideBody contentMarkdown={mat.contentMarkdown} />
 
                         {mat.examples && mat.examples.length > 0 && (
                           <div className="rounded-xl bg-sky-50/80 dark:bg-slate-800/70 border border-sky-200 dark:border-slate-700 p-4 space-y-2">
