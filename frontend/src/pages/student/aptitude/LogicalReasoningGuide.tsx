@@ -9,6 +9,7 @@ import {
   MASTERY_UNITS,
   MasteryPracticeQuestion,
   MasteryTopic,
+  PRACTICE_SET_A_QUESTIONS,
   SUGGESTED_STUDY_PLAN,
   TEN_WEEK_MASTERY_PLAN,
   getPracticeForTopic,
@@ -19,6 +20,7 @@ import {
   resolveTopicId,
   slugifyHeading,
 } from '../../../data/aptitude';
+import { ChooseBestOptionQuiz } from '../../../components/aptitude/ChooseBestOptionQuiz';
 import { TopicVisualShowcase } from '../../../components/aptitude/TopicVisualDiagrams';
 import {
   GitBranch,
@@ -274,6 +276,57 @@ const MarkdownRenderer: React.FC<{ markdown: string }> = ({ markdown }) => {
                 );
               })}
             </div>
+          ),
+        });
+        i++;
+        continue;
+      }
+
+      // 0c2. Inline Interactive Practice MCQ Block (:::practice-mcq <topicId>)
+      if (trimmed.startsWith(':::practice-mcq ')) {
+        const targetTopicId = trimmed.replace(':::practice-mcq ', '').trim();
+        const topicQuestions = PRACTICE_SET_A_QUESTIONS.filter(
+          (q) => q.topicId === targetTopicId
+        );
+        rawBlocks.push({
+          kind: 'other',
+          key: `pmcq-${i}`,
+          node: (
+            <div key={`pmcq-${i}`} className="min-w-0">
+              <ChooseBestOptionQuiz questions={topicQuestions} hideTopicBadge />
+            </div>
+          ),
+        });
+        i++;
+        continue;
+      }
+
+      // 0c3. Collapsible Spoiler Block for Reference Answer Key Tables (:::spoiler <title> ... :::)
+      if (trimmed.startsWith(':::spoiler')) {
+        const summaryTitle =
+          trimmed.replace(':::spoiler', '').trim() || 'Show Answer Key & Explanations';
+        const innerLines: string[] = [];
+        i++;
+        while (i < lines.length && lines[i].trim() !== ':::') {
+          innerLines.push(lines[i]);
+          i++;
+        }
+        rawBlocks.push({
+          kind: 'other',
+          key: `spoiler-${i}`,
+          node: (
+            <details
+              key={`spoiler-${i}`}
+              className="group rounded-2xl border border-sky-200 bg-sky-50/50 p-4 sm:p-5 space-y-4 min-w-0"
+            >
+              <summary className="cursor-pointer font-bold text-xs sm:text-sm text-blue-800 hover:text-blue-950 flex items-center gap-2 select-none list-none">
+                <ChevronRight className="w-4 h-4 transition-transform group-open:rotate-90 text-blue-600 flex-shrink-0" />
+                <span>{summaryTitle}</span>
+              </summary>
+              <div className="pt-3 border-t border-sky-200/70 min-w-0">
+                <MarkdownRenderer markdown={innerLines.join('\n')} />
+              </div>
+            </details>
           ),
         });
         i++;
@@ -963,9 +1016,6 @@ const InteractivePracticeQuiz: React.FC<InteractivePracticeQuizProps> = ({
   unitScope,
 }) => {
   const [quizMode, setQuizMode] = useState<'topic' | 'unit'>('topic');
-  const [selectedAnswers, setSelectedAnswers] = useState<Record<number, number>>({});
-  const [isSubmitted, setIsSubmitted] = useState(false);
-  const [score, setScore] = useState(0);
 
   const questions: MasteryPracticeQuestion[] = useMemo(() => {
     if (quizMode === 'topic') {
@@ -979,34 +1029,6 @@ const InteractivePracticeQuiz: React.FC<InteractivePracticeQuizProps> = ({
     return pool;
   }, [quizMode, activeTopic.number, activeTopic.id, activeTopic.unitId, unitScope]);
 
-  useEffect(() => {
-    setSelectedAnswers({});
-    setIsSubmitted(false);
-    setScore(0);
-  }, [activeTopic.id, unitScope, quizMode]);
-
-  const handleSelect = (qId: number, optIndex: number) => {
-    if (isSubmitted) return;
-    setSelectedAnswers((prev) => ({ ...prev, [qId]: optIndex }));
-  };
-
-  const handleSubmit = () => {
-    let correctCount = 0;
-    questions.forEach((q) => {
-      if (selectedAnswers[q.id] === q.correctAnswer) {
-        correctCount++;
-      }
-    });
-    setScore(correctCount);
-    setIsSubmitted(true);
-  };
-
-  const handleReset = () => {
-    setSelectedAnswers({});
-    setIsSubmitted(false);
-    setScore(0);
-  };
-
   const unitLabel =
     unitScope === 'all' ? 'All Units (Sample)' : getUnitMeta(unitScope).title;
 
@@ -1017,7 +1039,7 @@ const InteractivePracticeQuiz: React.FC<InteractivePracticeQuizProps> = ({
         <div className="bg-gradient-to-r from-blue-600 via-sky-600 to-indigo-600 px-6 py-5 text-white flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-white/20 text-white text-[11px] font-bold mb-1 uppercase tracking-wider">
-              <Sparkles className="w-3 h-3" /> PDF Practice Sets With Answers
+              <Sparkles className="w-3 h-3" /> Practice Questions · Choose Best Option
             </div>
             <h2 className="text-xl font-black">
               {quizMode === 'topic'
@@ -1025,7 +1047,7 @@ const InteractivePracticeQuiz: React.FC<InteractivePracticeQuizProps> = ({
                 : `Full Practice Set: ${unitLabel}`}
             </h2>
             <p className="text-sky-100 text-xs mt-0.5">
-              Aim for about 90 seconds per question. Mark any mistakes and review them after three days.
+              Choose the best option for each question, check answers immediately, or submit the full set together.
             </p>
           </div>
 
@@ -1052,144 +1074,12 @@ const InteractivePracticeQuiz: React.FC<InteractivePracticeQuizProps> = ({
                 {unitScope === 'all' ? 12 : getPracticeForUnit(unitScope).length} Q)
               </button>
             </div>
-
-            {isSubmitted ? (
-              <div className="bg-white/20 backdrop-blur-xs rounded-2xl px-5 py-2 text-center">
-                <div className="text-xl font-black">
-                  {score}/{questions.length}
-                </div>
-                <div className="text-[11px] font-semibold text-sky-100">
-                  {score >= Math.ceil(questions.length * 0.8)
-                    ? 'Outstanding!'
-                    : score >= Math.ceil(questions.length * 0.6)
-                    ? 'Good Effort!'
-                    : 'Needs Review'}
-                </div>
-              </div>
-            ) : (
-              <div className="text-right text-xs text-sky-100 font-medium">
-                <span>
-                  {Object.keys(selectedAnswers).length} / {questions.length} answered
-                </span>
-              </div>
-            )}
           </div>
         </div>
 
-        {/* Questions list */}
-        <div className="p-5 sm:p-7 md:p-8 space-y-6">
-          {questions.map((q, idx) => {
-            const userPick = selectedAnswers[q.id];
-            const isCorrect = isSubmitted && userPick === q.correctAnswer;
-            const isWrong =
-              isSubmitted && userPick !== undefined && userPick !== q.correctAnswer;
-
-            return (
-              <div
-                key={q.id}
-                className={`p-5 sm:p-6 rounded-2xl border transition-all min-w-0 ${
-                  isSubmitted
-                    ? isCorrect
-                      ? 'bg-emerald-50/60 border-emerald-300'
-                      : isWrong
-                      ? 'bg-rose-50/60 border-rose-300'
-                      : 'bg-slate-50 border-slate-200'
-                    : 'bg-white border-sky-100 hover:border-sky-300'
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded bg-sky-100 text-sky-800">
-                    {q.topicTag}
-                  </span>
-                  {isSubmitted && (
-                    <span
-                      className={`text-xs sm:text-sm font-bold ${
-                        isCorrect ? 'text-emerald-700' : 'text-rose-600'
-                      }`}
-                    >
-                      {isCorrect ? '✓ Correct (+1)' : '✗ Incorrect (0)'}
-                    </span>
-                  )}
-                </div>
-
-                <p className="text-[15px] sm:text-base font-bold text-slate-900 mb-4 leading-[1.7] [word-spacing:0.03em] break-words">
-                  <span className="text-blue-600 mr-2">Q{idx + 1}.</span> {q.question}
-                </p>
-
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                  {q.options.map((opt, optIdx) => {
-                    const isChosen = userPick === optIdx;
-                    const isTheCorrectOne = optIdx === q.correctAnswer;
-
-                    let optCls =
-                      'bg-white border-sky-100 text-slate-700 hover:bg-sky-50 hover:border-sky-300';
-
-                    if (isSubmitted) {
-                      if (isTheCorrectOne) {
-                        optCls = 'bg-emerald-100 border-emerald-400 text-emerald-900 font-bold';
-                      } else if (isChosen) {
-                        optCls = 'bg-rose-100 border-rose-300 text-rose-800 line-through';
-                      } else {
-                        optCls = 'bg-slate-50 border-slate-200 text-slate-400';
-                      }
-                    } else if (isChosen) {
-                      optCls =
-                        'bg-sky-100 border-sky-400 text-sky-900 font-bold ring-2 ring-sky-300';
-                    }
-
-                    return (
-                      <button
-                        key={optIdx}
-                        disabled={isSubmitted}
-                        onClick={() => handleSelect(q.id, optIdx)}
-                        className={`flex items-start gap-3 p-3.5 sm:p-4 rounded-xl border text-xs sm:text-sm text-left transition-all min-w-0 ${optCls}`}
-                      >
-                        <span className="w-6 h-6 rounded-md bg-sky-100 text-sky-800 flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">
-                          {String.fromCharCode(65 + optIdx)}
-                        </span>
-                        <span className="leading-[1.6] [word-spacing:0.03em] break-words min-w-0">{opt}</span>
-                      </button>
-                    );
-                  })}
-                </div>
-
-                {isSubmitted && (
-                  <div
-                    className={`mt-4 p-4 rounded-xl text-xs sm:text-sm space-y-1.5 ${
-                      isCorrect
-                        ? 'bg-emerald-100/70 text-emerald-900'
-                        : 'bg-amber-50 text-amber-900 border border-amber-200'
-                    }`}
-                  >
-                    <div className="font-bold flex items-center gap-1.5">
-                      <HelpCircle className="w-4 h-4 flex-shrink-0" />
-                      <span>Answer & Working:</span>
-                    </div>
-                    <p className="leading-[1.75] [word-spacing:0.03em] break-words">{q.explanation}</p>
-                  </div>
-                )}
-              </div>
-            );
-          })}
-
-          <div className="flex items-center gap-3 pt-2">
-            {!isSubmitted ? (
-              <button
-                onClick={handleSubmit}
-                disabled={Object.keys(selectedAnswers).length === 0}
-                className="px-6 py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 disabled:bg-slate-300 disabled:cursor-not-allowed text-white font-bold text-xs sm:text-sm shadow-md transition"
-              >
-                Submit Answers ({Object.keys(selectedAnswers).length}/{questions.length} completed)
-              </button>
-            ) : (
-              <button
-                onClick={handleReset}
-                className="px-6 py-3 rounded-2xl bg-sky-700 hover:bg-sky-800 text-white font-bold text-xs sm:text-sm shadow-md transition"
-              >
-                Reset & Retake Test
-              </button>
-            )}
-          </div>
+        {/* Questions list rendered via interactive ChooseBestOptionQuiz */}
+        <div className="p-5 sm:p-7 md:p-8">
+          <ChooseBestOptionQuiz questions={questions} />
         </div>
       </div>
     </div>

@@ -505,80 +505,11 @@ For a timed test, read the premises once to identify categories, then sketch onl
 
 Attempt each question before checking the answer key. Unless stated otherwise, use the traditional existence convention only where the question or examination requires it.
 
-**Q1. All programmers are graduates. All graduates are employees. Which conclusion follows?**
-- **A.** All employees are programmers.
-- **B.** All programmers are employees.
-- **C.** Some employees are not graduates.
-- **D.** No programmer is an employee.
-
-**Q2. No artist is an engineer. Some engineers are teachers. Which conclusion follows?**
-- **A.** Some teachers are not artists.
-- **B.** No teacher is an artist.
-- **C.** All teachers are engineers.
-- **D.** Some artists are teachers.
-
-**Q3. Some books are novels. All novels are interesting. Which conclusion follows?**
-- **A.** All books are interesting.
-- **B.** Some books are interesting.
-- **C.** No books are interesting.
-- **D.** All interesting things are novels.
-
-**Q4. All A are B. No B is C. What follows?**
-- **A.** All A are C.
-- **B.** No A is C.
-- **C.** Some C are A.
-- **D.** All C are B.
-
-**Q5. Some students are not athletes. Which statement is definitely true?**
-- **A.** All students are athletes.
-- **B.** Some athletes are not students.
-- **C.** At least one student is not an athlete.
-- **D.** No student is an athlete.
-
-**Q6. Some A are B. Some B are C. Which conclusion definitely follows?**
-- **A.** Some A are C.
-- **B.** All A are C.
-- **C.** No A is C.
-- **D.** None of these.
-
-**Q7. Should schools introduce computer-based examinations? Argument: Computer-based exams can provide faster evaluation and reduce manual processing.**
-- **A.** Strong argument.
-- **B.** Weak argument.
-- **C.** Irrelevant argument.
-- **D.** Emotional argument.
-
-**Q8. A company reduced its product price to attract customers. Which is an implicit assumption?**
-- **A.** All customers will purchase the product.
-- **B.** Price may influence customers’ purchasing decisions.
-- **C.** The company will become the market leader.
-- **D.** All competitors will increase their prices.
-
-**Q9. No fish is a bird. All birds are animals. Which conclusion follows under traditional existence assumptions?**
-- **A.** No fish is an animal.
-- **B.** Some animals are not fish.
-- **C.** All animals are birds.
-- **D.** Some fish are birds.
-
-**Q10. All A are B. Which is its contradictory statement?**
-- **A.** No A is B.
-- **B.** Some A are B.
-- **C.** Some A are not B.
-- **D.** All B are A.
-
-**Q11. The college introduced a digital attendance system to improve attendance monitoring. Which assumption is necessary?**
-- **A.** Every student likes technology.
-- **B.** The system can record attendance information.
-- **C.** Attendance will become 100%.
-- **D.** Every student owns a laptop.
-
-**Q12. Should public libraries be expanded? Argument: Libraries provide access to books and learning resources for people who may not be able to purchase them. Evaluate the argument.**
-- **A.** Strong and relevant.
-- **B.** Weak because it is emotional.
-- **C.** Irrelevant.
-- **D.** It predicts a guaranteed result.
+:::practice-mcq deductive-reasoning
 
 ### **Unit 11 – Answer Key and Final Revision**
 
+:::spoiler Show Reference Answer Key & Explanations Table (Q1–Q12)
 | Q | Answer | Explanation |
 | --- | --- | --- |
 | 1 | B | Programmers are inside graduates, and graduates are inside employees. Thus all programmers are employees. |
@@ -593,6 +524,7 @@ Attempt each question before checking the answer key. Unless stated otherwise, u
 | 10 | C | A and O are contradictory: All A are B versus Some A are not B. |
 | 11 | B | The system must be capable of recording attendance for the stated objective to make sense. |
 | 12 | A | The reason directly supports the proposal with a practical access-to-resources benefit. |
+:::
 
 #### **FINAL REVISION – QUICK REFERENCE**
 
@@ -1306,57 +1238,13 @@ VERIFY – Is there exactly one supported answer?
 
 ### **16–17. Practice Test – Questions 1 to 15**
 
-Choose the most accurate answer. Use a family tree where necessary.
+Choose the most accurate answer. Use a family tree where necessary. Before checking the answer key, review whether each question provides enough information to identify the person's gender and exact family connection.
 
-**Q1. A is the father of B. B is the sister of C. How is A related to C?**
-- **A.** Uncle · **B.** Father · **C.** Brother · **D.** Grandfather
-
-**Q2. P is the mother of Q. Q is the father of R. How is P related to R?**
-- **A.** Aunt · **B.** Mother · **C.** Grandmother · **D.** Sister
-
-**Q3. Ravi is male. His mother's only daughter has a son named K. How is K related to Ravi?**
-- **A.** Nephew · **B.** Cousin · **C.** Brother · **D.** Son
-
-**Q4. My mother's brother is the father of a girl. How is the girl related to me?**
-- **A.** Paternal cousin · **B.** Maternal cousin · **C.** Niece · **D.** Aunt
-
-**Q5. Pointing to a person, Arun says, “He is the son of my father's father.” What can be concluded?**
-- **A.** Definitely father · **B.** Definitely uncle · **C.** Father or paternal uncle · **D.** Brother
-
-**Q6. M is the sister of N. N is the mother of T. How is M related to T?**
-- **A.** Paternal aunt · **B.** Maternal aunt · **C.** Niece · **D.** Grandmother
-
-**Q7. A is married to B. B is the mother of C. What is A's relationship to C if A's gender is not stated?**
-- **A.** Father · **B.** Mother · **C.** Parent / step-parent status not fully specified · **D.** Uncle
-
-**Q8. If X + Y means X is the father of Y, and Y − Z means Y is the sister of Z, what is X in relation to Z under the usual full-sibling convention?**
-- **A.** Mother · **B.** Father · **C.** Sister · **D.** Uncle
-
-**Q9. A woman says, “The boy is the son of my mother's only daughter.” If she is her mother's only daughter, how is the boy related to her?**
-- **A.** Nephew · **B.** Son · **C.** Brother · **D.** Cousin
-
-**Q10. R is the brother of S. S is the father of T. How is R related to T?**
-- **A.** Maternal uncle · **B.** Paternal uncle · **C.** Nephew · **D.** Grandfather
-
-**Q11. A is the daughter of B. B is the son of C. How is C related to A?**
-- **A.** Grandparent; gender not specified · **B.** Grandmother · **C.** Grandfather · **D.** Aunt
-
-**Q12. A man says, “The person is the child of my father's only daughter.” How is the person related to him?**
-- **A.** Son or daughter of his sister · **B.** His own child · **C.** His cousin · **D.** His uncle
-
-**Q13. Pointing to a woman, Arun says, “She is the wife of my mother's brother.” How is the woman related to Arun?**
-- **A.** Paternal aunt · **B.** Maternal aunt by marriage · **C.** Mother-in-law · **D.** Sister
-
-**Q14. A and B are siblings. A is male. B has a daughter D. How is D related to A?**
-- **A.** Niece · **B.** Nephew · **C.** Cousin · **D.** Sister
-
-**Q15. K is the spouse of L. L is the sibling of M. What is K's exact gender and relation to M?**
-- **A.** Brother-in-law, male · **B.** Sister-in-law, female · **C.** Sibling-in-law; gender cannot be determined · **D.** Cousin
-
-Before checking the answer key, review whether each question provides enough information to identify the person's gender and exact family connection.
+:::practice-mcq blood-relations
 
 ### **18. Answer Key & Final Revision**
 
+:::spoiler Show Reference Answer Key & Explanations Table (Q1–Q15)
 | Q | Answer | Explanation |
 | --- | --- | --- |
 | 1 | B – Father | A is B's father; B and C are siblings, so A is C's father under the usual shared-parent convention. |
@@ -1374,6 +1262,7 @@ Before checking the answer key, review whether each question provides enough inf
 | 13 | B – Maternal aunt by marriage | She is the wife of Arun's mother's brother. |
 | 14 | A – Niece | D is the daughter of A's sibling; A is male. |
 | 15 | C – Sibling-in-law; gender cannot be determined | K is married to M's sibling. The wording does not identify K's gender. |
+:::
 
 #### **FINAL QUICK-REVISION CARD**
 
@@ -1704,28 +1593,13 @@ For a simple coordinate system: North increases the vertical coordinate; East in
 
 ### **18–19. Practice Test – Questions 1 to 15**
 
-Try these without looking at the answer key. Draw a compass or route sketch where needed.
+Try these without looking at the answer key. Draw a compass or route sketch where needed. Suggested time: 8 minutes for Part 1 (Q1–Q8). Verify that each answer includes the correct unit and direction wherever required.
 
-1. A person faces North and turns right. Which direction do they face?
-2. A person faces South and turns left. Which direction do they face?
-3. A person faces West, turns 180°, then turns left. What is the final direction?
-4. A person walks 4 m North and 3 m East. What is the shortest distance from the start?
-5. A person walks 9 m East and 9 m West. What is the displacement?
-6. In the usual morning convention, in which direction does a shadow fall?
-7. A person walks 6 m South and 8 m West. In which direction is the endpoint from the start?
-8. A person faces East and turns 90° anticlockwise. Which direction do they face?
-9. A person walks 10 m North, 4 m South and 3 m East. Find the shortest distance from the starting point.
-10. Facing South, a person turns right twice. Which direction do they face?
-11. A person walks 5 m West, 12 m North and 5 m East. Find the final position from the start.
-12. In the usual evening convention, the Sun is in which direction and the shadow falls in which direction?
-13. A person faces North-West and turns 90° clockwise. What is the new direction?
-14. A person walks 3 km East, 4 km South and 3 km West. Find the final displacement.
-15. A person faces North, turns 270° clockwise, then 90° anticlockwise. Which direction do they face?
-
-Suggested time: 8 minutes for Part 1 (Q1–Q8). Before checking the key, verify that each answer includes the correct unit and direction wherever required.
+:::practice-mcq directional-sense
 
 ### **20. Answer Key, Explanations & Final Revision**
 
+:::spoiler Show Reference Answer Key & Explanations Table (Q1–Q15)
 | Q | Answer | Reason |
 | --- | --- | --- |
 | 1 | East | Right from North is East. |
@@ -1743,6 +1617,7 @@ Suggested time: 8 minutes for Part 1 (Q1–Q8). Before checking the key, verify 
 | 13 | North-East | NW rotated 90° clockwise becomes NE. |
 | 14 | 4 km South | East and West cancel. |
 | 15 | South *(PDF note corrects initial print "North")* | 270° clockwise equals 90° anticlockwise; then 90° anticlockwise totals 180° from North = South. |
+:::
 
 :::callout
 Corrections highlighted: Q3 final direction is North; Q15 final direction is South. Read the sequence step by step rather than relying on intuition.

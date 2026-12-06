@@ -243,50 +243,65 @@ export const PlacementPracticeRunner: React.FC<PlacementPracticeRunnerProps> = (
 
         {/* Question Input Area by Original Type */}
         {isObjectiveMcq ? (
-          <div className="grid grid-cols-1 gap-2.5 pt-1">
-            {currentQ.options.map((opt) => {
-              const chosen = draftAnswer.toUpperCase() === opt.optionKey.toUpperCase();
-              const isTrueAns =
-                showSolution &&
-                displayCorrectKey &&
-                opt.optionKey.toUpperCase() === displayCorrectKey.toUpperCase();
+          <div className="space-y-2.5 pt-1">
+            <p className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+              Choose the best option:
+            </p>
+            <div className="grid grid-cols-1 gap-2.5">
+              {currentQ.options.map((opt) => {
+                const chosen = draftAnswer.toUpperCase() === opt.optionKey.toUpperCase();
+                const isTrueAns =
+                  showSolution &&
+                  displayCorrectKey &&
+                  opt.optionKey.toUpperCase() === displayCorrectKey.toUpperCase();
 
-              let cardCls =
-                'bg-white dark:bg-slate-900 border-sky-200 dark:border-slate-700 hover:border-blue-400 text-slate-800 dark:text-slate-200';
-              if (showSolution && displayCorrectKey) {
-                if (isTrueAns) {
+                let cardCls =
+                  'bg-white dark:bg-slate-900 border-sky-200 dark:border-slate-700 hover:border-blue-400 hover:bg-sky-50/70 text-slate-800 dark:text-slate-200';
+                let badgeCls =
+                  'bg-sky-100 dark:bg-slate-800 text-blue-800 dark:text-sky-300 border border-sky-200';
+                if (showSolution && displayCorrectKey) {
+                  if (isTrueAns) {
+                    cardCls =
+                      'bg-emerald-50 dark:bg-emerald-950/30 border-2 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-semibold';
+                    badgeCls = 'bg-emerald-600 text-white keep-white border border-emerald-600';
+                  } else if (chosen && !isTrueAns) {
+                    cardCls =
+                      'bg-rose-50 dark:bg-rose-950/30 border-2 border-rose-400 text-rose-800 dark:text-rose-200';
+                    badgeCls = 'bg-rose-600 text-white keep-white border border-rose-600';
+                  }
+                } else if (chosen) {
                   cardCls =
-                    'bg-emerald-50 dark:bg-emerald-950/30 border-emerald-500 text-emerald-900 dark:text-emerald-200 font-semibold';
-                } else if (chosen && !isTrueAns) {
-                  cardCls =
-                    'bg-rose-50 dark:bg-rose-950/30 border-rose-400 text-rose-800 dark:text-rose-200';
+                    'bg-blue-50 dark:bg-blue-950/40 border-2 border-blue-600 text-blue-950 dark:text-blue-200 font-semibold ring-2 ring-blue-500/20';
+                  badgeCls = 'bg-blue-600 text-white keep-white border border-blue-600';
                 }
-              } else if (chosen) {
-                cardCls =
-                  'bg-blue-50 dark:bg-blue-950/40 border-blue-600 text-blue-900 dark:text-blue-200 font-semibold ring-2 ring-blue-500/20';
-              }
 
-              return (
-                <button
-                  key={opt.optionKey}
-                  type="button"
-                  onClick={() => {
-                    if (!showSolution || !submittedResult) {
-                      setDraftAnswer(opt.optionKey);
-                    }
-                  }}
-                  className={`flex items-start gap-3 p-3 rounded-xl border text-left text-sm transition cursor-pointer ${cardCls}`}
-                >
-                  <span className="w-7 h-7 rounded-lg bg-sky-100 dark:bg-slate-800 text-blue-800 dark:text-sky-300 font-bold text-xs flex items-center justify-center flex-shrink-0">
-                    {opt.optionKey}
-                  </span>
-                  <span className="pt-0.5 flex-1">{opt.optionText}</span>
-                  {showSolution && isTrueAns && (
-                    <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0 mt-0.5" />
-                  )}
-                </button>
-              );
-            })}
+                return (
+                  <button
+                    key={opt.optionKey}
+                    type="button"
+                    onClick={() => {
+                      if (!showSolution || !submittedResult) {
+                        setDraftAnswer(opt.optionKey);
+                      }
+                    }}
+                    className={`flex items-center gap-3 p-3.5 rounded-xl border text-left text-sm transition cursor-pointer ${cardCls}`}
+                  >
+                    <span className={`w-7 h-7 rounded-lg font-bold text-xs flex items-center justify-center flex-shrink-0 transition ${badgeCls}`}>
+                      {opt.optionKey}
+                    </span>
+                    <span className="flex-1 leading-relaxed">{opt.optionText}</span>
+                    {!showSolution && chosen && (
+                      <span className="px-2 py-0.5 rounded bg-blue-600 text-white keep-white text-[10px] font-bold uppercase flex-shrink-0">
+                        Selected
+                      </span>
+                    )}
+                    {showSolution && isTrueAns && (
+                      <CheckCircle2 className="w-5 h-5 text-emerald-600 flex-shrink-0" />
+                    )}
+                  </button>
+                );
+              })}
+            </div>
           </div>
         ) : isTrueFalse ? (
           <div className="flex gap-3">
