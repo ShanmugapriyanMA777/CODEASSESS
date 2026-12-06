@@ -168,6 +168,158 @@ const MarkdownRenderer: React.FC<{ markdown: string }> = ({ markdown }) => {
         continue;
       }
 
+      // 0a. PDF Hero Banner (:::pdf-hero ... :::)
+      if (trimmed === ':::pdf-hero') {
+        const heroLines: string[] = [];
+        i++;
+        while (i < lines.length && lines[i].trim() !== ':::') {
+          if (lines[i].trim()) heroLines.push(lines[i].trim());
+          i++;
+        }
+        nodes.push(
+          <div
+            key={`hero-${i}`}
+            className="my-4 rounded-2xl bg-[#133252] px-6 py-9 md:py-11 text-center shadow-md space-y-2.5 border border-[#1e4a76]"
+          >
+            {heroLines[0] && (
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-wide uppercase keep-white">
+                {heroLines[0]}
+              </h1>
+            )}
+            {heroLines[1] && (
+              <p className="text-sm sm:text-base font-medium text-sky-100 keep-white">
+                {heroLines[1]}
+              </p>
+            )}
+            {heroLines.slice(2).map((ln, li) => (
+              <p key={li} className="text-xs sm:text-sm text-sky-200 pt-1 keep-white">
+                {ln}
+              </p>
+            ))}
+          </div>
+        );
+        i++;
+        continue;
+      }
+
+      // 0b. Callout Box (:::callout ... :::)
+      if (trimmed === ':::callout') {
+        const callLines: string[] = [];
+        i++;
+        while (i < lines.length && lines[i].trim() !== ':::') {
+          if (lines[i].trim()) callLines.push(lines[i].trim());
+          i++;
+        }
+        nodes.push(
+          <div
+            key={`callout-${i}`}
+            className="my-4 rounded-xl bg-[#eef6fd] border border-[#6ea3d1] px-4 py-3 text-xs sm:text-sm font-semibold text-[#133252] leading-relaxed shadow-2xs space-y-1"
+          >
+            {callLines.map((ln, ci) => (
+              <p key={ci}>{formatInline(ln)}</p>
+            ))}
+          </div>
+        );
+        i++;
+        continue;
+      }
+
+      // 0c. Reasoning / Algorithm Vertical Chain (:::chain ... :::)
+      if (trimmed === ':::chain') {
+        const chainItems: string[] = [];
+        i++;
+        while (i < lines.length && lines[i].trim() !== ':::') {
+          if (lines[i].trim()) chainItems.push(lines[i].trim());
+          i++;
+        }
+        nodes.push(
+          <div key={`chain-${i}`} className="my-5 flex flex-col items-center space-y-1.5">
+            {chainItems.map((item, idx) => {
+              const isLast = idx === chainItems.length - 1;
+              return (
+                <React.Fragment key={idx}>
+                  <div
+                    className={`w-full max-w-xl px-4 py-2.5 rounded-xl border-2 text-center text-xs sm:text-sm font-bold shadow-2xs ${
+                      isLast
+                        ? 'bg-[#eaf5ec] border-[#3b8a42] text-[#17421c]'
+                        : 'bg-[#eef6fd] border-[#356f9e] text-[#133252]'
+                    }`}
+                  >
+                    {formatInline(item)}
+                  </div>
+                  {!isLast && (
+                    <div className="text-[#356f9e] font-bold text-sm leading-none py-0.5 select-none">
+                      ↓
+                    </div>
+                  )}
+                </React.Fragment>
+              );
+            })}
+          </div>
+        );
+        i++;
+        continue;
+      }
+
+      // 0d. Inline Categorical Venn Diagram (:::venn TYPE_A | TYPE_E | TYPE_I | TYPE_O)
+      if (trimmed.startsWith(':::venn ')) {
+        const kind = trimmed.replace(':::venn ', '').trim();
+        const captions: Record<string, string> = {
+          TYPE_A: 'A is completely inside B',
+          TYPE_E: 'The two categories do not overlap',
+          TYPE_I: 'X marks at least one shared member',
+          TYPE_O: 'X is in A but outside B',
+        };
+        nodes.push(
+          <div
+            key={`venn-${i}`}
+            className="my-4 rounded-2xl bg-[#f4f8fc] border border-sky-200/80 py-5 px-4 flex flex-col items-center justify-center shadow-2xs"
+          >
+            <svg viewBox="0 0 260 130" className="w-60 sm:w-64 h-32 mx-auto">
+              {kind === 'TYPE_A' && (
+                <>
+                  <circle cx="130" cy="65" r="54" fill="#eef6fc" stroke="#25547b" strokeWidth="2.5" />
+                  <circle cx="112" cy="70" r="28" fill="#ffffff" stroke="#1b8a78" strokeWidth="2.5" />
+                  <text x="112" y="74" textAnchor="middle" fontSize="14" fontWeight="800" fill="#133252">A</text>
+                  <text x="174" y="25" textAnchor="middle" fontSize="14" fontWeight="800" fill="#133252">B</text>
+                </>
+              )}
+              {kind === 'TYPE_E' && (
+                <>
+                  <circle cx="78" cy="65" r="42" fill="#ffffff" stroke="#25547b" strokeWidth="2.5" />
+                  <circle cx="182" cy="65" r="42" fill="#ffffff" stroke="#25547b" strokeWidth="2.5" />
+                  <text x="78" y="70" textAnchor="middle" fontSize="14" fontWeight="800" fill="#133252">A</text>
+                  <text x="182" y="70" textAnchor="middle" fontSize="14" fontWeight="800" fill="#133252">B</text>
+                </>
+              )}
+              {kind === 'TYPE_I' && (
+                <>
+                  <circle cx="102" cy="65" r="46" fill="#eef6fc" fillOpacity="0.6" stroke="#25547b" strokeWidth="2.5" />
+                  <circle cx="158" cy="65" r="46" fill="#eef6fc" fillOpacity="0.5" stroke="#25547b" strokeWidth="2.5" />
+                  <circle cx="130" cy="65" r="5" fill="#c0392b" />
+                  <text x="68" y="24" textAnchor="middle" fontSize="14" fontWeight="800" fill="#133252">A</text>
+                  <text x="192" y="24" textAnchor="middle" fontSize="14" fontWeight="800" fill="#133252">B</text>
+                </>
+              )}
+              {kind === 'TYPE_O' && (
+                <>
+                  <circle cx="102" cy="65" r="46" fill="#eef6fc" fillOpacity="0.6" stroke="#25547b" strokeWidth="2.5" />
+                  <circle cx="158" cy="65" r="46" fill="#eef6fc" fillOpacity="0.4" stroke="#25547b" strokeWidth="2.5" />
+                  <circle cx="76" cy="65" r="5" fill="#c0392b" />
+                  <text x="68" y="24" textAnchor="middle" fontSize="14" fontWeight="800" fill="#133252">A</text>
+                  <text x="192" y="24" textAnchor="middle" fontSize="14" fontWeight="800" fill="#133252">B</text>
+                </>
+              )}
+            </svg>
+            <p className="text-[11px] sm:text-xs italic text-slate-600 mt-1.5">
+              {captions[kind] || kind}
+            </p>
+          </div>
+        );
+        i++;
+        continue;
+      }
+
       // 1. Math block \[ ... \]
       if (trimmed.startsWith('\\[') || trimmed.includes('\\[')) {
         let mathText = trimmed;
@@ -225,13 +377,13 @@ const MarkdownRenderer: React.FC<{ markdown: string }> = ({ markdown }) => {
             >
               <table className="w-full text-xs border-collapse">
                 <thead>
-                  <tr className="bg-sky-100/80 text-sky-900 border-b border-sky-200">
+                  <tr className="bg-[#133252] border-b border-[#1e4a76]">
                     {headerCells.map((h, hi) => (
                       <th
                         key={hi}
-                        className="px-3.5 py-2.5 text-left font-bold border-r border-sky-200 last:border-r-0"
+                        className="px-3.5 py-2.5 text-left font-bold keep-white border-r border-[#1e4a76] last:border-r-0"
                       >
-                        {formatInline(h)}
+                        <span className="keep-white">{formatInline(h)}</span>
                       </th>
                     ))}
                   </tr>
@@ -263,7 +415,7 @@ const MarkdownRenderer: React.FC<{ markdown: string }> = ({ markdown }) => {
         nodes.push(
           <h4
             key={`h4-${i}`}
-            className="text-xs sm:text-sm font-black text-indigo-800 mt-4 mb-1.5 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-indigo-50/90 border border-indigo-200/80"
+            className="text-sm sm:text-[15px] font-bold text-[#1d5a8a] mt-5 mb-1.5 border-l-2 border-[#1d5a8a] pl-2.5"
           >
             {textOnly}
           </h4>
@@ -1158,7 +1310,7 @@ export const AptitudeMasteryGuide: React.FC<AptitudeMasteryGuideProps> = ({
                   {/* Subtopics Accordion */}
                   <div
                     className={`overflow-hidden transition-all duration-300 ${
-                      isExpanded ? 'max-h-96 opacity-100' : 'max-h-0 opacity-0'
+                      isExpanded ? 'max-h-[540px] opacity-100' : 'max-h-0 opacity-0'
                     }`}
                   >
                     <div className="pl-9 pr-2 py-1 space-y-0.5 border-l-2 border-sky-100 ml-5 my-0.5">

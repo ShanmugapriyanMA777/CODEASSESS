@@ -10,148 +10,623 @@ export const UNIT1_DEDUCTIVE_TOPICS: MasteryTopic[] = [
     shortTitle: 'Deductive Reasoning',
     difficulty: 'Foundational',
     subtopics: [
-      makeSubTopic('1.1 Meaning'),
-      makeSubTopic('1.2 Components of deductive reasoning'),
-      makeSubTopic('1.3 Four fundamental types of statements'),
-      makeSubTopic('1.4 Important rules'),
-      makeSubTopic('1.5 Different question patterns'),
-      makeSubTopic('1.6 Solved example'),
-      makeSubTopic('1.7 Statement and assumption example'),
-      makeSubTopic('1.8 Statement and argument example'),
-      makeSubTopic('1.9 Two-premise syllogism chart & extra examples'),
-      makeSubTopic('1.10 Tricks and common traps'),
+      makeSubTopic('Overview, Learning Outcomes & Contents'),
+      makeSubTopic('Unit 1 – Fundamentals of Deductive Reasoning'),
+      makeSubTopic('Unit 2 – Four Types of Categorical Statements'),
+      makeSubTopic('Unit 3 – Conversion, Contradiction and Obversion'),
+      makeSubTopic('Unit 4 – Syllogism and Middle-Term Relationships'),
+      makeSubTopic('Unit 5 – Three-Statement Syllogisms'),
+      makeSubTopic('Unit 6 – Either/Or Conclusions'),
+      makeSubTopic('Unit 7 – Statement and Assumption'),
+      makeSubTopic('Unit 8 – Statement and Argument'),
+      makeSubTopic('Unit 9 – Master Solving Strategies'),
+      makeSubTopic('Unit 10 – Comprehensive Placement Practice'),
+      makeSubTopic('Unit 11 – Answer Key and Final Revision'),
     ],
-    markdown: `## **1. Deductive Reasoning**
+    markdown: `:::pdf-hero
+DEDUCTIVE REASONING
+Complete Detailed Study Material
+Concepts • Logical Rules • Venn Diagrams • Solved Examples • Placement Practice
+:::
 
-*Course 24SD311 · Aptitude and Coding Skills–1 — Complete Detailed Study Material.* Deductive reasoning checks whether you can draw **logically guaranteed conclusions** strictly from stated premises, without bringing in outside assumptions.
+### **Overview, Learning Outcomes & Contents**
 
-### **1.1 Meaning**
+#### **PURPOSE OF THIS MATERIAL**
 
-Deductive reasoning is a logical thinking process in which we use given facts or statements to arrive at a conclusion. It moves from a **general rule** to a **specific conclusion**.
+A structured classroom-style resource for understanding deductive reasoning and applying it accurately in placement aptitude examinations. It develops the concepts in the supplied study material and adds explanatory diagrams, worked examples, solving methods and practice questions.
 
-**Example:**
+#### **LEARNING OUTCOMES**
 
-- All humans need oxygen.
-- Ravi is a human.
-- Therefore, Ravi needs oxygen.
+- Understand premises, inferences, conclusions, validity and counterexamples.
+- Recognise A, E, I and O categorical statements and their relationships.
+- Apply conversion and contradiction rules carefully.
+- Solve syllogisms using middle terms and Venn diagrams.
+- Evaluate Either/Or conclusions, assumptions and arguments.
 
-The conclusion is obtained strictly using the information provided. If the premises are true, the conclusion *must* be true.
+#### **CONTENTS**
 
-### **1.2 Components of deductive reasoning**
-
-| Component | Explanation |
+| Unit | Topic |
 | --- | --- |
-| Premise | Information given in the question |
-| Inference | Logical understanding of the premises |
-| Conclusion | Result obtained from the premises |
-| Validity | Whether the conclusion logically follows |
+| 1 | Fundamentals of Deductive Reasoning |
+| 2 | Four Types of Categorical Statements |
+| 3 | Conversion, Contradiction and Obversion Rules |
+| 4 | Syllogism and Middle-Term Relationships |
+| 5 | Three-Statement Syllogisms |
+| 6 | Either/Or Conclusions |
+| 7 | Statement and Assumption |
+| 8 | Statement and Argument |
+| 9 | Master Solving Strategies |
+| 10 | Comprehensive Placement Practice |
+| 11 | Answer Key and Final Revision |
 
-### **1.3 Four fundamental types of statements**
+:::callout
+How to use this guide: Read the concept, study the diagram, work through the solved example, and then attempt the practice questions without looking at the answer key.
+:::
 
-These four categorical statement forms are the foundation of all syllogism questions:
+### **Unit 1 – Fundamentals of Deductive Reasoning**
 
-| Code | Name | Standard Form | Example | Exact Meaning |
-| --- | --- | --- | --- | --- |
-| Type A | Universal affirmative | All A are B | All doctors are educated | Every doctor belongs to the educated category |
-| Type E | Universal negative | No A is B | No fish is a bird | There is no common member between the two groups |
-| Type I | Particular affirmative | Some A are B | Some students are athletes | At least one student is an athlete |
-| Type O | Particular negative | Some A are not B | Some students are not programmers | At least one student does not belong to the programmer category |
+#### **1.1 Introduction**
 
-### **1.4 Important rules**
+Deductive reasoning is a method of logical thinking in which a conclusion is derived from one or more given premises by applying logical rules. It moves from accepted information to a conclusion that must follow if the premises are true and the reasoning is valid.
 
-1. **All A are B** does *not* mean **All B are A**. (Valid partial conversion: *Some B are A*.)
-2. **Some A are B** can be reversed cleanly to **Some B are A**.
-3. **No A is B** can be reversed cleanly to **No B is A**.
-4. **Some A are not B** cannot automatically be reversed.
-5. Every conclusion must be supported strictly by the given information.
-6. **Do not use outside knowledge.** Even if a premise says "All cats are tables", treat it as 100% true for that question.
+**Example:** Every member of a particular class has an identity card. Arun belongs to that class. Therefore, Arun has an identity card. The conclusion is guaranteed by the premises; it is not a guess.
 
-### **1.5 Different question patterns**
+#### **1.2 The parts of an argument**
 
-- **Syllogisms** (2 or more premises with 2 or 3 conclusions)
-- **Statement and conclusion** (cause-effect / direct consequence)
-- **Statement and assumption** (silent unstated prerequisite)
-- **Statement and argument** (strong vs weak policy/reasoned claim)
-- **Cause and effect**
-- **Logical deductions**
-
-### **1.6 Solved example**
-
-**Statements:**
-
-- All computers are machines.
-- All machines require energy.
-- Some energy-consuming devices are portable.
-
-**Conclusions:**
-
-- I. All computers require energy.
-- II. All portable devices are computers.
-- III. Some machines are computers.
-
-**Analysis:**
-
-- **Conclusion I** follows through the transitive chain between computers → machines → require energy (\`A + A = A\`).
-- **Conclusion II** does **not** follow ("some portable" is unlinked to "computers", and we cannot jump from "some" to "all").
-- **Conclusion III** depends on whether the existence of computers is established; under the usual modern logical interpretation, universal statements alone do not establish existence (whereas classical/Aristotelian exam papers treat "Some B are A" as following from "All A are B").
-
-**Important examination tip:** Be careful with the existence assumption in syllogisms. Follow the convention used by your question paper.
-
-### **1.7 Statement and assumption example**
-
-**Statement:** "The government introduced free online courses to improve students' technical skills."
-
-**Possible assumptions:**
-
-- Students need opportunities to improve technical skills.
-- Online courses can help students learn.
-
-*Analysis:* Negate either statement ("students do not need opportunities" or "online courses cannot help learn") and the original policy collapses. Therefore **both are reasonable underlying assumptions**.
-
-Answer: Both assumptions I and II are implicit
-
-### **1.8 Statement and argument example**
-
-**Question:** Should colleges conduct placement training?
-
-- **Argument 1:** Yes, because it helps students prepare for employment.
-- **Argument 2:** No, because students should not learn anything outside their syllabus.
-
-*Analysis:* Argument 1 gives a direct, practical, relevant reason aligned with college career outcomes. Argument 2 is weak and narrow-minded.
-
-Answer: Only Argument 1 is strong
-
-### **1.9 Two-premise syllogism chart & extra examples**
-
-| Premise 1 | Premise 2 | Definite Conclusion |
+| Part | Meaning | Example |
 | --- | --- | --- |
-| All A are B (A) | All B are C (A) | All A are C (A) |
-| All A are B (A) | No B is C (E) | No A is C (E) |
-| Some A are B (I) | All B are C (A) | Some A are C (I) |
-| Some A are B (I) | No B is C (E) | Some A are not C (O) |
-| No A is B (E) | All B are C (A) | Some C are not A (O in C→A order) |
-| All A are B (A) | Some B are C (I) | No definite conclusion |
-| Some A are B (I) | Some B are C (I) | No definite conclusion |
-| No A is B (E) | No B is C (E) | No definite conclusion |
+| Premise 1 | A given statement or fact | All mammals are animals. |
+| Premise 2 | Another given statement | All dogs are mammals. |
+| Conclusion | The result derived from premises | All dogs are animals. |
 
-**Example (Complementary pair — Either / Or).** Statements: Some A are B. Some B are C. Conclusions: I. Some A are C. II. No A is C.
+#### **The reasoning chain**
 
-*Solution.* Neither follows alone (\`I + I\` gives no definite conclusion). However, "Some A are C" (\`I\`) and "No A is C" (\`E\`) form a contradictory complementary pair covering every Venn diagram case.
+:::chain
+All dogs are mammals
+All mammals are animals
+Therefore, all dogs are animals
+:::
 
-Answer: Either Conclusion I or II follows
+#### **1.3 Truth, validity and soundness**
 
-**Example (All + No).** Statements: All pens are books. No book is a table. Conclusions: I. No pen is a table. II. Some tables are pens.
+Truth asks whether a statement matches reality. Validity asks whether the conclusion follows logically from the premises. Soundness means the argument is valid and its premises are actually true.
 
-*Solution.* \`A + E\` gives "No pen is a table", so Conclusion I follows. Conclusion II contradicts I.
+A question may deliberately use unrealistic premises. Accept them as given and test the logical relationship. For example, from “All cars can fly” and “All flying things can swim,” the conclusion “All cars can swim” is valid within that imaginary system, even though the first premise is factually false.
 
-Answer: Only Conclusion I follows
+#### **1.4 Three possible conclusion statuses**
 
-### **1.10 Tricks and common traps**
+| Status | Meaning | Exam treatment |
+| --- | --- | --- |
+| Definitely true | True in every arrangement satisfying the premises | Follows |
+| Possibly true | True in some arrangements but false in others | Does not follow |
+| Definitely false | Contradicts the premises in every valid arrangement | Does not follow |
 
-- **Rules of thumb:** Two particular premises (\`I + I\`, \`I + O\`, \`O + O\`) give no definite conclusion. Two negative premises (\`E + E\`, \`E + O\`, \`O + E\`) give no definite conclusion. If one premise is negative, the conclusion must be negative; if one premise is particular, the conclusion must be particular.
-- **Negation test for assumptions:** Negate an assumption — if it destroys the logic of the speaker's statement, it is genuinely implicit.
-- **Avoid extreme words:** Words like *only, always, never, all, every, will completely stop* in conclusions/assumptions are usually false traps unless the premise states them equally strongly.
-- **Common trap:** Converting "All A are B" into "All B are A", or missing complementary \`Some / No\` and \`All / Some not\` pairs and marking "neither follows".`,
+:::callout
+Key principle: A conclusion follows only when no valid arrangement can make it false. A conclusion that is merely possible must not be selected.
+:::
+
+#### **1.5 Counterexample method**
+
+To test an uncertain conclusion, try to create an arrangement in which all premises remain true but the conclusion becomes false. If you can do this, the conclusion does not follow.
+
+**Example:** All engineers are graduates. Some graduates are teachers. Conclusion: Some engineers are teachers. Imagine the teachers are a separate group of graduates, with no engineers among them. Both premises remain true but the conclusion is false. Therefore, it does not follow.
+
+#### **1.6 Reliable solving habits**
+
+- Use only information given in the question.
+- Do not add assumptions about the real world.
+- Separate what is guaranteed from what is merely possible.
+- Test uncertain conclusions with a counterexample or Venn diagram.
+
+### **Unit 2 – Four Types of Categorical Statements**
+
+Categorical statements describe relationships between two groups. The four standard forms are A, E, I and O. These letters come from traditional categorical logic.
+
+#### **2.1 Type A – Universal Affirmative**
+
+Form: All A are B. Every member of category A belongs to category B. It does not say that every B is an A.
+
+:::venn TYPE_A
+
+**Example:** All engineers are graduates. Every engineer is included in the graduate category. Graduates may also include teachers, doctors and other people.
+
+**What follows:** All A are B. Under traditional existence assumptions, some B are A. **What does not follow:** All B are A, some B are not A, or some A are not B.
+
+**Worked check:** “All laptops are electronic devices.” “All electronic devices are laptops” does not follow, because phones and televisions may also be electronic devices.
+
+#### **2.2 Type E – Universal Negative**
+
+Form: No A is B. No member of A belongs to B. The two categories have no common members.
+
+:::venn TYPE_E
+
+**Example:** No fish is a bird. This can be reversed as “No bird is a fish.” E statements are simply convertible.
+
+**What follows:** No B is A. **What does not follow:** A claim about a third category unless another premise establishes it.
+
+#### **2.3 Type I – Particular Affirmative**
+
+Form: Some A are B. At least one member belongs to both categories. “Some” means one or more; it does not mean “some but not all.”
+
+:::venn TYPE_I
+
+**Example:** Some students are athletes. The same overlap can be described as “Some athletes are students.” This is a valid conversion.
+
+**Important:** “Some A are B” does not establish “Some A are not B.” It is possible that every A is also B.
+
+#### **2.4 Type O – Particular Negative**
+
+Form: Some A are not B. At least one member of A lies outside B.
+
+:::venn TYPE_O
+
+**Example:** Some students are not programmers. At least one student is outside the programmer category. This does not tell us whether some programmers are not students.
+
+#### **2.5 Comparison table**
+
+| Type | Standard form | Quantity | Quality |
+| --- | --- | --- | --- |
+| A | All A are B | Universal | Affirmative |
+| E | No A is B | Universal | Negative |
+| I | Some A are B | Particular | Affirmative |
+| O | Some A are not B | Particular | Negative |
+
+#### **2.6 Existence convention**
+
+:::callout
+Traditional categorical syllogism exercises sometimes treat universal statements as implying that the subject class exists. This permits “All A are B” to yield “Some B are A.” In modern predicate logic, a universal statement alone does not prove that any A exists. Follow the convention specified by the examination or question set.
+:::
+
+### **Unit 3 – Conversion, Contradiction and Obversion**
+
+#### **3.1 Conversion**
+
+Conversion means interchanging the subject and predicate while preserving logical meaning. Its validity depends on the statement type.
+
+| Type | Original | Conversion | Rule |
+| --- | --- | --- | --- |
+| A | All A are B | Some B are A* | By limitation |
+| E | No A is B | No B is A | Simple conversion |
+| I | Some A are B | Some B are A | Simple conversion |
+| O | Some A are not B | No valid direct conversion | Not convertible |
+
+*A conversion by limitation assumes that A exists.
+
+- **A example:** All doctors are educated. It is invalid to say all educated people are doctors. Under traditional existence assumptions, the weaker statement “Some educated people are doctors” is valid.
+- **E example:** No teacher is a criminal. Therefore, no criminal is a teacher.
+- **I example:** Some students are athletes. Therefore, some athletes are students.
+- **O example:** Some employees are not managers. We cannot reverse this into “Some managers are not employees.”
+
+#### **3.2 Contradictory propositions**
+
+Two propositions are contradictory when exactly one must be true and the other false. They cannot both be true and cannot both be false.
+
+| Pair | First proposition | Contradictory proposition |
+| --- | --- | --- |
+| A–O | All A are B | Some A are not B |
+| E–I | No A is B | Some A are B |
+
+Why A and O contradict: if every A is inside B, there cannot be even one A outside B. Why E and I contradict: if A and B have no common member, there cannot be even one member shared by them.
+
+#### **3.3 Square of opposition**
+
+| Traditional relation | Pair | Meaning |
+| --- | --- | --- |
+| Contradictory | A–O; E–I | Exactly one is true. |
+| Contrary | A–E | Cannot both be true; may both be false. |
+| Subcontrary | I–O | Cannot both be false in traditional logic. |
+| Subalternation | A–I; E–O | Truth flows downward with existence assumptions. |
+
+#### **3.4 Do not confuse contrary with contradictory**
+
+“All A are B” and “No A is B” cannot both be true, but they can both be false if some A are B and some A are not B. Therefore, they are contrary, not contradictory, and do not form the standard Either/Or pair.
+
+### **Unit 4 – Syllogism and Middle-Term Relationships**
+
+#### **4.1 Meaning of syllogism**
+
+A syllogism is a structured argument in which premises establish relationships between categories and a conclusion is tested against those relationships. A standard categorical syllogism uses three terms.
+
+#### **4.2 The three terms**
+
+| Term | Role | Example |
+| --- | --- | --- |
+| Minor term | Subject of the conclusion | Engineers |
+| Major term | Predicate of the conclusion | Educated people |
+| Middle term | Connects premises; absent from conclusion | Graduates |
+
+**Example:** All engineers are graduates. All graduates are educated. Therefore, all engineers are educated. “Graduates” is the middle term because it appears in both premises and links engineers to educated people.
+
+:::chain
+Engineers are inside Graduates
+Graduates are inside Educated people
+Engineers are inside Educated people
+:::
+
+#### **4.3 Why two “some” statements cannot automatically be joined**
+
+Some doctors are teachers. Some teachers are singers. The doctors who are teachers may be different people from the teachers who are singers. The two overlaps need not share a member. Therefore, “Some doctors are singers” does not follow.
+
+#### **4.4 Eight useful patterns**
+
+| Pattern | Example | Result and explanation |
+| --- | --- | --- |
+| A + A | All dogs are mammals. All mammals are animals. | All dogs are animals; the inclusion chain is valid. |
+| A + E | All pens are books. No book is a table. | No pen is a table; pens are inside books, and books exclude tables. |
+| I + A | Some students are athletes. All athletes are fit. | Some students are fit; the identified student-athletes must be fit. |
+| I + E | Some students are athletes. No athlete is lazy. | Some students are not lazy; student-athletes cannot be lazy. |
+| E + A | No cat is a dog. All dogs are animals. | Some animals are not cats, if dogs exist. |
+| A + I | All dogs are animals. Some animals are pets. | No definite dog–pet relationship; pets may be non-dogs. |
+| I + I | Some doctors are teachers. Some teachers are singers. | No definite doctor–singer relationship; the teacher groups may differ. |
+| E + E | No cat is a dog. No dog is a lion. | No definite cat–lion relationship; both being outside dogs says nothing about their mutual overlap. |
+
+These are illustrative patterns, not a complete catalogue of every valid syllogistic form. The position of the middle term and exact wording matter. Use a diagram or formal checking for unfamiliar arrangements.
+
+#### **4.5 Four practical rules**
+
+- Two particular premises generally do not establish a definite relationship between the outer terms.
+- Two negative premises do not establish a definite relationship between the outer terms.
+- In a valid traditional categorical syllogism, a negative premise requires a negative conclusion.
+- A particular premise cannot justify a universal conclusion.
+
+#### **4.6 Venn diagram method**
+
+A Venn diagram uses circles to represent categories. The overlap represents members shared by categories. A marked X represents at least one known member. For “All A are B,” draw A inside B; for “No A is B,” draw non-overlapping circles; for “Some A are B,” mark X in the intersection; for “Some A are not B,” mark X in A outside B.
+
+Draw universal relationships first, then add particular information. When a particular statement could occupy more than one region, place the X on the boundary between the possible regions unless another premise determines its exact location.
+
+### **Unit 5 – Three-Statement Syllogisms**
+
+#### **5.1 What makes these questions difficult?**
+
+Three-statement problems introduce more categories and more possible relationships. The main danger is connecting categories simply because they appear in the same question. A relationship must be established by the premises; it cannot be invented.
+
+#### **5.2 Fully worked example**
+
+**Statements:** (1) All computers are machines. (2) All machines require energy. (3) Some energy-consuming devices are portable.
+
+**Conclusions:** I. All computers require energy. II. All portable devices are computers. III. Some machines are computers.
+
+**Step 1 – Chain the universal statements:** Computers ⊂ Machines ⊂ Energy consumers. Therefore, conclusion I follows.
+
+:::chain
+Computers
+Machines
+Energy consumers
+:::
+
+**Step 2 – Interpret the third statement:** only some energy consumers are portable. It does not say that all portable devices are computers. Conclusion II does not follow.
+
+**Step 3 – Conclusion III:** under the traditional existence convention, if computers exist, some machines are computers because all computers are machines. Conclusion III follows.
+
+:::callout
+Answer: I and III follow under the traditional existence convention.
+:::
+
+#### **5.3 Advanced example**
+
+**Statements:** All programmers are graduates. Some graduates are managers. No manager is unemployed.
+
+**Conclusion I:** Some programmers are managers. This does not follow. The graduates who are managers may be different from the programmers.
+
+**Conclusion II:** Some graduates are not unemployed. This follows: the graduates who are managers cannot be unemployed.
+
+**Conclusion III:** No programmer is unemployed. This does not follow. The premises do not say that all programmers are managers.
+
+Answer: Only conclusion II follows.
+
+#### **5.4 Step-by-step algorithm**
+
+:::chain
+List every category and repeated term
+Draw universal inclusions and exclusions
+Add particular members and restrictions
+Test each conclusion independently
+Use counterexamples for uncertain conclusions
+Check the exam’s existence convention
+:::
+
+#### **5.5 Checklist**
+
+- Identify the exact subject and predicate of each conclusion.
+- Check whether premises connect those categories directly or through a valid chain.
+- Do not join two different “some” groups.
+- Respect every negative restriction.
+- Try a counterexample when a conclusion is uncertain.
+
+### **Unit 6 – Either/Or Conclusions**
+
+#### **6.1 Meaning**
+
+An Either/Or case occurs when two conclusions form a contradictory pair, neither follows independently, and exactly one must be true. The alternatives cover all logical possibilities.
+
+#### **6.2 Three required conditions**
+
+- Both conclusions must concern the same subject and predicate relationship.
+- They must be contradictory: A–O or E–I.
+- Neither conclusion should already follow independently from the premises.
+
+#### **6.3 Worked example – A and O**
+
+**Statements:** Some students are teachers. Some teachers are singers.
+
+**Conclusions:** I. All students are singers. II. Some students are not singers.
+
+The premises do not establish whether all students are singers. They also do not establish that some students are outside the singer category. Conclusion I is A-type and conclusion II is O-type. They are contradictory. Since neither follows alone, either I or II follows.
+
+#### **6.4 Worked example – E and I**
+
+Suppose the premises do not determine whether engineers overlap with managers. The conclusions “Some engineers are managers” and “No engineer is a manager” form an I–E contradictory pair. If neither is independently established, one of them must hold.
+
+#### **6.5 Pairs that are not Either/Or**
+
+| Pair | Why it fails or succeeds |
+| --- | --- |
+| All A are B / Some A are not B | Contradictory; can form Either/Or. |
+| No A is B / Some A are B | Contradictory; can form Either/Or. |
+| Some A are B / Some A are not B | Both can be true; not contradictory. |
+| All A are B / No A is B | Both can be false; contrary, not contradictory. |
+| Some A are B / All A are B | Not contradictory. |
+
+#### **6.6 Examination method**
+
+First test each conclusion separately. If one follows, choose that conclusion rather than Either/Or. If neither follows, compare the two forms. Confirm that the subject and predicate match and that the pair is A–O or E–I. Do not apply Either/Or merely because two conclusions look opposite.
+
+### **Unit 7 – Statement and Assumption**
+
+#### **7.1 Meaning of an assumption**
+
+An assumption is an unstated belief, condition or idea that a speaker accepts while making a statement, recommendation or decision. The task is to identify what the speaker is taking for granted, not what might be true in general.
+
+#### **7.2 Worked example**
+
+**Statement:** “Students should use online learning platforms to improve their programming skills.”
+
+**Assumption 1:** Online platforms provide programming-related learning resources. This supports the recommendation and is implicit.
+
+**Assumption 2:** Every student will become a software engineer. This is not required by the recommendation.
+
+**Assumption 3:** Students can access the internet. This is a practical condition for using an online platform and is a reasonable implicit assumption.
+
+#### **7.3 The negation test**
+
+Identify a possible assumption, reverse it, and ask whether the original statement’s reasoning still makes sense. If denying the assumption destroys a necessary link in the argument, the assumption is likely implicit. The test is a reasoning aid, not a mechanical guarantee.
+
+:::chain
+Read the statement and identify its objective
+Identify the unstated condition supporting the objective
+Negate the proposed assumption
+Check whether the reasoning still works
+Decide whether the assumption is necessary
+:::
+
+#### **7.4 Detailed examples**
+
+**Example A:** “Carry an umbrella because it may rain.” Assumption: An umbrella provides protection from rain. If umbrellas did not protect from rain, the advice would lose its purpose. The assumption is implicit.
+
+**Example B:** “The company reduced the price to attract more customers.” Assumption: Price may influence customers’ purchasing decisions. If price had no influence, the stated strategy would have no rationale. The assumption is implicit.
+
+**Example C:** “The company launched a new phone at a low price.” Assumption: All customers will buy it. This is not implicit; the launch can make sense even if many customers do not buy it.
+
+#### **7.5 Common traps**
+
+- Extreme claims such as everyone, nobody, always or never often go beyond the statement.
+- A launch or proposal does not guarantee future success.
+- A related fact may not be necessary for the argument.
+- Repeating the statement is not the same as identifying its hidden premise.
+
+#### **7.6 Placement question**
+
+**Statement:** To reduce traffic congestion, the government should encourage people to use public transportation.
+
+- **I:** Public transportation can reduce the number of private vehicles on roads. This supports the objective and is implicit.
+- **II:** Every citizen owns a private vehicle. This is unnecessary and not implicit.
+- **III:** People may choose public transportation if it is convenient and accessible. This is a practical condition supporting the recommendation.
+
+Answer: I and III are implicit.
+
+### **Unit 8 – Statement and Argument**
+
+#### **8.1 Meaning**
+
+A statement-and-argument question asks whether a reason provides logical support for or against a proposal. A strong argument is relevant, logical and sufficiently substantial. A weak argument is irrelevant, vague, unsupported or based mainly on personal preference.
+
+#### **8.2 Four evaluation criteria**
+
+| Criterion | Question to ask | Strong example |
+| --- | --- | --- |
+| Relevance | Does it address the proposal? | A reason about learning for a classroom policy. |
+| Logical strength | Does it genuinely support or oppose the proposal? | A clear cause-and-effect relationship. |
+| Specificity | Does it give a meaningful reason? | A concrete benefit or risk, not merely “it is good.” |
+| Practicality | Is it realistic and implementable? | A proposal that considers resources and constraints. |
+
+#### **8.3 Strong argument example**
+
+**Question:** Should plastic bags be banned? **Argument:** Yes, because plastic waste contributes to environmental pollution and can harm wildlife. This is relevant and gives a specific reason supporting the proposal.
+
+#### **8.4 Weak argument example**
+
+**Question:** Should plastic bags be banned? **Argument:** No, because I personally like plastic bags. This is based on individual preference and does not provide a sufficiently strong public-policy reason.
+
+#### **8.5 Balanced evaluation**
+
+Not every argument opposing a proposal is weak. A relevant concern can be strong even if it disagrees with the proposal. For example, in a question about allowing phones in classrooms, educational access may support permission, while distraction may support restrictions. Evaluate the quality of the reason, not whether you personally agree with its position.
+
+#### **8.6 Worked examples**
+
+- **Example 1:** Should colleges introduce practical laboratory sessions? Argument: Practical sessions help students apply theoretical knowledge. This is strong because it directly explains an educational benefit.
+- **Example 2:** Should colleges introduce practical laboratory sessions? Argument: Students should wear uniforms. This is weak because it is unrelated to laboratory learning.
+- **Example 3:** Should schools provide free education to economically disadvantaged students? Argument: Access to education can improve employment opportunities and social mobility. This is relevant and substantial.
+
+#### **8.7 Important caution**
+
+Some aptitude tests use simplified conventions for strong and weak arguments. In real policy decisions, a good evaluation may also require evidence, costs, alternatives and unintended consequences. For examinations, apply the stated criteria consistently.
+
+### **Unit 9 – Master Solving Strategies**
+
+#### **9.1 Syllogism workflow**
+
+:::chain
+Read all statements carefully
+Identify categories and repeated terms
+Draw universal inclusions and exclusions
+Add particular statements and marked members
+Test each conclusion independently
+Use counterexamples where needed
+Check existence convention and select the answer
+:::
+
+#### **9.2 Common mistakes and corrections**
+
+| Common mistake | Correct approach |
+| --- | --- |
+| Reversing “All A are B” | Do not reverse directly; A may be only part of B. |
+| Treating “some” as “some but not all” | Some means at least one and may include all. |
+| Joining two different overlaps | Check whether the same members are involved. |
+| Using real-world knowledge | Accept the premises as given. |
+| Treating possible as definite | A conclusion must hold in every valid arrangement. |
+| Ignoring negative premises | Respect every exclusion or non-overlap. |
+| Choosing Either/Or too quickly | Verify contradiction and independence. |
+| Assuming existence automatically | Check the examination’s convention. |
+
+#### **9.3 Time-management strategy**
+
+For a timed test, read the premises once to identify categories, then sketch only the relationships needed. Do not redraw the diagram for every conclusion. Evaluate conclusions one at a time and use a counterexample only when the result is uncertain. For assumption or argument questions, identify the objective first and test whether the proposed reason is necessary or relevant.
+
+#### **9.4 Final self-check**
+
+- Can I explain why the conclusion must be true?
+- Can I create a valid counterexample?
+- Have I reversed a universal statement incorrectly?
+- Have I confused an assumption with a prediction?
+- Have I judged an argument by logic rather than personal opinion?
+
+### **Unit 10 – Comprehensive Placement Practice**
+
+Attempt each question before checking the answer key. Unless stated otherwise, use the traditional existence convention only where the question or examination requires it.
+
+**Q1. All programmers are graduates. All graduates are employees. Which conclusion follows?**
+- **A.** All employees are programmers.
+- **B.** All programmers are employees.
+- **C.** Some employees are not graduates.
+- **D.** No programmer is an employee.
+
+**Q2. No artist is an engineer. Some engineers are teachers. Which conclusion follows?**
+- **A.** Some teachers are not artists.
+- **B.** No teacher is an artist.
+- **C.** All teachers are engineers.
+- **D.** Some artists are teachers.
+
+**Q3. Some books are novels. All novels are interesting. Which conclusion follows?**
+- **A.** All books are interesting.
+- **B.** Some books are interesting.
+- **C.** No books are interesting.
+- **D.** All interesting things are novels.
+
+**Q4. All A are B. No B is C. What follows?**
+- **A.** All A are C.
+- **B.** No A is C.
+- **C.** Some C are A.
+- **D.** All C are B.
+
+**Q5. Some students are not athletes. Which statement is definitely true?**
+- **A.** All students are athletes.
+- **B.** Some athletes are not students.
+- **C.** At least one student is not an athlete.
+- **D.** No student is an athlete.
+
+**Q6. Some A are B. Some B are C. Which conclusion definitely follows?**
+- **A.** Some A are C.
+- **B.** All A are C.
+- **C.** No A is C.
+- **D.** None of these.
+
+**Q7. Should schools introduce computer-based examinations? Argument: Computer-based exams can provide faster evaluation and reduce manual processing.**
+- **A.** Strong argument.
+- **B.** Weak argument.
+- **C.** Irrelevant argument.
+- **D.** Emotional argument.
+
+**Q8. A company reduced its product price to attract customers. Which is an implicit assumption?**
+- **A.** All customers will purchase the product.
+- **B.** Price may influence customers’ purchasing decisions.
+- **C.** The company will become the market leader.
+- **D.** All competitors will increase their prices.
+
+**Q9. No fish is a bird. All birds are animals. Which conclusion follows under traditional existence assumptions?**
+- **A.** No fish is an animal.
+- **B.** Some animals are not fish.
+- **C.** All animals are birds.
+- **D.** Some fish are birds.
+
+**Q10. All A are B. Which is its contradictory statement?**
+- **A.** No A is B.
+- **B.** Some A are B.
+- **C.** Some A are not B.
+- **D.** All B are A.
+
+**Q11. The college introduced a digital attendance system to improve attendance monitoring. Which assumption is necessary?**
+- **A.** Every student likes technology.
+- **B.** The system can record attendance information.
+- **C.** Attendance will become 100%.
+- **D.** Every student owns a laptop.
+
+**Q12. Should public libraries be expanded? Argument: Libraries provide access to books and learning resources for people who may not be able to purchase them. Evaluate the argument.**
+- **A.** Strong and relevant.
+- **B.** Weak because it is emotional.
+- **C.** Irrelevant.
+- **D.** It predicts a guaranteed result.
+
+### **Unit 11 – Answer Key and Final Revision**
+
+| Q | Answer | Explanation |
+| --- | --- | --- |
+| 1 | B | Programmers are inside graduates, and graduates are inside employees. Thus all programmers are employees. |
+| 2 | A | Some engineers are teachers, and no engineer is an artist. Those teacher-engineers are not artists. |
+| 3 | B | The books that are novels must be interesting, so some books are interesting. |
+| 4 | B | A is inside B, and B has no overlap with C. Therefore A cannot overlap with C. |
+| 5 | C | This is exactly what the premise states. |
+| 6 | D | The two overlaps with B may involve different members; no A–C relationship is guaranteed. |
+| 7 | A | The argument is relevant and gives practical benefits of computer-based assessment. |
+| 8 | B | The pricing strategy assumes that price may influence purchasing decisions. |
+| 9 | B | Birds are animals and no bird is a fish. If birds exist, some animals are not fish. |
+| 10 | C | A and O are contradictory: All A are B versus Some A are not B. |
+| 11 | B | The system must be capable of recording attendance for the stated objective to make sense. |
+| 12 | A | The reason directly supports the proposal with a practical access-to-resources benefit. |
+
+#### **FINAL REVISION – QUICK REFERENCE**
+
+| Topic | Remember |
+| --- | --- |
+| A statement | All A are B. Do not reverse directly. |
+| E statement | No A is B. It converts to No B is A. |
+| I statement | Some A are B. It converts to Some B are A. |
+| O statement | Some A are not B. No valid direct conversion. |
+| Contradiction | A–O and E–I. |
+| Syllogism | Connect categories only when premises establish the link. |
+| Two particular premises | Do not automatically infer a relationship between outer terms. |
+| Two negative premises | Do not infer a definite relationship between outer terms. |
+| Either/Or | Same subject/predicate, contradictory pair, neither independently follows. |
+| Assumption | An unstated condition supporting the statement or proposal. |
+| Argument | A reason must be relevant, logical and substantial. |
+
+#### **Recommended study order**
+
+1. Master A, E, I and O statements.
+2. Practise conversion and contradiction.
+3. Draw Venn diagrams.
+4. Solve two-statement syllogisms.
+5. Move to three-statement problems.
+6. Practise Either/Or.
+7. Study assumptions using the negation test.
+8. Evaluate arguments using relevance, logic, specificity and practicality.
+9. Complete timed practice sets.
+
+:::callout
+This guide is a foundation for placement aptitude preparation. Build accuracy first, then improve speed through repeated practice.
+:::
+
+**END OF STUDY MATERIAL**`,
   },
   {
     id: 'blood-relations',

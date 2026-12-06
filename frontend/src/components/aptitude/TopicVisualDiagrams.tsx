@@ -386,10 +386,10 @@ export const TopicSpecialDiagram: React.FC<{
         return (
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
             {[
-              { code: 'Type A', label: 'All A are B', sub: 'A inside B · Partial conv: Some B are A', color: 'sky' },
-              { code: 'Type E', label: 'No A is B', sub: 'Disjoint · Reversible: No B is A', color: 'rose' },
-              { code: 'Type I', label: 'Some A are B', sub: 'Overlap · Reversible: Some B are A', color: 'emerald' },
-              { code: 'Type O', label: 'Some A are not B', sub: 'Excluded zone · Not reversible', color: 'amber' },
+              { code: 'Type A', label: 'All A are B', sub: 'A is completely inside B · Conv: Some B are A*', color: 'sky' },
+              { code: 'Type E', label: 'No A is B', sub: 'The two categories do not overlap · Conv: No B is A', color: 'rose' },
+              { code: 'Type I', label: 'Some A are B', sub: 'Red mark shows ≥1 shared member · Conv: Some B are A', color: 'emerald' },
+              { code: 'Type O', label: 'Some A are not B', sub: 'Red mark in A outside B · Not convertible', color: 'amber' },
             ].map((item, idx) => (
               <div key={item.code} className="rounded-2xl border border-sky-200 bg-white p-3 text-center space-y-2 shadow-2xs">
                 <span className={`px-2 py-0.5 rounded-full text-[10px] font-black ${PALETTE[item.color as VisualColorKey].badge}`}>
@@ -398,35 +398,36 @@ export const TopicSpecialDiagram: React.FC<{
                 <svg viewBox="0 0 140 80" className="w-full h-20 mx-auto">
                   {idx === 0 && (
                     <>
-                      <circle cx="70" cy="40" r="32" fill="#e0f2fe" stroke="#0284c7" strokeWidth="2.5" />
-                      <circle cx="70" cy="42" r="18" fill="#bfdbfe" stroke="#2563eb" strokeWidth="2.5" />
-                      <text x="70" y="45" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#1e3a8a">A</text>
-                      <text x="93" y="22" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#0369a1">B</text>
+                      <circle cx="70" cy="40" r="32" fill="#e0f2fe" stroke="#25547b" strokeWidth="2.5" />
+                      <circle cx="62" cy="42" r="17" fill="#ffffff" stroke="#1b8a78" strokeWidth="2.5" />
+                      <text x="62" y="46" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#133252">A</text>
+                      <text x="95" y="21" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#133252">B</text>
                     </>
                   )}
                   {idx === 1 && (
                     <>
-                      <circle cx="40" cy="40" r="24" fill="#ffe4e6" stroke="#e11d48" strokeWidth="2.5" />
-                      <circle cx="100" cy="40" r="24" fill="#fef3c7" stroke="#d97706" strokeWidth="2.5" />
-                      <text x="40" y="44" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#9f1239">A</text>
-                      <text x="100" y="44" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#92400e">B</text>
+                      <circle cx="40" cy="40" r="24" fill="#ffe4e6" stroke="#25547b" strokeWidth="2.5" />
+                      <circle cx="100" cy="40" r="24" fill="#fef3c7" stroke="#25547b" strokeWidth="2.5" />
+                      <text x="40" y="44" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#133252">A</text>
+                      <text x="100" y="44" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#133252">B</text>
                     </>
                   )}
                   {idx === 2 && (
                     <>
-                      <circle cx="54" cy="40" r="25" fill="#d1fae5" fillOpacity="0.7" stroke="#059669" strokeWidth="2.5" />
-                      <circle cx="86" cy="40" r="25" fill="#bae6fd" fillOpacity="0.65" stroke="#0284c7" strokeWidth="2.5" />
-                      <text x="38" y="44" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#065f46">A</text>
-                      <text x="102" y="44" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#075985">B</text>
-                      <text x="70" y="43" textAnchor="middle" fontSize="9" fontWeight="bold" fill="#0f172a">∩</text>
+                      <circle cx="54" cy="40" r="25" fill="#d1fae5" fillOpacity="0.65" stroke="#25547b" strokeWidth="2.5" />
+                      <circle cx="86" cy="40" r="25" fill="#bae6fd" fillOpacity="0.55" stroke="#25547b" strokeWidth="2.5" />
+                      <circle cx="70" cy="40" r="3.5" fill="#c0392b" />
+                      <text x="36" y="18" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#133252">A</text>
+                      <text x="104" y="18" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#133252">B</text>
                     </>
                   )}
                   {idx === 3 && (
                     <>
-                      <circle cx="52" cy="40" r="25" fill="#fef3c7" stroke="#d97706" strokeWidth="2.5" />
-                      <circle cx="90" cy="40" r="25" fill="#e2e8f0" fillOpacity="0.55" stroke="#64748b" strokeWidth="2" strokeDasharray="3 2" />
-                      <text x="41" y="44" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#92400e">A✓</text>
-                      <text x="102" y="44" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#475569">B</text>
+                      <circle cx="52" cy="40" r="25" fill="#fef3c7" fillOpacity="0.65" stroke="#25547b" strokeWidth="2.5" />
+                      <circle cx="88" cy="40" r="25" fill="#e2e8f0" fillOpacity="0.45" stroke="#25547b" strokeWidth="2.5" />
+                      <circle cx="38" cy="40" r="3.5" fill="#c0392b" />
+                      <text x="34" y="18" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#133252">A</text>
+                      <text x="106" y="18" textAnchor="middle" fontSize="11" fontWeight="bold" fill="#133252">B</text>
                     </>
                   )}
                 </svg>
