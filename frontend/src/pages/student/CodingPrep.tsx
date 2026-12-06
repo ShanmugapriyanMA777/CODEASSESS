@@ -147,7 +147,7 @@ export const CodingPrep: React.FC = () => {
       const topicMeta = DATASET.topics.find((t) => t.id === selectedTopicId);
       setPageContext({
         category: 'DSA Coding Preparation',
-        chapter: topicMeta ? topicMeta.title : '18-Topic LeetCode Roadmap',
+        chapter: topicMeta ? topicMeta.title : '18-Topic DSA Roadmap',
         topic: topicMeta ? topicMeta.shortTitle : 'Coding Practice Hub',
         difficulty: topicMeta?.difficultyFocus || 'Medium',
       });
@@ -165,7 +165,7 @@ export const CodingPrep: React.FC = () => {
     setCode(buildStarterCode(activeProblem, language));
 
     setPageContext({
-      category: 'LeetCode Coding Prep',
+      category: 'DSA Coding Prep',
       chapter: `${activeProblem.topicId} (${activeProblem.code})`,
       topic: activeProblem.title,
       lessonId: activeProblem.id,
@@ -397,7 +397,7 @@ export const CodingPrep: React.FC = () => {
   };
 
   // ════════════════════════════════════════════════════════════════════════════
-  // VIEW A: SPLIT-PANE LEETCODE PROBLEM WORKSPACE
+  // VIEW A: SPLIT-PANE CODING PROBLEM WORKSPACE
   // ════════════════════════════════════════════════════════════════════════════
   if (activeProblem) {
     const isSolved = solvedIds.has(activeProblem.id);
@@ -499,7 +499,7 @@ export const CodingPrep: React.FC = () => {
           </div>
         </div>
 
-        {/* Main LeetCode Split Workspace */}
+        {/* Main Split Coding Workspace */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 min-w-0">
           {/* LEFT PANE: Description / Editorial Solutions / Complexity / Submissions */}
           <div className="lg:col-span-5 bg-white border border-sky-200 rounded-2xl shadow-xs flex flex-col min-h-[540px] lg:h-[calc(100vh-11.5rem)] min-w-0 overflow-hidden">
@@ -1116,7 +1116,7 @@ export const CodingPrep: React.FC = () => {
   }
 
   // ════════════════════════════════════════════════════════════════════════════
-  // VIEW B: LEETCODE 18-TOPIC ROADMAP & PROBLEM LIST HUB
+  // VIEW B: DSA 18-TOPIC ROADMAP & PROBLEM LIST HUB
   // ════════════════════════════════════════════════════════════════════════════
   return (
     <div className="w-full min-w-0 max-w-7xl mx-auto px-4 sm:px-6 md:px-8 py-6 space-y-6">
@@ -1126,7 +1126,7 @@ export const CodingPrep: React.FC = () => {
           <div className="space-y-2.5 max-w-2xl">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-xs font-bold tracking-wider uppercase keep-white">
               <Terminal className="w-3.5 h-3.5" />
-              <span className="keep-white">Placement Training · LeetCode DSA Sheet</span>
+              <span className="keep-white">Placement Training · DSA Coding Sheet</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-black tracking-tight keep-white">
               18-Topic Coding &amp; DSA Preparation
@@ -1476,7 +1476,7 @@ export const CodingPrep: React.FC = () => {
               </div>
             </div>
           ) : (
-            /* LEETCODE PROBLEM TABLE & FILTERS */
+            /* CODING PROBLEM TABLE & FILTERS */
             <div className="space-y-4">
               {/* Filter Bar */}
               <div className="bg-white border border-sky-200 rounded-2xl p-3.5 shadow-xs flex flex-wrap items-center gap-2.5">

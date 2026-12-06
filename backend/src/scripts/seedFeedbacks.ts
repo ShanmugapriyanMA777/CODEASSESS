@@ -15,7 +15,7 @@ const SUGGESTIONS = [
   'The practice problems were relevant to technical placements. Would love more advanced algorithmic challenges.',
   'Very structured sprint. Explaining more alternate solutions for each problem would be great.',
   'Aptitude reasoning was taught well. Coding sessions could include more live debugging walkthroughs.',
-  'Found the session very engaging. More focus on competitive coding platforms like LeetCode and HackerRank would be great.',
+  'Found the session very engaging. More focus on competitive coding and algorithmic problem-solving drills would be great.',
   'Helped improve my logic building significantly. Would like more training on object-oriented programming problems.',
   'Well organized training. More problem sets on greedy algorithms and dynamic programming would be great.',
   'Concepts were explained from basics. Requesting additional sessions on error diagnostics and edge cases.',

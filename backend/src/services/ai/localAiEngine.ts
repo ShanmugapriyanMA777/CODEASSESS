@@ -972,7 +972,7 @@ export class LocalAiEngine {
       `- **Math & Aptitude Problems:** Include numbers or equations (e.g., *"Solve x^2 - 5x + 6 = 0"*, *"A train 240m passes a pole in 16s..."*, *"20% and 15% successive discount"*) for instant verified step-by-step solutions.`,
       `- **Code Debugging & Complexity:** Paste Python, Java, C++, or JavaScript code to run syntax checks, bug warnings, and Big-O complexity analysis.`,
       `- **Document & Screenshot Q&A:** Click the paperclip icon to attach any lecture PDF, DOCX, TXT, Markdown notes, or image screenshot (offline OCR included on Windows).`,
-      `- **Curriculum & Placement Prep:** Ask about *Percentages, Syllogisms, Blood Relations, DBMS Normalization, OS Deadlocks, TCP vs UDP, OOP/SOLID, Bayes' Theorem, Two Sum, Binary Search, TCS NQT, Infosys, Wipro,* or *your weak topics*.`,
+      `- **Curriculum & Placement Training:** Ask about *Percentages, Syllogisms, Blood Relations, DBMS Normalization, OS Deadlocks, TCP vs UDP, OOP/SOLID, Bayes' Theorem, Two Sum, Binary Search, TCS NQT, Infosys, Wipro,* or *your weak topics*.`,
       `\n*(Optional Tip: If you also want unconstrained open-world LLM prose with zero API key, running local **Ollama** on port 11434 is automatically detected by CodeAssess.)*`,
     ].join('\n\n');
 

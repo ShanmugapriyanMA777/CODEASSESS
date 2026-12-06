@@ -502,8 +502,8 @@ export const StudentPerformance: React.FC = () => {
               <Calendar className="w-4 h-4 text-blue-600" />
               <span>Today&apos;s Personalized Study Schedule ({studyPlan.dailyStudyMinutes} mins)</span>
             </h3>
-            <Link to="/student/placement-prep" className="text-xs font-bold text-blue-600 hover:underline">
-              Placement Tracks →
+            <Link to="/student/placement-training" className="text-xs font-bold text-blue-600 hover:underline">
+              Placement Training →
             </Link>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">

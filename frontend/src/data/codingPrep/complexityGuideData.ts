@@ -181,7 +181,7 @@ export const COMPLEXITY_SECTIONS: ComplexityConceptSection[] = [
     id: 'comparing-algorithms',
     subtopic: 'Comparing algorithms',
     summary:
-      'Derive the target Big-O complexity directly from constraint bounds n in LeetCode & OA problem statements before writing code.',
+      'Derive the target Big-O complexity directly from constraint bounds n in online assessment & coding problem statements before writing code.',
     keyPoints: [
       'n <= 12 -> O(n!) permutations/backtracking is safe.',
       'n <= 20 -> O(2^n) bitmask/subset DP is safe.',

@@ -48,7 +48,7 @@ const QUICK_TRACKS: { label: string; ctx: AiPageContext | null }[] = [
   { label: 'Logical Reasoning', ctx: { category: 'Logical Reasoning', topic: 'Coding, Syllogisms & Puzzles', difficulty: 'Intermediate' } },
   { label: 'Programming & DSA', ctx: { category: 'Programming & DSA', topic: 'Algorithms & Complexity', difficulty: 'Intermediate' } },
   { label: 'Core CS (DBMS / OS / CN)', ctx: { category: 'Core Computer Science', topic: 'DBMS, OS & Networking', difficulty: 'Intermediate' } },
-  { label: 'Placement Prep (TCS / Infosys)', ctx: { category: 'Company & Interview Prep', topic: 'TCS NQT & Placement Rounds', difficulty: 'Intermediate' } },
+  { label: 'Company & Interview Prep (TCS / Infosys)', ctx: { category: 'Company & Interview Prep', topic: 'TCS NQT & Placement Rounds', difficulty: 'Intermediate' } },
 ];
 
 export const ComposerPlusMenu: React.FC<ComposerPlusMenuProps> = ({

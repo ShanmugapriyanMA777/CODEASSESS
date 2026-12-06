@@ -27,7 +27,7 @@ flowchart TB
 
 | Tier | Runtime | Entrypoint | Verified Modules | Role |
 |---|---|---|---|---|
-| **Frontend** | React 18, TypeScript, Vite 5 (`:5173`) | `frontend/src/App.tsx` | `38` pages (`auth/`: 2, `student/`: 13, `student/aptitude/`: 10, `admin/`: 13), `9` AI components, `2` whiteboard components | Assessments UI, IDE Arena, Aptitude Academy, Placement Prep, Universal AI Tutor, Admin KB & Reports |
+| **Frontend** | React 18, TypeScript, Vite 5 (`:5173`) | `frontend/src/App.tsx` | `38` pages (`auth/`: 2, `student/`: 13, `student/aptitude/`: 10, `admin/`: 13), `9` AI components, `2` whiteboard components | Assessments UI, IDE Arena, Aptitude Academy, Placement Training, DSA & Coding Prep, Universal AI Tutor, Admin KB & Reports |
 | **Core Backend** | Node.js, Express, TypeScript (`:5000`) | `backend/src/index.ts` | `14` route modules (`13` mounted routers + `index.ts`), `12` controllers, `12` AI services, `4` platform services | Auth/JWT/RBAC, Assessments & Submissions, PDF Reports (`pdfkit`), AI Tutor SSE Streaming, RAG Admin, SLM & Whiteboard Proxy |
 | **Python SLM Engine** | Python 3.11.5, FastAPI, Uvicorn (`:8000`) | `slm_engine/app/main.py` | `34` `.py` modules across `app/`, `router/`, `engines/`, `inference/`, `rag/`, `sandbox/`, `storage/`, `whiteboard/`, `tests/` | Dual RAG, 13-Intent Router, Deterministic Aptitude & SymPy Solver, Isolated Code Sandbox, Async Fast HD Whiteboard Video & TTS |
 | **Dataset Pipeline** | Python CLI | `slm_pipeline/*.py` | `dataset_pipeline.py`, `curated_generators.py`, `verifier.py`, processed splits (`dedup_master/`, `curated_5k/`) | Deduplicated zero-leakage 5,000-row SFT/eval corpus (`2,500` programming, `2,500` aptitude) |

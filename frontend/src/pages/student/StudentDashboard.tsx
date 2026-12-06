@@ -22,7 +22,7 @@ import {
   Target,
   Clock,
   Play,
-  Briefcase,
+  Layers,
   AlertCircle,
   Sparkles,
   BookOpenCheck,
@@ -253,7 +253,7 @@ export const StudentDashboard: React.FC = () => {
         {/* Quick Launchpad Shortcuts (2 Cols) */}
         <Card className="lg:col-span-2">
           <h3 className="text-sm font-bold text-white mb-4 flex items-center justify-between">
-            <span>Continue Learning & Placement Prep</span>
+            <span>Continue Learning & Practice</span>
             <Sparkles className="w-4 h-4 text-indigo-400" />
           </h3>
 
@@ -302,24 +302,24 @@ export const StudentDashboard: React.FC = () => {
               </span>
             </Link>
 
-            {/* Shortcut 3: Placement Preparation Tracks */}
+            {/* Shortcut 3: DSA & Coding Prep */}
             <Link
-              to="/student/placement-prep"
+              to="/student/coding-prep"
               className="group p-4 rounded-xl bg-sky-50/60 dark:bg-slate-950/60 border border-sky-100 dark:border-slate-800 hover:border-blue-300 dark:hover:border-amber-500/50 hover:bg-sky-100/60 dark:hover:bg-slate-900 transition flex flex-col justify-between"
             >
               <div>
                 <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 w-fit mb-3 group-hover:scale-105 transition">
-                  <Briefcase className="w-5 h-5" />
+                  <Layers className="w-5 h-5" />
                 </div>
                 <h4 className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-amber-600 transition">
-                  Placement Prep
+                  DSA & Coding Prep
                 </h4>
-                <p className="text-[11px] text-slate-400 mt-1 leading-relaxed">
-                  TCS, Infosys, Wipro, Accenture & Amazon mock roadmaps.
+                <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                  18-topic DSA curriculum with Python, Java, C++ & C solutions.
                 </p>
               </div>
-              <span className="text-[11px] text-amber-400 font-semibold mt-3 flex items-center gap-1">
-                <span>View Roadmaps</span>
+              <span className="text-[11px] text-amber-600 dark:text-amber-400 font-semibold mt-3 flex items-center gap-1">
+                <span>Explore 359 Problems</span>
                 <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition" />
               </span>
             </Link>

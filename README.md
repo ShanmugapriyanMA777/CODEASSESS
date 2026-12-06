@@ -1,6 +1,6 @@
 # CodeAssess — Online Coding Assessment Platform
 
-A production-grade, enterprise-ready **Online Coding Assessment Platform** modeled after leading academic and competitive assessment systems (e.g., SkillRack, HackerRank, LeetCode Assessments). Built with a modern, high-contrast UI, isolated sandboxed code execution (Python, Java, C, C++), anti-cheating monitoring with clipboard copy-paste blocking, synchronized exam timers, dynamic competition ranking, and server-side institutional PDF report generation.
+A production-grade, enterprise-ready **Online Coding Assessment Platform** modeled after leading academic and competitive assessment systems (e.g., SkillRack, HackerRank, and Online Coding Assessments). Built with a modern, high-contrast UI, isolated sandboxed code execution (Python, Java, C, C++), anti-cheating monitoring with clipboard copy-paste blocking, synchronized exam timers, dynamic competition ranking, and server-side institutional PDF report generation.
 
 ---
 
