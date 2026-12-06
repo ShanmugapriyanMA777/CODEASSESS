@@ -133,7 +133,7 @@ export const AptitudeResultAnalysis: React.FC<AptitudeResultAnalysisProps> = ({
   });
 
   return (
-    <div className="space-y-8 p-4 md:p-6 max-w-6xl mx-auto text-slate-100">
+    <div className="space-y-8 p-4 sm:p-6 max-w-6xl w-full min-w-0 mx-auto text-slate-100">
       {/* HEADER WITH SCORE SUMMARY */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950/60 to-slate-900 p-8 border border-slate-800 shadow-2xl">
         <div className="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
@@ -403,12 +403,12 @@ export const AptitudeResultAnalysis: React.FC<AptitudeResultAnalysisProps> = ({
                 </div>
 
                 {/* Statement */}
-                <p className="text-sm text-slate-100 font-medium whitespace-pre-line leading-relaxed">
+                <p className="text-[15px] sm:text-base text-slate-100 font-medium whitespace-pre-line leading-[1.85] [word-spacing:0.03em] break-words">
                   {q.statement}
                 </p>
 
                 {/* Options Comparison */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {q.options.map((opt) => {
                     const isCandidateChoice = selected === opt.id;
                     const isTheCorrectChoice = q.correctAnswer === opt.id;
@@ -424,11 +424,11 @@ export const AptitudeResultAnalysis: React.FC<AptitudeResultAnalysisProps> = ({
                     return (
                       <div
                         key={opt.id}
-                        className={`p-3.5 rounded-xl border text-xs flex items-center justify-between ${cardStyle}`}
+                        className={`p-3.5 sm:p-4 rounded-xl border text-xs sm:text-sm flex items-start justify-between gap-2 min-w-0 ${cardStyle}`}
                       >
-                        <div className="flex items-center space-x-2.5">
-                          <span className="font-bold">{opt.id}.</span>
-                          <span>{opt.text}</span>
+                        <div className="flex items-start space-x-2.5 min-w-0">
+                          <span className="font-bold flex-shrink-0">{opt.id}.</span>
+                          <span className="leading-[1.65] [word-spacing:0.03em] break-words min-w-0">{opt.text}</span>
                         </div>
                         {isTheCorrectChoice && (
                           <span className="text-[10px] uppercase font-bold text-emerald-400 bg-emerald-500/20 px-2 py-0.5 rounded">
@@ -446,17 +446,17 @@ export const AptitudeResultAnalysis: React.FC<AptitudeResultAnalysisProps> = ({
                 </div>
 
                 {/* Step-by-Step Explanation */}
-                <div className="p-4 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2 text-xs">
+                <div className="p-4 sm:p-5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-2.5 text-xs sm:text-sm min-w-0">
                   <div className="flex items-center space-x-2 text-indigo-400 font-bold">
                     <Lightbulb className="w-4 h-4" />
                     <span>Detailed Mathematical Explanation:</span>
                   </div>
-                  <p className="text-slate-300 leading-relaxed">{q.explanation}</p>
+                  <p className="text-slate-300 leading-[1.8] [word-spacing:0.03em] break-words">{q.explanation}</p>
 
                   {q.shortcut && (
-                    <div className="mt-2 pt-2 border-t border-slate-800/80 flex items-start space-x-2 text-amber-400">
+                    <div className="mt-2.5 pt-2.5 border-t border-slate-800/80 flex items-start space-x-2 text-amber-400 leading-[1.75] [word-spacing:0.03em]">
                       <Zap className="w-4 h-4 flex-shrink-0 mt-0.5" />
-                      <div>
+                      <div className="min-w-0 break-words">
                         <span className="font-bold">Shortcut / Mental Trick: </span>
                         <span className="text-slate-300">{q.shortcut}</span>
                       </div>

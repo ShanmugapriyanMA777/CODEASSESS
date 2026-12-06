@@ -131,11 +131,11 @@ export const ColorfulMindMap: React.FC<{ mindMap: MindMapSpec }> = ({ mindMap })
           </span>
         </div>
 
-        <ul className="space-y-1.5">
+        <ul className="space-y-2">
           {branch.items.map((item, ii) => (
             <li
               key={ii}
-              className={`px-2.5 py-1.5 rounded-lg border text-[11px] font-semibold leading-snug ${pal.chip}`}
+              className={`px-3 py-2 rounded-lg border text-xs leading-relaxed [word-spacing:0.02em] font-semibold break-words ${pal.chip}`}
             >
               {item}
             </li>
@@ -146,7 +146,7 @@ export const ColorfulMindMap: React.FC<{ mindMap: MindMapSpec }> = ({ mindMap })
   };
 
   return (
-    <div className="rounded-3xl border border-indigo-200/80 bg-gradient-to-br from-slate-50 via-sky-50/40 to-indigo-50/50 p-5 md:p-6 shadow-sm space-y-4">
+    <div className="rounded-3xl border border-indigo-200/80 bg-gradient-to-br from-slate-50 via-sky-50/40 to-indigo-50/50 p-5 md:p-6 shadow-sm space-y-5 min-w-0 w-full overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-500 text-white flex items-center justify-center shadow-sm">
@@ -247,7 +247,7 @@ export const ColorfulMindMap: React.FC<{ mindMap: MindMapSpec }> = ({ mindMap })
 // ═════════════════════════════════════════════════════════════════════════════
 export const ColorfulFlowchart: React.FC<{ flowchart: FlowchartSpec }> = ({ flowchart }) => {
   return (
-    <div className="rounded-3xl border border-sky-200 bg-gradient-to-br from-white via-sky-50/40 to-emerald-50/30 p-5 md:p-6 shadow-sm space-y-5">
+    <div className="rounded-3xl border border-sky-200 bg-gradient-to-br from-white via-sky-50/40 to-emerald-50/30 p-5 md:p-6 shadow-sm space-y-5 min-w-0 w-full overflow-hidden">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-sky-600 to-teal-500 text-white flex items-center justify-center shadow-sm">
@@ -384,7 +384,7 @@ export const TopicSpecialDiagram: React.FC<{
     switch (type) {
       case 'venn_syllogism':
         return (
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
             {[
               { code: 'Type A', label: 'All A are B', sub: 'A is completely inside B · Conv: Some B are A*', color: 'sky' },
               { code: 'Type E', label: 'No A is B', sub: 'The two categories do not overlap · Conv: No B is A', color: 'rose' },
@@ -650,7 +650,7 @@ export const TopicSpecialDiagram: React.FC<{
 
       case 'ds_matrix':
         return (
-          <div className="grid grid-cols-1 sm:grid-cols-5 gap-2">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
             {[
               { opt: 'Option A', rule: 'I ✓ Alone · II ✗', col: 'sky' },
               { opt: 'Option B', rule: 'I ✗ · II ✓ Alone', col: 'indigo' },
@@ -926,7 +926,7 @@ export const TopicSpecialDiagram: React.FC<{
                   Align Dots (+/−) · Count Places (×) · Shift Powers of 10 (÷)
                 </span>
               </div>
-              <div className="grid grid-cols-6 gap-1.5 text-center">
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-2 text-center">
                 {[
                   { digit: '25', label: 'Whole Part', sub: 'Units / Tens', col: 'indigo' },
                   { digit: '.', label: 'Decimal Point', sub: 'Separator', col: 'rose' },
@@ -1115,7 +1115,7 @@ export const TopicSpecialDiagram: React.FC<{
   };
 
   return (
-    <div className="rounded-3xl border border-amber-200/90 bg-gradient-to-br from-amber-50/40 via-white to-sky-50/40 p-5 md:p-6 shadow-sm space-y-3.5">
+    <div className="rounded-3xl border border-amber-200/90 bg-gradient-to-br from-amber-50/40 via-white to-sky-50/40 p-5 md:p-6 shadow-sm space-y-4 min-w-0 w-full overflow-hidden">
       <div className="flex items-center gap-2">
         <span className="w-8 h-8 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 text-white flex items-center justify-center shadow-sm">
           {type === 'compass_rose' ? <Compass className="w-4 h-4" /> : <Layers className="w-4 h-4" />}

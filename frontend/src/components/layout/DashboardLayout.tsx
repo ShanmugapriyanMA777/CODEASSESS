@@ -116,7 +116,7 @@ export const DashboardLayout: React.FC = () => {
         />
         <main
           onScrollCapture={handleScrollCapture}
-          className={`flex-1 min-h-0 w-full max-w-full overflow-x-hidden ${
+          className={`flex-1 min-h-0 min-w-0 w-full max-w-full overflow-x-hidden ${
             isGuideWorkspace
               ? 'p-0 overflow-hidden flex flex-col'
               : 'p-3.5 sm:p-6 lg:p-8 overflow-y-auto'
@@ -124,7 +124,7 @@ export const DashboardLayout: React.FC = () => {
         >
           <div
             key={location.pathname}
-            className={`animate-inside-out ${
+            className={`animate-inside-out w-full min-w-0 ${
               isGuideWorkspace ? 'flex-1 min-h-0 flex flex-col' : ''
             }`}
           >

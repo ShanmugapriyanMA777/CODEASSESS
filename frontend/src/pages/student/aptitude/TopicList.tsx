@@ -110,7 +110,7 @@ export const TopicList: React.FC = () => {
   }
 
   return (
-    <div className="space-y-10 p-4 md:p-8 max-w-7xl mx-auto text-slate-900 dark:text-slate-100">
+    <div className="space-y-10 p-4 sm:p-6 md:p-8 max-w-7xl w-full min-w-0 mx-auto text-slate-900 dark:text-slate-100">
       {/* 1. HERO BANNER */}
       <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-sky-100 via-blue-50 to-indigo-100 dark:from-indigo-950 dark:via-slate-900 dark:to-slate-950 border border-sky-200 dark:border-slate-800 p-8 md:p-10 shadow-sm">
         <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
@@ -127,7 +127,7 @@ export const TopicList: React.FC = () => {
               </span>
             </h1>
 
-            <p className="text-sm md:text-base text-slate-600 dark:text-slate-300 leading-relaxed">
+            <p className="text-sm md:text-base text-slate-600 dark:text-slate-300 leading-[1.8] [word-spacing:0.03em]">
               Complete 21-topic interactive study material covering{' '}
               <strong className="text-slate-900 dark:text-white">Unit 1 (24SD311 Logical Reasoning)</strong>,{' '}
               <strong className="text-slate-900 dark:text-white">Unit 2 (Foundational Quant)</strong>, and{' '}
@@ -204,11 +204,11 @@ export const TopicList: React.FC = () => {
             </span>
           </div>
 
-          <p className="text-sm md:text-base font-bold text-slate-800 dark:text-slate-100 whitespace-pre-line leading-relaxed">
+          <p className="text-sm md:text-base font-bold text-slate-800 dark:text-slate-100 whitespace-pre-line leading-[1.8] [word-spacing:0.03em] break-words">
             {dailyQuestion.statement}
           </p>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
             {dailyQuestion.options.map((opt) => {
               const isSelected = selectedDailyOption === opt.id;
               const isCorrect = opt.id === dailyQuestion.correctAnswer;
@@ -234,19 +234,19 @@ export const TopicList: React.FC = () => {
                     setSelectedDailyOption(opt.id);
                     setIsDailyAnswered(true);
                   }}
-                  className={`p-3.5 rounded-xl border text-left text-xs transition flex items-center space-x-3 ${style}`}
+                  className={`p-3.5 sm:p-4 rounded-xl border text-left text-xs sm:text-sm transition flex items-start space-x-3 leading-relaxed [word-spacing:0.03em] break-words min-w-0 ${style}`}
                 >
-                  <span className="w-6 h-6 rounded-md bg-sky-100 text-sky-800 dark:bg-slate-700 dark:text-slate-200 flex items-center justify-center font-bold text-xs flex-shrink-0">
+                  <span className="w-6 h-6 rounded-md bg-sky-100 text-sky-800 dark:bg-slate-700 dark:text-slate-200 flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">
                     {opt.id}
                   </span>
-                  <span>{opt.text}</span>
+                  <span className="min-w-0">{opt.text}</span>
                 </button>
               );
             })}
           </div>
 
           {isDailyAnswered && (
-            <div className="p-4 rounded-xl bg-white dark:bg-slate-900 border border-sky-200 dark:border-slate-800 space-y-2 text-xs shadow-xs">
+            <div className="p-4 sm:p-5 rounded-xl bg-white dark:bg-slate-900 border border-sky-200 dark:border-slate-800 space-y-2.5 text-xs sm:text-sm shadow-xs">
               <div className="flex items-center space-x-2 font-bold text-emerald-600 dark:text-emerald-400">
                 <CheckCircle2 className="w-4 h-4" />
                 <span>
@@ -255,7 +255,7 @@ export const TopicList: React.FC = () => {
                     : `Correct Answer is Option ${dailyQuestion.correctAnswer}`}
                 </span>
               </div>
-              <p className="text-slate-700 dark:text-slate-300 leading-relaxed">
+              <p className="text-slate-700 dark:text-slate-300 leading-[1.75] [word-spacing:0.03em] break-words">
                 {dailyQuestion.explanation}
               </p>
               <div className="pt-2 border-t border-sky-100 dark:border-slate-800 text-amber-800 dark:text-amber-400 flex items-center space-x-2 bg-amber-50/60 dark:bg-amber-950/20 p-2.5 rounded-lg">
@@ -307,7 +307,7 @@ export const TopicList: React.FC = () => {
                     <h3 className="text-lg font-bold text-slate-900 dark:text-white group-hover:text-blue-600 transition">
                       {cat.title}
                     </h3>
-                    <p className="text-xs text-slate-600 dark:text-slate-400 leading-relaxed mt-1 line-clamp-3">
+                    <p className="text-sm text-slate-600 dark:text-slate-400 leading-[1.7] [word-spacing:0.03em] mt-1.5 line-clamp-3">
                       {cat.description}
                     </p>
                   </div>
@@ -383,41 +383,41 @@ export const TopicList: React.FC = () => {
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="overflow-x-auto rounded-2xl border border-sky-200">
-            <table className="w-full text-xs">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 min-w-0">
+          <div className="w-full max-w-full overflow-x-auto rounded-2xl border border-sky-200">
+            <table className="w-full text-xs sm:text-sm">
               <thead>
                 <tr className="bg-sky-100/90 text-sky-950 font-bold border-b border-sky-200">
-                  <th className="px-3.5 py-2.5 text-left border-r border-sky-200">Phase</th>
-                  <th className="px-3.5 py-2.5 text-left border-r border-sky-200">Duration</th>
-                  <th className="px-3.5 py-2.5 text-left">Focus</th>
+                  <th className="px-4 py-3 text-left border-r border-sky-200">Phase</th>
+                  <th className="px-4 py-3 text-left border-r border-sky-200">Duration</th>
+                  <th className="px-4 py-3 text-left">Focus</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-sky-100">
                 {SUGGESTED_STUDY_PLAN.map((p, idx) => (
                   <tr key={p.phase} className={idx % 2 === 1 ? 'bg-sky-50/40' : 'bg-white'}>
-                    <td className="px-3.5 py-2 font-bold text-slate-900 border-r border-sky-100">
+                    <td className="px-4 py-3 font-bold text-slate-900 border-r border-sky-100 align-top">
                       {p.phase}
                     </td>
-                    <td className="px-3.5 py-2 font-semibold text-blue-700 border-r border-sky-100">
+                    <td className="px-4 py-3 font-semibold text-blue-700 border-r border-sky-100 align-top">
                       {p.duration}
                     </td>
-                    <td className="px-3.5 py-2 text-slate-700">{p.focus}</td>
+                    <td className="px-4 py-3 text-slate-700 leading-relaxed align-top [word-spacing:0.03em]">{p.focus}</td>
                   </tr>
                 ))}
               </tbody>
             </table>
           </div>
 
-          <div className="p-4 rounded-2xl bg-sky-50/70 border border-sky-100 space-y-2">
-            <h3 className="text-xs font-black uppercase tracking-wider text-sky-900">
+          <div className="p-5 rounded-2xl bg-sky-50/70 border border-sky-100 space-y-3 min-w-0">
+            <h3 className="text-xs sm:text-sm font-black uppercase tracking-wider text-sky-900">
               Golden Rules for Aptitude Tests
             </h3>
-            <ul className="space-y-1.5 text-xs text-slate-700">
+            <ul className="space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed [word-spacing:0.03em]">
               {GOLDEN_RULES.map((r, i) => (
-                <li key={i} className="flex items-start gap-2">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 mt-0.5 flex-shrink-0" />
-                  <span>{r}</span>
+                <li key={i} className="flex items-start gap-2.5">
+                  <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0" />
+                  <span className="min-w-0">{r}</span>
                 </li>
               ))}
             </ul>

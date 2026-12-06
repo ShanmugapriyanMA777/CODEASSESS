@@ -106,7 +106,7 @@ export const FullAssessment: React.FC = () => {
   }
 
   return (
-    <div className="space-y-8 p-6 md:p-8 max-w-7xl mx-auto text-slate-900">
+    <div className="space-y-8 p-4 sm:p-6 md:p-8 max-w-7xl w-full min-w-0 mx-auto text-slate-900">
       <div className="space-y-3">
         <Link
           to="/student/aptitude"
@@ -124,7 +124,7 @@ export const FullAssessment: React.FC = () => {
           <h1 className="text-3xl font-black text-slate-900">
             Aptitude Mastery Guide Mock Examinations
           </h1>
-          <p className="text-sm text-slate-600 max-w-3xl leading-relaxed mt-1">
+          <p className="text-sm sm:text-base text-slate-600 max-w-3xl leading-[1.8] [word-spacing:0.03em] mt-1.5">
             Aim for under 90 seconds per question with negative marking (1/4th penalty), live question palette, and full step-by-step explanations after submission.
           </p>
         </div>
@@ -135,9 +135,9 @@ export const FullAssessment: React.FC = () => {
         {testSuites.map((ts) => (
           <div
             key={ts.id}
-            className="p-6 rounded-3xl bg-white border border-sky-200 hover:border-blue-400 hover:shadow-lg transition-all duration-200 flex flex-col justify-between space-y-5 shadow-xs"
+            className="p-6 rounded-3xl bg-white border border-sky-200 hover:border-blue-400 hover:shadow-lg transition-all duration-200 flex flex-col justify-between space-y-5 shadow-xs min-w-0"
           >
-            <div className="space-y-3">
+            <div className="space-y-3.5">
               <div className="flex items-center justify-between">
                 <span className="px-2.5 py-1 rounded-full text-[10px] font-bold bg-sky-100 text-sky-900 border border-sky-200">
                   {ts.badge}
@@ -148,7 +148,7 @@ export const FullAssessment: React.FC = () => {
               </div>
 
               <h2 className="text-lg font-bold text-slate-900 leading-snug">{ts.title}</h2>
-              <p className="text-xs text-slate-600 leading-relaxed">{ts.description}</p>
+              <p className="text-sm text-slate-600 leading-[1.75] [word-spacing:0.03em]">{ts.description}</p>
 
               <div className="pt-2 flex items-center space-x-4 text-xs text-slate-700 font-medium">
                 <div className="flex items-center space-x-1">

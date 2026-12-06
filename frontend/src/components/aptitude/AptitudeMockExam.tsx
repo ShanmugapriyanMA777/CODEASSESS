@@ -186,11 +186,11 @@ export const AptitudeMockExam: React.FC<AptitudeMockExamProps> = ({
       </header>
 
       {/* MAIN TWO-COLUMN BODY */}
-      <div className="flex-1 flex overflow-hidden">
+      <div className="flex-1 flex overflow-hidden min-w-0">
         {/* LEFT / CENTER: QUESTION WORKSPACE */}
-        <div className="flex-1 flex flex-col p-6 overflow-y-auto">
+        <div className="flex-1 flex flex-col p-4 sm:p-6 overflow-y-auto overflow-x-hidden min-w-0">
           {currentQ && (
-            <div className="max-w-4xl w-full mx-auto space-y-6">
+            <div className="max-w-4xl w-full min-w-0 mx-auto space-y-6">
               {/* Question metadata chips */}
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-2">
@@ -221,28 +221,28 @@ export const AptitudeMockExam: React.FC<AptitudeMockExamProps> = ({
               </div>
 
               {/* Question Statement */}
-              <div className="p-5 rounded-2xl bg-slate-900/80 border border-slate-800 shadow-inner">
-                <div className="text-sm md:text-base font-medium text-slate-100 leading-relaxed whitespace-pre-line">
+              <div className="p-5 sm:p-6 rounded-2xl bg-slate-900/80 border border-slate-800 shadow-inner min-w-0">
+                <div className="text-[15px] sm:text-base font-medium text-slate-100 leading-[1.85] [word-spacing:0.03em] whitespace-pre-line break-words">
                   {currentQ.statement}
                 </div>
               </div>
 
               {/* Options List */}
-              <div className="space-y-3">
+              <div className="space-y-3.5">
                 {currentQ.options.map((opt) => {
                   const isSelected = selectedAnswers[currentQ.id] === opt.id;
                   return (
                     <button
                       key={opt.id}
                       onClick={() => handleSelectOption(opt.id)}
-                      className={`w-full p-4 rounded-xl border text-left transition flex items-center space-x-3.5 ${
+                      className={`w-full p-4 rounded-xl border text-left transition flex items-start space-x-3.5 min-w-0 ${
                         isSelected
                           ? 'bg-indigo-600/20 border-indigo-500 text-white shadow-md shadow-indigo-500/10'
                           : 'bg-slate-900/50 border-slate-800 text-slate-300 hover:bg-slate-800/60 hover:border-slate-700'
                       }`}
                     >
                       <div
-                        className={`w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs flex-shrink-0 transition ${
+                        className={`w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs flex-shrink-0 transition mt-0.5 ${
                           isSelected
                             ? 'bg-indigo-500 text-white'
                             : 'bg-slate-800 border border-slate-700 text-slate-400'
@@ -250,7 +250,7 @@ export const AptitudeMockExam: React.FC<AptitudeMockExamProps> = ({
                       >
                         {opt.id}
                       </div>
-                      <span className="text-sm font-medium">{opt.text}</span>
+                      <span className="text-sm sm:text-[15px] font-medium leading-[1.7] [word-spacing:0.03em] break-words min-w-0">{opt.text}</span>
                     </button>
                   );
                 })}
