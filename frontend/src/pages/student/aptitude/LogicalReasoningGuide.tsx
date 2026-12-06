@@ -320,6 +320,216 @@ const MarkdownRenderer: React.FC<{ markdown: string }> = ({ markdown }) => {
         continue;
       }
 
+      // 0e. Horizontal Process Steps Pipeline (:::steps ... :::)
+      if (trimmed === ':::steps') {
+        const rawLines: string[] = [];
+        i++;
+        while (i < lines.length && lines[i].trim() !== ':::') {
+          if (lines[i].trim()) rawLines.push(lines[i].trim());
+          i++;
+        }
+        let caption = '';
+        const stepLabels: string[] = [];
+        rawLines.forEach((ln) => {
+          if (ln.toLowerCase().startsWith('caption:')) {
+            caption = ln.slice(8).trim();
+          } else {
+            stepLabels.push(ln);
+          }
+        });
+        nodes.push(
+          <div key={`steps-${i}`} className="my-5 flex flex-col items-center space-y-2">
+            <div className="w-full flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
+              {stepLabels.map((lbl, sIdx) => (
+                <React.Fragment key={sIdx}>
+                  <div className="px-3.5 py-2.5 rounded-xl bg-[#eef6fd] border-2 border-[#356f9e] text-[#133252] text-xs font-bold text-center min-w-[100px] sm:min-w-[116px] shadow-2xs">
+                    {formatInline(lbl)}
+                  </div>
+                  {sIdx < stepLabels.length - 1 && (
+                    <span className="text-[#0c7a74] font-black text-sm select-none">→</span>
+                  )}
+                </React.Fragment>
+              ))}
+            </div>
+            {caption && (
+              <p className="text-[11px] sm:text-xs text-slate-500 font-medium text-center">
+                {caption}
+              </p>
+            )}
+          </div>
+        );
+        i++;
+        continue;
+      }
+
+      // 0f. Custom Publication Inline Diagrams (:::diagram <KIND>)
+      if (trimmed.startsWith(':::diagram ')) {
+        const kind = trimmed.replace(':::diagram ', '').trim();
+        nodes.push(
+          <div
+            key={`diag-${i}`}
+            className="my-4 rounded-2xl bg-[#f4f8fc] border border-sky-200/80 py-5 px-4 flex flex-col items-center justify-center shadow-2xs"
+          >
+            {kind === 'FAMILY_MAP' && (
+              <svg viewBox="0 0 640 250" className="w-full max-w-2xl h-auto">
+                {/* Marriage link Father = Mother */}
+                <line x1="255" y1="38" x2="385" y2="38" stroke="#1b8a78" strokeWidth="2.5" />
+                <line x1="255" y1="44" x2="385" y2="44" stroke="#1b8a78" strokeWidth="2.5" />
+                {/* Parent verticals */}
+                <line x1="210" y1="62" x2="210" y2="85" stroke="#25547b" strokeWidth="2.2" />
+                <line x1="85" y1="85" x2="275" y2="85" stroke="#25547b" strokeWidth="2.2" />
+                <line x1="85" y1="85" x2="85" y2="108" stroke="#25547b" strokeWidth="2.2" />
+                <line x1="275" y1="85" x2="275" y2="108" stroke="#25547b" strokeWidth="2.2" />
+                <line x1="430" y1="62" x2="430" y2="85" stroke="#25547b" strokeWidth="2.2" />
+                <line x1="365" y1="85" x2="555" y2="85" stroke="#25547b" strokeWidth="2.2" />
+                <line x1="365" y1="85" x2="365" y2="108" stroke="#25547b" strokeWidth="2.2" />
+                <line x1="555" y1="85" x2="555" y2="108" stroke="#25547b" strokeWidth="2.2" />
+                {/* Sibling & Child drop from Couple center */}
+                <line x1="320" y1="44" x2="320" y2="165" stroke="#1b8a78" strokeWidth="2" strokeDasharray="4 3" />
+                <line x1="265" y1="165" x2="375" y2="165" stroke="#25547b" strokeWidth="2.2" />
+                <line x1="265" y1="165" x2="265" y2="188" stroke="#25547b" strokeWidth="2.2" />
+                <line x1="375" y1="165" x2="375" y2="188" stroke="#25547b" strokeWidth="2.2" />
+                {/* Nodes */}
+                <rect x="165" y="18" width="90" height="44" rx="8" fill="#eef6fc" stroke="#25547b" strokeWidth="2.2" />
+                <text x="210" y="45" textAnchor="middle" fontSize="13" fontWeight="800" fill="#133252">Father □</text>
+                <circle cx="430" cy="40" r="28" fill="#f5eef8" stroke="#6c3483" strokeWidth="2.2" />
+                <text x="430" y="44" textAnchor="middle" fontSize="12" fontWeight="800" fill="#133252">Mother ○</text>
+                <rect x="25" y="108" width="120" height="40" rx="8" fill="#eef6fc" stroke="#25547b" strokeWidth="2" />
+                <text x="85" y="132" textAnchor="middle" fontSize="11.5" fontWeight="800" fill="#133252">Paternal uncle □</text>
+                <rect x="195" y="108" width="110" height="40" rx="20" fill="#f5eef8" stroke="#6c3483" strokeWidth="2" />
+                <text x="250" y="132" textAnchor="middle" fontSize="11.5" fontWeight="800" fill="#133252">Paternal aunt ○</text>
+                <rect x="330" y="108" width="118" height="40" rx="8" fill="#eef6fc" stroke="#25547b" strokeWidth="2" />
+                <text x="389" y="132" textAnchor="middle" fontSize="11.5" fontWeight="800" fill="#133252">Maternal uncle □</text>
+                <rect x="495" y="108" width="118" height="40" rx="20" fill="#f5eef8" stroke="#6c3483" strokeWidth="2" />
+                <text x="554" y="132" textAnchor="middle" fontSize="11.5" fontWeight="800" fill="#133252">Maternal aunt ○</text>
+                <rect x="220" y="188" width="90" height="42" rx="8" fill="#eef6fc" stroke="#25547b" strokeWidth="2.2" />
+                <text x="265" y="213" textAnchor="middle" fontSize="12.5" fontWeight="800" fill="#133252">Self</text>
+                <circle cx="375" cy="209" r="24" fill="#f5eef8" stroke="#6c3483" strokeWidth="2.2" />
+                <text x="375" y="213" textAnchor="middle" fontSize="12" fontWeight="800" fill="#133252">Sibling</text>
+              </svg>
+            )}
+            {kind === 'FAMILY_TREE' && (
+              <svg viewBox="0 0 460 250" className="w-full max-w-lg h-auto">
+                {/* Gen +2 */}
+                <line x1="175" y1="36" x2="285" y2="36" stroke="#1b8a78" strokeWidth="2.4" />
+                <line x1="175" y1="42" x2="285" y2="42" stroke="#1b8a78" strokeWidth="2.4" />
+                <line x1="230" y1="42" x2="230" y2="85" stroke="#25547b" strokeWidth="2.2" />
+                <line x1="125" y1="85" x2="230" y2="85" stroke="#25547b" strokeWidth="2.2" />
+                <line x1="125" y1="85" x2="125" y2="104" stroke="#25547b" strokeWidth="2.2" />
+                <rect x="65" y="16" width="110" height="42" rx="8" fill="#eef6fc" stroke="#25547b" strokeWidth="2.2" />
+                <text x="120" y="41" textAnchor="middle" fontSize="12" fontWeight="800" fill="#133252">Grandfather □</text>
+                <rect x="285" y="16" width="118" height="42" rx="21" fill="#f5eef8" stroke="#6c3483" strokeWidth="2.2" />
+                <text x="344" y="41" textAnchor="middle" fontSize="12" fontWeight="800" fill="#133252">Grandmother ○</text>
+                {/* Gen +1 */}
+                <line x1="170" y1="122" x2="305" y2="122" stroke="#1b8a78" strokeWidth="2.4" />
+                <line x1="170" y1="128" x2="305" y2="128" stroke="#1b8a78" strokeWidth="2.4" />
+                <line x1="238" y1="128" x2="238" y2="174" stroke="#25547b" strokeWidth="2.2" />
+                <line x1="125" y1="174" x2="340" y2="174" stroke="#25547b" strokeWidth="2.2" />
+                <line x1="125" y1="174" x2="125" y2="194" stroke="#25547b" strokeWidth="2.2" />
+                <line x1="340" y1="174" x2="340" y2="194" stroke="#25547b" strokeWidth="2.2" />
+                <rect x="80" y="104" width="90" height="40" rx="8" fill="#eef6fc" stroke="#25547b" strokeWidth="2.2" />
+                <text x="125" y="128" textAnchor="middle" fontSize="12.5" fontWeight="800" fill="#133252">Father □</text>
+                <circle cx="338" cy="124" r="28" fill="#f5eef8" stroke="#6c3483" strokeWidth="2.2" />
+                <text x="338" y="128" textAnchor="middle" fontSize="12" fontWeight="800" fill="#133252">Mother ○</text>
+                {/* Gen 0 */}
+                <rect x="85" y="194" width="80" height="40" rx="8" fill="#eef6fc" stroke="#25547b" strokeWidth="2.2" />
+                <text x="125" y="218" textAnchor="middle" fontSize="12.5" fontWeight="800" fill="#133252">Self</text>
+                <circle cx="340" cy="214" r="24" fill="#f5eef8" stroke="#6c3483" strokeWidth="2.2" />
+                <text x="340" y="218" textAnchor="middle" fontSize="12" fontWeight="800" fill="#133252">Sister ○</text>
+              </svg>
+            )}
+            {kind === 'COMPASS_MAIN' && (
+              <svg viewBox="0 0 280 240" className="w-64 sm:w-72 h-auto">
+                <circle cx="140" cy="120" r="76" fill="#ffffff" stroke="#133252" strokeWidth="2.5" />
+                <line x1="140" y1="30" x2="140" y2="210" stroke="#64748b" strokeWidth="1.5" />
+                <line x1="50" y1="120" x2="230" y2="120" stroke="#64748b" strokeWidth="1.5" />
+                <line x1="86" y1="66" x2="194" y2="174" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3" />
+                <line x1="194" y1="66" x2="86" y2="174" stroke="#94a3b8" strokeWidth="1" strokeDasharray="3 3" />
+                <polygon points="140,48 131,112 149,112" fill="#b93a32" />
+                <polygon points="140,192 131,128 149,128" fill="#1960a5" />
+                <text x="140" y="21" textAnchor="middle" fontSize="12" fontWeight="800" fill="#133252">NORTH (N)</text>
+                <text x="140" y="229" textAnchor="middle" fontSize="12" fontWeight="800" fill="#133252">SOUTH (S)</text>
+                <text x="235" y="124" textAnchor="start" fontSize="11.5" fontWeight="800" fill="#133252">EAST (E)</text>
+                <text x="45" y="124" textAnchor="end" fontSize="11.5" fontWeight="800" fill="#133252">WEST (W)</text>
+                <text x="198" y="64" fontSize="11" fontWeight="800" fill="#0f766e">NE</text>
+                <text x="198" y="182" fontSize="11" fontWeight="800" fill="#0f766e">SE</text>
+                <text x="68" y="182" fontSize="11" fontWeight="800" fill="#0f766e">SW</text>
+                <text x="66" y="64" fontSize="11" fontWeight="800" fill="#0f766e">NW</text>
+              </svg>
+            )}
+            {kind === 'ROUTE_PATH' && (
+              <>
+                <p className="text-xs font-semibold text-[#133252] mb-2">
+                  Illustrative route: North → East → South → East
+                </p>
+                <svg viewBox="0 0 360 150" className="w-full max-w-md h-auto">
+                  <defs>
+                    <marker id="arrowBlueR" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                      <path d="M0,1 L7,4 L0,7 Z" fill="#1b65b0" />
+                    </marker>
+                  </defs>
+                  <line x1="60" y1="125" x2="60" y2="38" stroke="#1b65b0" strokeWidth="3" markerEnd="url(#arrowBlueR)" />
+                  <line x1="60" y1="30" x2="172" y2="30" stroke="#1b65b0" strokeWidth="3" markerEnd="url(#arrowBlueR)" />
+                  <line x1="180" y1="30" x2="180" y2="96" stroke="#1b65b0" strokeWidth="3" markerEnd="url(#arrowBlueR)" />
+                  <line x1="180" y1="104" x2="302" y2="104" stroke="#1b65b0" strokeWidth="3" markerEnd="url(#arrowBlueR)" />
+                  <circle cx="60" cy="125" r="5" fill="#d98218" stroke="#133252" strokeWidth="1.5" />
+                  <circle cx="60" cy="30" r="5" fill="#d98218" stroke="#133252" strokeWidth="1.5" />
+                  <circle cx="180" cy="30" r="5" fill="#d98218" stroke="#133252" strokeWidth="1.5" />
+                  <circle cx="180" cy="104" r="5" fill="#d98218" stroke="#133252" strokeWidth="1.5" />
+                  <circle cx="310" cy="104" r="5" fill="#d98218" stroke="#133252" strokeWidth="1.5" />
+                  <text x="68" y="122" fontSize="11" fontWeight="700" fill="#133252">Start</text>
+                  <text x="68" y="21" fontSize="11" fontWeight="700" fill="#133252">A</text>
+                  <text x="188" y="21" fontSize="11" fontWeight="700" fill="#133252">B</text>
+                  <text x="188" y="96" fontSize="11" fontWeight="700" fill="#133252">C</text>
+                  <text x="316" y="96" fontSize="11" fontWeight="700" fill="#133252">End</text>
+                </svg>
+              </>
+            )}
+            {kind === 'PYTHAGORAS_PATH' && (
+              <>
+                <p className="text-xs font-semibold text-[#133252] mb-2">
+                  Perpendicular net movements
+                </p>
+                <svg viewBox="0 0 300 140" className="w-full max-w-sm h-auto">
+                  <defs>
+                    <marker id="arrowBlueP" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                      <path d="M0,1 L7,4 L0,7 Z" fill="#1b65b0" />
+                    </marker>
+                  </defs>
+                  <line x1="60" y1="120" x2="60" y2="38" stroke="#1b65b0" strokeWidth="3" markerEnd="url(#arrowBlueP)" />
+                  <line x1="60" y1="30" x2="212" y2="30" stroke="#1b65b0" strokeWidth="3" markerEnd="url(#arrowBlueP)" />
+                  <line x1="60" y1="120" x2="218" y2="32" stroke="#1b8a78" strokeWidth="2" strokeDasharray="4 3" />
+                  <circle cx="60" cy="120" r="5" fill="#d98218" stroke="#133252" strokeWidth="1.5" />
+                  <circle cx="60" cy="30" r="5" fill="#d98218" stroke="#133252" strokeWidth="1.5" />
+                  <circle cx="220" cy="30" r="5" fill="#d98218" stroke="#133252" strokeWidth="1.5" />
+                  <text x="68" y="118" fontSize="11" fontWeight="700" fill="#133252">Start</text>
+                  <text x="68" y="21" fontSize="11" fontWeight="700" fill="#133252">North leg</text>
+                  <text x="226" y="21" fontSize="11" fontWeight="700" fill="#133252">Final</text>
+                </svg>
+              </>
+            )}
+            {kind === 'SHADOW_OPPOSITE' && (
+              <>
+                <svg viewBox="0 0 380 145" className="w-full max-w-md h-auto">
+                  <text x="62" y="22" textAnchor="middle" fontSize="11.5" fontWeight="700" fill="#133252">Sun</text>
+                  <circle cx="62" cy="52" r="20" fill="#d9941d" />
+                  <line x1="62" y1="73" x2="150" y2="112" stroke="#d9941d" strokeWidth="2.5" />
+                  <rect x="190" y="54" width="16" height="62" fill="#133252" />
+                  <text x="275" y="64" fontSize="11.5" fontWeight="700" fill="#133252">Object</text>
+                  <line x1="206" y1="116" x2="320" y2="74" stroke="#1b65b0" strokeWidth="3" />
+                  <line x1="206" y1="116" x2="340" y2="116" stroke="#64748b" strokeWidth="1.8" />
+                </svg>
+                <p className="text-[11px] sm:text-xs text-[#133252] font-semibold mt-1">
+                  Shadow falls opposite the Sun
+                </p>
+              </>
+            )}
+          </div>
+        );
+        i++;
+        continue;
+      }
+
       // 1. Math block \[ ... \]
       if (trimmed.startsWith('\\[') || trimmed.includes('\\[')) {
         let mathText = trimmed;
@@ -1310,7 +1520,7 @@ export const AptitudeMasteryGuide: React.FC<AptitudeMasteryGuideProps> = ({
                   {/* Subtopics Accordion */}
                   <div
                     className={`overflow-hidden transition-all duration-300 ${
-                      isExpanded ? 'max-h-[540px] opacity-100' : 'max-h-0 opacity-0'
+                      isExpanded ? 'max-h-[820px] opacity-100' : 'max-h-0 opacity-0'
                     }`}
                   >
                     <div className="pl-9 pr-2 py-1 space-y-0.5 border-l-2 border-sky-100 ml-5 my-0.5">

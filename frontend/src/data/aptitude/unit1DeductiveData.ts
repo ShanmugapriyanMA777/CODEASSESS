@@ -637,26 +637,139 @@ This guide is a foundation for placement aptitude preparation. Build accuracy fi
     shortTitle: 'Blood Relations',
     difficulty: 'Foundational',
     subtopics: [
-      makeSubTopic('2.1 Meaning'),
-      makeSubTopic('2.2 Basic relationship terminology'),
-      makeSubTopic('2.3 Understanding generations'),
-      makeSubTopic('2.4 Paternal and maternal relationships'),
-      makeSubTopic('2.5 Direct relationship questions'),
-      makeSubTopic('2.6 Indirect relationship questions'),
-      makeSubTopic('2.7 Photograph-based questions'),
-      makeSubTopic('2.8 Coded blood relations'),
-      makeSubTopic('2.9 Important solving strategy'),
-      makeSubTopic('2.10 Additional worked examples & common traps'),
+      makeSubTopic('About This Guide, Objectives & Contents'),
+      makeSubTopic('1. Meaning and Fundamental Principles'),
+      makeSubTopic('2. Basic Relationship Terminology'),
+      makeSubTopic('3. Understanding Generations'),
+      makeSubTopic('4. Paternal and Maternal Relationships'),
+      makeSubTopic('5. Family-Tree Notation and Diagram Construction'),
+      makeSubTopic('6. Direct Relationship Questions'),
+      makeSubTopic('7. Indirect and Multi-Step Statements'),
+      makeSubTopic('8. Pointing-to-Photograph Questions'),
+      makeSubTopic('9. Coded Blood Relations'),
+      makeSubTopic('10. Marriage, In-Laws and Extended Family'),
+      makeSubTopic('11. Only Son, Only Daughter and Uniqueness Clues'),
+      makeSubTopic('12. Direction and Perspective Reversal'),
+      makeSubTopic('13. Advanced Worked Examples'),
+      makeSubTopic('14. Common Traps and Ambiguity Checks'),
+      makeSubTopic('15. Master Solving Flowchart'),
+      makeSubTopic('16–17. Practice Test – Questions 1 to 15'),
+      makeSubTopic('18. Answer Key & Final Revision'),
     ],
-    markdown: `## **2. Blood Relations**
+    markdown: `:::pdf-hero
+BLOOD RELATIONS
+Complete Detailed Study Material
+20-page placement training guide | Family trees | Flowcharts | Solved examples | Practice test
+:::
 
-### **2.1 Meaning**
+### **About This Guide, Objectives & Contents**
 
-Blood relation reasoning is the process of identifying family relationships using the information given in a question. These problems involve parents, siblings, grandparents, children, in-laws and extended family members.
+#### **ABOUT THIS GUIDE**
 
-### **2.2 Basic relationship terminology**
+This guide explains how to decode family relationships in aptitude and placement examinations. It develops the material supplied in the prompt into a structured lesson with family-tree diagrams, generation maps, notation rules, direct and indirect chains, photograph questions, coded relations, common traps and practice questions.
 
-| Term | Exact Meaning |
+#### **LEARNING OBJECTIVES**
+
+- Identify the exact relationship between two people from a chain of statements.
+- Use generation levels to place relatives above, beside or below a reference person.
+- Distinguish paternal and maternal relatives.
+- Draw family trees without assuming an unstated gender or relationship.
+- Solve direct, indirect, photograph-based and coded blood-relation questions.
+- Check whether the information is sufficient for one unique answer.
+
+#### **CORE RULE**
+
+:::callout
+Translate one relationship at a time. Keep track of whose perspective is being used, and never infer gender from a name alone.
+:::
+
+#### **CONTENTS & LEARNING MAP**
+
+| Page | Topic |
+| --- | --- |
+| 1 | Cover and learning objectives |
+| 2 | Contents and visual overview |
+| 3 | Meaning, question structure and solving principles |
+| 4 | Basic relationship terminology |
+| 5 | Generation levels and family hierarchy |
+| 6 | Paternal and maternal relationships |
+| 7 | Family-tree notation and diagram construction |
+| 8 | Direct relationship chains |
+| 9 | Indirect and multi-step statements |
+| 10 | Pointing-to-photograph questions |
+| 11 | Coded blood relations |
+| 12 | Marriage, in-laws and extended family |
+| 13 | Only son, only daughter and uniqueness clues |
+| 14 | Direction of relationship and perspective reversal |
+| 15 | Advanced worked examples |
+| 16 | Common traps and ambiguity checks |
+| 17 | Master solving flowchart and checklist |
+| 18 | Practice test – Questions 1 to 8 |
+| 19 | Practice test – Questions 9 to 15 |
+| 20 | Answer key and final revision |
+
+#### **THE FAMILY-RELATIONSHIP MAP**
+
+:::chain
+Read the sentence and identify the speaker
+Convert each phrase into one simple relationship
+Mark gender only when the wording proves it
+Place people on the correct generation level
+Connect people with parent, sibling or marriage links
+Read the requested relationship in the correct direction
+:::
+
+:::callout
+A good family tree is a record of facts, not a guess. If a clue does not identify a person's gender or exact relationship, leave the node neutral and state that the answer cannot be uniquely determined.
+:::
+
+### **1. Meaning and Fundamental Principles**
+
+#### **1.1 What is blood-relation reasoning?**
+
+Blood-relation reasoning is the process of identifying family connections from statements given in a question. The statements may describe parents, children, siblings, spouses, grandparents, uncles, aunts, cousins and relatives by marriage. The task is to translate ordinary language into a clear relationship structure.
+
+**Example:** “A is the father of B. B is the brother of C.” The first statement makes A a parent of B. The second tells us B and C are siblings. Under the normal aptitude-test convention that siblings share the relevant parent, A is also C's father.
+
+#### **1.2 Why do students make mistakes?**
+
+- They try to solve a long sentence mentally instead of recording each link.
+- They forget that a relationship must be read from the correct person's point of view.
+- They assume a cousin, spouse or sibling's gender without evidence.
+- They confuse a relative by marriage with a blood relative.
+- They assume that a person mentioned as a child must be the speaker's child, even when the wording does not say so.
+
+#### **1.3 The three questions to ask at every step**
+
+| Check | Question | Example |
+| --- | --- | --- |
+| Person | Who is the relationship about? | “My mother's brother” – identify mother first. |
+| Link | What exact link is stated? | Mother's brother = mother's male sibling. |
+| Direction | How is X related to Y? | Do not reverse “X is father of Y” into “Y is father of X.” |
+
+#### **1.4 Blood relation versus relation by marriage**
+
+A blood relation is based on family descent or shared ancestry, such as parent, child, sibling, grandparent, uncle or cousin. A relation by marriage is created through marriage, such as mother-in-law, brother-in-law or sister-in-law. Some exam questions use “uncle” and “aunt” broadly to include an aunt's or uncle's spouse; read the wording carefully.
+
+#### **1.5 The safest method**
+
+:::chain
+Underline the speaker: my / his / her / Arun's
+Rewrite the phrase from the nearest known person
+Draw only the links explicitly supported
+Check gender and generation
+Answer in the exact direction asked
+:::
+
+:::callout
+Remember: the family tree should contain every fact given, and no extra fact invented by the solver.
+:::
+
+### **2. Basic Relationship Terminology**
+
+Learn the exact meaning of each term. In a chain question, a single word such as maternal, paternal, nephew or in-law can change the final answer.
+
+| Term | Exact meaning |
 | --- | --- |
 | Father | Male parent |
 | Mother | Female parent |
@@ -666,128 +779,622 @@ Blood relation reasoning is the process of identifying family relationships usin
 | Sister | Female sibling |
 | Husband | Male spouse |
 | Wife | Female spouse |
-| Uncle | Parent's brother (or aunt's husband) |
-| Aunt | Parent's sister (or uncle's wife) |
+| Uncle | A parent's brother; sometimes an aunt's husband |
+| Aunt | A parent's sister; sometimes an uncle's wife |
 | Nephew | Sibling's son |
 | Niece | Sibling's daughter |
 | Grandfather | Parent's father |
 | Grandmother | Parent's mother |
 | Cousin | Child of an aunt or uncle |
-| Father-in-law / Mother-in-law | Spouse's father / spouse's mother |
-| Brother-in-law / Sister-in-law | Spouse's sibling or sibling's spouse |
+| Father-in-law | Spouse's father |
+| Mother-in-law | Spouse's mother |
+| Brother-in-law | Spouse's brother, or sibling's husband |
+| Sister-in-law | Spouse's sister, or sibling's wife |
 
-### **2.3 Understanding generations**
+#### **2.1 Terms that need careful reading**
 
-Blood relations become much easier when you divide family members cleanly into generation levels:
+- **Sibling:** A brother or sister. The word itself does not identify the sibling's gender.
+- **Spouse:** A husband or wife. The word alone does not identify gender.
+- **Cousin:** A child of an aunt or uncle. Cousin does not identify gender.
+- **Nephew / niece:** These terms identify both the relationship and the person's gender: nephew is male; niece is female.
+- **In-law:** A relationship formed through marriage. “Brother-in-law” has more than one standard family meaning, so use the surrounding clues.
 
-- **+2 Generations above:** Grandfather / Grandmother (Grandparents)
-- **+1 Generation above:** Father / Mother / Uncle / Aunt (Parents & in-laws)
-- **0 Same generation:** Self / Spouse / Brother / Sister / Cousin (Siblings & cousins)
-- **−1 Generation below:** Son / Daughter / Nephew / Niece (Children)
-- **−2 Generations below:** Grandson / Granddaughter (Grandchildren)
+#### **2.2 Quick recall**
 
-### **2.4 Paternal and maternal relationships**
+| If you read… | Translate it as… |
+| --- | --- |
+| Father's brother | Paternal uncle |
+| Mother's brother | Maternal uncle |
+| Father's sister | Paternal aunt |
+| Mother's sister | Maternal aunt |
+| Brother's daughter | Niece |
+| Sister's son | Nephew |
+| Spouse's mother | Mother-in-law |
 
-**Paternal side (Father's family):**
+### **3. Understanding Generations**
 
-- Father's father = **Paternal grandfather**
-- Father's mother = **Paternal grandmother**
-- Father's brother = **Paternal uncle**
-- Father's sister = **Paternal aunt**
+Generation levels help you locate people vertically in a family tree. Choose one reference person, usually the speaker, and call that person's generation level 0. People above the speaker receive positive levels; people below receive negative levels.
 
-**Maternal side (Mother's family):**
+| Level | Typical relatives | How to think about it |
+| --- | --- | --- |
+| +2 | Grandfather / Grandmother | Two parent steps above the reference person. |
+| +1 | Father / Mother / Uncle / Aunt | Parent generation. |
+| 0 | Self / Siblings / Spouse / Cousins | Same broad generation. |
+| −1 | Son / Daughter / Nephew / Niece | One generation below. |
+| −2 | Grandson / Granddaughter | Two generations below. |
 
-- Mother's father = **Maternal grandfather**
-- Mother's mother = **Maternal grandmother**
-- Mother's brother = **Maternal uncle**
-- Mother's sister = **Maternal aunt**
+#### **3.1 Generation ladder**
 
-### **2.5 Direct relationship questions**
+:::chain
++2  Grandparents
++1  Parents, uncles and aunts
+0   Self, siblings, spouse and cousins
+−1  Children, nephews and nieces
+−2  Grandchildren
+:::
 
-**Example:** A is the father of B. B is the brother of C. How is A related to C?
+#### **3.2 How to use generation levels**
 
-*Step-by-step solution:*
+Suppose the question says: “My father's mother's son.” Start at the speaker. Father's mother is the speaker's grandmother (+2). Her son is in the parent's generation (+1). Depending on the family information, he may be the speaker's father or the father's brother. Do not assume which one unless the question gives an only-son clue or other identifying information.
 
-1. Step 1: A is the father of B.
-2. Step 2: B and C are siblings.
-3. Step 3: Therefore, A is also the father of C.
+#### **3.3 Generation is not the same as exact relationship**
 
-Answer: Father
+A person at level +1 may be a father, mother, uncle or aunt. The level tells you where the person sits in the family structure, but it does not always identify the exact relationship. Additional clues are needed.
 
-### **2.6 Indirect relationship questions**
+#### **3.4 A common exam error**
 
-**Example:** Ravi says, "The woman standing there is the daughter of my mother's only daughter." Assume Ravi is male and his mother has only one daughter. How is the woman related to Ravi?
+Do not assume that everyone at the same generation is a sibling. Cousins are also usually at the same generation. An uncle may be in the same generation as a parent, but the uncle is not the speaker's parent.
 
-*Step-by-step solution:*
+Use generation levels as a navigation aid, then use the exact family link to name the final relationship.
 
-1. Step 1: My mother's only daughter = Ravi's sister (since Ravi is male).
-2. Step 2: The woman's mother = Ravi's sister. So the woman is Ravi's sister's daughter.
+### **4. Paternal and Maternal Relationships**
 
-Answer: Niece
+Paternal refers to the father's side of the family. Maternal refers to the mother's side. These words identify which parent connects the speaker to the relative.
 
-### **2.7 Photograph-based questions**
+| Relationship | Paternal side – father's family | Maternal side – mother's family |
+| --- | --- | --- |
+| Grandfather | Father's father | Mother's father |
+| Grandmother | Father's mother | Mother's mother |
+| Uncle | Father's brother | Mother's brother |
+| Aunt | Father's sister | Mother's sister |
 
-**Example:** Pointing to a photograph, Arun says: "The person in this photograph is the son of my father's father."
+#### **4.1 Visual family map**
 
-*Step-by-step solution:*
+:::diagram FAMILY_MAP
 
-1. Step 1: Arun's father's father = Arun's paternal grandfather.
-2. Step 2: Grandfather's son could be **Arun's father** OR **Arun's father's brother (uncle)** (unless the clue says "*only* son").
+#### **4.2 Examples**
 
-Therefore, without additional information, the exact relationship cannot be uniquely determined.
+- Father's brother = paternal uncle.
+- Father's sister = paternal aunt.
+- Mother's brother = maternal uncle.
+- Mother's sister = maternal aunt.
 
-Answer: Father or Uncle (Cannot be uniquely determined)
+#### **4.3 Do not confuse the two sides**
 
-### **2.8 Coded blood relations**
+If a question says “my mother's brother's daughter,” the chain starts on the maternal side. The daughter of the mother's brother is the speaker's maternal cousin. If it says “my father's brother's son,” the chain starts on the paternal side and leads to a paternal cousin.
 
-Sometimes relationships are represented by mathematical or custom symbols.
+#### **4.4 Practical shortcut**
 
-**Example:**
-- \`A + B\` means A is the father of B.
-- \`A − B\` means A is the sister of B.
-- \`A × B\` means A is the mother of B.
+When you see “paternal,” immediately attach the relative to the father. When you see “maternal,” attach the relative to the mother. Do not decide whether a cousin is male or female unless the question says son, daughter, boy, girl, he or she.
 
-**Question:** Find the relationship in \`P + Q − R\`.
+### **5. Family-Tree Notation and Diagram Construction**
 
-*Interpretation:*
-- \`P + Q\` → P is the father of Q (male parent, generation +1).
-- \`Q − R\` → Q is the sister of R (female sibling, generation 0).
-- Therefore, Q and R share the same father P, so P is also the father of R.
+A family tree converts a sentence into a visual structure. Consistent notation makes long questions easier to solve and reduces mistakes.
 
-Answer: P is R's father
+| Symbol | Meaning | Use |
+| --- | --- | --- |
+| □ | Male | Father, son, brother, uncle |
+| ○ | Female | Mother, daughter, sister, aunt |
+| ◇ or ? | Gender not specified | Cousin, spouse, sibling when gender is unknown |
+| ══ | Marriage / spouse link | Connect two spouses |
+| │ / ↓ | Parent-to-child link | Connect a parent to a child |
+| — | Sibling link | Connect people in the same sibling group |
 
-### **2.9 Important solving strategy**
+#### **5.1 Example family tree**
 
-- **Identify the person from whose perspective the question is asked** ("of A" vs "to B").
-- **Find the first concrete link** ("my" / named person) and reduce backwards from the end of long phrases.
-- **Move one relationship at a time** rather than jumping 3 links mentally.
-- **Record gender wherever known** (Square \`[M]\` for male, Circle \`(F)\` for female, \`=\` for marriage, vertical line for parent-child).
-- **Draw a family tree** immediately if the question involves more than 3 people.
-- **Never assume a person's gender without evidence.** Names alone or gender-neutral words (*cousin, sibling, spouse, parent*) do not prove gender in standard aptitude exams.
+:::diagram FAMILY_TREE
 
-### **2.10 Additional worked examples & common traps**
+#### **5.2 How to draw a tree in five steps**
 
-**Example (Classic mother-in-law chain).** Pointing to a lady, Arun said, "Her son is my son's maternal uncle." How is the lady related to Arun?
+- Write the speaker or named reference person at the centre or bottom.
+- Place parents one level above and children one level below.
+- Place siblings side by side at the same generation.
+- Use a double line for a spouse relationship and a vertical connector for parent-child.
+- Add uncles, aunts and grandparents only when the statement establishes them.
 
-*Solution.* Arun's son's maternal uncle is the brother of Arun's wife. So the lady's son is Arun's wife's brother. The mother of Arun's wife's brother is Arun's wife's mother.
+#### **5.3 Keep unknown gender neutral**
 
-Answer: Mother-in-law
+If the question says “my cousin,” do not draw a square or circle yet. Use a neutral label such as Cousin (?) until a later clue identifies the person's gender.
 
-**Example (Family of six).** A and B are a married couple (A is male). C is B's son. D is C's wife. E is A's only brother. F is E's daughter. How is F related to C?
+#### **5.4 Diagram discipline**
 
-*Solution.* E is C's paternal uncle. F is the daughter of C's uncle, hence C's cousin.
+Do not connect two people merely because they are both mentioned. Draw only the relationship stated or one that follows from a clearly stated family link. If a diagram needs an assumption that is not given, mark the result as uncertain.
 
-Answer: Cousin
+### **6. Direct Relationship Questions**
 
-**Example (Identify the uncle).** Rani says, "My mother is the only daughter of Anil's mother." How is Anil related to Rani?
+Direct questions provide short statements such as “A is the father of B” or “C is the sister of D.” Usually, the answer can be found by combining two or three explicit links.
 
-*Solution.* Anil's mother has only one daughter, who is Rani's mother. That daughter is Anil's sister, making Anil the brother of Rani's mother.
+#### **6.1 Solved example**
 
-Answer: Maternal uncle
+**Question:** A is the father of B. B is the brother of C. How is A related to C?
 
-**Shortcut / Common traps:**
-- **"Only" matters:** "Only daughter" guarantees no other female sibling exists; "only son" guarantees no brother exists.
-- **Common trap:** Treating "my father's son" as always a brother — if the speaker is male and has no brothers, "my father's son" is **myself**!`,
+:::chain
+A is father of B
+B and C are siblings
+A is a parent of C
+A is male → A is C's father
+:::
+
+Answer: Father.
+
+Why? The first statement makes A a male parent of B. The second says B and C are siblings. Under the standard aptitude convention that siblings share the relevant parent, A is also C's father.
+
+#### **6.2 Another example**
+
+**Question:** P is the mother of Q. Q is the father of R. How is P related to R?
+
+:::chain
+P is mother of Q
+Q is father of R
+P is Q's mother
+P is R's grandmother
+:::
+
+Answer: Grandmother.
+
+#### **6.3 Example with a sister**
+
+**Question:** M is the sister of N. N is the father of T. How is M related to T?
+
+M is a female sibling of T's father. Therefore, M is T's paternal aunt.
+
+#### **6.4 Example with a brother**
+
+**Question:** R is the brother of S. S is the mother of K. How is R related to K?
+
+R is the male sibling of K's mother. Therefore, R is K's maternal uncle.
+
+#### **6.5 Direct-chain method**
+
+- Identify the parent-child links first.
+- Use brother/sister to connect people at the same generation.
+- Use the gender word to decide father/mother, uncle/aunt, nephew/niece.
+- Read the final relationship from the person asked about, not automatically from the speaker.
+
+### **7. Indirect and Multi-Step Statements**
+
+Indirect questions hide several relationships inside one phrase. The safest method is to unpack the phrase from the closest known person and move one link at a time.
+
+#### **7.1 Example: “my mother's only daughter”**
+
+**Question:** Ravi says, “The woman standing there is the daughter of my mother's only daughter.” Assume Ravi is male and his mother has only one daughter. How is the woman related to Ravi?
+
+:::chain
+Ravi is male
+Ravi's mother's only daughter = Ravi's sister
+The woman is the daughter of Ravi's sister
+Sister's daughter = niece
+:::
+
+Answer: Niece.
+
+#### **7.2 Why the word “only” matters**
+
+“My mother's daughter” could refer to the speaker (if the speaker is female) or to a sister. The added clue “my mother's only daughter” fixes the identity when the speaker is known to be male: the only daughter is his sister.
+
+#### **7.3 Another multi-step example**
+
+**Question:** A is the son of B. B is the sister of C. C is the father of D. How is A related to D?
+
+B and C are siblings. A is B's son. C is D's father. Therefore A is the child of D's father's sister. A and D are cousins under the usual family-tree convention.
+
+Answer: Cousin.
+
+#### **7.4 Work backwards from the end**
+
+For a phrase such as “the daughter of my mother's brother,” start with the mother, then identify her brother, then identify his daughter. The final person is the speaker's maternal cousin. Do not attempt to translate the entire phrase in one mental jump.
+
+#### **7.5 A useful phrase translation table**
+
+| Phrase | Translation |
+| --- | --- |
+| My father's father | Paternal grandfather |
+| My mother's mother | Maternal grandmother |
+| My father's sister's son | Paternal cousin (male) |
+| My mother's brother's daughter | Maternal cousin (female) |
+| My sister's son | Nephew |
+| My brother's daughter | Niece |
+
+### **8. Pointing-to-Photograph Questions**
+
+Photograph questions usually begin with phrases such as “Pointing to a photograph, Arun said…” The photograph may show a person connected to the speaker through a chain of relatives.
+
+#### **8.1 Solved example – ambiguous result**
+
+**Question:** Pointing to a photograph, Arun says: “The person in this photograph is the son of my father's father.” Identify the person in the photograph in relation to Arun.
+
+:::chain
+My father's father = Arun's paternal grandfather
+The grandfather's son is being described
+His son could be Arun's father OR Arun's father's brother
+No clue selects one of those two people
+:::
+
+Answer: Father or paternal uncle; the exact relationship cannot be uniquely determined.
+
+#### **8.2 Why cannot we choose father?**
+
+A grandfather may have more than one son. One son may be Arun's father, while another may be Arun's uncle. The phrase “the son of my father's father” does not say “my father's only son” or “my father.” Therefore, both possibilities remain open.
+
+#### **8.3 How to solve photograph questions**
+
+- Ignore the photograph itself; solve only the spoken relationship statement.
+- Identify the speaker and translate every “my” from that speaker's perspective.
+- Start with the closest named relative and move outward.
+- Check whether words such as only, elder, younger, sole or eldest remove ambiguity.
+- If more than one family member fits, report that the relationship cannot be uniquely determined.
+
+#### **8.4 Another example**
+
+**Question:** Pointing to a boy, Meena says, “He is the son of my mother's only son.” Assume Meena's mother has one son and Meena is female. How is the boy related to Meena?
+
+Meena's mother's only son is Meena's brother. The boy is that brother's son. Therefore, the boy is Meena's nephew.
+
+Answer: Nephew.
+
+### **9. Coded Blood Relations**
+
+In coded blood-relation questions, symbols represent family relationships. The meaning of each symbol is defined by the question. Never assume that a symbol always has the same meaning across different questions.
+
+#### **9.1 Example code set**
+
+| Symbol | Meaning |
+| --- | --- |
+| A + B | A is the father of B |
+| A − B | A is the sister of B |
+| A × B | A is the mother of B |
+
+#### **9.2 Worked example: P + Q − R**
+
+:::chain
+P + Q → P is the father of Q
+Q − R → Q is the sister of R
+Q and R are siblings; P is Q's father
+Under the usual shared-parent convention, P is R's father
+:::
+
+Answer: P is R's father, using the standard aptitude-test assumption that the sibling relationship connects them to the same father.
+
+#### **9.3 Another code example**
+
+Suppose A * B means A is the mother of B, and B # C means B is the brother of C. Then A * B # C means A is the mother of B, and B is the brother of C. Under the usual sibling convention, A is also C's mother.
+
+#### **9.4 Order matters**
+
+If X + Y means X is the father of Y, then X is the parent and Y is the child. Do not reverse the symbol into “Y is the father of X.” Read the expression from left to right, translating each adjacent pair exactly as defined.
+
+#### **9.5 Code-solving checklist**
+
+- Write the symbol definitions above the expression.
+- Translate each adjacent pair separately.
+- Build the family tree from the translated statements.
+- Check the final requested direction.
+- Do not assume a shared parent beyond the exam's stated or conventional meaning.
+
+:::callout
+Important logical caution: “Q is the sister of R” proves Q is female and that Q and R are siblings. If a question allows half-siblings, a father of Q is not automatically the father of R. Standard aptitude problems generally use full-sibling assumptions unless otherwise specified.
+:::
+
+### **10. Marriage, In-Laws and Extended Family**
+
+Marriage introduces links between two family branches. In-law relationships must be traced through the spouse or through a sibling's spouse.
+
+#### **10.1 Core in-law meanings**
+
+| Term | How to identify it |
+| --- | --- |
+| Father-in-law | Father of one's spouse |
+| Mother-in-law | Mother of one's spouse |
+| Brother-in-law | Brother of one's spouse, or husband of one's sibling |
+| Sister-in-law | Sister of one's spouse, or wife of one's sibling |
+| Son-in-law | Husband of one's daughter |
+| Daughter-in-law | Wife of one's son |
+
+#### **10.2 Solved example – mother-in-law chain**
+
+**Question:** Pointing to a lady, Arun said, “Her son is my son's maternal uncle.” How is the lady related to Arun?
+
+:::chain
+My son's maternal uncle = my wife's brother
+The lady's son is my wife's brother
+The lady is the mother of my wife's brother
+Therefore, the lady is my wife's mother
+:::
+
+Answer: Mother-in-law.
+
+This solution assumes Arun is the father in the sentence and that the son's maternal uncle is the brother of the son's mother (Arun's wife). The wording “my son's maternal uncle” specifically points to the mother's side of the child.
+
+#### **10.3 Example – sister's husband**
+
+**Question:** Kiran's sister is married to Mohan. How is Mohan related to Kiran?
+
+Mohan is the husband of Kiran's sister. Therefore, Mohan is Kiran's brother-in-law.
+
+#### **10.4 Example – daughter's husband**
+
+**Question:** A woman says, “R is married to my daughter.” How is R related to the woman?
+
+R is the husband of her daughter. Therefore, R is her son-in-law.
+
+#### **10.5 Avoid overgeneralising**
+
+“Brother-in-law” can refer to different paths. Always state the path: spouse's brother or sibling's husband. Likewise, a person's uncle may be a parent's brother or an aunt's/uncle's spouse depending on the question's convention.
+
+### **11. Only Son, Only Daughter and Uniqueness Clues**
+
+Words such as only, sole, exactly one, eldest and youngest restrict the possible family structure. These clues are often the key to resolving an otherwise ambiguous question.
+
+#### **11.1 “Only son”**
+
+If a person is described as someone's only son, that person is the sole male child of that parent or parent pair as the wording specifies. It does not automatically mean the only child: daughters may also exist.
+
+#### **11.2 “Only daughter”**
+
+If a person is someone's only daughter, that person is the sole female child of that parent or parent pair. Sons may still exist.
+
+#### **11.3 “My father's son”**
+
+If the speaker is male, “my father's son” could refer to the speaker himself or to a brother. If the statement adds “my father's only son,” and the speaker is male, it identifies the speaker. Without uniqueness information, do not automatically assume it means brother.
+
+#### **11.4 “My mother's only daughter”**
+
+If the speaker is male, the mother's only daughter is the speaker's sister. If the speaker is female and is the only daughter, it may refer to the speaker herself. The speaker's gender and any uniqueness clue are essential.
+
+#### **11.5 Example**
+
+**Question:** A man says, “The girl is the daughter of my father's only son.” How is the girl related to the man?
+
+:::chain
+The speaker is male
+My father's only son = the speaker
+The girl is the speaker's daughter
+Answer = Daughter
+:::
+
+#### **11.6 Another example**
+
+**Question:** A woman says, “The boy is the son of my mother's only daughter.” If the woman is her mother's only daughter, how is the boy related to her?
+
+Her mother's only daughter is the speaker herself. The boy is her son.
+
+Answer: Son.
+
+#### **11.7 Uniqueness checklist**
+
+- Does “only” refer to a son, a daughter, or all children?
+- Is the speaker male or female?
+- Does the phrase identify the speaker or a sibling?
+- Does the clue eliminate other possible relatives?
+
+### **12. Direction and Perspective Reversal**
+
+One of the most frequent errors is answering the relationship in the reverse direction. The question “How is A related to B?” asks for A's relationship to B, not B's relationship to A.
+
+#### **12.1 Relationship direction**
+
+| Given relationship | Reverse relationship |
+| --- | --- |
+| A is the father of B | B is the son or daughter of A |
+| A is the mother of B | B is the son or daughter of A |
+| A is the brother of B | B is the sibling of A |
+| A is the daughter of B | B is the parent of A |
+
+#### **12.2 Example**
+
+**Question:** A is the mother of B. How is B related to A?
+
+A is female and is B's parent. B is A's child. But B's gender is not stated. Therefore, the answer is son or daughter / child, not a specific gendered relationship.
+
+#### **12.3 Perspective phrase: “How is X related to me?”**
+
+If the question asks how X is related to the speaker, start from the speaker and identify X's position. If it asks how the speaker is related to X, reverse the direction carefully.
+
+#### **12.4 Quick direction check**
+
+:::chain
+Circle the two people named in the final question
+Underline the person after “related to”
+Trace the tree from that person's perspective
+State the relationship of the requested person to the reference person
+:::
+
+#### **12.5 Gender-neutral answers**
+
+If the relationship establishes parent but not whether the person is male or female, answer “parent.” If it establishes sibling but not gender, answer “sibling.” If it establishes cousin without gender, answer “cousin.” Do not force a gendered answer.
+
+### **13. Advanced Worked Examples**
+
+#### **Example 1 – Family of six (careful interpretation)**
+
+Given: A and B are married, and A is male. C is B's son. D is C's wife. E is A's only brother. F is E's daughter. Find F's relationship to C.
+
+Important: As written, “C is B's son” does not explicitly say that C is also A's son. Therefore, we cannot prove that E is C's paternal uncle. The answer “cousin” requires an additional premise that C is the son of both A and B (or otherwise establishes E as C's uncle).
+
+If the intended statement is “C is their son”: E is A's brother, so E is C's paternal uncle. F is E's daughter, so F is the daughter of C's uncle. Therefore F is C's cousin.
+
+#### **Example 2 – Identify the maternal uncle**
+
+**Question:** Rani says, “My mother is the only daughter of Anil's mother.” How is Anil related to Rani?
+
+:::chain
+Anil's mother has only one daughter
+That daughter is Rani's mother
+Anil is a child of the same mother but is not that daughter
+Anil is Rani's mother's brother → maternal uncle
+:::
+
+Answer: Maternal uncle, assuming Anil is male as the name/wording in the source example intends; strictly, the question should state Anil is her mother's son or brother.
+
+#### **Example 3 – Father's mother's son**
+
+**Question:** What is the relationship of “my father's mother's son” to a male speaker?
+
+My father's mother is my paternal grandmother. Her son could be my father or my father's brother. Without an “only son” clue, the answer may be father or paternal uncle.
+
+#### **Example 4 – Mother's brother's daughter**
+
+Mother's brother = maternal uncle. His daughter = maternal cousin. Because the word daughter is used, the cousin is female.
+
+### **14. Common Traps and Ambiguity Checks**
+
+| Trap | Why it is wrong | Correct approach |
+| --- | --- | --- |
+| Assuming gender from a name | Names may be ambiguous or not supplied as a formal clue. | Use only explicit gender words or symbols defined by the question. |
+| “My father's son” = brother | The speaker may be the father's son. | Check speaker gender and only/sole clues. |
+| “My mother's daughter” = sister | A female speaker may be referring to herself. | Check whether the speaker could be the daughter. |
+| Grandfather's son = father | The grandfather may have multiple sons. | Answer father or uncle unless a clue narrows it. |
+| Cousin = male/female | Cousin is gender-neutral. | Wait for son/daughter/he/she. |
+| Sibling means same father automatically | Half-siblings may share only one parent. | Use the standard exam convention, but note ambiguity if relevant. |
+| Uncle always means father's brother | Mother's brother is maternal uncle; an aunt's husband may also be called uncle. | Track which parent connects the relationship. |
+| Answer direction reversed | “A to B” differs from “B to A.” | Read the final question carefully. |
+
+#### **14.1 When should you answer “cannot be determined”?**
+
+- Two or more people fit the description and no clue selects one.
+- The speaker's gender is not known and it changes the answer.
+- A sibling link is given but the relevant shared parent is not established under the question's rules.
+- A parent is identified, but the child's gender is not given and the options require son or daughter.
+
+#### **14.2 Do not overuse “cannot be determined”**
+
+If the wording explicitly gives a relationship and the standard aptitude convention resolves the family link, use it. The purpose is not to doubt every ordinary sibling relationship; it is to avoid inventing information when the question genuinely leaves multiple possibilities.
+
+### **15. Master Solving Flowchart**
+
+Use this sequence for direct, indirect, photograph and coded questions.
+
+:::chain
+START – Read the complete question
+STEP 1 – Identify format: direct / indirect / photo / coded
+STEP 2 – Identify speaker and reference person
+STEP 3 – Break the phrase into one-link relationships
+STEP 4 – Are all required genders explicitly known? (YES: mark male/female | NO: keep gender neutral)
+STEP 5 – Place people on generation levels
+STEP 6 – Draw parent, sibling and marriage links
+STEP 7 – Read the requested relationship direction
+VERIFY – Is there exactly one supported answer?
+:::
+
+#### **Decision at Step 4**
+
+| If gender is… | What to do |
+| --- | --- |
+| Explicit | Use the correct male/female symbol. |
+| Not explicit | Use a neutral node; do not guess. |
+| Inferred only from a name | Do not treat the name as proof. |
+| Needed for final answer but missing | Give a gender-neutral or undetermined answer. |
+
+#### **Final verification checklist**
+
+- Have I translated every relationship exactly?
+- Have I tracked whose “my” is being used?
+- Have I distinguished paternal and maternal sides?
+- Have I checked “only,” “sole,” “elder” and “younger”?
+- Have I read the final relationship in the correct direction?
+- Does the information support one unique answer?
+
+### **16–17. Practice Test – Questions 1 to 15**
+
+Choose the most accurate answer. Use a family tree where necessary.
+
+**Q1. A is the father of B. B is the sister of C. How is A related to C?**
+- **A.** Uncle · **B.** Father · **C.** Brother · **D.** Grandfather
+
+**Q2. P is the mother of Q. Q is the father of R. How is P related to R?**
+- **A.** Aunt · **B.** Mother · **C.** Grandmother · **D.** Sister
+
+**Q3. Ravi is male. His mother's only daughter has a son named K. How is K related to Ravi?**
+- **A.** Nephew · **B.** Cousin · **C.** Brother · **D.** Son
+
+**Q4. My mother's brother is the father of a girl. How is the girl related to me?**
+- **A.** Paternal cousin · **B.** Maternal cousin · **C.** Niece · **D.** Aunt
+
+**Q5. Pointing to a person, Arun says, “He is the son of my father's father.” What can be concluded?**
+- **A.** Definitely father · **B.** Definitely uncle · **C.** Father or paternal uncle · **D.** Brother
+
+**Q6. M is the sister of N. N is the mother of T. How is M related to T?**
+- **A.** Paternal aunt · **B.** Maternal aunt · **C.** Niece · **D.** Grandmother
+
+**Q7. A is married to B. B is the mother of C. What is A's relationship to C if A's gender is not stated?**
+- **A.** Father · **B.** Mother · **C.** Parent / step-parent status not fully specified · **D.** Uncle
+
+**Q8. If X + Y means X is the father of Y, and Y − Z means Y is the sister of Z, what is X in relation to Z under the usual full-sibling convention?**
+- **A.** Mother · **B.** Father · **C.** Sister · **D.** Uncle
+
+**Q9. A woman says, “The boy is the son of my mother's only daughter.” If she is her mother's only daughter, how is the boy related to her?**
+- **A.** Nephew · **B.** Son · **C.** Brother · **D.** Cousin
+
+**Q10. R is the brother of S. S is the father of T. How is R related to T?**
+- **A.** Maternal uncle · **B.** Paternal uncle · **C.** Nephew · **D.** Grandfather
+
+**Q11. A is the daughter of B. B is the son of C. How is C related to A?**
+- **A.** Grandparent; gender not specified · **B.** Grandmother · **C.** Grandfather · **D.** Aunt
+
+**Q12. A man says, “The person is the child of my father's only daughter.” How is the person related to him?**
+- **A.** Son or daughter of his sister · **B.** His own child · **C.** His cousin · **D.** His uncle
+
+**Q13. Pointing to a woman, Arun says, “She is the wife of my mother's brother.” How is the woman related to Arun?**
+- **A.** Paternal aunt · **B.** Maternal aunt by marriage · **C.** Mother-in-law · **D.** Sister
+
+**Q14. A and B are siblings. A is male. B has a daughter D. How is D related to A?**
+- **A.** Niece · **B.** Nephew · **C.** Cousin · **D.** Sister
+
+**Q15. K is the spouse of L. L is the sibling of M. What is K's exact gender and relation to M?**
+- **A.** Brother-in-law, male · **B.** Sister-in-law, female · **C.** Sibling-in-law; gender cannot be determined · **D.** Cousin
+
+Before checking the answer key, review whether each question provides enough information to identify the person's gender and exact family connection.
+
+### **18. Answer Key & Final Revision**
+
+| Q | Answer | Explanation |
+| --- | --- | --- |
+| 1 | B – Father | A is B's father; B and C are siblings, so A is C's father under the usual shared-parent convention. |
+| 2 | C – Grandmother | P is Q's mother; Q is R's father. P is one generation above R's parent. |
+| 3 | A – Nephew | Ravi's mother's only daughter is his sister. Her son is Ravi's nephew. |
+| 4 | B – Maternal cousin | Mother's brother is maternal uncle; his daughter is a maternal cousin. |
+| 5 | C – Father or paternal uncle | The paternal grandfather may have more than one son. |
+| 6 | B – Maternal aunt | M is the sister of T's mother. |
+| 7 | C – Parent / step-parent status not fully specified | A is married to C's mother, but A's gender and biological-parent status are not stated. |
+| 8 | B – Father | X is Y's father; Y is Z's sister. Under the full-sibling convention, X is Z's father. |
+| 9 | B – Son | The speaker is her mother's only daughter, so the boy is her own son. |
+| 10 | B – Paternal uncle | R is the brother of T's father. |
+| 11 | A – Grandparent; gender not specified | C is the parent of B, who is A's parent. C's gender is not stated. |
+| 12 | A – Child of his sister | A man's father's only daughter is his sister, assuming he is male and his father has only one daughter. |
+| 13 | B – Maternal aunt by marriage | She is the wife of Arun's mother's brother. |
+| 14 | A – Niece | D is the daughter of A's sibling; A is male. |
+| 15 | C – Sibling-in-law; gender cannot be determined | K is married to M's sibling. The wording does not identify K's gender. |
+
+#### **FINAL QUICK-REVISION CARD**
+
+| Clue | Remember |
+| --- | --- |
+| Paternal | Father's side |
+| Maternal | Mother's side |
+| Uncle | Parent's brother; sometimes aunt/uncle's husband |
+| Aunt | Parent's sister; sometimes uncle/aunt's wife |
+| Nephew / Niece | Sibling's son / sibling's daughter |
+| Only son / daughter | Restricts one gender of child; does not mean only child overall |
+| My father's son | May be the speaker or a brother |
+| Grandfather's son | May be father or uncle |
+| Cousin / spouse / sibling | Gender-neutral unless further stated |
+| Photo / coded questions | Translate each link; do not guess missing links |
+
+:::callout
+CORE EXAM RULE: Draw the family tree, preserve the speaker's perspective, mark only known genders, and answer only what the clues establish.
+:::
+
+**END OF BLOOD RELATIONS STUDY GUIDE**`,
   },
   {
     id: 'directional-sense',
@@ -798,117 +1405,362 @@ Answer: Maternal uncle
     shortTitle: 'Directional Sense',
     difficulty: 'Foundational',
     subtopics: [
-      makeSubTopic('3.1 Meaning'),
-      makeSubTopic('3.2 Four main directions'),
-      makeSubTopic('3.3 Left and right turns'),
-      makeSubTopic('3.4 Turning angles'),
-      makeSubTopic('3.5 Solved question'),
-      makeSubTopic('3.6 Distance calculation'),
-      makeSubTopic('3.7 Advanced concepts & shadow rules'),
-      makeSubTopic('3.8 Extra worked examples & common traps'),
+      makeSubTopic('Overview & Learning Roadmap'),
+      makeSubTopic('3. The Four Cardinal Directions'),
+      makeSubTopic('4. Intercardinal Directions'),
+      makeSubTopic('5. Left Turns and Right Turns'),
+      makeSubTopic('6. Angles: 45°, 90°, 180° and 270°'),
+      makeSubTopic('7. Tracking a Sequence of Turns'),
+      makeSubTopic('8. Route Diagrams: Convert Words into a Path'),
+      makeSubTopic('9. Total Distance vs Net Displacement'),
+      makeSubTopic('10. Shortest Distance: Pythagoras Method'),
+      makeSubTopic('11. Net Movement with Cancellation'),
+      makeSubTopic('12. Shadow-Based Direction Questions'),
+      makeSubTopic('13. Shadow Questions: Person\'s Facing Direction'),
+      makeSubTopic('14. Relative Position and Direction'),
+      makeSubTopic('15. Common Traps and How to Avoid Them'),
+      makeSubTopic('16–17. Solved Examples'),
+      makeSubTopic('18–19. Practice Test – Questions 1 to 15'),
+      makeSubTopic('20. Answer Key, Explanations & Final Revision'),
     ],
-    markdown: `## **3. Directional Sense**
+    markdown: `:::pdf-hero
+DIRECTIONAL SENSE
+Complete 20-Page Aptitude Study Guide
+Turns • Angles • Cardinal & Intercardinal Directions • Shadows • Distance & Displacement
+:::
 
-### **3.1 Meaning**
+### **Overview & Learning Roadmap**
 
-Directional sense reasoning tests your ability to understand movement, directions, turns and distances. You must determine the final facing direction, shortest displacement, or relative position of a person or town after a series of movements.
+:::diagram COMPASS_MAIN
 
-### **3.2 Four main directions**
+Designed for placement aptitude and competitive examinations — A step-by-step learning resource with visual diagrams, solved examples, shortcuts, practice questions and answer explanations.
 
-**Cardinal directions:** North (Up, 0°), East (Right, 90°), South (Down, 180°), West (Left, 270°).
+#### **2. Learning Roadmap & Core Idea**
 
-**Intermediate (intercardinal) directions:**
-- **North-East (NE):** halfway between North and East (45°)
-- **North-West (NW):** halfway between North and West (315°)
-- **South-East (SE):** halfway between South and East (135°)
-- **South-West (SW):** halfway between South and West (225°)
+Directional Sense tests whether you can track a person's movement, orientation and final position after a sequence of instructions. Questions may involve walking, turning, facing directions, shadows, angles, or the shortest distance between two points.
 
-### **3.3 Left and right turns**
+#### **What you will learn**
 
-| Facing direction | Left turn (Anticlockwise 90°) | Right turn (Clockwise 90°) | About-turn (180°) |
-| --- | --- | --- | --- |
-| North | West | East | South |
-| South | East | West | North |
-| East | North | South | West |
-| West | South | North | East |
-
-*Golden rule:* Left and right always depend on the direction the person is **currently facing**, never fixed left/right on your paper!
-
-### **3.4 Turning angles**
-
-| Movement | Angle |
+| Section | Skills |
 | --- | --- |
-| Quarter turn | 90° |
-| Half turn | 180° |
-| Three-quarter turn | 270° |
-| Full turn | 360° |
+| Direction basics | North, South, East, West and diagonal directions |
+| Turns and angles | Left/right turns, 45°, 90°, 180° and 270° |
+| Route tracking | Convert instructions into a path diagram |
+| Final direction | Find the direction faced after several turns |
+| Distance | Total distance versus net displacement |
+| Shadows | Use the Sun's position and opposite shadow direction |
+| Exam strategy | Avoid perspective errors and solve efficiently |
 
-*Angle shortcut:* Measure clockwise from North (\`N = 0°, E = 90°, S = 180°, W = 270°\`). Add clockwise angles (\`+θ\`) and subtract anticlockwise angles (\`−θ\`), then wrap modulo \`360°\`.
+:::callout
+Golden rule: Always track the direction the person is facing, not the direction you are looking at the page. Draw a small arrow for every movement.
+:::
 
-### **3.5 Solved question**
+A question generally contains three ingredients: a starting point, a starting orientation (sometimes implied), and one or more movement/turn instructions. Your job is to update the position and facing direction after every instruction.
 
-**Problem:** A person walks 10 metres North, turns right and walks 5 metres, then turns right and walks 10 metres. Where is the person now?
+### **3. The Four Cardinal Directions**
 
-*Solution:*
+The four cardinal directions are the foundation of every directional-sense problem. On a standard map, North is at the top, South at the bottom, East on the right and West on the left.
 
-- Step 1: Move 10 m North → coordinates \`(0, +10)\`.
-- Step 2: Turn right = East, move 5 m → coordinates \`(+5, +10)\`.
-- Step 3: Turn right = South, move 10 m → coordinates \`(+5, 0)\`.
+| Direction | Symbol | Opposite |
+| --- | --- | --- |
+| North | N | South |
+| South | S | North |
+| East | E | West |
+| West | W | East |
 
-The 10 m northward and 10 m southward movements cancel out cleanly.
+**Memory aid:** Never rotate the page mentally. Keep the compass fixed and rotate the person's facing arrow.
 
-Answer: 5 metres East of the starting point
+If a person walks north, their position moves upward on the diagram. If they walk west, their position moves left. The direction of travel and the direction they face are usually the same while walking straight.
 
-### **3.6 Distance calculation**
+### **4. Intercardinal Directions**
 
-When a person moves in two perpendicular directions (net horizontal displacement \`x\` and net vertical displacement \`y\`), use **Pythagoras' theorem**:
+The four directions between the cardinal directions are called intercardinal or ordinal directions. They are useful in questions involving diagonal movement.
 
-\`D = √(x² + y²)\`
+| Direction | Abbreviation | Between |
+| --- | --- | --- |
+| North-East | NE | North and East |
+| South-East | SE | South and East |
+| South-West | SW | South and West |
+| North-West | NW | North and West |
 
-**Example:** Walk 6 km North and 8 km East.
-- \`D = √(6² + 8²)\`
-- \`D = √(36 + 64) = √100\`
-- \`D = 10 km\` (North-East of the start)
+#### **Angle relationships**
 
-*Memorise Pythagorean triples:* **(3, 4, 5)**, **(5, 12, 13)**, **(8, 15, 17)**, **(7, 24, 25)**, **(6, 8, 10)**.
+On a conventional compass, each adjacent cardinal direction is separated by 90°. Each diagonal direction lies halfway between two cardinal directions, at 45° from either one.
 
-Answer: 10 km (North-East)
+**Example:** NE is 45° clockwise from North and 45° anticlockwise from East. SW is opposite NE.
 
-### **3.7 Advanced concepts & shadow rules**
+:::callout
+Opposite pairs: N–S, E–W, NE–SW and NW–SE.
+:::
 
-- Final facing direction after multiple turns
-- Shortest straight-line distance from starting point (\`√(x² + y²)\`, not total distance walked)
-- Minimum distance between two moving people
-- **Shadow-based direction questions**
-- Clockwise and anticlockwise angular movement (\`135°\`, \`225°\`)
-- Multiple turns combining cardinal & intermediate directions
+When a question says 'towards north-east', draw a diagonal arrow up and right. Do not treat NE as a full North movement followed by a full East movement unless the question explicitly describes two separate legs.
 
-**Shadow questions rule:** In the usual Northern Hemisphere convention, the **Sun rises in the East in the morning** (so every shadow falls to the **West**), and the **Sun is in the West in the evening** (so every shadow falls to the **East**).
+### **5. Left Turns and Right Turns**
 
-### **3.8 Extra worked examples & common traps**
+A left or right turn is always defined from the person's current facing direction. It is not defined by the left or right side of the page.
 
-**Example (Morning shadow).** One morning, Ravi stands facing a pole. His shadow falls to his left. Which direction is he facing?
+- **A right turn from East faces South.**
+- **A left turn from East faces North.**
 
-*Solution.* In the morning, all shadows fall **West**. So Ravi's left = West. When facing **North**, your left hand points West.
+| Facing | Left turn (90°) | Right turn (90°) |
+| --- | --- | --- |
+| North | West | East |
+| East | North | South |
+| South | East | West |
+| West | South | North |
 
-Answer: North
+**How to solve:** First identify the current facing direction. Then move one step anticlockwise for a left turn or one step clockwise for a right turn.
 
-**Example (Two people evening shadow).** At 5 pm, X and Y stand facing each other. X's shadow falls exactly to Y's right. Which direction is X facing?
+**Example:** A person faces South. They turn left. Their new direction is East. If they then turn right, they face South again.
 
-*Solution.* In the evening, shadows fall **East**. So Y's right = East → Y faces **South**. Because X faces Y directly, X faces **North**.
+**Common error:** A person facing South has West on their right and East on their left. Do not use your own viewpoint.
 
-Answer: North
+### **6. Angles: 45°, 90°, 180° and 270°**
 
-**Example (Turning angles).** A person faces North, turns 135° clockwise, then 90° anticlockwise. Final direction?
+A turn can be described by its angle as well as by left/right. Use the clockwise/anticlockwise convention carefully.
 
-*Solution.* \`0° + 135° − 90° = 45°\` clockwise from North = **North-East**.
+| Turn | Clockwise result | Anticlockwise result |
+| --- | --- | --- |
+| 45° | One-eighth turn right | One-eighth turn left |
+| 90° | Quarter turn right | Quarter turn left |
+| 180° | Reverse direction | Reverse direction |
+| 270° | Three-quarter turn right (same as 90° left) | Three-quarter turn left (same as 90° right) |
+| 360° | Back to original facing | Back to original facing |
 
-Answer: North-East
+**Angle shortcut:** Add clockwise angles and subtract anticlockwise angles using a consistent sign convention. A full rotation is 360°; reduce the final angle modulo 360°.
 
-**Common traps:**
-- Confusing "turns right" (relative to current facing) with "goes East" (absolute compass direction).
-- Adding total path length (\`10 + 5 + 10 = 25 m\`) instead of straight-line net displacement (\`5 m\`).
-- Confusing the direction *A is from B* (look from B towards A) with the direction *B is from A*.`,
+**Example:** Facing North, turn 90° clockwise → East. Then 180° anticlockwise → West. The final facing is West.
+
+:::callout
+A 180° turn always points in the opposite direction, regardless of the starting direction.
+:::
+
+### **7. Tracking a Sequence of Turns**
+
+For multi-turn questions, make a turn table. Write the current direction after each instruction. This prevents errors when the question contains many movements.
+
+| Step | Instruction | Facing after instruction |
+| --- | --- | --- |
+| Start | Initially facing North | North |
+| 1 | Turn right | East |
+| 2 | Turn right | South |
+| 3 | Turn left | East |
+| 4 | Turn 180° | West |
+
+**Final result:** The person faces West.
+
+**Efficient method:** Keep a compass sketch beside the question. Update the arrow after each turn. Do not redraw the entire compass each time.
+
+When the question asks where the person is located, track movement separately from turns. Turning changes orientation; walking changes position. A person can turn without changing location.
+
+### **8. Route Diagrams: Convert Words into a Path**
+
+A route diagram turns a word problem into a visual problem. Mark the starting point, draw each movement in order, and label distances where provided.
+
+:::diagram ROUTE_PATH
+
+**Example:** Riya walks 5 m North, 4 m East, then 2 m South. Her final point is 3 m North and 4 m East of the starting point.
+
+The route contains three legs, but the net position is measured directly from the start to the finish. The route diagram makes this distinction visible.
+
+**Best practice:** Use one consistent scale if possible, but exact drawing scale is not essential. Direction and labelled distances matter more than artistic accuracy.
+
+### **9. Total Distance vs Net Displacement**
+
+Total distance is the entire length travelled along the route. Displacement is the straight-line change from the starting point to the final point, with direction.
+
+| Measure | Meaning | How to calculate |
+| --- | --- | --- |
+| Total distance | Entire path travelled | Add every movement length |
+| Displacement | Straight-line start-to-finish change | Use net horizontal and vertical movement |
+
+**Example:** Walk 6 m North, 8 m East, 6 m South. Total distance = 6 + 8 + 6 = 20 m. The north and south movements cancel, so displacement = 8 m East.
+
+**Important:** A person can travel a long distance and finish close to the starting point. If the person returns to the start, displacement is zero even though total distance is not zero.
+
+Always check the wording: 'How far did the person walk?' usually asks total distance. 'How far and in which direction is the person from the starting point?' asks displacement.
+
+### **10. Shortest Distance: Pythagoras Method**
+
+When the net movement forms a right-angled triangle, use the Pythagorean theorem:
+
+:::callout
+Shortest distance = √(horizontal² + vertical²)
+:::
+
+:::diagram PYTHAGORAS_PATH
+
+**Example:** A person walks 3 km North and 4 km East. The shortest distance from the starting point is √(3² + 4²) = √25 = 5 km, towards North-East.
+
+The direction is NE because the final point is both north and east of the start. The route distance is 3 + 4 = 7 km, while the shortest distance is 5 km.
+
+**Common triples:** 3–4–5, 5–12–13, 8–15–17 and 7–24–25. Recognising these saves time in aptitude tests.
+
+### **11. Net Movement with Cancellation**
+
+Before applying Pythagoras, cancel movements in opposite directions.
+
+| Axis | Positive direction | Negative direction |
+| --- | --- | --- |
+| Vertical | North | South |
+| Horizontal | East | West |
+
+**Example:** A person walks 10 m North, 4 m South, 7 m East and 2 m West.
+
+Net vertical movement = 10 − 4 = 6 m North. Net horizontal movement = 7 − 2 = 5 m East. Shortest distance = √(6² + 5²) = √61 ≈ 7.81 m, towards NE.
+
+#### **Four-step method**
+
+1. Add all North and South movements separately.
+2. Subtract the smaller from the larger.
+3. Do the same for East and West.
+4. Use Pythagoras on the remaining perpendicular components.
+
+If one net component is zero, the displacement is simply the remaining component along the other axis.
+
+### **12. Shadow-Based Direction Questions**
+
+Shadow questions commonly use the basic fact that a shadow falls in the direction opposite to the light source. In standard aptitude questions, the Sun's apparent position is used to infer the shadow direction.
+
+:::diagram SHADOW_OPPOSITE
+
+**Typical convention:** In the morning, the Sun is generally in the East, so the shadow falls towards the West. In the evening, the Sun is generally in the West, so the shadow falls towards the East.
+
+| Time (usual exam convention) | Sun direction | Shadow direction |
+| --- | --- | --- |
+| Morning | East | West |
+| Evening | West | East |
+| Noon | High in the sky; shadow often short | Depends on location/season; avoid overgeneralising |
+
+Do not assume a fixed noon direction without a stated convention or location. Real shadow direction varies with latitude, season and time.
+
+### **13. Shadow Questions: Person's Facing Direction**
+
+Some questions describe a person standing with their back to the Sun or facing their own shadow. Translate the statement into a direction before answering.
+
+**Example 1:** In the morning, a person’s shadow falls to the West. If the person faces the direction of the shadow, they face West.
+
+**Example 2:** In the evening, a person's shadow falls to the East. If the person faces away from the shadow, they face West.
+
+Use a two-part check: First determine the shadow direction from the Sun. Then interpret whether the person faces towards the shadow, away from it, or has the shadow on their left/right.
+
+If a person faces North, West is on their left and East is on their right. If the shadow lies to the person's right, the person may face South when the shadow is West; always draw the person-facing arrow and test left/right from that orientation.
+
+Shadow questions can be ambiguous if the time of day or the relationship between person and shadow is not stated. Use only the information provided.
+
+### **14. Relative Position and Direction**
+
+Relative-position questions ask where one place or person is in relation to another. The safest method is to assign coordinates to the starting point.
+
+For a simple coordinate system: North increases the vertical coordinate; East increases the horizontal coordinate. South and West decrease the corresponding coordinate.
+
+| Movement | Coordinate update |
+| --- | --- |
+| North by d | (x, y + d) |
+| South by d | (x, y − d) |
+| East by d | (x + d, y) |
+| West by d | (x − d, y) |
+
+**Example:** A is at (0,0). B is 4 units East and 3 units North of A, so B is at (4,3). From B, A is South-West.
+
+**Perspective reminder:** 'Where is A from B?' reverses the viewpoint compared with 'Where is B from A?'. Opposite directions must be used.
+
+### **15. Common Traps and How to Avoid Them**
+
+| Trap | Why it causes errors | Correction |
+| --- | --- | --- |
+| Using page-left/page-right | Confuses reader's view with person's view | Turn relative to the person's facing |
+| Mixing turns with movement | A turn changes facing, not position | Record facing and location separately |
+| Adding all route lengths | Mistakes distance for displacement | Cancel opposite movements first |
+| Forgetting diagonal direction | Gives correct distance but wrong direction | Check signs of net N/S and E/W |
+| Reversing the viewpoint | Answers A from B instead of B from A | Use the opposite direction |
+| Assuming shadow direction | Ignores time/Sun position | Identify Sun, then take opposite shadow |
+
+**Exam checklist:** What is the starting facing? What is the exact turn? Did the person move? What is the final position relative to the start? Is the question asking distance, displacement or facing direction?
+
+### **16–17. Solved Examples**
+
+#### **16. Solved Examples – Turns and Facing**
+
+- **Example 1.** Karan faces East. He turns left, then right, then right. Which direction does he face?
+  *Solution:* East → North (left) → East (right) → South (right). **Answer: South.**
+- **Example 2.** A person faces West and turns 180°. Which direction now?
+  *Solution:* A 180° turn reverses the direction. West becomes East. **Answer: East.**
+- **Example 3.** Meena faces North. She turns 45° clockwise, then 90° anticlockwise. Find the final direction.
+  *Solution:* +45° clockwise, then −90° clockwise = −45° overall. From North, 45° anticlockwise is North-West. **Answer: NW.**
+
+**Tip:** For non-90° turns, use angle arithmetic or a compass marked in 45° steps.
+
+#### **17. Solved Examples – Distance and Direction**
+
+- **Example 1.** Ravi walks 5 m North, 12 m East and 5 m South. Find his final position and shortest distance.
+  *Solution:* North and South cancel. Net movement is 12 m East. **Answer: 12 m East.**
+- **Example 2.** A student walks 8 m West and 6 m South. Find the shortest distance.
+  *Solution:* √(8² + 6²) = √100 = 10 m. Both components are West and South, so direction is South-West. **Answer: 10 m SW.**
+- **Example 3.** A person walks 7 m North, 3 m East, 2 m South and 3 m West.
+  *Solution:* East and West cancel. Net vertical movement = 7 − 2 = 5 m North. **Answer: 5 m North.**
+
+**Remember:** Calculate the net horizontal and vertical components before finding the diagonal.
+
+### **18–19. Practice Test – Questions 1 to 15**
+
+Try these without looking at the answer key. Draw a compass or route sketch where needed.
+
+1. A person faces North and turns right. Which direction do they face?
+2. A person faces South and turns left. Which direction do they face?
+3. A person faces West, turns 180°, then turns left. What is the final direction?
+4. A person walks 4 m North and 3 m East. What is the shortest distance from the start?
+5. A person walks 9 m East and 9 m West. What is the displacement?
+6. In the usual morning convention, in which direction does a shadow fall?
+7. A person walks 6 m South and 8 m West. In which direction is the endpoint from the start?
+8. A person faces East and turns 90° anticlockwise. Which direction do they face?
+9. A person walks 10 m North, 4 m South and 3 m East. Find the shortest distance from the starting point.
+10. Facing South, a person turns right twice. Which direction do they face?
+11. A person walks 5 m West, 12 m North and 5 m East. Find the final position from the start.
+12. In the usual evening convention, the Sun is in which direction and the shadow falls in which direction?
+13. A person faces North-West and turns 90° clockwise. What is the new direction?
+14. A person walks 3 km East, 4 km South and 3 km West. Find the final displacement.
+15. A person faces North, turns 270° clockwise, then 90° anticlockwise. Which direction do they face?
+
+Suggested time: 8 minutes for Part 1 (Q1–Q8). Before checking the key, verify that each answer includes the correct unit and direction wherever required.
+
+### **20. Answer Key, Explanations & Final Revision**
+
+| Q | Answer | Reason |
+| --- | --- | --- |
+| 1 | East | Right from North is East. |
+| 2 | East | Left from South is East. |
+| 3 | North *(PDF note corrects initial print "South")* | West → East after 180°; left from East is North. |
+| 4 | 5 m | √(4² + 3²) = 5 m, NE. |
+| 5 | 0 m | Equal opposite movements cancel; displacement is zero. |
+| 6 | West | Morning Sun is generally East; shadow is opposite. |
+| 7 | South-West | Net movement has South and West components. |
+| 8 | North | 90° anticlockwise from East is North. |
+| 9 | √45 ≈ 6.71 m | Net N = 6 m; E = 3 m; √(36 + 9). |
+| 10 | North | South → West → North. |
+| 11 | 12 m North | West and East cancel. |
+| 12 | Sun West; shadow East | Shadow falls opposite the Sun. |
+| 13 | North-East | NW rotated 90° clockwise becomes NE. |
+| 14 | 4 km South | East and West cancel. |
+| 15 | South *(PDF note corrects initial print "North")* | 270° clockwise equals 90° anticlockwise; then 90° anticlockwise totals 180° from North = South. |
+
+:::callout
+Corrections highlighted: Q3 final direction is North; Q15 final direction is South. Read the sequence step by step rather than relying on intuition.
+:::
+
+#### **Final revision formulae**
+
+- Opposite directions cancel: N with S; E with W.
+- Right turn = 90° clockwise; left turn = 90° anticlockwise (unless another angle is specified).
+- Shortest distance = √(net horizontal² + net vertical²).
+- Shadow direction is opposite the light source.
+- A turn changes facing; walking changes position.
+
+:::callout
+Master strategy: Fix the compass → note the starting facing → process each turn → draw each movement → cancel opposite movements → calculate the shortest distance if asked → state the final direction clearly.
+:::
+
+You are ready to practise mixed directional-sense questions involving turns, angles, shadows, route tracking and displacement.`,
   },
   {
     id: 'puzzles',
@@ -919,121 +1771,210 @@ Answer: North-East
     shortTitle: 'Puzzles',
     difficulty: 'Moderate',
     subtopics: [
-      makeSubTopic('4.1 Meaning'),
-      makeSubTopic('4.2 Major types of puzzles'),
-      makeSubTopic('4.3 Linear arrangement'),
-      makeSubTopic('4.4 Circular arrangement'),
-      makeSubTopic('4.5 Floor puzzles'),
-      makeSubTopic('4.6 Scheduling puzzles'),
-      makeSubTopic('4.7 How to solve complicated puzzles'),
-      makeSubTopic('4.8 Extra worked examples (Truth-Liar, Age & Grid)'),
-      makeSubTopic('4.9 Common traps'),
+      makeSubTopic('Overview & Learning Roadmap'),
+      makeSubTopic('3–4. Puzzle Mindset, Variables & Notation'),
+      makeSubTopic('5–6. Linear Arrangements (North & South)'),
+      makeSubTopic('7–8. Neighbours, Gaps & Conditional Clues'),
+      makeSubTopic('9–11. Circular & Square Seating'),
+      makeSubTopic('12–14. Floor, Scheduling & Grouping Puzzles'),
+      makeSubTopic('15–16. Ordering Chains & Notation Tables'),
+      makeSubTopic('17–18. Case Analysis, Elimination & Traps'),
+      makeSubTopic('19–20. Worked Examples & Final Revision'),
     ],
-    markdown: `## **4. Puzzles**
+    markdown: `:::pdf-hero
+PUZZLES
+Complete 20-Page Aptitude Study Guide
+Linear, circular, floor & scheduling constraints
+:::
 
-### **4.1 Meaning**
+### **Overview & Learning Roadmap**
 
-Puzzles are problems that require you to arrange information logically according to a set of conditions. They test analytical ability, systematic elimination, deduction, and holding multiple constraints together accurately.
+:::steps
+Understand
+Represent
+Apply clues
+Verify
+caption: A repeatable method for solving reasoning questions
+:::
 
-### **4.2 Major types of puzzles**
+:::callout
+A logical puzzle gives a set of people, objects, places or events together with conditions that restrict how they can be arranged. The task is to combine every clue without violating any condition.
+:::
 
-| Type | Main Concept Tested |
+Detailed concepts • visual diagrams • worked examples • practice and revision
+
+#### **2. Learning Roadmap**
+
+This guide builds the topic from its basic language to exam-level application. Work through the concepts in order, draw the suggested representations, and attempt the practice items before checking the explanations.
+
+| Learning stage | What to master |
 | --- | --- |
-| Linear arrangement | People or objects in a straight row (single or parallel rows) |
-| Circular arrangement | People seated around a circle facing inward or outward |
-| Floor puzzle | Multi-storey building residents (numbered bottom 1 to top N) |
-| Scheduling puzzle | Assigning events, exams or subjects to days/months/slots |
-| Ranking puzzle | Comparing heights, ranks or test scores (\`> / <\`) |
-| Comparison puzzle | Ordering ages, weights or quantities |
-| Distribution puzzle | Matching people with professions, cities, colours or pets (Grid logic) |
+| Foundation | Understand the terms, symbols and question structure |
+| Representation | Choose a table, sequence, diagram or logical expression |
+| Application | Apply each clue or condition consistently |
+| Verification | Check edge cases, exceptions and alternative possibilities |
+| Exam practice | Solve mixed questions accurately under time limits |
 
-### **4.3 Linear arrangement**
+:::steps
+Read
+Extract
+Organise
+Deduce
+Check
+caption: Do not skip the verification stage
+:::
 
-**Example:** Five students A, B, C, D and E sit in a row.
-Conditions:
-- A sits to the left of B.
-- C sits to the right of B.
-- D sits at the extreme left.
-- E sits at the extreme right.
+:::callout
+Study tip: Keep a separate rough-work area for diagrams and a final answer area for the conclusion.
+:::
 
-**One valid arrangement (Left to Right):** \`D — A — B — C — E\`
+### **3–4. Puzzle Mindset, Variables & Notation**
 
-*Crucial note:* Notice that conditions do not always produce a *unique* arrangement. Never claim uniqueness unless every pair and gap is forced by the clues.
+#### **3. Puzzle-solving mindset**
 
-Answer: D, A, B, C, E (Middle = B)
+Treat every clue as a constraint, not as an isolated sentence. First identify the entities, positions and relationships. Then convert each sentence into a compact notation and build a table or diagram. Avoid guessing an arrangement too early.
 
-### **4.4 Circular arrangement**
+Separate fixed clues from relative clues. A fixed clue directly identifies a position; a relative clue links two or more entities. Place fixed clues first because they reduce the number of possible arrangements.
 
-In circular arrangements, **always determine whether people face the centre or outside first**:
+#### **4. Identify variables and slots**
 
-| Facing Direction | Left Turn Leads | Right Turn Leads |
-| --- | --- | --- |
-| Facing the Centre (Inward) | **Clockwise** | **Anticlockwise** |
-| Facing Outside (Outward) | **Anticlockwise** | **Clockwise** |
+In a row puzzle, people are variables and numbered positions are slots. In a floor puzzle, floors are slots. In a scheduling puzzle, days or time periods are slots. In a circular puzzle, seats are arranged around a centre.
 
-**Example:** Six persons A, B, C, D, E, F sit around a table facing the centre. D sits opposite A. B sits immediately to the left of A. C sits second to the right of A. E is not adjacent to A. Who sits opposite B?
+:::steps
+Entities
+Slots
+Clues
+Cases
+Solution
+caption: Constraint-solving sequence
+:::
 
-*Solution.* Fix A = Seat 1 (clockwise 1..6). Opposite A is D = Seat 4. Left of A (facing centre = clockwise) puts B = Seat 2. Second to the right of A (anticlockwise 1 → 6 → 5) puts C = Seat 5. Remaining seats are 3 and 6; E is not adjacent to A (so E ≠ 6) → E = Seat 3, F = Seat 6. Opposite B (Seat 2) is Seat 5 = **C**.
+| Notation | Meaning |
+| --- | --- |
+| A = 3 | A occupies position 3 |
+| A < B | A occurs before B |
+| A ≠ 1 | A is not at position 1 |
+| A next to B | Positions differ by 1 |
 
-Answer: C
+Write the complete set before solving: for example, people A, B, C, D, E and positions 1–5. Check whether the puzzle says 'exactly', 'at least', 'only', 'immediately' or 'somewhere between'; these words change the constraint.
 
-### **4.5 Floor puzzles**
+### **5–6. Linear Arrangements (North & South)**
 
-**Example:** Five people A, B, C, D and E live on different floors of a five-storey building.
-- A lives above B.
-- C lives below B.
-- D lives above A.
-- E lives below C.
+#### **5. Linear arrangements: facing North**
 
-Combining the strict chain: \`E (Floor 1) → C (Floor 2) → B (Floor 3) → A (Floor 4) → D (Floor 5)\`.
+When everyone faces North, the left side of the page is each person's left and the right side is each person's right. Number positions consistently from left to right. 'A is second to the left of B' means A is two seats to B's left.
 
-Answer: E (bottom) → C → B → A → D (top)
+Use a row of boxes. Put a person in a box only when the clue makes the placement certain. Keep uncertain positions blank or mark candidate possibilities rather than committing prematurely.
 
-### **4.6 Scheduling puzzles**
+#### **6. Linear arrangements: facing South**
 
-**Example:** Five subjects are taught from Monday to Friday.
-- Mathematics is before English.
-- Science is on Wednesday.
-- Programming is on Friday.
-- English is after Science.
+When people face South, their left and right are reversed relative to the page. This is one of the most common sources of mistakes. Establish the facing direction before translating any left/right clue.
 
-*Solution.* Place fixed slots first (**Wednesday = Science**, **Friday = Programming**). Since English is after Science (Wed) and before Friday, **Thursday = English**. Mathematics must come before English, occupying Monday or Tuesday (with the fifth subject taking the remaining slot).
+An efficient check is to imagine standing in the person's shoes. If B faces South, B's left points to the right side of your page. Do not change the numbering convention midway through a puzzle.
 
-### **4.7 How to solve complicated puzzles**
+### **7–8. Neighbours, Gaps & Conditional Clues**
 
-1. **Read all clues once** to list every entity and attribute.
-2. **Summarise clues in compact symbols** (\`A > B\`, \`A–B\`, \`A ≠ 3\`).
-3. **Mark fixed positions first** (extremes, fixed days, opposite seats, exact floor numbers).
-4. **Process restrictive / negative clues before open-ended ones.**
-5. **Create a grid or table** (use ticks ✓ and crosses ✕ for distribution puzzles).
-6. **Branch cleanly** when a clue gives 2 cases — test both until later clues eliminate one.
-7. **Re-verify the final arrangement against *every* single clue.**
+#### **7. Immediate neighbours and gaps**
 
-### **4.8 Extra worked examples (Truth-Liar, Age & Grid)**
+'Immediately next to' means adjacent positions with no gap. 'Two persons between A and B' means their position numbers differ by three. 'A is somewhere to the left of B' does not imply adjacency.
 
-**Example (Truth-teller and liar).** A says "B is a liar". B says "C is a liar". C says "A and B are both liars". Each person is either a truth-teller or a liar. Who is truthful?
+Translate wording into distance: one person between = gap of 2 positions; two people between = gap of 3; three people between = gap of 4. Distinguish 'third to the right' from 'three persons to the right'.
 
-*Solution.* If C were truthful, both A and B would be liars, making A's statement ("B is a liar") true — contradiction! So **C is a liar**. Since "A and B are both liars" is false, at least one of A or B is truthful. If A were truthful, B is a liar, making B's statement ("C is a liar") false — contradicting C being a liar. Hence **A is a liar** and **B is the only truth-teller**.
+#### **8. Negative and conditional clues**
 
-Answer: Only B is truthful
+A negative clue excludes a possibility: A is not at an end. A conditional clue applies only if a stated condition holds: if C is at position 2, D is at position 5. Do not treat a conditional clue as always true.
 
-**Example (Age puzzle).** Ram is twice as old as Shyam. Five years ago Ram was three times as old as Shyam. Find their present ages.
+Maintain a small list of exclusions. If a trial arrangement violates even one clue, reject the whole arrangement. When two cases remain, split the puzzle into Case 1 and Case 2 and test both systematically.
 
-*Solution.* \`2S − 5 = 3(S − 5) → 2S − 5 = 3S − 15 → S = 10\`, so \`Ram = 20\`. Check: 5 years ago, 15 and 5 (3:1).
+### **9–11. Circular & Square Seating**
 
-Answer: Ram 20, Shyam 10
+#### **9. Circular arrangements: basic model**
 
-**Example (Grid distribution).** Three friends Anil, Binu, Chitra are doctor, engineer, teacher and own cat, dog, parrot. (1) Anil is not a doctor. (2) Engineer owns dog. (3) Binu owns parrot. (4) Chitra is not a teacher. (5) Teacher owns parrot.
+In a circular puzzle, people sit around a table. There is no natural first seat, so fix one person at the top to remove rotational duplicates. Then arrange the remaining people relative to that anchor.
 
-*Solution.* By (3) and (5), Binu is **teacher** with **parrot**. By (1), Anil is not doctor (and teacher is taken), so Anil is **engineer** with **dog**. Thus Chitra is **doctor** with **cat**.
+Facing the centre: a person's left is clockwise and right is anticlockwise. Facing outside: left and right reverse. Always note whether people face the centre or the outside before applying directional clues.
 
-Answer: Anil: Engineer/Dog · Binu: Teacher/Parrot · Chitra: Doctor/Cat
+#### **10. Circular arrangements: inward/outward**
 
-### **4.9 Common traps**
+For inward-facing participants, right-hand movement around the circle is anticlockwise; for outward-facing participants it is clockwise. This reversal is easier to manage with a small labelled circle than by mental rotation.
 
-- Mixing up **"immediately left"** (adjacent seat) with **"to the left"** (anywhere on the left side).
-- Forgetting that **"between A and B"** excludes A and B themselves.
-- Assuming people face the centre in a circular puzzle without checking whether some face outward.`,
+Place the anchor at 12 o'clock. Translate one clue at a time and verify every person's immediate neighbours. A person opposite another is possible only when the number of seats is even.
+
+#### **11. Square and rectangular seating**
+
+Some puzzles arrange people around a square or rectangle. Corners and sides may have different properties. Mark all corner positions first, then side-centre positions, and identify which direction each person faces.
+
+If the clue says two people sit at corners, restrict those people to corner slots. Do not assume everyone faces the centre unless the statement says so.
+
+### **12–14. Floor, Scheduling & Grouping Puzzles**
+
+#### **12. Floor-based puzzles**
+
+For floors, number from bottom to top unless the question specifies otherwise. If a building has floors 1–7, floor 1 is normally the lowest. 'Three floors above' means a difference of three floor numbers.
+
+Convert 'immediately above' into adjacent floors. 'Between A and B' may mean strictly between, so check whether another person occupies an intermediate floor. Record any ground floor or basement separately.
+
+#### **13. Scheduling and day-based puzzles**
+
+Scheduling puzzles assign people or tasks to days, dates or time slots. Draw a calendar-like grid. A clue such as 'A is scheduled before C' gives order, not necessarily consecutive days.
+
+Watch for weekend restrictions, alternate days, exact gaps and earliest/latest conditions. If the schedule uses Monday to Sunday, write all seven days in order before placing any task.
+
+#### **14. Grouping and distribution puzzles**
+
+Some puzzles divide people into teams, rooms, committees or categories. Create one column per group and use membership constraints. A person may belong to one group only, unless the question explicitly allows overlap.
+
+Translate 'A and B are in the same group' as a positive link; 'A is not with C' as an exclusion. If each group has a fixed capacity, count slots to detect impossible branches early.
+
+### **15–16. Ordering Chains & Notation Tables**
+
+#### **15. Ordering clues and chains**
+
+A before B and B before C imply A before C. This transitive relationship is useful in scheduling and ranking puzzles. Build chains such as A < B < C, then fit them into the available positions.
+
+Do not infer a direct relationship from clues that do not support it. 'A is taller than B' and 'C is taller than B' do not tell you whether A is taller than C.
+
+#### **16. Using tables and notation**
+
+A compact notation makes a long puzzle manageable. Use arrows for order, brackets for groups, × for impossible positions and ✓ for confirmed placements. Keep a clue checklist beside the working table.
+
+After each placement, revisit the clues that involve that entity. A single fixed position may trigger several consequences. Avoid copying the entire puzzle repeatedly; update one master diagram.
+
+### **17–18. Case Analysis, Elimination & Traps**
+
+#### **17. Case analysis and elimination**
+
+When a clue allows two possibilities, create separate cases. Apply the remaining clues to each case. If a case creates a contradiction—such as two people in one seat—discard it.
+
+Prefer branching on the clue that creates the strongest restriction. A person who can occupy only two positions is a better branch point than a person who can occupy any of six positions.
+
+:::callout
+Exam application: Explain why the chosen rule works for every supplied condition. If another valid arrangement or answer remains possible, do not claim uniqueness.
+:::
+
+#### **18. Common puzzle traps**
+
+Typical traps include reversing left/right for South-facing people, confusing 'between' with 'immediately between', assuming a circular starting point, and forgetting that a condition is conditional.
+
+Another trap is using every clue once and then stopping. Recheck all clues against the final arrangement, including negative and 'not adjacent' conditions.
+
+### **19–20. Worked Examples & Final Revision**
+
+#### **19. Worked example: row arrangement**
+
+Five people A, B, C, D and E sit in a row facing North. B is immediately right of A. C is at the far left. D is not next to C. E sits to the right of B. One valid arrangement is C, A, B, E, D; verify every condition against the row.
+
+Notice the method: fix C at the left end; D cannot be position 2; A and B must be consecutive in that order; E must be right of B. Test the remaining slots and verify the complete sequence.
+
+#### **20. Worked example: floors**
+
+Five people P, Q, R, S and T live on floors 1–5. P is above Q; R is on floor 1; S is immediately above R. Then R=1 and S=2. P and Q must occupy floors 3,4,5 in increasing order, with T taking the remaining floor. Additional clues are needed for a unique full arrangement.
+
+This example demonstrates an important exam habit: do not claim a unique answer if the given clues do not determine one. State what is fixed and what remains open.
+
+:::callout
+Final revision: Solve a fresh puzzle by listing entities, drawing slots, placing fixed clues, translating relative clues, branching only when necessary and checking every condition. Time yourself only after your method is accurate. Self-check: Can you explain why each person occupies that exact position? If not, the arrangement may be a guess rather than a deduction.
+:::`,
   },
   {
     id: 'selection-tables',
@@ -1044,90 +1985,209 @@ Answer: Anil: Engineer/Dog · Binu: Teacher/Parrot · Chitra: Doctor/Cat
     shortTitle: 'Selection Tables',
     difficulty: 'Foundational',
     subtopics: [
-      makeSubTopic('5.1 Meaning'),
-      makeSubTopic('5.2 Understanding conditions'),
-      makeSubTopic('5.3 Solved selection table'),
-      makeSubTopic('5.4 Decision tables'),
-      makeSubTopic('5.5 Important shortcut & exception rules'),
-      makeSubTopic('5.6 Software Engineer worked scenario (7 cases)'),
-      makeSubTopic('5.7 Common traps'),
+      makeSubTopic('Overview & Learning Roadmap'),
+      makeSubTopic('3–4. Selection Tables & Logical Operators'),
+      makeSubTopic('5–7. AND, OR & NOT Exclusions'),
+      makeSubTopic('8–10. IF Conditional, Contrapositive & Either-Or'),
+      makeSubTopic('11–13. Combining Criteria, Matrix & Alternatives'),
+      makeSubTopic('14–16. Unknown Data, Thresholds & Disqualifiers'),
+      makeSubTopic('17. Common Logical Errors'),
+      makeSubTopic('18–20. Worked Examples & Practice Matrix'),
     ],
-    markdown: `## **5. Selection Tables**
+    markdown: `:::pdf-hero
+SELECTION TABLES
+Complete 20-Page Aptitude Study Guide
+AND / OR / NOT / IF / Either-or eligibility filters
+:::
 
-### **5.1 Meaning**
+### **Overview & Learning Roadmap**
 
-Selection table reasoning involves selecting, rejecting, referring or wait-listing people or objects according to listed eligibility rules. This is also called **decision-making** or **eligibility-based reasoning** in placement tests.
+:::steps
+Understand
+Represent
+Apply clues
+Verify
+caption: A repeatable method for solving reasoning questions
+:::
 
-### **5.2 Understanding conditions**
+:::callout
+Selection-table questions ask you to decide which candidates, objects or teams satisfy a set of eligibility conditions. The conditions often combine logical operators such as AND, OR, NOT, IF and EITHER-OR.
+:::
 
-There are **five important condition types** that govern every rule table:
+Detailed concepts • visual diagrams • worked examples • practice and revision
 
-| Condition Type | Logical Rule | Example |
+#### **2. Learning Roadmap**
+
+This guide builds the topic from its basic language to exam-level application. Work through the concepts in order, draw the suggested representations, and attempt the practice items before checking the explanations.
+
+| Learning stage | What to master |
+| --- | --- |
+| Foundation | Understand the terms, symbols and question structure |
+| Representation | Choose a table, sequence, diagram or logical expression |
+| Application | Apply each clue or condition consistently |
+| Verification | Check edge cases, exceptions and alternative possibilities |
+| Exam practice | Solve mixed questions accurately under time limits |
+
+:::steps
+Read
+Extract
+Organise
+Deduce
+Check
+caption: Do not skip the verification stage
+:::
+
+:::callout
+Study tip: Keep a separate rough-work area for diagrams and a final answer area for the conclusion.
+:::
+
+### **3–4. Selection Tables & Logical Operators**
+
+#### **3. What a selection table represents**
+
+A selection table records whether each candidate meets each requirement. Rows represent candidates and columns represent conditions. The final decision is made by applying the stated rule exactly, not by intuition.
+
+Use ✓ for satisfied, × for not satisfied and ? when information is unknown. Never treat an unknown value as automatically false unless the question defines that convention.
+
+#### **4. Translate words into logic**
+
+AND means all connected conditions must be true. OR usually means at least one condition is true. NOT reverses a condition. IF introduces a conditional rule, while either-or may mean one but not both depending on wording.
+
+:::steps
+Read rule
+Mark facts
+Apply logic
+Decide
+caption: Candidate evaluation pipeline
+:::
+
+| Operator | Meaning | Quick test |
 | --- | --- | --- |
-| 1. AND condition | Both/all conditions must be satisfied | Candidate must know C **AND** Python |
-| 2. OR condition | At least one condition must be satisfied | Candidate must know Java **OR** Python |
-| 3. NOT condition | Condition must *not* occur (hard disqualifier) | Candidates with disciplinary records are **not** eligible |
-| 4. IF condition | Conditional rule triggered only when premise holds | **If** candidate is a fresher, extra aptitude test is compulsory |
-| 5. Either-or condition | One of two stated alternatives must be met | Candidate must have **either** a CS degree **or** approved certification |
+| AND | All must be true | Any false → false |
+| OR | At least one true | All false → false |
+| NOT | Opposite truth value | True becomes false |
+| IF A→B | A requires B | A true, B false → violation |
 
-### **5.3 Solved selection table**
+Write a short logical expression before evaluating a long sentence. For example, 'degree AND experience' becomes D ∧ E. 'Maths OR Statistics' becomes M ∨ S.
 
-A company is selecting software developers with these conditions:
-- Must have a **Degree** (\`Yes\`)
-- Must know **Java OR Python** (\`Yes\`)
-- Must have **at least 2 years** of experience (\`>= 2 yrs\`)
-- Must have **Good communication** skills
+### **5–7. AND, OR & NOT Exclusions**
 
-| Candidate | Degree | Java | Python | Experience | Communication | Outcome |
-| --- | --- | --- | --- | --- | --- | --- |
-| A | Yes | Yes | No | 3 years | Good | **Selected** (all met) |
-| B | Yes | No | Yes | 1 year | Good | Rejected (fails experience) |
-| C | Yes | Yes | Yes | 4 years | Good | **Selected** (all met) |
-| D | No | Yes | No | 3 years | Good | Rejected (fails degree) |
-| E | Yes | No | Yes | 3 years | Good | **Selected** (all met) |
+#### **5. AND: all conditions required**
 
-Answer: A, C and E are Selected
+A candidate qualifies under A AND B only when both A and B are satisfied. If either one fails, the combined condition fails. For three conditions, every one must be true.
 
-### **5.4 Decision tables**
+**Example:** Applicants must have a degree and two years of experience. A candidate with a degree but one year of experience does not qualify under this rule.
 
-A clean decision matrix typically tracks:
-- Candidate name / ID
-- Qualification & Marks % (watch cutoff date!)
-- Age as on reference date
-- Work experience (years / months)
-- Skills & Special conditions / Exceptions
-- Final decision status (*Selected / Trainee / Referred to HOD / Waiting list / Not selected / Data inadequate*)
+#### **6. OR: at least one condition**
 
-### **5.5 Important shortcut & exception rules**
+In ordinary inclusive logic, A OR B is true if A is true, B is true, or both are true. Some examination questions use 'either A or B' to mean exactly one; read the wording carefully.
 
-- **Check mandatory "hard filter" conditions first** (e.g., Degree or Age without any exception clause). If a candidate fails a mandatory condition with no exception rule, reject them immediately without checking the remaining columns!
-- **Apply boundaries strictly:** "At least 60%" includes \`60\` (\`≥ 60\`); "More than 60%" excludes \`60\` (\`> 60\`).
-- **Exception rule scope:** Most exception clauses relax *only one specific condition* when all other conditions pass. If 2+ conditions fail, the exception cannot save the candidate.
+**Example:** A candidate must know Python or Java. A candidate who knows both still satisfies inclusive OR. If the rule says 'exactly one of the two', knowing both fails.
 
-### **5.6 Software Engineer worked scenario (7 cases)**
+#### **7. NOT and exclusions**
 
-Conditions for Software Engineer:
-- \`(i)\` Engineering graduate with ≥ 60% marks
-- \`(ii)\` Age 21–30 years as on 31 Dec 2026
-- \`(iii)\` Experience ≥ 2 years
-- \`(iv)\` Written test ≥ 50% AND Interview ≥ 40%
+NOT A means A is false. Exclusion rules remove candidates who meet a prohibited condition. For example, 'must not be under 18' excludes candidates younger than 18.
 
-*Exceptions:* **(a)** All met → Selected. **(b)** Only (iii) fails & Exp ≥ 1 yr → **Trainee**. **(c)** Only (i) fails & Science graduate ≥ 65% → **Referred to HOD**. **(d)** Else → **Not selected**.
+Be precise about the scope of NOT. 'Not A and B' can mean (NOT A) AND B, while 'not (A and B)' means at least one of A or B is false. Parentheses change meaning.
 
-| # | Profile Summary | Decision | Why |
-| --- | --- | --- | --- |
-| 1 | Engg 72%, Age 25, 3 yrs, Test 60%, Int 55% | **Selected** | Satisfies (i)–(iv) |
-| 2 | Engg 65%, Age 29, 1.5 yrs, Test 55%, Int 45% | **Trainee** | Only (iii) fails, Exp ≥ 1 yr → Rule (b) |
-| 3 | Science 70%, Age 24, 2 yrs, Test 58%, Int 50% | **Referred to HOD** | Only (i) fails, Science ≥ 65% → Rule (c) |
-| 4 | Engg 58%, Age 26, 3 yrs, Test 62%, Int 48% | **Not selected** | Fails (i) and not Science graduate |
-| 5 | Engg 80%, Age 31, 5 yrs, Test 70%, Int 60% | **Not selected** | Age 31 > 30; no exception covers age |
-| 6 | Engg 62%, Age 22, 0.5 yrs, Test 65%, Int 50% | **Not selected** | Exp 0.5 yr < 1 yr even for Rule (b) |
-| 7 | Engg 90%, Age 27, 4 yrs, Test 48%, Int 60% | **Not selected** | Test 48% < 50%, fails (iv) |
+### **8–10. IF Conditional, Contrapositive & Either-Or**
 
-### **5.7 Common traps**
+#### **8. IF: conditional eligibility**
 
-- Missing missing-data rules: if a column says nothing about Age/Degree and no default is given, mark **Cannot be determined / Data inadequate**, not Selected.
-- Confusing **"more than 60%"** (\`> 60\`) with **"at least 60%"** (\`≥ 60\`).
-- Applying an exception rule when more than one condition failed.`,
+The statement 'If A, then B' means whenever A is true, B must also be true. It does not say that A must be true. If A is false, the conditional statement is not violated.
+
+**Example:** If a candidate applies for the finance role, they must have accounting knowledge. A person who does not apply for finance is not automatically disqualified by this condition.
+
+#### **9. IF…THEN and contrapositive**
+
+For A → B, the logically equivalent contrapositive is NOT B → NOT A. This can help eliminate candidates. The converse B → A is not automatically valid.
+
+**Example:** If shortlisted, the candidate has cleared the test. If someone has not cleared the test, they cannot be shortlisted. But clearing the test alone does not prove shortlisting.
+
+#### **10. Either-or: exclusive choice**
+
+Exclusive OR means exactly one of A and B is true. It is true when the values differ and false when both are true or both are false.
+
+Look for phrases such as 'one and only one', 'but not both' or 'exactly one'. If the question merely says 'A or B', inclusive OR is the safer standard interpretation unless context indicates otherwise.
+
+### **11–13. Combining Criteria, Matrix & Alternatives**
+
+#### **11. Combining multiple conditions**
+
+A selection rule may be a combination: (A AND B) OR C. Evaluate the bracketed part first, then combine it with C. Use a truth table if the rule is complex.
+
+**Example:** A candidate qualifies if they have (a degree and experience) OR a professional certification. A certification may provide an alternative route even when one of the first two conditions is missing.
+
+#### **12. Build the candidate matrix**
+
+Create one row per candidate and one column per requirement. Fill each cell from the data given. Add a final column for the overall result. Apply the same rule to every row.
+
+Do not decide the result while filling the matrix. First capture the evidence; then apply the logic. This separation reduces accidental bias and makes your result auditable.
+
+#### **13. Mandatory and alternative criteria**
+
+Mandatory criteria must be met by everyone. Alternative criteria provide different ways to qualify. Mark mandatory columns clearly and evaluate them before optional or alternative routes.
+
+If a candidate fails a mandatory age or qualification requirement, an optional skill usually cannot compensate unless the wording explicitly allows it.
+
+### **14–16. Unknown Data, Thresholds & Disqualifiers**
+
+#### **14. Unknown information and sufficiency**
+
+If the table does not say whether a candidate meets a condition, mark it unknown. A candidate may be definitely eligible, definitely ineligible or indeterminate based on the available data.
+
+Do not fill missing data by assumption. In reasoning tests, the correct answer may be 'cannot be determined' when the information does not establish eligibility.
+
+#### **15. Thresholds and numerical filters**
+
+Some criteria use marks, age, years of experience or income thresholds. Translate 'at least 60' as ≥60, 'more than 60' as >60, 'not more than 60' as ≤60 and 'below 60' as <60.
+
+Boundary values matter. Exactly 60 satisfies 'at least 60' but does not satisfy 'more than 60'. Circle the threshold words before comparing numbers.
+
+#### **16. Disqualification rules and priority**
+
+A rule may state that any candidate with a particular condition is disqualified. Apply disqualifiers as a separate first pass, then evaluate the positive eligibility conditions.
+
+If a question gives a priority order for selection, distinguish eligibility from ranking. Eligibility determines who may be selected; ranking determines who is preferred.
+
+### **17. Common Logical Errors**
+
+Frequent errors include treating OR as exclusive without evidence, reversing IF, ignoring NOT scope, assuming unknown means no, and overlooking boundary values.
+
+Translate the sentence into symbols, use brackets, and test a simple example. Ask: could both A and B be true? Does the statement forbid that? This clarifies inclusive versus exclusive OR.
+
+:::callout
+Exam application: Explain why the chosen rule works for every supplied condition. If another valid arrangement or answer remains possible, do not claim uniqueness.
+:::
+
+### **18–20. Worked Examples & Practice Matrix**
+
+#### **18. Worked example: combined criteria**
+
+Rule: A candidate qualifies if they meet (A AND B) OR C. Candidate X has A=true, B=false, C=false: not eligible. Candidate Y has A=false, B=false, C=true: eligible. Candidate Z has A=true, B=true, C=false: eligible.
+
+The key is that C is an alternative route. Do not incorrectly require A, B and C together.
+
+#### **19. Worked example: conditional rule**
+
+Rule: If a person is selected for the interview, they must have a degree. Candidate P has no degree. Therefore P cannot be selected for interview. Candidate Q has a degree; this fact alone does not prove Q is selected.
+
+This is an application of the contrapositive. It avoids the common mistake of assuming that satisfying a necessary condition guarantees the outcome.
+
+#### **20. Practice: evaluate a matrix**
+
+Suppose eligibility is (Maths AND English) OR Computer Science.
+- **A:** Maths yes, English yes, CS no.
+- **B:** Maths yes, English no, CS no.
+- **C:** Maths no, English no, CS yes.
+- **D:** Maths yes, English no, CS yes.
+
+Determine who qualifies.
+
+Answer: A qualifies through Maths AND English; B does not satisfy either route; C qualifies through Computer Science; D qualifies through Computer Science.
+
+:::callout
+Final revision: A rule requires age at least 21, experience more than 2 years, and either a certificate or a degree. Test a person aged 21 with exactly 2 years' experience and both certificate and degree. Age condition passes. Experience condition fails because exactly 2 is not more than 2. The person is not eligible unless another rule explicitly waives experience.
+:::`,
   },
 ];

@@ -43,12 +43,12 @@ export const FullAssessment: React.FC = () => {
       description:
         'Covers all 9 Unit 1 Topics — Deductive Reasoning, Blood Relations, Directional Sense, Puzzles, Selection Tables, Coding, Inductive Reasoning, Logical Word Sequence & Data Sufficiency.',
       durationMinutes: 60,
-      totalQuestions: 61,
-      totalMarks: 61,
+      totalQuestions: 79,
+      totalMarks: 79,
       positiveMarks: 1.0,
       negativeMarks: 0.25,
       badge: 'Practice Set A',
-      fetchQuestions: () => getMockQuestions('logical', undefined, 61),
+      fetchQuestions: () => getMockQuestions('logical', undefined, 79),
     },
     {
       id: 'unit-2-3-quant-mock',

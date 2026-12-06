@@ -10,118 +10,203 @@ export const UNIT1_INDUCTIVE_TOPICS: MasteryTopic[] = [
     shortTitle: 'Coding',
     difficulty: 'Foundational',
     subtopics: [
-      makeSubTopic('6.1 Meaning'),
-      makeSubTopic('6.2 Alphabet positions'),
-      makeSubTopic('6.3 Letter shifting'),
-      makeSubTopic('6.4 Reverse alphabet coding'),
-      makeSubTopic('6.5 Number coding'),
-      makeSubTopic('6.6 Word coding'),
-      makeSubTopic('6.7 Advanced coding types'),
-      makeSubTopic('6.8 Example – Alternating shifts & extra examples'),
-      makeSubTopic('6.9 Shortcuts & common traps'),
+      makeSubTopic('Overview & Learning Roadmap'),
+      makeSubTopic('3–4. How Coding Works & Alphabet Positions'),
+      makeSubTopic('5–7. Forward, Backward & Alternating Shifts'),
+      makeSubTopic('8–9. Opposite Mirror Letters & Rearrangement'),
+      makeSubTopic('10–11. Letter-to-Number & Arithmetic Codes'),
+      makeSubTopic('12–13. Word Substitution & Sentence Coding'),
+      makeSubTopic('14–16. Position Rules, Mixed Operations & Detection'),
+      makeSubTopic('17. Common Coding Traps'),
+      makeSubTopic('18–20. Worked Examples & Final Revision'),
     ],
-    markdown: `## **6. Coding (Coding-Decoding)**
+    markdown: `:::pdf-hero
+CODING
+Complete 20-Page Aptitude Study Guide
+Letter shifts, mirror opposites, number & word codes
+:::
 
-### **6.1 Meaning**
+### **Overview & Learning Roadmap**
 
-Coding-decoding is a reasoning method in which a word, letter, number or sentence is transformed using a hidden rule. You must identify the exact transformation rule and apply it to a target word or number.
+:::steps
+Understand
+Represent
+Apply clues
+Verify
+caption: A repeatable method for solving reasoning questions
+:::
 
-### **6.2 Alphabet positions**
+:::callout
+Coding-decoding questions hide a rule that transforms a word, letter, number or sentence into a coded form. The task is to identify the pattern and apply it consistently to a new input.
+:::
 
-| Letter | Number | Letter | Number |
-| --- | --- | --- | --- |
-| A | 1 | N | 14 |
-| B | 2 | O | 15 |
-| C | 3 | P | 16 |
-| D | 4 | Q | 17 |
-| E | 5 | R | 18 |
-| F | 6 | S | 19 |
-| G | 7 | T | 20 |
-| H | 8 | U | 21 |
-| I | 9 | V | 22 |
-| J | 10 | W | 23 |
-| K | 11 | X | 24 |
-| L | 12 | Y | 25 |
-| M | 13 | Z | 26 |
+Detailed concepts • visual diagrams • worked examples • practice and revision
 
-**Memory trick (EJOTY):** Memorise **E(5) – J(10) – O(15) – T(20) – Y(25)**. Count forward or backward from the nearest landmark! And counting *n*th from the right = \`(27 − n)\`th from the left.
+#### **2. Learning Roadmap**
 
-### **6.3 Letter shifting**
+This guide builds the topic from its basic language to exam-level application. Work through the concepts in order, draw the suggested representations, and attempt the practice items before checking the explanations.
 
-Letters move forward or backward by a fixed or progressive shift:
+| Learning stage | What to master |
+| --- | --- |
+| Foundation | Understand the terms, symbols and question structure |
+| Representation | Choose a table, sequence, diagram or logical expression |
+| Application | Apply each clue or condition consistently |
+| Verification | Check edge cases, exceptions and alternative possibilities |
+| Exam practice | Solve mixed questions accurately under time limits |
 
-- **Fixed forward (+1):** \`CAT → DBU\` (\`C+1=D, A+1=B, T+1=U\`), so \`DOG → EPH\`.
-- **Fixed backward (−1):** \`DOG → CNF\`, so \`CAT → BZS\` (wrapping backward before A reaches Z).
-- **Wrap-around forward rule:** \`Y + 3 = B\` (\`25 + 3 = 28 → 28 − 26 = 2 = B\`).
+:::steps
+Read
+Extract
+Organise
+Deduce
+Check
+caption: Do not skip the verification stage
+:::
 
-Answer: CAT → DBU gives DOG → EPH
+:::callout
+Study tip: Keep a separate rough-work area for diagrams and a final answer area for the conclusion.
+:::
 
-### **6.4 Reverse alphabet coding**
+### **3–4. How Coding Works & Alphabet Positions**
 
-Opposite letters are paired symmetrically from both ends of the alphabet:
+#### **3. How coding-decoding works**
 
-| Letter | A | B | C | D | E | F | G | H | I | J | K | L | M |
-| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Opposite | Z | Y | X | W | V | U | T | S | R | Q | P | O | N |
+A code is a transformation rule. The rule may shift letters, reverse order, replace letters with opposites, change positions into numbers, or combine multiple operations.
 
-**Rule:** \`Original position + Reverse position = 27\`
+Compare the original and coded forms carefully. Start with the simplest possible rule and test it on every character. A pattern that explains only one letter is not enough.
 
-**Example:** Code \`CAT\` using opposite letters: \`C(3)→X(24)\`, \`A(1)→Z(26)\`, \`T(20)→G(7)\` = **XZG**. For \`COMPUTER\` = **XLNKFGVI**.
+#### **4. Alphabet positions**
 
-Answer: CAT → XZG | COMPUTER → XLNKFGVI
+The English alphabet can be numbered A=1, B=2, …, Z=26. This converts letter problems into arithmetic. Keep the sequence visible when working with unfamiliar letters.
 
-### **6.5 Number coding**
+:::steps
+Input
+Transform
+Check pattern
+Output
+caption: Coding-decoding workflow
+:::
 
-Letters are replaced directly by their alphabet numbers (\`A=1 ... Z=26\`) or arithmetic combinations:
+| Letter | Position | Mirror |
+| --- | --- | --- |
+| A | 1 | Z |
+| B | 2 | Y |
+| C | 3 | X |
+| M | 13 | N |
+| Z | 26 | A |
 
-**Example:** \`DOG\` → \`D = 4\`, \`O = 15\`, \`G = 7\` = **4-15-7** (digit sum = 26). Similarly \`BAT\` = **2-1-20** (sum = 23).
+**Useful anchors:** A=1, E=5, J=10, M=13, T=20, Z=26. Reverse conversion turns a number back into its letter.
 
-Answer: 4-15-7 (DOG) and 2-1-20 (BAT)
+### **5–7. Forward, Backward & Alternating Shifts**
 
-### **6.6 Word coding**
+#### **5. Forward letter shifts**
 
-A whole word is assigned a multi-digit or foreign code word; compare shared parts across lines!
+A forward shift of +k moves each letter k places ahead. For example, with +2: A→C, B→D and Y→A. The alphabet wraps around after Z.
 
-**Example 1 (shared digit block):** If \`CAT = 123\`, \`BAT = 423\`, \`RAT = 723\`, then the common ending **AT** maps to **23**, while the first digit identifies C(1), B(4), R(7).
+Use modular arithmetic if helpful: \`new position = ((old position − 1 + k) mod 26) + 1\`. For small shifts, a written alphabet strip is often faster.
 
-**Example 2 (sentence coding):** \`'sun rises early' = 'ka mo ti'\`, \`'early bird sings' = 'ti ra pu'\`, \`'sun sings loud' = 'ka pu zu'\`. Comparing (1) & (2) → \`early = ti\`. Comparing (1) & (3) → \`sun = ka\`. Remaining in (1) → **rises = mo**.
+#### **6. Backward letter shifts**
 
-Answer: rises = mo
+A backward shift moves letters towards A. With −3, D→A, E→B and A→X. Wrap around at the beginning of the alphabet.
 
-### **6.7 Advanced coding types**
+Do not confuse the direction of the shift with the direction of the alphabet on the page. State the shift as + or − and test two letters before coding the whole word.
 
-- Letter rearrangement (anagrams / block swaps)
-- Alphabet position addition (sum of positions or position × 2)
-- Alphabet position subtraction
-- Reverse order coding (reverse string first, then shift)
-- Alternating letter shifts (\`+1, −1, +1, −1...\` or \`+2, −1...\`)
-- Progressive shifts (\`+1, +2, +3, +4...\` — e.g. \`LOGIC → MQJMH\`, \`BRAIN → CTDMS\`)
-- Vowel and consonant coding (shift vowels differently from consonants)
-- Symbol coding & Sentence coding & Operator swap coding (\`+\` means \`×\`, apply BODMAS!)
-- Matrix / table coding (row–column index pairs)
+#### **7. Variable and alternating shifts**
 
-### **6.8 Example – Alternating shifts & extra examples**
+Some codes use different shifts for successive positions, such as +1, +2, +1, +2. Others use a growing pattern such as +1, +2, +3, +4.
 
-**Example 1 (Alternating shifts +1, −1, +1, −1).** Encode \`ABCD\`:
-- \`A + 1 → B\`
-- \`B − 1 → A\`
-- \`C + 1 → D\`
-- \`D − 1 → C\`
+Write the shift sequence beneath the letters. If the coded differences are 1, 2, 1, 2, the rule may alternate; verify it across the full word and another example if supplied.
 
-Answer: BADC
+### **8–9. Opposite Mirror Letters & Rearrangement**
 
-**Example 2 (Progressive shift).** If \`LOGIC\` is \`MQJMH\` (\`+1, +2, +3, +4, +5\`), then \`BRAIN\` becomes **CTDMS**.
+#### **8. Opposite or mirror letters**
 
-**Example 3 (Operator coding).** If \`'×'\` means \`'+'\`, \`'+'\` means \`'−'\`, \`'−'\` means \`'÷'\`, \`'÷'\` means \`'×'\`, evaluate \`12 × 8 + 6 − 3 ÷ 2\`:
-Swap symbols first: \`12 + 8 − 6 ÷ 3 × 2\`. Apply BODMAS left-to-right: \`6 ÷ 3 = 2\`, \`2 × 2 = 4\`, then \`12 + 8 − 4 = 16\`.
+The alphabet mirror pairs are A↔Z, B↔Y, C↔X, …, M↔N. Their positions add to 27. This is also called reverse alphabet coding.
 
-Answer: 16
+To find the mirror letter, calculate \`27 − alphabet position\`. Example: H=8, so its mirror is 19=S. Check that applying the operation twice returns the original letter.
 
-### **6.9 Shortcuts & common traps**
+#### **9. Reverse order and rearrangement**
 
-- **Always align original above code** letter by letter and write numeric differences (\`+1, +2...\` or \`27−p\`).
-- **Word order in sentence coding is NOT aligned left-to-right** — always intersect two sentences to isolate common words.
-- **Common trap:** Forgetting BODMAS after swapping operators, or forgetting alphabet wrap-around beyond Z / before A.`,
+A word may be coded by reversing its letters, swapping pairs, or arranging letters by a positional rule. Separate character substitution from character rearrangement.
+
+**Example:** TABLE reversed is ELBAT. If the code changes letters and also reverses order, perform the operations in a clearly stated sequence.
+
+### **10–11. Letter-to-Number & Arithmetic Codes**
+
+#### **10. Letter-to-number codes**
+
+A word may be represented by alphabet positions, their sum, product, difference or a sequence. CAT becomes 3-1-20; its position sum is 24.
+
+Check whether the code preserves individual positions or compresses the word into one number. Repeated letters and word length can help distinguish the methods.
+
+#### **11. Number and arithmetic codes**
+
+Numbers may be transformed by adding digits, reversing digits, multiplying by a constant, or applying a rule to each digit. Compare several input-output pairs to identify the operation.
+
+Test common operations first: +n, −n, ×n, ÷n, reverse, digit sum, square/cube, and alternating operations. Avoid complex rules when a simple one fits all examples.
+
+### **12–13. Word Substitution & Sentence Coding**
+
+#### **12. Word-based substitution codes**
+
+A word code may replace each word with a symbol or another word based on meaning, category or a shared key. Use the examples to identify repeated mappings.
+
+If the same original word appears in two coded sentences, its code should normally be consistent. Use overlap to decode a mapping table.
+
+#### **13. Sentence coding and common words**
+
+In sentence coding, compare two statements that share a word. The common code token is a candidate for the common word. Repeated comparisons build a word-to-code dictionary.
+
+Do not assign a code by position alone if the order may change. Confirm with at least two overlapping statements.
+
+### **14–16. Position Rules, Mixed Operations & Detection**
+
+#### **14. Position-based and alternating rules**
+
+Some questions use first/last letters, odd/even positions, or alternate letters. For example, odd-position letters may move forward one step while even-position letters move backward one step.
+
+Index positions from 1, not 0, unless the problem defines another convention. Label the positions above the word to avoid an off-by-one error.
+
+#### **15. Mixed operations**
+
+A code can combine a shift, reversal and mirror mapping. Identify the order of operations by tracing one character or a short example.
+
+Keep an operation pipeline: original word → letter shift → mirror replacement → reverse order. Reversing the order of operations may produce a different result.
+
+#### **16. Detecting the rule efficiently**
+
+Compare lengths first. Equal lengths suggest substitution or rearrangement; a different length may indicate compression or expansion. Then compare first, last and repeated letters.
+
+Use a difference table for alphabet shifts. If no uniform shift appears, test mirror mapping, alternating shifts, reverse order and position-based rules.
+
+### **17. Common Coding Traps**
+
+Typical traps include forgetting Z-to-A wraparound, mixing A=0 with A=1, assuming a single shift when shifts alternate, and failing to check the full example.
+
+Write the alphabet convention at the top of your rough work. Verify the discovered rule on every character, not just the first and last.
+
+:::callout
+Exam application: Explain why the chosen rule works for every supplied condition. If another valid arrangement or answer remains possible, do not claim uniqueness.
+:::
+
+### **18–20. Worked Examples & Final Revision**
+
+#### **18. Worked example: uniform shift**
+
+If CAT is coded as FDW, each letter moves forward three places: C→F, A→D, T→W. Therefore DOG becomes GRJ using the same +3 rule. Check wraparound separately: with +3, X→A, Y→B and Z→C.
+
+#### **19. Worked example: mirror code**
+
+Using opposite alphabet letters, BAD becomes YZW: B↔Y, A↔Z, D↔W. The rule is position-wise mirror substitution, not reversal of the word. To decode YZW, mirror each letter again and recover BAD. Mirror coding is self-inverse.
+
+#### **20. Worked example: number code**
+
+If a word is coded as the sum of alphabet positions, DOG = 4+15+7 = 26. CAT = 3+1+20 = 24. Apply the same sum rule to the target word. Be careful: a single total loses letter order. Different words can have the same sum, so the code may not uniquely identify a word.
+
+:::callout
+**Final revision:** 1) If +1 coding is used, code MIND. 2) Find mirror of G. 3) Decode a word shifted backward by 2 if its code is JGNNQ *(i.e., JGNNQ shifted backward by 2 gives the original word)*. 4) Find alphabet-position sum of BAT. 5) Reverse TRAIN.
+**Answers:** 1) NJOE. 2) T. 3) HELLO. 4) 2+1+20=23. 5) NIART.
+:::`,
   },
   {
     id: 'inductive-reasoning',
@@ -132,101 +217,209 @@ Answer: 16
     shortTitle: 'Inductive Reasoning',
     difficulty: 'Foundational',
     subtopics: [
-      makeSubTopic('7.1 Meaning'),
-      makeSubTopic('7.2 Number series'),
-      makeSubTopic('7.3 Alphabet series'),
-      makeSubTopic('7.4 Alternating series'),
-      makeSubTopic('7.5 Analogy'),
-      makeSubTopic('7.6 Classification (Odd one out)'),
-      makeSubTopic('7.7 Data pattern recognition & matrices'),
-      makeSubTopic('7.8 Attack plan & common traps'),
+      makeSubTopic('Overview & Learning Roadmap'),
+      makeSubTopic('3–4. Induction Meaning & First Differences'),
+      makeSubTopic('5–6. Second Differences & Multiplication Patterns'),
+      makeSubTopic('7–9. Squares, Cubes, Primes & Alternating Series'),
+      makeSubTopic('10–11. Alphabet & Mixed Letter-Number Series'),
+      makeSubTopic('12–14. Analogies: Relationship, Verbal & Number'),
+      makeSubTopic('15–17. Classification, Word & Visual Patterns'),
+      makeSubTopic('18. Common Series Traps'),
+      makeSubTopic('19–20. Worked Examples & Final Revision'),
     ],
-    markdown: `## **7. Inductive Reasoning**
+    markdown: `:::pdf-hero
+INDUCTIVE REASONING
+Complete 20-Page Aptitude Study Guide
+Number & alphabet series, analogy & classification
+:::
 
-### **7.1 Meaning**
+### **Overview & Learning Roadmap**
 
-Inductive reasoning involves observing specific examples and identifying a general pattern or rule. Unlike deductive reasoning, an inductive conclusion is **probable rather than logically guaranteed**.
+:::steps
+Understand
+Represent
+Apply clues
+Verify
+caption: A repeatable method for solving reasoning questions
+:::
 
-**Example:**
-- The first three observed crows are black.
-- The next five observed crows are black.
-- We infer that crows are generally black. *(Inductive generalisation.)*
+:::callout
+Inductive reasoning identifies a general pattern from examples and uses it to predict the next item or classify a new item. Aptitude questions commonly use number series, alphabet series, analogies and odd-one-out classification.
+:::
 
-### **7.2 Number series**
+Detailed concepts • visual diagrams • worked examples • practice and revision
 
-**A. Addition series (AP):** \`2, 5, 8, 11, 14, ?\` → difference \`+3\` → **17**.
+#### **2. Learning Roadmap**
 
-**B. Subtraction series:** \`50, 45, 40, 35, ?\` → difference \`−5\` → **30**.
+This guide builds the topic from its basic language to exam-level application. Work through the concepts in order, draw the suggested representations, and attempt the practice items before checking the explanations.
 
-**C. Multiplication series (GP):** \`2, 4, 8, 16, 32, ?\` → multiply by \`2\` → **64**.
+| Learning stage | What to master |
+| --- | --- |
+| Foundation | Understand the terms, symbols and question structure |
+| Representation | Choose a table, sequence, diagram or logical expression |
+| Application | Apply each clue or condition consistently |
+| Verification | Check edge cases, exceptions and alternative possibilities |
+| Exam practice | Solve mixed questions accurately under time limits |
 
-**D. Division series:** \`128, 64, 32, 16, ?\` → divide by \`2\` → **8**.
+:::steps
+Read
+Extract
+Organise
+Deduce
+Check
+caption: Do not skip the verification stage
+:::
 
-**E. Square numbers:** \`1, 4, 9, 16, 25, ?\` → \`1², 2², 3², 4², 5²\` → next \`6² = 36\`.
+:::callout
+Study tip: Keep a separate rough-work area for diagrams and a final answer area for the conclusion.
+:::
 
-**F. Cube numbers:** \`1, 8, 27, 64, ?\` → \`1³, 2³, 3³, 4³\` → next \`5³ = 125\`.
+### **3–4. Induction Meaning & First Differences**
 
-**G. Prime number series:** \`2, 3, 5, 7, 11, 13, ?\` → next prime = **17** *(a prime has exactly two positive factors: 1 and itself)*.
+#### **3. What induction means**
 
-**H. Second-difference & ×a + b patterns:**
-- \`2, 6, 12, 20, 30, ?\` → differences \`+4, +6, +8, +10\`, next \`+12\` → **42** (or \`n(n+1)\`).
-- \`5, 11, 23, 47, ?\` → \`×2 + 1\` → \`47 × 2 + 1\` = **95**.
+Inductive reasoning moves from observed examples to a likely rule. Unlike a deductive proof, an inductive pattern is a best-supported explanation rather than a guarantee that no other rule exists.
 
-Answer: 17, 30, 64, 8, 36, 125, 17, 42, 95
+In tests, choose the simplest consistent rule that explains all given terms. Do not invent a complicated pattern when a basic difference or relationship works.
 
-### **7.3 Alphabet series**
+#### **4. Number series: first differences**
 
-**Example 1:** \`A, C, E, G, ?\` → positions \`1, 3, 5, 7\` → next \`9\` = **I**.
+Calculate the difference between consecutive terms. A constant first difference indicates an arithmetic progression. Example: 5, 9, 13, 17 has a difference of +4.
 
-**Example 2 (Two-direction pairs):** \`AZ, CX, EV, GT, ?\` → first goes \`+2\` (\`A,C,E,G,I\`), second goes \`−2\` (\`Z,X,V,T,R\`) → **IR**.
+:::steps
+Observe terms
+Test pattern
+Validate
+Predict
+caption: Pattern discovery workflow
+:::
 
-**Example 3 (Progressive letter jump):** \`B, D, G, K, P, ?\` → positions \`2, 4, 7, 11, 16\` (\`+2, +3, +4, +5\`), next \`+6 = 22\` = **V**.
+| Pattern type | What to inspect |
+| --- | --- |
+| Arithmetic | First differences |
+| Quadratic | Second differences |
+| Geometric | Ratios |
+| Alternating | Odd/even positions |
+| Alphabet | Letter positions |
 
-Answer: I | IR | V
+If first differences are not constant, calculate second differences. Constant second differences often indicate a quadratic pattern.
 
-### **7.4 Alternating series**
+### **5–6. Second Differences & Multiplication Patterns**
 
-When numbers rise and fall unpredictably in a zig-zag, separate **odd positions** and **even positions** into two independent sequences:
+#### **5. Second differences and higher patterns**
 
-**Example:** \`2, 10, 4, 20, 6, 30, ?\`
-- Odd positions: \`2, 4, 6, ?\` (+2 each) → next is **8**.
-- Even positions: \`10, 20, 30\` (+10 each).
+For 2, 5, 10, 17, 26, first differences are 3, 5, 7, 9; second differences are 2, 2, 2. The next first difference is 11, so the next term is 37.
 
-Answer: 8
+Organise differences in rows. This makes growing patterns visible and reduces mental arithmetic mistakes.
 
-### **7.5 Analogy**
+#### **6. Multiplication and division patterns**
 
-Analogy questions test whether you can replicate the exact relationship from pair 1 (\`A : B\`) onto pair 2 (\`C : ?\`):
+Some series multiply or divide by a constant: 3, 6, 12, 24. Others alternate operations, such as ×2, +3, ×2, +3.
 
-- **Word analogy:** \`Doctor : Hospital :: Teacher : ?\` (Worker : Workplace) → **School**. \`Book : Library :: Painting : Art Gallery\`.
-- **Number analogy:** \`6 : 36 :: 7 : 49\` (\`n²\`); \`3 : 27 :: 4 : 64\` (\`n³\`).
-- **Letter analogy:** \`ACE : BDF :: GIK : HJL\` (\`+1\` per letter).
+Test ratios when differences do not work. Also inspect whether the operation changes by a predictable sequence.
 
-Answer: School | 49 | HJL
+### **7–9. Squares, Cubes, Primes & Alternating Series**
 
-### **7.6 Classification (Odd one out)**
+#### **7. Squares, cubes and familiar sequences**
 
-Identify the single item that breaks the group rule:
-- **Numbers:** \`2, 4, 8, 16, 25\` → First four are powers of 2; **25** does not belong. \`3, 5, 7, 9, 11\` → **9** is composite, others are prime.
-- **Words:** \`Apple, Mango, Potato, Banana\` → **Potato** is a vegetable/tuber, others are fruits.
-- **Pairs:** \`8:64, 5:25, 9:81, 4:20\` → **4:20** is \`n×5\`, others are \`n²\`.
+Recognise perfect squares (1, 4, 9, 16), cubes (1, 8, 27, 64), triangular numbers (1, 3, 6, 10) and factorials (1, 2, 6, 24).
 
-Answer: 25 | 9 | Potato | 4:20
+A series may be one more or one less than a familiar sequence: 2, 5, 10, 17 may be n²+1. Check the term index before deciding.
 
-### **7.7 Data pattern recognition & matrices**
+#### **8. Prime numbers and composites**
 
-Compare **rows, columns, differences, squares/cubes, and opposite sectors** systematically rather than reading numbers in isolation:
+Prime numbers have exactly two positive factors. A prime series may be 2, 3, 5, 7, 11, 13. Composite patterns may involve products or factor counts.
 
-- **Matrix rows:** \`(2, 3, 6), (4, 5, 20), (6, 7, ?)\` → product \`a × b\` → **42**.
-- **Pythagorean rows:** \`(3, 4, 25), (5, 12, 169), (6, 8, ?)\` → \`a² + b²\` = \`36 + 64\` = **100**.
-- **Clock mirror time shortcut:** subtract time from \`11:60\`. Mirror image of \`8:20\` = \`11:60 − 8:20\` = **3:40**.
-- **Rotation modulo 360°:** Arrow at North rotating \`135°\` clockwise 3 times = \`405° mod 360° = 45°\` = **North-East**.
+Do not assume every irregular series is prime-based. Verify each term and inspect whether the question asks for the next prime, a prime gap or another operation.
 
-### **7.8 Attack plan & common traps**
+#### **9. Alternating and interleaved series**
 
-1. Check **growth speed** first: slow growth → differences (1st then 2nd); steady jump → ×ratio; fast blow-up → squares, cubes, or factorials (\`×1, ×2, ×3...\`); zig-zag → interleaved odd/even sequences.
-2. **Wrong-number trap:** Always verify your candidate rule on *all* remaining clean terms before concluding (e.g., \`2, 3, 5, 7, 11, 14, 17\` → \`14\` breaks consecutive primes, should be \`13\`).
-3. **Analogy trap:** Check direction (\`Worker : Tool\` vs \`Tool : Worker\`) and grammatical type (noun vs verb).`,
+Odd and even positions may form two independent sequences. For example, 2, 10, 4, 20, 6, 30 contains odd-position terms 2, 4, 6 and even-position terms 10, 20, 30.
+
+Split the sequence into two rows and solve each separately. This is especially useful when a single difference pattern seems inconsistent.
+
+### **10–11. Alphabet & Mixed Letter-Number Series**
+
+#### **10. Alphabet series**
+
+Convert letters to positions A=1 through Z=26. Then inspect numerical differences, reverse order, alternate shifts or cyclic wraparound.
+
+**Example:** B, E, H, K advances by +3, so the next letter is N. Check whether the sequence uses one-based alphabet positions consistently.
+
+#### **11. Mixed letter-number series**
+
+A mixed series may alternate letters and numbers or use a letter position to generate a number. Decode each component separately before combining the rules.
+
+Look for parallel patterns: A1, C3, E5 may advance two letters and two numbers. Do not treat the full token as one indivisible symbol.
+
+### **12–14. Analogies: Relationship, Verbal & Number**
+
+#### **12. Analogy: relationship mapping**
+
+An analogy has the form A:B :: C:?. Identify the relationship between A and B, then apply the same relationship to C.
+
+Relationships may be function, part-whole, tool-user, cause-effect, degree, synonym-antonym, category-member or sequence. State the relationship in words before choosing an answer.
+
+#### **13. Verbal analogies**
+
+For word analogies, check whether the pair has the same grammatical role and direction. Example: Bird:Nest :: Bee:Hive. The relationship is animal to dwelling.
+
+Direction matters: author writes a book, but a book is written by an author. Reversing the pair changes the relationship.
+
+#### **14. Number analogies**
+
+Number analogies use arithmetic or mathematical properties. Example: 3:9 :: 5:25 may represent squaring. Other pairs may use multiplication plus a constant.
+
+Test the same operation on both sides. Avoid selecting an option that merely shares one numerical feature.
+
+### **15–17. Classification, Word & Visual Patterns**
+
+#### **15. Classification and odd one out**
+
+Classification asks which item does not share the defining property of the others. The property may be numerical, alphabetical, semantic or structural.
+
+Find a rule that groups three or more items and isolates one. A good explanation identifies the common category rather than only describing the odd item.
+
+#### **16. Alphabet and word classification**
+
+Words may be grouped by letter count, vowel count, alphabetical order, repeated letters, syllables or meaning. Check all options before settling on a category.
+
+Do not overfit a rare feature. Prefer the most natural and consistent classification rule.
+
+#### **17. Visual and symbolic patterns**
+
+Some inductive questions use shapes, rotations, shading or repeated symbols. Track one feature at a time: number, orientation, position, size or fill.
+
+Make a small feature table across the figures. If one property cycles every three steps, look for a repeating sequence.
+
+:::callout
+Exam application: Explain why the chosen rule works for every supplied condition. If another valid arrangement or answer remains possible, do not claim uniqueness.
+:::
+
+### **18. Common Series Traps**
+
+Common errors include checking only addition, overlooking alternating subsequences, miscounting alphabet positions and ignoring wraparound from Z to A.
+
+Use a fixed order: differences → ratios → second differences → familiar sequences → alternating terms → alphabet positions. This is a search strategy, not a rigid rule.
+
+### **19–20. Worked Examples & Final Revision**
+
+#### **19. Worked example: number pattern**
+
+Find the next term: 4, 9, 16, 25, 36, ?. These are squares 2², 3², 4², 5², 6²; next is 7² = 49.
+
+An alternative check is the difference sequence 5, 7, 9, 11; next difference 13 gives 49. Two views support the same result.
+
+#### **20. Worked example: analogy and classification**
+
+Hand: Glove :: Foot: Sock. The relationship is body part to covering. For 2, 3, 5, 9, the odd one out may be 9 because the others are prime; explain the selected property clearly.
+
+Classification questions can sometimes allow more than one conceivable rule. Choose the standard, simplest property that best separates the options.
+
+:::callout
+**Final revision:** 1) 7, 14, 28, 56, ? · 2) C, F, I, L, ? · 3) 1, 4, 9, 16, ? · 4) Puppy:Dog :: Kitten:? · 5) Find the odd one: 8, 27, 64, 100.
+**Answers:** 1) 112 (×2). 2) O (+3). 3) 25 (squares). 4) Cat (young one to adult). 5) 100, because 8, 27, 64 are cubes (2³, 3³, 4³), while 100 is not.
+:::`,
   },
   {
     id: 'logical-word-sequence',
@@ -237,81 +430,209 @@ Compare **rows, columns, differences, squares/cubes, and opposite sectors** syst
     shortTitle: 'Logical Word Sequence',
     difficulty: 'Foundational',
     subtopics: [
-      makeSubTopic('8.1 Meaning'),
-      makeSubTopic('8.2 Natural progression'),
-      makeSubTopic('8.3 Life-cycle sequence'),
-      makeSubTopic('8.4 Educational sequence'),
-      makeSubTopic('8.5 Manufacturing sequence'),
-      makeSubTopic('8.6 Recruitment sequence'),
-      makeSubTopic('8.7 Ranking and size sequence'),
-      makeSubTopic('8.8 How to solve word sequence questions & dictionary order'),
+      makeSubTopic('Overview & Learning Roadmap'),
+      makeSubTopic('3–4. Meaning & Chronological Order'),
+      makeSubTopic('5–8. Natural, Butterfly, Plant & Human Stages'),
+      makeSubTopic('9–10. Workflow, Manufacturing & Service Processes'),
+      makeSubTopic('11–12. Scale, Magnitude & Hierarchy Order'),
+      makeSubTopic('13–14. Lexical & Dictionary Order with Prefixes'),
+      makeSubTopic('15–17. Ranking, Cause-Effect & Construction'),
+      makeSubTopic('18. Common Ordering Traps'),
+      makeSubTopic('19–20. Worked Examples & Final Revision'),
     ],
-    markdown: `## **8. Logical Word Sequence**
+    markdown: `:::pdf-hero
+LOGICAL WORD SEQUENCE
+Complete 20-Page Aptitude Study Guide
+Natural, life-cycle, workflow, scale & lexical order
+:::
 
-### **8.1 Meaning**
+### **Overview & Learning Roadmap**
 
-Logical word sequence means arranging words (usually numbered 1 to 5) in a meaningful order based on their real-world relationship. The sequence may depend on time, biological development, hierarchy/size, process workflow, or dictionary/alphabetical order.
+:::steps
+Understand
+Represent
+Apply clues
+Verify
+caption: A repeatable method for solving reasoning questions
+:::
 
-### **8.2 Natural progression**
+:::callout
+Logical word-sequence questions test whether words or events can be placed in a meaningful order. The order may be chronological, developmental, procedural, hierarchical, quantitative or alphabetical.
+:::
 
-Arrange: \`Seed, Flower, Fruit, Plant\`.
+Detailed concepts • visual diagrams • worked examples • practice and revision
 
-Correct order: **Seed → Plant → Flower → Fruit** *(adding Sapling gives Seed → Sapling → Plant → Flower → Fruit)*.
+#### **2. Learning Roadmap**
 
-Answer: Seed → Plant → Flower → Fruit
+This guide builds the topic from its basic language to exam-level application. Work through the concepts in order, draw the suggested representations, and attempt the practice items before checking the explanations.
 
-### **8.3 Life-cycle sequence**
+| Learning stage | What to master |
+| --- | --- |
+| Foundation | Understand the terms, symbols and question structure |
+| Representation | Choose a table, sequence, diagram or logical expression |
+| Application | Apply each clue or condition consistently |
+| Verification | Check edge cases, exceptions and alternative possibilities |
+| Exam practice | Solve mixed questions accurately under time limits |
 
-Arrange: \`Egg, Butterfly, Pupa, Caterpillar\`.
+:::steps
+Read
+Extract
+Organise
+Deduce
+Check
+caption: Do not skip the verification stage
+:::
 
-Correct biological metamorphosis order: **Egg → Caterpillar → Pupa → Butterfly**.
+:::callout
+Study tip: Keep a separate rough-work area for diagrams and a final answer area for the conclusion.
+:::
 
-Answer: Egg → Caterpillar → Pupa → Butterfly
+### **3–4. Meaning & Chronological Order**
 
-### **8.4 Educational sequence**
+#### **3. Meaning of logical word sequence**
 
-Arrange: \`College, Primary School, University, High School\`.
+A sequence is an ordered arrangement in which each item has a clear position relative to the others. The task is to identify the principle of order, not simply to memorise a familiar list.
 
-Correct general progression: **Primary School → High School → College → University**.
+Read all items first and identify what kind of relationship they share: time, growth, process, size, rank, dependency or dictionary order.
 
-Answer: Primary School → High School → College → University
+#### **4. Chronological order**
 
-### **8.5 Manufacturing sequence**
+Chronological order places events by time, from earliest to latest or latest to earliest. Dates, historical events and stages of a person's life may be arranged this way.
 
-Arrange: \`Packaging, Raw Material, Production, Distribution\`.
+:::steps
+Identify relation
+Choose direction
+Arrange
+Verify
+caption: Logical ordering method
+:::
 
-Correct industrial pipeline: **Raw Material → Production → Packaging → Distribution**. *(Similarly for e-commerce: Browsing → Selection → Order → Payment → Delivery.)*
+| Order type | Typical clue |
+| --- | --- |
+| Chronological | earlier / later |
+| Workflow | before / after / next |
+| Scale | smallest / largest |
+| Lexical | dictionary order |
+| Life cycle | developmental stage |
 
-Answer: Raw Material → Production → Packaging → Distribution
+Check whether the question asks ascending or descending time. Words such as before, after, earlier and later determine the direction.
 
-### **8.6 Recruitment sequence**
+### **5–8. Natural, Butterfly, Plant & Human Stages**
 
-Arrange: \`Joining, Application, Interview, Job Offer, Selection\`.
+#### **5. Natural and life-stage sequences**
 
-Correct hiring workflow: **Application → Interview → Selection → Job Offer → Joining**.
+Natural sequences may describe seed to plant, egg to larva to pupa to adult, or infancy to childhood to adolescence to adulthood.
 
-Answer: Application → Interview → Selection → Job Offer → Joining
+Identify whether the items represent stages of one entity. Some stages may overlap in real life; use the conventional sequence expected by the question.
 
-### **8.7 Ranking and size sequence**
+#### **6. Life cycle: butterfly example**
 
-Arrange ascending biological hierarchy: \`Atom, Cell, Organ, Organ System, Organism\`.
+A typical butterfly life cycle is egg → larva (caterpillar) → pupa (chrysalis) → adult butterfly. The order follows biological development.
 
-Correct order: **Atom → Cell → Organ → Organ System → Organism**. *(Similarly: Millimetre < Centimetre < Metre < Kilometre; Minute < Hour < Day < Month < Year; Infant → Child → Teenager → Adult → Old man.)*
+Do not confuse the adult insect with the pupa. The pupa is the transformation stage between larva and adult.
 
-Answer: Atom → Cell → Organ → Organ System → Organism
+#### **7. Plant growth sequence**
 
-### **8.8 How to solve word sequence questions & dictionary order**
+A simplified plant sequence is seed → germination → seedling → mature plant → flowering/fruiting → seed production. Questions may omit intermediate stages.
 
-1. Understand the exact meaning of every word.
-2. Identify the ordering principle (time, scale/hierarchy, cause→effect workflow, or strict alphabetical dictionary order).
-3. **Lock the starting stage and ending stage first** — this immediately eliminates 2–3 MCQ options!
-4. Arrange the middle stages by asking *"Which step must happen before this one?"*
-5. Check whether ascending or descending order is requested!
+Use the biological progression rather than the physical size of the words. If the sequence includes fruit and seed, remember that fruit develops after flowering and contains seeds.
 
-**Dictionary order example:** Arrange \`1. Reason, 2. Reaction, 3. Real, 4. Reap, 5. Reality\`.
-Compare letter by letter: \`REAC\` (Reaction) < \`REAL\` (Real — shorter prefix always beats Reality) < \`REALITY\` < \`REAP\` < \`REAS\` (Reason) → **2, 3, 5, 4, 1**.
+#### **8. Human life stages**
 
-*Important:* Some word sequence questions may have more than one plausible order unless direction/context is specified. Always choose the order best supported by the prompt and options.`,
+A common broad sequence is infancy → childhood → adolescence → adulthood → old age. More detailed lists may include newborn, toddler, school age and retirement.
+
+Use the exact level of detail supplied. If the question uses 'birth, adulthood, childhood, old age', rearrange those terms without adding missing stages.
+
+### **9–10. Workflow, Manufacturing & Service Processes**
+
+#### **9. Workflow and process order**
+
+Workflow questions arrange tasks in the order they must be performed. For example: identify a problem → plan → execute → test → review.
+
+Look for dependency words: before, after, once, only when, and finally. A task that depends on another cannot occur earlier than its prerequisite.
+
+#### **10. Manufacturing and service processes**
+
+A manufacturing sequence might be raw material → processing → assembly → inspection → packaging → dispatch. Service workflows may use registration → verification → approval → delivery.
+
+Distinguish mandatory order from a typical order. The question's wording controls; real-world processes can vary by organisation.
+
+### **11–12. Scale, Magnitude & Hierarchy Order**
+
+#### **11. Scale and magnitude order**
+
+Words may be arranged by increasing size, intensity, quantity or scope. Example: millimetre → centimetre → metre → kilometre.
+
+Be clear whether the sequence is smallest to largest or largest to smallest. Use units or definitions to compare items objectively.
+
+#### **12. Hierarchy and category order**
+
+A hierarchy moves from broad to specific or from lower to higher rank. Example: organism → animal → mammal → primate → human.
+
+Some hierarchies are taxonomic; others are organisational, such as employee → supervisor → manager → director. Identify the intended hierarchy before ordering.
+
+### **13–14. Lexical & Dictionary Order with Prefixes**
+
+#### **13. Lexical and dictionary order**
+
+Lexical order is alphabetical order as in a dictionary. Compare the first letter; if equal, compare the second, then the third, and so on.
+
+**Example:** CAR, CART, CASE. CAR comes before CART because it is a complete prefix of CART; CART comes before CASE because the third letters R and S determine the order.
+
+#### **14. Dictionary order with prefixes**
+
+When one word is a prefix of another, the shorter complete word comes first: ART before ARTIST. If letters differ, the earlier alphabet letter decides.
+
+Ignore case differences unless specified. Punctuation and spaces are normally handled by the question's stated convention.
+
+### **15–17. Ranking, Cause-Effect & Construction**
+
+#### **15. Ranking and order of merit**
+
+Words such as bronze, silver and gold may be ordered by rank. Other lists may use novice → intermediate → advanced → expert.
+
+Check whether the sequence is from lowest to highest or highest to lowest. Do not assume the order from the way the terms are presented.
+
+#### **16. Cause and effect sequence**
+
+A causal sequence places a cause before its effect: rainfall → water accumulation → flooding (in a simplified example). Some items may represent intermediate links.
+
+Do not reverse cause and consequence. Ask which event must happen first for the next event to occur.
+
+#### **17. Spatial and construction sequences**
+
+Some questions describe how an object is built or assembled. Arrange foundational components before dependent components, or place steps in the correct physical order.
+
+Look for prerequisite relationships: a roof is generally supported by walls, and walls by a foundation. Use the conventional construction sequence when no special context is given.
+
+:::callout
+Exam application: Explain why the chosen rule works for every supplied condition. If another valid arrangement or answer remains possible, do not claim uniqueness.
+:::
+
+### **18. Common Ordering Traps**
+
+Traps include mixing two ordering principles, assuming every sequence is chronological, confusing lexical order with semantic order and overlooking prefix words.
+
+Write the chosen principle in one phrase before arranging the terms. If the principle cannot explain every item, reconsider it.
+
+### **19–20. Worked Examples & Final Revision**
+
+#### **19. Worked example: workflow**
+
+Arrange: testing, deployment, coding, requirement analysis, design. A typical sequence is requirement analysis → design → coding → testing → deployment.
+
+Reason: requirements define the need; design plans the solution; coding implements it; testing checks it; deployment releases it.
+
+#### **20. Worked example: lexical order**
+
+Arrange: PLANE, PLAN, PLANT, PLATE. Compare the shared prefix PLA: PLAN is a prefix of PLANE, so PLAN comes first. Then PLANE, PLANT, PLATE by the next differing letters.
+
+Check one letter at a time rather than relying on how the words sound. Dictionary order is a character-by-character comparison.
+
+:::callout
+**Final revision:** 1) Arrange: adult, egg, pupa, larva. 2) Arrange: metre, millimetre, kilometre, centimetre. 3) Arrange workflow: review, execute, plan, identify. 4) Dictionary order: DOG, DO, DOT, DOLL.
+**Answers:** 1) Egg → larva → pupa → adult. 2) Millimetre → centimetre → metre → kilometre. 3) Identify → plan → execute → review. 4) DO → DOG → DOLL → DOT.
+:::`,
   },
   {
     id: 'data-sufficiency',
@@ -322,101 +643,205 @@ Compare letter by letter: \`REAC\` (Reaction) < \`REAL\` (Real — shorter prefi
     shortTitle: 'Data Sufficiency',
     difficulty: 'Moderate',
     subtopics: [
-      makeSubTopic('9.1 Meaning'),
-      makeSubTopic('9.2 Standard format'),
-      makeSubTopic('9.3 Five standard answer patterns'),
-      makeSubTopic('9.4 Solved example – Age'),
-      makeSubTopic('9.5 Solved example – Direction'),
-      makeSubTopic('9.6 Solved example – Number'),
-      makeSubTopic('9.7 Types of data sufficiency questions'),
-      makeSubTopic('9.8 Common mistakes & extra examples'),
+      makeSubTopic('Overview & Learning Roadmap'),
+      makeSubTopic('3–5. Evaluation Process & Unique Answers'),
+      makeSubTopic('6–9. Statements I, II, Together & Conventions'),
+      makeSubTopic('10–13. Arithmetic, Algebra, Inequalities & Geometry'),
+      makeSubTopic('14–16. Comparisons, Ratios & Time/Age/Motion'),
+      makeSubTopic('17–18. Logical Conditions & Common Traps'),
+      makeSubTopic('19–20. Worked Examples & Final Revision'),
     ],
-    markdown: `## **9. Data Sufficiency**
+    markdown: `:::pdf-hero
+DATA SUFFICIENCY
+Complete 20-Page Aptitude Study Guide
+Evaluate Statement I alone vs Statement II alone
+:::
 
-### **9.1 Meaning**
+### **Overview & Learning Roadmap**
 
-Data sufficiency is the process of determining whether the information provided is **enough to reach a unique, definite answer** to a question. You are not primarily tested on arithmetic calculation speed; you are tested on logical judgement!
+:::steps
+Understand
+Represent
+Apply clues
+Verify
+caption: A repeatable method for solving reasoning questions
+:::
 
-### **9.2 Standard format**
+:::callout
+Data Sufficiency questions ask whether the information provided is enough to answer a question. You are not necessarily required to calculate the answer; you must decide whether the data uniquely determines it.
+:::
 
-Every standard data sufficiency prompt has three parts:
-- One main **Question** (value, ratio, or Yes/No question)
-- **Statement I**
-- **Statement II**
+Detailed concepts • visual diagrams • worked examples • practice and revision
 
-### **9.3 Five standard answer patterns**
+#### **2. Learning Roadmap**
 
-| Option | Standard Meaning |
+This guide builds the topic from its basic language to exam-level application. Work through the concepts in order, draw the suggested representations, and attempt the practice items before checking the explanations.
+
+| Learning stage | What to master |
 | --- | --- |
-| A | Statement I alone is sufficient (while Statement II alone is not) |
-| B | Statement II alone is sufficient (while Statement I alone is not) |
-| C | Both statements together are sufficient, but neither alone is sufficient |
-| D | Either statement alone is sufficient |
-| E | Both statements together are insufficient |
+| Foundation | Understand the terms, symbols and question structure |
+| Representation | Choose a table, sequence, diagram or logical expression |
+| Application | Apply each clue or condition consistently |
+| Verification | Check edge cases, exceptions and alternative possibilities |
+| Exam practice | Solve mixed questions accurately under time limits |
 
-*Tip:* Always check the option lettering in your actual exam paper, as some tests swap the order of C, D, or E!
+:::steps
+Read
+Extract
+Organise
+Deduce
+Check
+caption: Do not skip the verification stage
+:::
 
-### **9.4 Solved example – Age**
+:::callout
+Study tip: Keep a separate rough-work area for diagrams and a final answer area for the conclusion.
+:::
 
-**Question:** What is Ravi's age?
-- **Statement I:** Ravi is 5 years older than Kumar.
-- **Statement II:** Kumar is 20 years old.
+### **3–5. Evaluation Process & Unique Answers**
 
-*Analysis:*
-- **Statement I alone:** Gives only the age difference (\`R − K = 5\`); Kumar's age is unknown → **Insufficient**.
-- **Statement II alone:** Gives Kumar's age (\`K = 20\`), but nothing about Ravi → **Insufficient**.
-- **Both together:** \`Ravi = 20 + 5 = 25\` (a unique value!).
+#### **3. What data sufficiency tests**
 
-Answer: C (Both statements together are sufficient)
+The central task is to judge sufficiency, not to solve for its own sake. A statement is sufficient if it provides enough information to determine one unique answer to the question.
 
-### **9.5 Solved example – Direction**
+A statement may be sufficient even when you do not compute the final value. It may also contain many facts and still be insufficient if multiple answers remain possible.
 
-**Question:** In which direction is Ravi facing?
-- **Statement I:** Ravi turns right from North.
-- **Statement II:** Ravi is facing East.
+#### **4. The standard evaluation process**
 
-*Analysis:*
-- **Statement I alone:** Right turn from North = East → **Sufficient**.
-- **Statement II alone:** Facing East is stated explicitly → **Sufficient**.
+Read the question first and identify exactly what must be determined. Evaluate Statement I alone, reset your assumptions, evaluate Statement II alone, then combine them only if required.
 
-Answer: D (Either statement alone is sufficient)
+:::steps
+Question
+Statement I
+Statement II
+Together
+caption: Independent sufficiency checks
+:::
 
-### **9.6 Solved example – Number**
+| Label | Decision test |
+| --- | --- |
+| Sufficient | One unique answer is forced |
+| Insufficient | Two or more answers remain possible |
+| I alone | Ignore Statement II |
+| II alone | Ignore Statement I |
 
-**Question:** Is integer X an even number?
-- **Statement I:** X is divisible by 4.
-- **Statement II:** X is divisible by 2.
+Do not use Statement II while judging Statement I. Treat each statement independently unless the answer option asks whether both together are sufficient.
 
-*Analysis:*
-- Every integer divisible by 4 is a multiple of 2, hence **definitely even** → Statement I alone is **Sufficient**.
-- Every integer divisible by 2 is by definition **even** → Statement II alone is **Sufficient**.
+#### **5. Unique answer versus possible answer**
 
-Answer: D (Both statements individually are sufficient)
+A statement is sufficient when all values consistent with it produce the same answer to the question. If two or more different answers remain possible, it is insufficient.
 
-### **9.7 Types of data sufficiency questions**
+**Example:** 'x is an integer greater than 2' is insufficient to determine x because many values fit. 'x=5' is sufficient.
 
-- Age-based sufficiency
-- Number-based sufficiency (\`x²\`, divisibility, parity)
-- Direction-based sufficiency
-- Blood relation sufficiency
-- Ranking-based sufficiency
-- Percentage, profit/loss, and ratio sufficiency
-- Geometry-based sufficiency (area, perimeter, radius/diameter)
-- Logical condition sufficiency
+### **6–9. Statements I, II, Together & Conventions**
 
-### **9.8 Common mistakes & extra examples**
+#### **6. Statement I alone**
 
-**Example (Quadratic ± trap).** Is x positive? \`I. x² = 9.\` \`II. x³ = 27.\`
-*Solution.* I gives \`x = +3\` or \`−3\` (Yes AND No → Insufficient!). II gives uniquely \`x = +3\` (Definitely Yes → Sufficient!). → **Answer: B**.
+Temporarily ignore Statement II. Use only the question and Statement I. Decide whether the required answer is uniquely determined.
 
-**Example (Non-unique pair trap).** Find \`x + y\`. \`I. x − y = 4.\` \`II. xy = 12.\`
-*Solution.* Together \`(6, 2)\` gives \`6 + 2 = 8\`, AND \`(-2, -6)\` gives \`-2 + (-6) = -8\`. Two distinct values → **Answer: E**.
+After evaluating Statement I, record S or I (sufficient or insufficient). Then mentally clear the working before moving to Statement II.
 
-**Common mistakes to avoid:**
-1. Doing heavy arithmetic when you can already see the equation has a unique solution.
-2. **Combining Statement I and II too early** before testing II completely alone!
-3. Assuming missing constraints (like assuming *x* must be positive or an integer when unstated).
-4. Accepting two possible answers (\`±3\`, \`8 or −8\`) as "sufficient".
-5. Treating a "sometimes Yes, sometimes No" statement as sufficient for a Yes/No question (a statement that always answers "Definitely No" *is* sufficient!).`,
+#### **7. Statement II alone**
+
+Evaluate Statement II independently in the same way. Do not carry over a fact discovered in Statement I.
+
+This independent reset is essential. Combining facts too early can make an insufficient statement appear sufficient.
+
+#### **8. Both statements together**
+
+If neither statement is sufficient alone, combine them and check whether they jointly determine one answer. If even together multiple possibilities remain, both are insufficient.
+
+Use the combined data only after the two individual tests. This order prevents accidental contamination.
+
+#### **9. Common answer-option conventions**
+
+Many tests use five choices: I alone; II alone; both together but neither alone; each alone; or even together not sufficient. Read the option set because wording can vary.
+
+Do not memorise option letters across different test providers. Memorise the logical categories and match them to the options shown.
+
+### **10–13. Arithmetic, Algebra, Inequalities & Geometry**
+
+#### **10. Sufficiency in arithmetic**
+
+For arithmetic questions, determine whether the statement fixes the requested quantity. A single equation may be enough for one unknown but not enough for two unknowns.
+
+**Example:** x+y=10 is insufficient to determine x, but it is sufficient to determine x+y. Sufficiency depends on the exact question.
+
+#### **11. Sufficiency in algebra**
+
+Count independent equations and unknowns, but do not rely on counting alone. Equations may be dependent or may allow multiple solutions.
+
+**Example:** x²=9 gives x=3 or x=−3. It is insufficient to determine x, but sufficient to determine |x|=3.
+
+#### **12. Sufficiency in inequalities**
+
+An inequality may determine a sign or range without fixing an exact value. If the question asks whether x is positive, x>0 is sufficient even though x is not numerically known.
+
+Match the data to the requested property. A statement need not reveal every detail; it only needs to answer the actual question.
+
+#### **13. Sufficiency in geometry**
+
+A diagram may not be drawn to scale. Use only stated facts and valid geometric theorems. A picture that looks like a right angle does not prove it is 90°.
+
+Determine whether the statement fixes the requested length, angle or relationship. If different valid shapes satisfy the facts with different answers, the data is insufficient.
+
+### **14–16. Comparisons, Ratios & Time/Age/Motion**
+
+#### **14. Sufficiency in comparisons**
+
+For questions such as 'Is A greater than B?', the statement is sufficient if it guarantees yes or guarantees no. If the statement allows both outcomes, it is insufficient.
+
+**Example:** A−B=4 is sufficient to answer yes. A+B=10 alone is insufficient because A and B can take many values.
+
+#### **15. Sufficiency in ratios and percentages**
+
+A ratio may determine relative quantities without determining absolute values. If the question asks for the ratio, it may be sufficient; if it asks for an exact amount, additional data may be needed.
+
+**Example:** A:B=2:3 is sufficient to determine A/B but not the value of A unless a total or one quantity is also known.
+
+#### **16. Sufficiency in time, age and motion**
+
+Age problems often use differences or sums; motion problems may need speed, time and distance relationships. Check whether the statement determines the requested quantity, not merely one component.
+
+If the question asks for average speed, total distance and total time may be needed. A speed for only one part of a journey may be insufficient.
+
+### **17–18. Logical Conditions & Common Traps**
+
+#### **17. Sufficiency in logical conditions**
+
+Some questions ask whether a conclusion is true. A statement is sufficient if the conclusion follows necessarily. If it is merely likely or possible, it is not sufficient.
+
+Use counterexamples: try to construct two situations that satisfy the statement but give different answers. If you can, the statement is insufficient.
+
+:::callout
+Exam application: Explain why the chosen rule works for every supplied condition. If another valid arrangement or answer remains possible, do not claim uniqueness.
+:::
+
+#### **18. Common data-sufficiency traps**
+
+Common traps include solving more than asked, combining statements prematurely, assuming unstated restrictions, treating a possible value as unique and trusting a diagram's appearance.
+
+Use the counterexample test whenever unsure. Two valid cases with different answers prove insufficiency.
+
+### **19–20. Worked Examples & Final Revision**
+
+#### **19. Worked example: one variable**
+
+**Question:** What is x? **I.** x+3=8. **II.** 2x=10.
+
+Statement I alone gives x=5, so sufficient. Statement II alone also gives x=5, so sufficient. Each statement independently determines the unique value. The correct category is 'each statement alone is sufficient'.
+
+#### **20. Worked example: insufficient alone, sufficient together**
+
+**Question:** What are x and y? **I.** x+y=12. **II.** x−y=4.
+
+Each alone permits many pairs. Together, adding equations gives 2x=16, so x=8 and y=4. Both together are sufficient.
+
+This illustrates why two independent equations can determine two unknowns, while either equation alone cannot.
+
+:::callout
+**Final revision:** Q1: Is n even? I. n is divisible by 4. II. n is an integer. · Q2: What is x? I. x²=16. II. x>0. · Q3: Is A>B? I. A−B=−2. II. A+B=20.
+**Answers:** Q1 Statement I alone is sufficient; II alone is not. Q2 Together, x²=16 and x>0 give x=4; neither alone uniquely gives x (I allows ±4, II allows many positives). Q3 Statement I alone is sufficient and answers no; II alone is insufficient.
+:::`,
   },
 ];
