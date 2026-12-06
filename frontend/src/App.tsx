@@ -31,6 +31,7 @@ import {
 } from './pages/student/aptitude/LogicalReasoningGuide';
 import { PlacementPrep } from './pages/student/PlacementPrep';
 import { PlacementTraining } from './pages/student/PlacementTraining';
+import { CodingPrep } from './pages/student/CodingPrep';
 import { AiTutorPage } from './pages/student/AiTutorPage';
 import { VideoLessonPage } from './pages/student/VideoLessonPage';
 
@@ -155,6 +156,9 @@ export const App: React.FC = () => {
         <Route path="aptitude/full-assessment" element={<FullAssessment />} />
         <Route path="placement-prep" element={<PlacementPrep />} />
         <Route path="placement-training" element={<PlacementTraining />} />
+        <Route path="coding-prep" element={<CodingPrep />} />
+        <Route path="coding-prep/:topicSlug" element={<CodingPrep />} />
+        <Route path="coding-prep/:topicSlug/:problemSlug" element={<CodingPrep />} />
         <Route path="ai-tutor" element={<AiTutorPage />} />
         <Route path="ai-tutor/:conversationId" element={<AiTutorPage />} />
         <Route path="video-lesson/:topicId?" element={<VideoLessonPage />} />

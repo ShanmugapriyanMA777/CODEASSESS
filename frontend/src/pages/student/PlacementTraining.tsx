@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { Card, Button, Badge, StatCard, ProgressBar, EmptyState } from '../../components/ui';
 import {
   placementApi,
@@ -312,8 +313,15 @@ export const PlacementTraining: React.FC = () => {
               }`}
             >
               <Trophy className="w-4 h-4" />
-              Topic & Full Tests
+              Topic &amp; Full Tests
             </button>
+            <Link
+              to="/student/coding-prep"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-400 text-slate-950 hover:bg-emerald-300 shadow-sm transition"
+            >
+              <Layers className="w-4 h-4" />
+              18-Topic Coding Sheet (359 Qs)
+            </Link>
           </div>
         </div>
       </div>

@@ -14,6 +14,7 @@ import auditRoutes from './auditRoutes.js';
 import aiRoutes from './aiRoutes.js';
 import whiteboardRoutes from './whiteboardRoutes.js';
 import placementRoutes from './placementRoutes.js';
+import codingPrepRoutes from './codingPrepRoutes.js';
 
 const router = Router();
 
@@ -33,5 +34,6 @@ router.use('/audit', auditRoutes);
 router.use('/ai', aiRoutes);
 router.use('/v1', whiteboardRoutes);
 router.use('/placement-training', placementRoutes);
+router.use('/coding-prep', codingPrepRoutes);
 
 export default router;

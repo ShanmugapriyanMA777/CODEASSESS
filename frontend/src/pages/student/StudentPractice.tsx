@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { api } from '../../services/api';
 import { Question } from '../../types';
 import { MonacoCodeEditor } from '../../components/editor/MonacoCodeEditor';
@@ -220,6 +221,13 @@ export const StudentPractice: React.FC = () => {
               </div>
             </div>
             <div className="flex items-center gap-2">
+              <Link
+                to="/student/coding-prep"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-2 rounded-lg bg-sky-500/15 hover:bg-sky-500/25 border border-sky-400/30 text-sky-300 text-xs font-bold transition whitespace-nowrap"
+              >
+                <Code2 className="w-3.5 h-3.5" />
+                <span>18-Topic DSA Sheet (359)</span>
+              </Link>
               <button
                 onClick={handleRunCode}
                 disabled={isRunning}

@@ -62,6 +62,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
     { label: 'CodeAssess AI Tutor', path: '/student/ai-tutor', icon: Sparkles },
     { label: 'Aptitude Academy', path: '/student/aptitude', icon: Brain },
     { label: 'Coding Arena', path: '/student/practice', icon: Code2 },
+    { label: 'LeetCode DSA Prep', path: '/student/coding-prep', icon: Layers },
     { label: 'Assessments', path: '/student/assessments', icon: FileCheck2 },
     { label: 'Placement Prep', path: '/student/placement-prep', icon: Briefcase },
     { label: 'Placement Training', path: '/student/placement-training', icon: GraduationCap },
