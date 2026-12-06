@@ -7,9 +7,14 @@ import { Link, useNavigate } from 'react-router-dom';
 interface NavbarProps {
   onToggleMobileMenu?: () => void;
   isMobileMenuOpen?: boolean;
+  isHidden?: boolean;
 }
 
-export const Navbar: React.FC<NavbarProps> = ({ onToggleMobileMenu, isMobileMenuOpen }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  onToggleMobileMenu,
+  isMobileMenuOpen,
+  isHidden = false,
+}) => {
   const { user, logout, isAdmin } = useAuth();
   const { theme, toggleTheme } = useTheme();
   const navigate = useNavigate();
@@ -20,7 +25,14 @@ export const Navbar: React.FC<NavbarProps> = ({ onToggleMobileMenu, isMobileMenu
   };
 
   return (
-    <header className="h-16 border-b border-sky-100 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur sticky top-0 z-40 px-3 sm:px-4 lg:px-6 flex items-center justify-between shadow-sm transition-colors duration-200">
+    <header
+      aria-hidden={isHidden}
+      className={`h-16 border-b border-sky-100 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 backdrop-blur z-40 px-3 sm:px-4 lg:px-6 flex items-center justify-between transition-all duration-300 ease-in-out will-change-transform ${
+        isHidden
+          ? '-translate-y-full opacity-0 shadow-none pointer-events-none'
+          : 'translate-y-0 opacity-100 shadow-sm'
+      }`}
+    >
       {/* Brand logo, title & mobile menu toggle */}
       <div className="flex items-center space-x-2.5 sm:space-x-3">
         {onToggleMobileMenu && (

@@ -444,7 +444,7 @@ const InteractivePracticeQuiz: React.FC<InteractivePracticeQuizProps> = ({
 
   const questions: MasteryPracticeQuestion[] = useMemo(() => {
     if (quizMode === 'topic') {
-      const tq = getPracticeForTopic(activeTopic.number, activeTopic.id);
+      const tq = getPracticeForTopic(activeTopic.number, activeTopic.id, activeTopic.unitId);
       if (tq.length > 0) return tq;
     }
     const pool = getPracticeForUnit(unitScope);
@@ -452,7 +452,7 @@ const InteractivePracticeQuiz: React.FC<InteractivePracticeQuizProps> = ({
       return pool.slice(0, 12);
     }
     return pool;
-  }, [quizMode, activeTopic.number, activeTopic.id, unitScope]);
+  }, [quizMode, activeTopic.number, activeTopic.id, activeTopic.unitId, unitScope]);
 
   useEffect(() => {
     setSelectedAnswers({});
@@ -513,7 +513,8 @@ const InteractivePracticeQuiz: React.FC<InteractivePracticeQuizProps> = ({
                   quizMode === 'topic' ? 'bg-white text-blue-700 shadow-xs' : 'text-sky-100 hover:text-white'
                 }`}
               >
-                Chapter {activeTopic.number} ({getPracticeForTopic(activeTopic.number, activeTopic.id).length} Q)
+                Chapter {activeTopic.number} (
+                {getPracticeForTopic(activeTopic.number, activeTopic.id, activeTopic.unitId).length} Q)
               </button>
               <button
                 type="button"
@@ -670,8 +671,58 @@ const InteractivePracticeQuiz: React.FC<InteractivePracticeQuizProps> = ({
   );
 };
 
-// ─── Ten-Week Study Plan, Golden Rules & Exam Tips ─────────────────────────
-const StudyPlanSection: React.FC = () => {
+// ─── Study Plan, Golden Rules & Exam Tips ──────────────────────────────────
+const UNIT_PLAN_PHASE_MATCH: Record<GuideUnitKey, string[]> = {
+  'unit-1': ['Reasoning Core'],
+  'unit-2': ['Foundation Math'],
+  'unit-3': ['Engineering & Applied Math'],
+};
+
+const UNIT_STEP_MATCH: Record<GuideUnitKey, string> = {
+  'unit-1': '(Unit 1)',
+  'unit-2': '(Unit 2)',
+  'unit-3': '(Unit 3)',
+};
+
+const StudyPlanSection: React.FC<{ unitScope: GuideUnitKey | 'all' }> = ({ unitScope }) => {
+  const unitMeta = unitScope === 'all' ? null : getUnitMeta(unitScope);
+
+  const scopedPlanRows = useMemo(() => {
+    if (unitScope === 'all') return SUGGESTED_STUDY_PLAN;
+    const allowed = UNIT_PLAN_PHASE_MATCH[unitScope];
+    return [
+      ...SUGGESTED_STUDY_PLAN.filter((r) => allowed.includes(r.phase)),
+      {
+        phase: 'Mock Tests',
+        duration: 'Final Prep',
+        focus: `Timed drills & error log review for ${unitMeta?.shortTitle || unitScope}`,
+      },
+    ];
+  }, [unitScope, unitMeta]);
+
+  const scopedSteps = useMemo(() => {
+    if (unitScope === 'all') return TEN_WEEK_MASTERY_PLAN;
+    const tag = UNIT_STEP_MATCH[unitScope];
+    const matched = TEN_WEEK_MASTERY_PLAN.filter((item) => item.weeks.includes(tag));
+    return [
+      ...matched,
+      {
+        weeks: `Revision (${unitMeta?.shortTitle || unitScope})`,
+        scope: `${unitMeta?.chapterRange || 'Unit Topics'} & Error Log`,
+        details: 'Practise 30–50 questions per topic until you can explain every right and wrong option.',
+      },
+    ];
+  }, [unitScope, unitMeta]);
+
+  const planHeading =
+    unitScope === 'all'
+      ? 'Ten-Week Mastery Plan & Golden Exam Rules'
+      : `${unitMeta?.shortTitle || 'Unit'} Study Plan & Golden Exam Rules`;
+  const focusColumnLabel =
+    unitScope === 'all'
+      ? 'Focus (Units 1, 2 & 3)'
+      : `Focus (${unitMeta?.title || unitScope})`;
+
   return (
     <div
       id="study-strategy"
@@ -681,11 +732,9 @@ const StudyPlanSection: React.FC = () => {
         <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-bold mb-1">
           <Calendar className="w-3 h-3 text-sky-600" /> Study Plan & Final Preparation
         </div>
-        <h2 className="text-xl font-black text-slate-900">
-          Ten-Week Mastery Plan & Golden Exam Rules
-        </h2>
+        <h2 className="text-xl font-black text-slate-900">{planHeading}</h2>
         <p className="text-xs text-slate-600 mt-0.5">
-          Every topic follows the 5-step pattern: Concept, Core formulas, Seven worked examples, Tricks & Common traps.
+          Every topic follows the 5-step pattern: Concept, Core formulas, Worked examples, Tricks & Common traps.
         </p>
       </div>
 
@@ -696,11 +745,11 @@ const StudyPlanSection: React.FC = () => {
             <tr className="bg-sky-100/90 text-sky-950 font-bold border-b border-sky-200">
               <th className="px-4 py-2.5 text-left border-r border-sky-200">Phase</th>
               <th className="px-4 py-2.5 text-left border-r border-sky-200">Duration</th>
-              <th className="px-4 py-2.5 text-left">Focus (Units 1, 2 & 3)</th>
+              <th className="px-4 py-2.5 text-left">{focusColumnLabel}</th>
             </tr>
           </thead>
           <tbody className="divide-y divide-sky-100">
-            {SUGGESTED_STUDY_PLAN.map((row, idx) => (
+            {scopedPlanRows.map((row, idx) => (
               <tr key={row.phase} className={idx % 2 === 1 ? 'bg-sky-50/40' : 'bg-white'}>
                 <td className="px-4 py-2 font-bold text-slate-900 border-r border-sky-100">
                   {row.phase}
@@ -715,9 +764,13 @@ const StudyPlanSection: React.FC = () => {
         </table>
       </div>
 
-      {/* 10-Week Breakdown */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
-        {TEN_WEEK_MASTERY_PLAN.map((item, idx) => (
+      {/* Breakdown Cards */}
+      <div
+        className={`grid grid-cols-1 sm:grid-cols-2 ${
+          unitScope === 'all' ? 'lg:grid-cols-5' : 'lg:grid-cols-3'
+        } gap-2.5`}
+      >
+        {scopedSteps.map((item, idx) => (
           <div
             key={item.weeks}
             className="p-3 rounded-xl bg-sky-50/70 border border-sky-100 space-y-1"
@@ -868,49 +921,48 @@ export const AptitudeMasteryGuide: React.FC<AptitudeMasteryGuideProps> = ({
     return defaultUnit;
   }, [paramUnitId, defaultUnit]);
 
-  const [unitScope, setUnitScope] = useState<GuideUnitKey | 'all'>(resolvedInitialUnit);
+  const unitScope: GuideUnitKey | 'all' = resolvedInitialUnit;
 
   const visibleTopics = useMemo(() => getTopicsForUnit(unitScope), [unitScope]);
 
   const [selectedTopic, setSelectedTopic] = useState<MasteryTopic>(() => {
+    const unitPool = getTopicsForUnit(resolvedInitialUnit);
     const targetId = resolveTopicId(paramTopicId || defaultTopicId);
     if (targetId) {
-      const found = ALL_MASTERY_TOPICS.find((t) => t.id === targetId);
+      const found = unitPool.find((t) => t.id === targetId);
       if (found) return found;
     }
-    return getTopicsForUnit(resolvedInitialUnit)[0] || ALL_MASTERY_TOPICS[0];
+    return unitPool[0] || ALL_MASTERY_TOPICS[0];
   });
 
   const [expandedTopics, setExpandedTopics] = useState<Set<string>>(
     () => new Set([selectedTopic.id])
   );
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isMobileTopBarHidden, setIsMobileTopBarHidden] = useState(false);
 
   const [isCompleted, setIsCompleted] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [trackerTick, setTrackerTick] = useState(0);
   const articleScrollRef = useRef<HTMLDivElement>(null);
+  const lastArticleTopRef = useRef<number>(0);
+  const lastMobileToggleRef = useRef<number>(0);
 
-  // Sync unit scope when props or URL params change
+  // Sync topic strictly within the active unit when URL param or unit changes
   useEffect(() => {
-    setUnitScope(resolvedInitialUnit);
-  }, [resolvedInitialUnit]);
-
-  // Sync topic when URL param or unit changes
-  useEffect(() => {
+    const list = getTopicsForUnit(resolvedInitialUnit);
     const targetId = resolveTopicId(paramTopicId || defaultTopicId);
     if (targetId) {
-      const found = ALL_MASTERY_TOPICS.find((t) => t.id === targetId);
+      const found = list.find((t) => t.id === targetId);
       if (found) {
         setSelectedTopic(found);
         setExpandedTopics((prev) => new Set([...prev, found.id]));
         return;
       }
     }
-    const list = getTopicsForUnit(resolvedInitialUnit);
     if (list.length > 0 && !list.some((t) => t.id === selectedTopic.id)) {
       setSelectedTopic(list[0]);
-      setExpandedTopics((prev) => new Set([...prev, list[0].id]));
+      setExpandedTopics(new Set([list[0].id]));
     }
   }, [paramTopicId, defaultTopicId, resolvedInitialUnit]);
 
@@ -918,6 +970,8 @@ export const AptitudeMasteryGuide: React.FC<AptitudeMasteryGuideProps> = ({
   useEffect(() => {
     setIsCompleted(Boolean(localStorage.getItem(`aptitude_completed_${selectedTopic.id}`)));
     setIsBookmarked(Boolean(localStorage.getItem(`aptitude_bookmark_${selectedTopic.id}`)));
+    setIsMobileTopBarHidden(false);
+    lastArticleTopRef.current = 0;
     articleScrollRef.current?.scrollTo({ top: 0, behavior: 'smooth' });
     const unitMeta = getUnitMeta(selectedTopic.unitId);
     setPageContext({
@@ -929,13 +983,29 @@ export const AptitudeMasteryGuide: React.FC<AptitudeMasteryGuideProps> = ({
     });
   }, [selectedTopic, setPageContext]);
 
-  const handleSwitchUnit = (nextUnit: GuideUnitKey | 'all') => {
-    setUnitScope(nextUnit);
-    const list = getTopicsForUnit(nextUnit);
-    if (list.length > 0) {
-      setSelectedTopic(list[0]);
-      setExpandedTopics(new Set([list[0].id]));
-      navigate(`/student/aptitude/guide/${nextUnit}/${list[0].id}`, { replace: true });
+  const handleArticleScroll = () => {
+    const el = articleScrollRef.current;
+    if (!el) return;
+    const currentTop = el.scrollTop;
+    const delta = currentTop - lastArticleTopRef.current;
+    lastArticleTopRef.current = currentTop;
+
+    const now = performance.now();
+    if (currentTop <= 18) {
+      if (isMobileTopBarHidden) {
+        lastMobileToggleRef.current = now;
+        setIsMobileTopBarHidden(false);
+      }
+      return;
+    }
+    if (now - lastMobileToggleRef.current < 360) return;
+
+    if (delta > 8 && currentTop > 44 && !isMobileTopBarHidden) {
+      lastMobileToggleRef.current = now;
+      setIsMobileTopBarHidden(true);
+    } else if (delta < -8 && isMobileTopBarHidden) {
+      lastMobileToggleRef.current = now;
+      setIsMobileTopBarHidden(false);
     }
   };
 
@@ -1010,45 +1080,20 @@ export const AptitudeMasteryGuide: React.FC<AptitudeMasteryGuideProps> = ({
     let lastGroupKey = '';
 
     return (
-      <div className="flex flex-col h-full bg-white">
+      <div className="flex flex-col flex-1 min-h-0 bg-white">
         {/* Header */}
-        <div className="px-4 py-4 border-b border-sky-100 flex-shrink-0 bg-sky-50/50 space-y-2.5">
-          <div>
-            <div className="text-[10px] font-black uppercase tracking-widest text-sky-600 mb-0.5">
-              Learn Aptitude
-            </div>
-            <h2 className="text-base font-black text-slate-900 leading-tight">{sidebarTitle}</h2>
-            <p className="text-[11px] text-slate-500 mt-0.5">{sidebarSubtitle}</p>
+        <div className="px-4 py-4 border-b border-sky-100 flex-shrink-0 bg-sky-50/50">
+          <div className="text-[10px] font-black uppercase tracking-widest text-sky-600 mb-0.5">
+            {unitScope === 'all'
+              ? 'Learn Aptitude'
+              : `Learn Aptitude · Unit ${getUnitMeta(unitScope).unitNumber}`}
           </div>
-
-          {/* Unit Switcher Pills (Unit 1, Unit 2, Unit 3, All) */}
-          <div className="grid grid-cols-4 gap-1 p-1 rounded-xl bg-sky-100/70 border border-sky-200/70">
-            {(
-              [
-                { key: 'unit-1', label: 'Unit 1' },
-                { key: 'unit-2', label: 'Unit 2' },
-                { key: 'unit-3', label: 'Unit 3' },
-                { key: 'all', label: `All ${ALL_MASTERY_TOPICS.length}` },
-              ] as const
-            ).map((u) => (
-              <button
-                key={u.key}
-                type="button"
-                onClick={() => handleSwitchUnit(u.key)}
-                className={`py-1 rounded-lg text-[10px] font-bold transition ${
-                  unitScope === u.key
-                    ? 'bg-blue-600 text-white shadow-2xs'
-                    : 'text-slate-600 hover:text-sky-800 hover:bg-white/70'
-                }`}
-              >
-                {u.label}
-              </button>
-            ))}
-          </div>
+          <h2 className="text-base font-black text-slate-900 leading-tight">{sidebarTitle}</h2>
+          <p className="text-[11px] text-slate-500 mt-0.5">{sidebarSubtitle}</p>
         </div>
 
         {/* Topics List with Collapsible Subtopics */}
-        <div className="flex-1 overflow-y-auto p-3 space-y-1">
+        <div className="flex-1 min-h-0 overflow-y-auto p-3 space-y-1">
           {visibleTopics.map((topic) => {
             const isSelected = selectedTopic.id === topic.id;
             const isExpanded = expandedTopics.has(topic.id);
@@ -1180,9 +1225,9 @@ export const AptitudeMasteryGuide: React.FC<AptitudeMasteryGuideProps> = ({
   const activeUnitMeta = getUnitMeta(selectedTopic.unitId);
 
   return (
-    <div className="flex h-screen bg-sky-50/50 overflow-hidden font-sans">
+    <div className="flex flex-1 h-full min-h-0 bg-sky-50/50 overflow-hidden font-sans">
       {/* ── Desktop Left Sidebar ─────────────────────────────────────────── */}
-      <aside className="hidden lg:flex flex-col w-64 xl:w-72 flex-shrink-0 border-r border-sky-100 bg-white">
+      <aside className="hidden lg:flex flex-col min-h-0 w-64 xl:w-72 flex-shrink-0 border-r border-sky-100 bg-white">
         <SidebarBody />
       </aside>
 
@@ -1211,10 +1256,18 @@ export const AptitudeMasteryGuide: React.FC<AptitudeMasteryGuideProps> = ({
       </aside>
 
       {/* ── Main Center Article ──────────────────────────────────────────── */}
-      <div className="flex flex-1 overflow-hidden">
-        <main ref={articleScrollRef} className="flex-1 overflow-y-auto">
-          {/* Mobile Header Bar */}
-          <div className="lg:hidden flex items-center justify-between px-4 py-3 bg-white border-b border-sky-100 sticky top-0 z-30">
+      <div className="flex flex-1 min-h-0 overflow-hidden flex-col">
+        {/* Mobile Header Bar — animates out cleanly when scrolling down */}
+        <div
+          className={`lg:hidden overflow-hidden flex-shrink-0 z-30 transition-[height,opacity] duration-300 ease-out ${
+            isMobileTopBarHidden ? 'h-0 opacity-0 pointer-events-none' : 'h-14 opacity-100'
+          }`}
+        >
+          <div
+            className={`h-14 flex items-center justify-between px-4 bg-white border-b border-sky-100 transition-transform duration-300 ease-out ${
+              isMobileTopBarHidden ? '-translate-y-full' : 'translate-y-0'
+            }`}
+          >
             <button
               onClick={() => setIsMobileMenuOpen(true)}
               className="p-2 rounded-xl border border-sky-200 text-slate-700 hover:bg-sky-50"
@@ -1228,6 +1281,13 @@ export const AptitudeMasteryGuide: React.FC<AptitudeMasteryGuideProps> = ({
               Hub
             </Link>
           </div>
+        </div>
+
+        <main
+          ref={articleScrollRef}
+          onScroll={handleArticleScroll}
+          className="flex-1 min-h-0 overflow-y-auto"
+        >
 
           <article className="max-w-5xl mx-auto px-6 md:px-12 py-8">
             {/* Breadcrumb row */}
@@ -1251,8 +1311,9 @@ export const AptitudeMasteryGuide: React.FC<AptitudeMasteryGuideProps> = ({
             <header className="pb-6 border-b border-sky-100 mb-6 space-y-3">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-blue-100 text-blue-800 border border-blue-200">
-                  Topic {selectedTopic.number} of {ALL_MASTERY_TOPICS.length} ({currentIdxInVisible + 1} of{' '}
-                  {visibleTopics.length} in unit)
+                  {unitScope === 'all'
+                    ? `Topic ${currentIdxInVisible + 1} of ${ALL_MASTERY_TOPICS.length}`
+                    : `Topic ${currentIdxInVisible + 1} of ${visibleTopics.length}`}
                 </span>
                 <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-sky-100 text-sky-800 border border-sky-200">
                   {selectedTopic.partLabel}
@@ -1432,8 +1493,8 @@ export const AptitudeMasteryGuide: React.FC<AptitudeMasteryGuideProps> = ({
             {/* Interactive Practice Test */}
             <InteractivePracticeQuiz activeTopic={selectedTopic} unitScope={unitScope} />
 
-            {/* Ten-Week Study Plan & Golden Rules */}
-            <StudyPlanSection />
+            {/* Study Plan & Golden Rules */}
+            <StudyPlanSection unitScope={unitScope} />
           </article>
         </main>
       </div>
@@ -1461,7 +1522,7 @@ export const CategoryGuidePage: React.FC = () => {
   } else if (categoryKey === 'data-interpretation') {
     unit = 'unit-3';
   } else if (categoryKey === 'puzzles') {
-    unit = 'all';
+    unit = 'unit-1';
     if (!topicId) topicId = 'puzzles';
   } else if (categoryKey === 'verbal') {
     unit = 'all';

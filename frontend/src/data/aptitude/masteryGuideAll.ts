@@ -112,12 +112,21 @@ export function getRevisionRowsForUnit(unitScope: GuideUnitKey | 'all'): QuickRe
   return ALL_QUICK_REVISION_ROWS;
 }
 
-export function getPracticeForTopic(topicNumber: number, topicId?: string): MasteryPracticeQuestion[] {
+export function getPracticeForTopic(
+  topicNumber: number,
+  topicId?: string,
+  unitScope?: GuideUnitKey | 'all'
+): MasteryPracticeQuestion[] {
+  const pool =
+    unitScope && unitScope !== 'all'
+      ? ALL_MASTERY_PRACTICE_QUESTIONS.filter((q) => q.unitId === unitScope)
+      : ALL_MASTERY_PRACTICE_QUESTIONS;
+
   if (topicId) {
-    const byId = ALL_MASTERY_PRACTICE_QUESTIONS.filter((q) => q.topicId === topicId);
+    const byId = pool.filter((q) => q.topicId === topicId);
     if (byId.length > 0) return byId;
   }
-  return ALL_MASTERY_PRACTICE_QUESTIONS.filter((q) => !q.topicId && q.topicNumber === topicNumber);
+  return pool.filter((q) => !q.topicId && q.topicNumber === topicNumber);
 }
 
 export function getPracticeForUnit(unitScope: GuideUnitKey | 'all'): MasteryPracticeQuestion[] {
