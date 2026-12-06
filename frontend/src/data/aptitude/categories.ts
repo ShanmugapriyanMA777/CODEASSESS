@@ -67,18 +67,18 @@ export const APTITUDE_CATEGORIES: AptitudeCategoryMeta[] = [
   },
   {
     key: 'full-assessment',
-    title: 'Timed Mock Tests & Practice Sets A & B',
+    title: 'Timed Mock Tests & Practice Question Bank',
     shortTitle: 'Mock Exams',
-    badge: '143 Verified Practice Questions',
+    badge: '443 Mock Questions · Units 1–3',
     description:
-      'Practise under timed exam conditions with Practice Set A (Unit 1 Logical Reasoning), Practice Set B (Unit 2 Foundation Exam + Unit 3 Applied & Engg Math), and full mixed placement tests with step-by-step explanations.',
+      'Practise under timed exam conditions with the complete 300-question Aptitude Practice Bank (Unit 1 Logical Reasoning, Unit 2 Foundational Quant, Unit 3 Moderate Quant) plus Practice Sets A & B — answers and explanations shown after completion.',
     primaryColor: '#059669',
     accentColor: '#34d399',
     gradient: 'from-emerald-600 via-teal-600 to-sky-600',
     iconName: 'Award',
     totalChapters: 3,
-    totalQuestions: 143,
+    totalQuestions: 443,
     route: '/student/aptitude/full-assessment',
-    sourceReference: 'Practice Sets A & B — Placement Core',
+    sourceReference: '24SD311 Aptitude Practice Bank (300 Qs) & Practice Sets A & B',
   },
 ];

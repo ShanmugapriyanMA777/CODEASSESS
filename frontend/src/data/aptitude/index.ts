@@ -4,13 +4,14 @@ import { LOGICAL_CHAPTERS } from './chapters/logical';
 import { VERBAL_CHAPTERS } from './chapters/verbal';
 import { DATA_INTERPRETATION_CHAPTERS } from './chapters/dataInterpretation';
 import { PUZZLES_CHAPTERS } from './chapters/puzzles';
-import { APTITUDE_QUESTION_BANK, BankQuestion } from './questionBank';
+import { APTITUDE_QUESTION_BANK, PRACTICE_BANK_QUESTIONS, BankQuestion } from './questionBank';
 import { resolveTopicId } from './masteryGuideAll';
 import { AptitudeChapter, AptitudeLesson, AptitudeCategoryKey } from './types';
 
 export * from './types';
 export * from './categories';
 export * from './questionBank';
+export * from './practiceBank300Data';
 export * from './masteryGuideAll';
 
 export const ALL_CHAPTERS_MAP: Record<AptitudeCategoryKey, AptitudeChapter[]> = {
@@ -60,13 +61,13 @@ export function getMockQuestions(
 
   if (categoryKey && categoryKey !== 'all' && categoryKey !== 'full-assessment') {
     if (categoryKey === 'data-interpretation') {
-      // Maps to Unit 3 Engineering Maths (Ch 20–24)
-      filtered = filtered.filter((q) => {
-        const num = Number(q.id.replace('mastery-q-', ''));
-        return num >= 234;
-      });
+      filtered = filtered.filter((q) => q.unitId === 'unit-3');
     } else if (categoryKey === 'puzzles') {
-      filtered = filtered.filter((q) => q.categoryId === 'logical' || q.categoryId === 'puzzles');
+      filtered = filtered.filter((q) => q.unitId === 'unit-1' || q.categoryId === 'puzzles');
+    } else if (categoryKey === 'logical') {
+      filtered = filtered.filter((q) => q.unitId === 'unit-1');
+    } else if (categoryKey === 'quantitative') {
+      filtered = filtered.filter((q) => q.unitId === 'unit-2' || q.unitId === 'unit-3');
     } else {
       filtered = filtered.filter((q) => q.categoryId === categoryKey);
     }
@@ -99,12 +100,41 @@ export function getMockQuestions(
 }
 
 /**
- * Generate 100 questions across Units 1, 2 & 3 (Practice Sets A & B).
+ * Retrieve structured mock questions directly from the 300-question 24SD311 Practice Question Bank.
+ * Preserves sequential order when count is omitted (for full unit or full 300-Q bank tests).
+ */
+export function getUnitMockQuestions(
+  unitScope: 'unit-1' | 'unit-2' | 'unit-3' | 'all',
+  targetCount?: number,
+  shuffle: boolean = false,
+  topicLabel?: string
+): BankQuestion[] {
+  let pool = PRACTICE_BANK_QUESTIONS;
+
+  if (unitScope !== 'all') {
+    pool = pool.filter((q) => q.unitId === unitScope);
+  }
+  if (topicLabel) {
+    pool = pool.filter((q) => q.topicTag === topicLabel);
+  }
+
+  const working = shuffle ? [...pool].sort(() => 0.5 - Math.random()) : [...pool];
+  const limit = targetCount && targetCount > 0 ? Math.min(targetCount, working.length) : working.length;
+
+  return working.slice(0, limit).map((q, idx) => ({
+    ...q,
+    id: `${q.id}-run-${idx + 1}`,
+  }));
+}
+
+/**
+ * Generate 100 balanced mock questions across Units 1, 2 & 3 from the 300-Q Practice Bank.
  */
 export function getGrandAssessmentQuestions(): BankQuestion[] {
-  const unit1 = getMockQuestions('logical', undefined, 50);
-  const unit2And3 = getMockQuestions('quantitative', undefined, 50);
-  return [...unit1, ...unit2And3];
+  const unit1 = getUnitMockQuestions('unit-1', 34, true);
+  const unit2 = getUnitMockQuestions('unit-2', 33, true);
+  const unit3 = getUnitMockQuestions('unit-3', 33, true);
+  return [...unit1, ...unit2, ...unit3];
 }
 
 export { APTITUDE_CATEGORIES };

@@ -150,14 +150,25 @@ export const AptitudeMockExam: React.FC<AptitudeMockExamProps> = ({
     <div className="flex flex-col h-[calc(100vh-5rem)] bg-slate-950 text-slate-100 rounded-2xl border border-slate-800 overflow-hidden shadow-2xl">
       {/* EXAM TOP HEADER */}
       <header className="px-6 py-3.5 bg-slate-900 border-b border-slate-800 flex items-center justify-between flex-shrink-0">
-        <div className="flex items-center space-x-3">
-          <div className="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 font-bold text-xs">
+        {/* HEADER LEFT */}
+        <div className="flex items-center space-x-3 min-w-0">
+          {onExit && (
+            <button
+              onClick={onExit}
+              className="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 text-xs font-semibold border border-slate-700 transition flex items-center space-x-1 flex-shrink-0"
+              title="Exit mock test"
+            >
+              <ChevronLeft className="w-3.5 h-3.5" />
+              <span className="hidden sm:inline">Exit</span>
+            </button>
+          )}
+          <div className="w-8 h-8 rounded-lg bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center text-indigo-400 font-bold text-xs flex-shrink-0">
             {currentIndex + 1}
           </div>
-          <div>
-            <h2 className="text-sm font-bold text-white tracking-wide">{testTitle}</h2>
+          <div className="min-w-0">
+            <h2 className="text-sm font-bold text-white tracking-wide truncate">{testTitle}</h2>
             <p className="text-[11px] text-slate-400">
-              Question {currentIndex + 1} of {questions.length} • Marks: +{positiveMarks} / -{negativeMarks}
+              Question {currentIndex + 1} of {questions.length} • Answered {answeredCount}/{questions.length} • Marks: +{positiveMarks} / -{negativeMarks}
             </p>
           </div>
         </div>
@@ -176,11 +187,17 @@ export const AptitudeMockExam: React.FC<AptitudeMockExamProps> = ({
           </div>
 
           <button
-            onClick={() => setShowSubmitModal(true)}
-            className="px-4 py-1.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white rounded-xl text-xs font-bold shadow-md shadow-emerald-500/20 transition flex items-center space-x-1.5"
+            onClick={() => {
+              if (unansweredCount === 0) {
+                handleFinalSubmit();
+              } else {
+                setShowSubmitModal(true);
+              }
+            }}
+            className="px-4 py-1.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white keep-white rounded-xl text-xs font-bold shadow-md shadow-emerald-500/20 transition flex items-center space-x-1.5"
           >
             <Send className="w-3.5 h-3.5" />
-            <span>Submit Test</span>
+            <span>{unansweredCount === 0 ? 'Finish & View Answers' : 'Submit Test'}</span>
           </button>
         </div>
       </header>
@@ -192,17 +209,17 @@ export const AptitudeMockExam: React.FC<AptitudeMockExamProps> = ({
           {currentQ && (
             <div className="max-w-4xl w-full min-w-0 mx-auto space-y-6">
               {/* Question metadata chips */}
-              <div className="flex items-center justify-between">
-                <div className="flex items-center space-x-2">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div className="flex flex-wrap items-center gap-2">
                   <span className="px-2.5 py-1 rounded-md text-[10px] font-bold uppercase tracking-wider bg-slate-800 text-slate-300 border border-slate-700">
-                    {currentQ.difficulty}
+                    {currentQ.modeTag || currentQ.difficulty}
                   </span>
                   <span className="px-2.5 py-1 rounded-md text-[10px] font-semibold bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">
-                    {currentQ.questionType}
+                    {currentQ.topicTag || currentQ.questionType}
                   </span>
-                  {currentQ.companyTags && currentQ.companyTags.length > 0 && (
-                    <span className="px-2.5 py-1 rounded-md text-[10px] text-amber-400 bg-amber-500/10 border border-amber-500/20">
-                      {currentQ.companyTags.join(' • ')}
+                  {currentQ.unitId && (
+                    <span className="px-2.5 py-1 rounded-md text-[10px] font-semibold text-amber-700 dark:text-amber-400 bg-amber-500/10 border border-amber-500/20">
+                      {currentQ.unitId.toUpperCase().replace('-', ' ')}
                     </span>
                   )}
                 </div>
@@ -211,7 +228,7 @@ export const AptitudeMockExam: React.FC<AptitudeMockExamProps> = ({
                   onClick={handleToggleReview}
                   className={`flex items-center space-x-1.5 px-3 py-1 rounded-lg text-xs font-semibold border transition ${
                     markedForReview[currentQ.id]
-                      ? 'bg-purple-500/20 border-purple-500 text-purple-300'
+                      ? 'bg-purple-600 border-purple-500 text-white keep-white'
                       : 'bg-slate-900 border-slate-700 text-slate-400 hover:text-white'
                   }`}
                 >
@@ -244,7 +261,7 @@ export const AptitudeMockExam: React.FC<AptitudeMockExamProps> = ({
                       <div
                         className={`w-7 h-7 rounded-lg flex items-center justify-center font-bold text-xs flex-shrink-0 transition mt-0.5 ${
                           isSelected
-                            ? 'bg-indigo-500 text-white'
+                            ? 'bg-indigo-600 text-white keep-white'
                             : 'bg-slate-800 border border-slate-700 text-slate-400'
                         }`}
                       >
@@ -255,6 +272,23 @@ export const AptitudeMockExam: React.FC<AptitudeMockExamProps> = ({
                   );
                 })}
               </div>
+
+              {/* All Questions Answered Completion Callout */}
+              {unansweredCount === 0 && (
+                <div className="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-500/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-emerald-800 dark:text-emerald-300">
+                    <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
+                    <span>All {questions.length} questions answered! Submit now to view answers and step-by-step explanations.</span>
+                  </div>
+                  <button
+                    onClick={handleFinalSubmit}
+                    className="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white keep-white text-xs font-bold shadow-sm transition flex items-center justify-center space-x-1.5 flex-shrink-0"
+                  >
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>View Answers &amp; Explanations</span>
+                  </button>
+                </div>
+              )}
 
               {/* Action Buttons */}
               <div className="pt-4 flex items-center justify-between border-t border-slate-800">
@@ -277,14 +311,29 @@ export const AptitudeMockExam: React.FC<AptitudeMockExamProps> = ({
                     <span>Previous</span>
                   </button>
 
-                  <button
-                    onClick={() => setCurrentIndex((prev) => Math.min(questions.length - 1, prev + 1))}
-                    disabled={currentIndex === questions.length - 1}
-                    className="px-5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white shadow-md shadow-indigo-600/20 disabled:opacity-40 transition flex items-center space-x-1"
-                  >
-                    <span>Next Question</span>
-                    <ChevronRight className="w-4 h-4" />
-                  </button>
+                  {currentIndex < questions.length - 1 ? (
+                    <button
+                      onClick={() => setCurrentIndex((prev) => Math.min(questions.length - 1, prev + 1))}
+                      className="px-5 py-2 rounded-xl text-xs font-bold bg-indigo-600 hover:bg-indigo-500 text-white keep-white shadow-md shadow-indigo-600/20 transition flex items-center space-x-1"
+                    >
+                      <span>Next Question</span>
+                      <ChevronRight className="w-4 h-4" />
+                    </button>
+                  ) : (
+                    <button
+                      onClick={() => {
+                        if (unansweredCount === 0) {
+                          handleFinalSubmit();
+                        } else {
+                          setShowSubmitModal(true);
+                        }
+                      }}
+                      className="px-5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-500 text-white keep-white shadow-md shadow-emerald-600/20 transition flex items-center space-x-1.5"
+                    >
+                      <CheckCircle2 className="w-4 h-4" />
+                      <span>Finish &amp; View Answers</span>
+                    </button>
+                  )}
                 </div>
               </div>
             </div>
@@ -330,13 +379,13 @@ export const AptitudeMockExam: React.FC<AptitudeMockExamProps> = ({
                   let btnStyle = 'bg-slate-800 text-slate-400 border-slate-700';
 
                   if (isAnswered && isReview) {
-                    btnStyle = 'bg-purple-600 text-white border-emerald-400 ring-2 ring-emerald-400/40';
+                    btnStyle = 'bg-purple-600 text-white keep-white border-emerald-400 ring-2 ring-emerald-400/40';
                   } else if (isAnswered) {
-                    btnStyle = 'bg-emerald-600 text-white border-emerald-500 shadow-sm shadow-emerald-500/30';
+                    btnStyle = 'bg-emerald-600 text-white keep-white border-emerald-500 shadow-sm shadow-emerald-500/30';
                   } else if (isReview) {
-                    btnStyle = 'bg-purple-600 text-white border-purple-500';
+                    btnStyle = 'bg-purple-600 text-white keep-white border-purple-500';
                   } else if (isVisited) {
-                    btnStyle = 'bg-rose-500/20 text-rose-300 border-rose-500/40';
+                    btnStyle = 'bg-rose-500/20 text-rose-700 dark:text-rose-300 border-rose-500/40';
                   }
 
                   if (isCurrent) {

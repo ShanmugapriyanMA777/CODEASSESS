@@ -9,7 +9,7 @@ import {
   SUGGESTED_STUDY_PLAN,
   GOLDEN_RULES,
   getGrandAssessmentQuestions,
-  getMockQuestions,
+  getUnitMockQuestions,
 } from '../../../data/aptitude';
 import {
   Brain,
@@ -71,9 +71,17 @@ export const TopicList: React.FC = () => {
   }, []);
 
   const handleLaunchCategoryMock = (catKey: AptitudeCategoryKey, title: string) => {
-    const questions = getMockQuestions(catKey, undefined, 20);
+    const unitScope =
+      catKey === 'logical'
+        ? 'unit-1'
+        : catKey === 'quantitative'
+        ? 'unit-2'
+        : catKey === 'data-interpretation'
+        ? 'unit-3'
+        : 'all';
+    const questions = getUnitMockQuestions(unitScope, 20, true);
     setActiveMock({
-      title: `${title} — 20 Question Practice Test`,
+      title: `${title} — 20 Question Mock Test`,
       categoryKey: catKey,
       questions,
       durationMinutes: 30,
@@ -172,7 +180,7 @@ export const TopicList: React.FC = () => {
               <p className="text-2xl font-black text-blue-600 dark:text-indigo-400">21 Sets</p>
             </div>
             <div className="p-4 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-sky-200 dark:border-slate-800 text-center space-y-1 shadow-sm">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Practice Set A & B</span>
+              <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Mock Question Bank</span>
               <p className="text-2xl font-black text-sky-600 dark:text-cyan-400">
                 {APTITUDE_QUESTION_BANK.length} Qs
               </p>
@@ -194,7 +202,7 @@ export const TopicList: React.FC = () => {
                   Daily Aptitude Challenge
                 </h2>
                 <p className="text-xs text-slate-500 dark:text-slate-400">
-                  From Practice Sets A & B · Aim for under 90 seconds per question
+                  From Practice Question Bank &amp; Sets A/B · Aim for under 90 seconds per question
                 </p>
               </div>
             </div>

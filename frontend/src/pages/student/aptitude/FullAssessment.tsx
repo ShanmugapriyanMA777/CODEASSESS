@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
   Award,
@@ -6,88 +6,137 @@ import {
   PlayCircle,
   FileCheck2,
   ArrowLeft,
+  Layers,
 } from 'lucide-react';
 import { AptitudeMockExam } from '../../../components/aptitude/AptitudeMockExam';
 import {
   getGrandAssessmentQuestions,
-  getMockQuestions,
+  getUnitMockQuestions,
+  PRACTICE_BANK_300,
   BankQuestion,
 } from '../../../data/aptitude';
 
+type UnitFilter = 'all' | 'unit-1' | 'unit-2' | 'unit-3';
+
 export const FullAssessment: React.FC = () => {
+  const [unitFilter, setUnitFilter] = useState<UnitFilter>('all');
   const [activeTest, setActiveTest] = useState<{
     title: string;
+    categoryKey: string;
     questions: BankQuestion[];
     durationMinutes: number;
     positiveMarks: number;
     negativeMarks: number;
   } | null>(null);
 
+  const topicBreakdown = useMemo(() => {
+    const map = new Map<
+      string,
+      { topic: string; unitId: 'unit-1' | 'unit-2' | 'unit-3'; unitNumber: 1 | 2 | 3; count: number }
+    >();
+    PRACTICE_BANK_300.forEach((item) => {
+      const key = `${item.unitId}::${item.topic}`;
+      const existing = map.get(key);
+      if (existing) {
+        existing.count += 1;
+      } else {
+        map.set(key, {
+          topic: item.topic,
+          unitId: item.unitId,
+          unitNumber: item.unitNumber,
+          count: 1,
+        });
+      }
+    });
+    return Array.from(map.values()).filter(
+      (entry) => unitFilter === 'all' || entry.unitId === unitFilter
+    );
+  }, [unitFilter]);
+
   const testSuites = [
     {
-      id: 'grand-placement',
-      title: 'Complete Mastery Mock Exam (Units 1, 2 & 3)',
+      id: 'unit-1-bank-100',
+      categoryKey: 'logical',
+      title: 'Unit 1 Mock Test: Logical Reasoning (Practice Bank)',
       description:
-        'Full 100-question assessment sampling equally from Practice Set A (Unit 1: 24SD311 Logical Reasoning, Topics 1–9) and Practice Set B (Units 2 & 3: Quantitative Aptitude & Engineering Maths, Topics 10–21).',
+        'Complete 100-question Unit 1 mock exam covering Coding–Decoding, Directional Sense, Blood Relations, Series, Analogy, Word Sequence, Ranking & Selection Tables, Syllogisms, Puzzles, Data Sufficiency & Inductive Reasoning.',
+      durationMinutes: 90,
+      totalQuestions: 100,
+      totalMarks: 100,
+      positiveMarks: 1.0,
+      negativeMarks: 0.25,
+      badge: 'Unit 1 · 100 Qs',
+      fetchQuestions: () => getUnitMockQuestions('unit-1'),
+    },
+    {
+      id: 'unit-2-bank-100',
+      categoryKey: 'quantitative',
+      title: 'Unit 2 Mock Test: Quantitative Foundational (Practice Bank)',
+      description:
+        'Complete 100-question Unit 2 foundational mock covering Divisibility, HCF & LCM, Numbers, Decimal Fractions & Power, Profit & Loss, Simple Interest, and Compound Interest.',
+      durationMinutes: 90,
+      totalQuestions: 100,
+      totalMarks: 100,
+      positiveMarks: 1.0,
+      negativeMarks: 0.25,
+      badge: 'Unit 2 · 100 Qs',
+      fetchQuestions: () => getUnitMockQuestions('unit-2'),
+    },
+    {
+      id: 'unit-3-bank-100',
+      categoryKey: 'data-interpretation',
+      title: 'Unit 3 Mock Test: Quantitative Moderate (Practice Bank)',
+      description:
+        'Complete 100-question Unit 3 moderate mock covering Logarithms, Permutation & Combination, Probability, Number System, Ages, Speed, Time & Distance, and Percentage.',
+      durationMinutes: 90,
+      totalQuestions: 100,
+      totalMarks: 100,
+      positiveMarks: 1.0,
+      negativeMarks: 0.25,
+      badge: 'Unit 3 · 100 Qs',
+      fetchQuestions: () => getUnitMockQuestions('unit-3'),
+    },
+    {
+      id: 'full-300-bank',
+      categoryKey: 'all',
+      title: 'Complete 300-Question Aptitude Bank Mock Exam',
+      description:
+        'Full 300-question Practice Bank marathon across Unit 1 Logical Reasoning, Unit 2 Foundational Quant, and Unit 3 Moderate Quant — complete answers & explanations shown on completion.',
+      durationMinutes: 180,
+      totalQuestions: 300,
+      totalMarks: 300,
+      positiveMarks: 1.0,
+      negativeMarks: 0.25,
+      badge: 'All 300 Qs',
+      fetchQuestions: () => getUnitMockQuestions('all'),
+    },
+    {
+      id: 'grand-placement-100',
+      categoryKey: 'all',
+      title: 'Mixed Placement Mock Exam (100 Balanced Questions)',
+      description:
+        'Shuffled 100-question placement test sampling proportionally across Unit 1 Logical Reasoning (34 Qs), Unit 2 Foundational (33 Qs), and Unit 3 Moderate (33 Qs).',
       durationMinutes: 100,
       totalQuestions: 100,
       totalMarks: 100,
       positiveMarks: 1.0,
       negativeMarks: 0.25,
-      badge: 'Full Syllabus',
+      badge: 'Mixed Mock',
       fetchQuestions: () => getGrandAssessmentQuestions(),
     },
     {
-      id: 'unit-1-logical-mock',
-      title: 'Practice Set A: Unit 1 Logical Reasoning Mock (24SD311)',
+      id: 'quick-20-sprints',
+      categoryKey: 'all',
+      title: 'Quick 20-Question Mixed Aptitude Sprint',
       description:
-        'Covers all 9 Unit 1 Topics — Deductive Reasoning, Blood Relations, Directional Sense, Puzzles, Selection Tables, Coding, Inductive Reasoning, Logical Word Sequence & Data Sufficiency.',
-      durationMinutes: 60,
-      totalQuestions: 79,
-      totalMarks: 79,
-      positiveMarks: 1.0,
-      negativeMarks: 0.25,
-      badge: 'Practice Set A',
-      fetchQuestions: () => getMockQuestions('logical', undefined, 79),
-    },
-    {
-      id: 'unit-2-3-quant-mock',
-      title: 'Practice Set B: Units 2 & 3 Quantitative Aptitude Mock',
-      description:
-        'Covers all 14 Quantitative Topics — Unit 2 Foundation (Topics 1–6: Divisibility, HCF, LCM, Number System, Decimal Fractions, Powers) and Unit 3 Applied & Engg Maths (Profit & Loss, SI, CI, Logarithms, P&C, Probability, Modular Math, Percentage).',
-      durationMinutes: 60,
-      totalQuestions: 64,
-      totalMarks: 64,
-      positiveMarks: 1.0,
-      negativeMarks: 0.25,
-      badge: 'Practice Set B',
-      fetchQuestions: () => getMockQuestions('quantitative', undefined, 64),
-    },
-    {
-      id: 'unit-3-engg-mock',
-      title: 'Unit 3 Moderate & Engineering Mathematics Sprint',
-      description:
-        'Targeted 25-question drill across Logarithms, Permutations & Combinations, Probability & Bayes Theorem, Modular Arithmetic (Fermat/Wilson), and Percentage problems.',
-      durationMinutes: 30,
-      totalQuestions: 25,
-      totalMarks: 25,
-      positiveMarks: 1.0,
-      negativeMarks: 0.25,
-      badge: 'Engineering Maths',
-      fetchQuestions: () => getMockQuestions('data-interpretation', undefined, 25),
-    },
-    {
-      id: 'puzzles-deduction-sprint',
-      title: 'Deductive & Puzzles Speed Sprint',
-      description:
-        'Timed reasoning sprint focused on Syllogisms, Seating Arrangements, Truth-Teller/Liar Puzzles, Blood Relations, and Selection Tables.',
+        'Fast 20-question randomized mock drawn from the 300-question Practice Bank for rapid timed practice, instant scoring, and step-by-step solution review.',
       durationMinutes: 25,
       totalQuestions: 20,
       totalMarks: 20,
       positiveMarks: 1.0,
       negativeMarks: 0.25,
-      badge: 'Speed & Logic',
-      fetchQuestions: () => getMockQuestions('puzzles', undefined, 20),
+      badge: '20-Q Sprint',
+      fetchQuestions: () => getUnitMockQuestions('all', 20, true),
     },
   ];
 
@@ -95,7 +144,7 @@ export const FullAssessment: React.FC = () => {
     return (
       <AptitudeMockExam
         testTitle={activeTest.title}
-        categoryKey="all"
+        categoryKey={activeTest.categoryKey}
         questions={activeTest.questions}
         durationMinutes={activeTest.durationMinutes}
         positiveMarks={activeTest.positiveMarks}
@@ -119,13 +168,13 @@ export const FullAssessment: React.FC = () => {
         <div>
           <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-100 text-blue-800 border border-blue-200 text-xs font-bold uppercase tracking-wider mb-2">
             <Award className="w-3.5 h-3.5" />
-            <span>Timed Practice Sets A & B</span>
+            <span>300-Question Practice Bank · Units 1, 2 &amp; 3</span>
           </div>
           <h1 className="text-3xl font-black text-slate-900">
-            Aptitude Mastery Guide Mock Examinations
+            Aptitude Mock Examinations
           </h1>
           <p className="text-sm sm:text-base text-slate-600 max-w-3xl leading-[1.8] [word-spacing:0.03em] mt-1.5">
-            Aim for under 90 seconds per question with negative marking (1/4th penalty), live question palette, and full step-by-step explanations after submission.
+            Practise Unit 1, Unit 2, Unit 3, or topic-specific mock tests under timed exam conditions (+1 / −0.25 marking). After completing and submitting all questions, review every correct answer alongside its step-by-step explanation.
           </p>
         </div>
       </div>
@@ -167,6 +216,7 @@ export const FullAssessment: React.FC = () => {
                 const qs = ts.fetchQuestions();
                 setActiveTest({
                   title: ts.title,
+                  categoryKey: ts.categoryKey,
                   questions: qs,
                   durationMinutes: ts.durationMinutes,
                   positiveMarks: ts.positiveMarks,
@@ -176,10 +226,84 @@ export const FullAssessment: React.FC = () => {
               className="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs shadow-sm transition flex items-center justify-center space-x-2"
             >
               <PlayCircle className="w-4 h-4" />
-              <span>Launch Assessment</span>
+              <span>Start Mock Test</span>
             </button>
           </div>
         ))}
+      </div>
+
+      {/* TOPIC-WISE MOCK DRILLS FROM THE 300-QUESTION BANK */}
+      <div className="p-6 sm:p-7 rounded-3xl bg-white border border-sky-200 shadow-xs space-y-5">
+        <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-sky-100 pb-4">
+          <div className="space-y-1">
+            <div className="flex items-center gap-2 text-blue-700 font-bold text-sm">
+              <Layers className="w-4 h-4" />
+              <span>Topic-Wise Mock Drills (Practice Question Bank)</span>
+            </div>
+            <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Launch a focused mock test for any individual topic and review full answers &amp; explanations as soon as you finish all questions.
+            </p>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5 bg-sky-50 p-1 rounded-xl border border-sky-200">
+            {(
+              [
+                { id: 'all', label: 'All Units (25)' },
+                { id: 'unit-1', label: 'Unit 1 · Logical' },
+                { id: 'unit-2', label: 'Unit 2 · Foundational' },
+                { id: 'unit-3', label: 'Unit 3 · Moderate' },
+              ] as const
+            ).map((tab) => (
+              <button
+                key={tab.id}
+                onClick={() => setUnitFilter(tab.id)}
+                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition ${
+                  unitFilter === tab.id
+                    ? 'bg-blue-600 text-white shadow-xs keep-white'
+                    : 'text-slate-600 hover:text-blue-700'
+                }`}
+              >
+                {tab.label}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
+          {topicBreakdown.map((item) => (
+            <button
+              key={`${item.unitId}-${item.topic}`}
+              onClick={() => {
+                const qs = getUnitMockQuestions(item.unitId, undefined, false, item.topic);
+                setActiveTest({
+                  title: `Unit ${item.unitNumber} · ${item.topic} Mock Test`,
+                  categoryKey: item.unitId === 'unit-1' ? 'logical' : 'quantitative',
+                  questions: qs,
+                  durationMinutes: Math.max(10, Math.ceil(item.count * 1.5)),
+                  positiveMarks: 1.0,
+                  negativeMarks: 0.25,
+                });
+              }}
+              className="group p-4 rounded-2xl bg-sky-50/60 hover:bg-sky-100/70 border border-sky-200 hover:border-blue-400 text-left transition flex items-center justify-between gap-3"
+            >
+              <div className="min-w-0">
+                <span className="inline-block text-[10px] font-bold uppercase tracking-wider text-blue-700 mb-1">
+                  Unit {item.unitNumber}
+                </span>
+                <h3 className="text-sm font-bold text-slate-900 group-hover:text-blue-700 truncate">
+                  {item.topic}
+                </h3>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  {item.count} Questions · {Math.max(10, Math.ceil(item.count * 1.5))} mins
+                </p>
+              </div>
+              <span className="px-3 py-1.5 rounded-xl bg-blue-600 group-hover:bg-blue-700 text-white text-xs font-bold flex items-center gap-1 flex-shrink-0 keep-white">
+                <PlayCircle className="w-3.5 h-3.5" />
+                <span>Start</span>
+              </span>
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   );
