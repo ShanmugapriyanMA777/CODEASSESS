@@ -322,6 +322,12 @@ export async function getPlacementTopicDetail(req: AuthRequest, res: Response) {
         const low = search.toLowerCase();
         topicQuestions = topicQuestions.filter((q: any) => q.questionText.toLowerCase().includes(low));
       }
+      topicQuestions.sort(
+        (a: any, b: any) =>
+          String(a.sourceFilename || '').localeCompare(String(b.sourceFilename || '')) ||
+          Number(a.orderIndex || 0) - Number(b.orderIndex || 0) ||
+          Number(a.sourcePageNumber || 0) - Number(b.sourcePageNumber || 0)
+      );
 
       const mem = getMemoryStudentStore(studentId);
       const attemptMap = new Map<string, any>();
@@ -384,7 +390,7 @@ export async function getPlacementTopicDetail(req: AuthRequest, res: Response) {
         where: whereQ,
         skip: (page - 1) * limit,
         take: limit,
-        orderBy: [{ sourceFilename: 'asc' }, { sourcePageNumber: 'asc' }, { createdAt: 'asc' }],
+        orderBy: [{ sourceFilename: 'asc' }, { orderIndex: 'asc' }, { sourcePageNumber: 'asc' }, { createdAt: 'asc' }],
         include: {
           subject: { select: { id: true, name: true } },
           topic: { select: { id: true, name: true } },
@@ -467,6 +473,12 @@ export async function searchPlacementQuestions(req: AuthRequest, res: Response) 
         if (search && !`${q.uniqueCode || ''} ${q.questionText} ${q.sharedContext || ''} ${q.sourceFilename} ${q.companyTag}`.toLowerCase().includes(search.toLowerCase())) return false;
         return true;
       });
+      filtered.sort(
+        (a: any, b: any) =>
+          String(a.sourceFilename || '').localeCompare(String(b.sourceFilename || '')) ||
+          Number(a.orderIndex || 0) - Number(b.orderIndex || 0) ||
+          Number(a.sourcePageNumber || 0) - Number(b.sourcePageNumber || 0)
+      );
       const mem = getMemoryStudentStore(studentId);
       const attemptMap = new Map<string, any>();
       for (const a of mem.attempts) attemptMap.set(a.questionId, a);
@@ -497,7 +509,7 @@ export async function searchPlacementQuestions(req: AuthRequest, res: Response) 
         where,
         skip: (page - 1) * limit,
         take: limit,
-        orderBy: [{ createdAt: 'desc' }],
+        orderBy: [{ sourceFilename: 'asc' }, { orderIndex: 'asc' }, { sourcePageNumber: 'asc' }],
         include: {
           subject: { select: { id: true, name: true } },
           topic: { select: { id: true, name: true } },
@@ -1172,7 +1184,7 @@ export async function adminListQuestions(req: AuthRequest, res: Response) {
         where,
         skip: (page - 1) * limit,
         take: limit,
-        orderBy: [{ createdAt: 'desc' }, { sourcePageNumber: 'asc' }],
+        orderBy: [{ sourceFilename: 'asc' }, { orderIndex: 'asc' }, { sourcePageNumber: 'asc' }, { createdAt: 'desc' }],
         include: {
           subject: { select: { id: true, name: true } },
           topic: { select: { id: true, name: true } },

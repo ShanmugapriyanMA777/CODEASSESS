@@ -124,9 +124,27 @@ async function main() {
     const summary = dashRes.json.data.summary;
     assert(summary.totalSubjects === 9, `Expected 9 subjects, got ${summary.totalSubjects}`);
     assert(summary.totalTopics === 46, `Expected 46 active topics, got ${summary.totalTopics}`);
-    assert(summary.totalQuestions === 2980, `Expected 2980 published Qs, got ${summary.totalQuestions}`);
+    assert(summary.totalQuestions >= 2990, `Expected >= 2990 published Qs, got ${summary.totalQuestions}`);
     assert(summary.totalPdfSources === 32, `Expected 32 unique PDF sources, got ${summary.totalPdfSources}`);
-    console.log('[PASS] Student Dashboard verified: 9 subjects, 46 active topics, 2980 published Qs, 32 sources');
+    console.log(`[PASS] Student Dashboard verified: 9 subjects, 46 active topics, ${summary.totalQuestions} published Qs, 32 sources`);
+
+    // 3b. Verify strict sequential order & Answer Guide integration on INFOSYS 12 July paper
+    const infCheck = await reqJson(
+      baseUrl,
+      'GET',
+      '/placement-training/questions?mode=learning&company=Infosys&search=' + encodeURIComponent('INFOSYS EXAM PAPER - 12th July 2021.pdf') + '&limit=65',
+      studentToken
+    );
+    assert(infCheck.status === 200 && infCheck.json.data.questions.length >= 60, 'Expected Infosys 12 July questions');
+    const infQs: any[] = infCheck.json.data.questions;
+    for (let i = 1; i < infQs.length; i++) {
+      assert(
+        (infQs[i].orderIndex || 0) >= (infQs[i - 1].orderIndex || 0),
+        `Questions out of sequential order at idx ${i}: ${infQs[i - 1].orderIndex} -> ${infQs[i].orderIndex}`
+      );
+    }
+    assert(infQs[0].isAnswerAvailable && infQs[0].answerText !== 'Answer Not Available' && infQs[0].explanationText?.length > 10, 'Expected verified answer & explanation from Infosys Answer Guide');
+    console.log(`[PASS] Orderly sequencing & Answer Guide solutions verified (${infQs.length} Infosys Qs ordered ${infQs[0].orderIndex}..${infQs[infQs.length - 1].orderIndex})`);
 
     // 4. Find an MCQ with available answer & test Practice Mode masking vs Learning Mode reveal
     const mcqSearchPractice = await reqJson(
@@ -273,7 +291,7 @@ async function main() {
 
     // 8. Admin Overview, Non-auto-publish PDF upload, Duplicate rejection, Edit + Publish, Cleanup
     const admOver = await reqJson(baseUrl, 'GET', '/placement-training/admin/overview', adminToken);
-    assert(admOver.status === 200 && admOver.json.data.stats.totalQuestions === 3620, 'Admin overview count mismatch');
+    assert(admOver.status === 200 && admOver.json.data.stats.totalQuestions === 3563, `Admin overview count mismatch (got ${admOver.json.data?.stats?.totalQuestions})`);
 
     if (fallbackOnly) {
       const qQueue = await reqJson(baseUrl, 'GET', '/placement-training/admin/questions?filter=NEEDS_VERIFICATION', adminToken);

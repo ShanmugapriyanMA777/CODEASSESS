@@ -329,6 +329,7 @@ export async function processAdminPlacementUpload(params: {
         sourceFilename: safeOriginal,
         sourcePageNumber: Number(q.sourcePageNumber || 1),
         questionNumberInSource: q.questionNumberInSource ? String(q.questionNumberInSource) : null,
+        orderIndex: savedQuestions + 1,
         formula: q.formulaUsed || q.formula || null,
         codeSnippet: q.codeSnippet || null,
         mediaJson: JSON.stringify(q.media || []),

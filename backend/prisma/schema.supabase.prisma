@@ -826,6 +826,7 @@ model PlacementQuestion {
   sourceFilename         String
   sourcePageNumber       Int                @default(1)
   questionNumberInSource String?
+  orderIndex             Int                @default(0)
   formula                String?
   codeSnippet            String?
   mediaJson              String?

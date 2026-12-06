@@ -20,6 +20,7 @@ export interface CorpusQuestion {
   id?: string;
   uniqueCode?: string;
   questionNumberInSource: string;
+  orderIndex?: number;
   questionText: string;
   questionType: string;
   subject: string;
@@ -330,6 +331,7 @@ export function serializeQuestionForStudent(
     sourceFilename: q.sourceFilename,
     sourcePageNumber: q.sourcePageNumber || 1,
     questionNumberInSource: q.questionNumberInSource || null,
+    orderIndex: Number(q.orderIndex || 0),
     formula: q.formula || formulaUsed || null,
     media,
     verificationStatus: q.verificationStatus || 'VERIFIED',
@@ -700,6 +702,7 @@ export async function persistExtractedDocumentToDb(
         sourceFilename: q.sourceFilename || report.filename,
         sourcePageNumber: q.sourcePageNumber || 1,
         questionNumberInSource: q.questionNumberInSource || String(idx + 1),
+        orderIndex: Number(q.orderIndex || idx + 1),
         formula: q.formulaUsed || null,
         codeSnippet: q.codeSnippet || null,
         mediaJson: q.media && q.media.length > 0 ? JSON.stringify(q.media) : null,

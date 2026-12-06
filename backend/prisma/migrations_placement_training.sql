@@ -108,6 +108,7 @@ CREATE TABLE IF NOT EXISTS "PlacementQuestion" (
     "sourceFilename" TEXT NOT NULL,
     "sourcePageNumber" INTEGER NOT NULL DEFAULT 1,
     "questionNumberInSource" TEXT,
+    "orderIndex" INTEGER NOT NULL DEFAULT 0,
     "formula" TEXT,
     "codeSnippet" TEXT,
     "mediaJson" TEXT,

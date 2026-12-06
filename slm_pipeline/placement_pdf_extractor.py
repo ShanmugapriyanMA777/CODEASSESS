@@ -725,7 +725,7 @@ def _extract_section_mcq_pdf(
         re.I,
     )
     q_start_re = re.compile(
-        r"^\s*(?:Question\s*[:\.\-–]?\s*(\d+)\s*[:\.\-–]?\s*(.*)|Q\.?\s*(\d+)\s*[\.\):\-]\s*(.*)|(\d{1,3})\s*[\.\)]\s+([A-Za-z0-9√(\"'$_*\[].*))$",
+        r"^\s*(?:Question\s*[:\.\-–]?\s*(\d+)\s*[:\.\-–]?\s*(.*)|Q\.?\s*(\d+)\s*[\.\):\-]\s*(.*)|(\d{1,3})\s*[\.\)](?:\s+([A-Za-z0-9√(\"'$_*\[].*))?)$",
         re.I,
     )
     has_explicit_q_doc = any(
@@ -760,13 +760,28 @@ def _extract_section_mcq_pdf(
         m_dir = dir_re.match(stripped)
         if m_dir:
             flush_block()
+            d_start = int(m_dir.group(1)) if m_dir.group(1) else None
             d_end = int(m_dir.group(2)) if m_dir.group(2) else None
             dir_buf = [stripped]
             j = i + 1
             while j < len(tagged_lines):
                 np, nln = tagged_lines[j]
                 ns = nln.strip()
-                if q_start_re.match(ns) or sec_re.match(ns):
+                m_dq = q_start_re.match(ns)
+                if m_dq:
+                    cand_num_s = (m_dq.group(1) or m_dq.group(3) or m_dq.group(5) or "").strip()
+                    cand_body = (m_dq.group(2) or m_dq.group(4) or m_dq.group(6) or "").strip()
+                    is_ds_legend = bool(
+                        cand_num_s.isdigit()
+                        and int(cand_num_s) <= 5
+                        and (
+                            re.match(r"^(?:if\s+|statement|both\b|neither\b|either\b|only\s+|none\s+of|data\s+in)", cand_body, re.I)
+                            or (d_start is not None and d_start > 5 and int(cand_num_s) < d_start)
+                        )
+                    )
+                    if not is_ds_legend:
+                        break
+                elif sec_re.match(ns):
                     break
                 if len(dir_buf) > 45:
                     break
@@ -810,7 +825,8 @@ def _extract_section_mcq_pdf(
             if is_explicit_marker:
                 is_valid_q = True
             elif curr_block is None:
-                if not has_explicit_q_doc:
+                looks_like_cond_start = bool(re.match(r"^(?:if\s+only|statement\s+(?:I|II|1|2|alone|both)\b|none\s+of|both\s+)", first_body, re.I))
+                if not looks_like_cond_start and (first_body or cur_n >= 1):
                     is_valid_q = True
             else:
                 block_txt_so_far = "\n".join(curr_block["lines"])
@@ -818,14 +834,14 @@ def _extract_section_mcq_pdf(
                 cur_n = int(q_num) if q_num.isdigit() else 0
                 in_explanation = bool(re.search(r"(?im)^\s*(?:Explanation|Solution|Ans)", block_txt_so_far))
                 has_options_so_far = bool(re.search(r"(?m)^\s*(?:[A-Da-d][\.\)]|\([1-4]\)|[1-4][\.\)])", block_txt_so_far))
-                looks_like_cond = bool(re.match(r"^(?:if\s+only|statement|none\s+of|both\s+)", first_body, re.I))
+                looks_like_cond = bool(re.match(r"^(?:if\s+only|statement\s+(?:I|II|1|2|alone|both)\b|none\s+of|both\s+)", first_body, re.I))
                 looks_like_numeric_opt = cur_n in (1, 2, 3, 4, 5) and (
                     curr_block.get("explicit") or has_explicit_q_doc
-                ) and not in_explanation
+                ) and not in_explanation and bool(first_body)
                 if not looks_like_cond and not looks_like_numeric_opt and (
                     (cur_n == prev_num + 1 and cur_n <= 200)
                     or (in_explanation and cur_n >= 1 and cur_n <= 200 and cur_n != prev_num)
-                    or (not in_explanation and has_options_so_far and cur_n > prev_num and cur_n <= prev_num + 5)
+                    or (not in_explanation and has_options_so_far and cur_n > prev_num and cur_n <= prev_num + 15)
                     or (cur_n == 1 and prev_num >= 10 and (has_options_so_far or in_explanation) and len(first_body) >= 24)
                 ):
                     is_valid_q = True
