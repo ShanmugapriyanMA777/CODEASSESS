@@ -95,7 +95,7 @@ export const CodingPrep: React.FC = () => {
   const [activeSection, setActiveSection] = useState<'ALL' | 'A' | 'B' | 'C' | 'D'>('ALL');
   const [selectedTopicId, setSelectedTopicId] = useState<string>(topicSlug || 'ALL');
   const [selectedSubtopicFilter, setSelectedSubtopicFilter] = useState<string>('ALL');
-  const [difficultyFilter, setDifficultyFilter] = useState<'ALL' | 'Easy' | 'Medium' | 'Hard'>('ALL');
+  const [difficultyFilter, setDifficultyFilter] = useState<'ALL' | 'Easy' | 'Medium'>('ALL');
   const [statusFilter, setStatusFilter] = useState<'ALL' | 'SOLVED' | 'TODO'>('ALL');
   const [searchQuery, setSearchQuery] = useState('');
 
@@ -264,11 +264,9 @@ export const CodingPrep: React.FC = () => {
   const stats = useMemo(() => {
     let easyTotal = 0, easySolved = 0;
     let medTotal = 0, medSolved = 0;
-    let hardTotal = 0, hardSolved = 0;
     for (const p of DATASET.problems) {
       const s = solvedIds.has(p.id);
       if (p.difficulty === 'Easy') { easyTotal++; if (s) easySolved++; }
-      else if (p.difficulty === 'Hard') { hardTotal++; if (s) hardSolved++; }
       else { medTotal++; if (s) medSolved++; }
     }
     return {
@@ -278,8 +276,6 @@ export const CodingPrep: React.FC = () => {
       easySolved,
       medTotal,
       medSolved,
-      hardTotal,
-      hardSolved,
     };
   }, [solvedIds]);
 
@@ -1164,10 +1160,6 @@ export const CodingPrep: React.FC = () => {
                 <span className="w-2 h-2 rounded-full bg-amber-400" />
                 <span className="keep-white">Medium: {stats.medSolved}/{stats.medTotal}</span>
               </div>
-              <div className="flex items-center gap-2 keep-white">
-                <span className="w-2 h-2 rounded-full bg-rose-400" />
-                <span className="keep-white">Hard: {stats.hardSolved}/{stats.hardTotal}</span>
-              </div>
             </div>
             <button
               type="button"
@@ -1438,7 +1430,6 @@ export const CodingPrep: React.FC = () => {
                   <option value="ALL">All Difficulty</option>
                   <option value="Easy">Easy</option>
                   <option value="Medium">Medium</option>
-                  <option value="Hard">Hard</option>
                 </select>
 
                 <select
