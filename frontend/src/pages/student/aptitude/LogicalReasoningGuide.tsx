@@ -2,16 +2,11 @@ import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { useNavigate, useParams, Link } from 'react-router-dom';
 import {
   ALL_MASTERY_TOPICS,
-  EXAM_HALL_TIPS,
-  GOLDEN_RULES,
-  GUIDE_OVERVIEW_STEPS,
   GuideUnitKey,
   MASTERY_UNITS,
   MasteryPracticeQuestion,
   MasteryTopic,
   PRACTICE_SET_A_QUESTIONS,
-  SUGGESTED_STUDY_PLAN,
-  TEN_WEEK_MASTERY_PLAN,
   getPracticeForTopic,
   getPracticeForUnit,
   getRevisionRowsForUnit,
@@ -49,10 +44,8 @@ import {
   ArrowLeft,
   Bookmark,
   BookmarkCheck,
-  Calendar,
   Sparkles,
   HelpCircle,
-  Clock,
   Award,
   Network,
   RotateCcw,
@@ -1086,161 +1079,6 @@ const InteractivePracticeQuiz: React.FC<InteractivePracticeQuizProps> = ({
   );
 };
 
-// ─── Study Plan, Golden Rules & Exam Tips ──────────────────────────────────
-const UNIT_PLAN_PHASE_MATCH: Record<GuideUnitKey, string[]> = {
-  'unit-1': ['Reasoning Core'],
-  'unit-2': ['Foundation Math'],
-  'unit-3': ['Engineering & Applied Math'],
-};
-
-const UNIT_STEP_MATCH: Record<GuideUnitKey, string> = {
-  'unit-1': '(Unit 1)',
-  'unit-2': '(Unit 2)',
-  'unit-3': '(Unit 3)',
-};
-
-const StudyPlanSection: React.FC<{ unitScope: GuideUnitKey | 'all' }> = ({ unitScope }) => {
-  const unitMeta = unitScope === 'all' ? null : getUnitMeta(unitScope);
-
-  const scopedPlanRows = useMemo(() => {
-    if (unitScope === 'all') return SUGGESTED_STUDY_PLAN;
-    const allowed = UNIT_PLAN_PHASE_MATCH[unitScope];
-    return [
-      ...SUGGESTED_STUDY_PLAN.filter((r) => allowed.includes(r.phase)),
-      {
-        phase: 'Mock Tests',
-        duration: 'Final Prep',
-        focus: `Timed drills & error log review for ${unitMeta?.shortTitle || unitScope}`,
-      },
-    ];
-  }, [unitScope, unitMeta]);
-
-  const scopedSteps = useMemo(() => {
-    if (unitScope === 'all') return TEN_WEEK_MASTERY_PLAN;
-    const tag = UNIT_STEP_MATCH[unitScope];
-    const matched = TEN_WEEK_MASTERY_PLAN.filter((item) => item.weeks.includes(tag));
-    return [
-      ...matched,
-      {
-        weeks: `Revision (${unitMeta?.shortTitle || unitScope})`,
-        scope: `${unitMeta?.chapterRange || 'Unit Topics'} & Error Log`,
-        details: 'Practise 30–50 questions per topic until you can explain every right and wrong option.',
-      },
-    ];
-  }, [unitScope, unitMeta]);
-
-  const planHeading =
-    unitScope === 'all'
-      ? 'Ten-Week Mastery Plan & Golden Exam Rules'
-      : `${unitMeta?.shortTitle || 'Unit'} Study Plan & Golden Exam Rules`;
-  const focusColumnLabel =
-    unitScope === 'all'
-      ? 'Focus (Units 1, 2 & 3)'
-      : `Focus (${unitMeta?.title || unitScope})`;
-
-  return (
-    <div
-      id="study-strategy"
-      className="mt-10 p-6 md:p-8 rounded-3xl bg-white border border-sky-200 shadow-sm space-y-6 scroll-mt-20"
-    >
-      <div className="border-b border-sky-100 pb-4">
-        <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-100 text-sky-800 text-[11px] font-bold mb-1">
-          <Calendar className="w-3 h-3 text-sky-600" /> Study Plan & Final Preparation
-        </div>
-        <h2 className="text-xl font-black text-slate-900">{planHeading}</h2>
-        <p className="text-xs text-slate-600 mt-0.5">
-          Every topic follows the 5-step pattern: Concept, Core formulas, Worked examples, Tricks & Common traps.
-        </p>
-      </div>
-
-      {/* How to use this guide + Suggested Study Plan table */}
-      <div className="w-full max-w-full overflow-x-auto rounded-2xl border border-sky-200">
-        <table className="w-full text-xs sm:text-sm">
-          <thead>
-            <tr className="bg-sky-100/90 text-sky-950 font-bold border-b border-sky-200">
-              <th className="px-4 py-3 text-left border-r border-sky-200">Phase</th>
-              <th className="px-4 py-3 text-left border-r border-sky-200">Duration</th>
-              <th className="px-4 py-3 text-left">{focusColumnLabel}</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-sky-100">
-            {scopedPlanRows.map((row, idx) => (
-              <tr key={row.phase} className={idx % 2 === 1 ? 'bg-sky-50/40' : 'bg-white'}>
-                <td className="px-4 py-3 font-bold text-slate-900 border-r border-sky-100 align-top">
-                  {row.phase}
-                </td>
-                <td className="px-4 py-3 font-semibold text-blue-700 border-r border-sky-100 align-top">
-                  {row.duration}
-                </td>
-                <td className="px-4 py-3 text-slate-700 leading-relaxed align-top [word-spacing:0.03em]">{row.focus}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-
-      {/* Breakdown Cards */}
-      <div
-        className={`grid grid-cols-1 sm:grid-cols-2 ${
-          unitScope === 'all' ? 'lg:grid-cols-5' : 'lg:grid-cols-3'
-        } gap-3`}
-      >
-        {scopedSteps.map((item, idx) => (
-          <div
-            key={item.weeks}
-            className="p-3.5 rounded-xl bg-sky-50/70 border border-sky-100 space-y-1.5 min-w-0"
-          >
-            <div className="flex items-center gap-2">
-              <span className="w-5 h-5 rounded-md bg-sky-600 text-white font-black text-[10px] flex items-center justify-center flex-shrink-0">
-                {idx + 1}
-              </span>
-              <span className="text-xs font-black text-sky-900">{item.weeks}</span>
-            </div>
-            <div className="text-xs font-bold text-blue-700 leading-snug">{item.scope}</div>
-            <p className="text-xs text-slate-600 leading-relaxed [word-spacing:0.03em]">{item.details}</p>
-          </div>
-        ))}
-      </div>
-
-      {/* Golden rules + Exam hall tips */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-        <div className="p-5 rounded-2xl bg-blue-50/80 border border-blue-200 space-y-3 min-w-0">
-          <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-blue-900 flex items-center gap-1.5">
-            <Award className="w-4 h-4 text-blue-700" />
-            Golden Rules for Aptitude Tests
-          </h3>
-          <ul className="space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed [word-spacing:0.03em]">
-            {GOLDEN_RULES.map((rule, i) => (
-              <li key={i} className="flex items-start gap-2.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-blue-600 mt-2 flex-shrink-0" />
-                <span className="min-w-0">{rule}</span>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div className="p-5 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-3 min-w-0">
-          <h3 className="text-xs sm:text-sm font-bold uppercase tracking-wider text-amber-900 flex items-center gap-1.5">
-            <Clock className="w-4 h-4 text-amber-700" />
-            Final Tips for the Exam Hall & 5-Step Structure
-          </h3>
-          <ul className="space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed [word-spacing:0.03em]">
-            {EXAM_HALL_TIPS.map((tip, i) => (
-              <li key={i} className="flex items-start gap-2.5">
-                <span className="w-1.5 h-1.5 rounded-full bg-amber-600 mt-2 flex-shrink-0" />
-                <span className="min-w-0">{tip}</span>
-              </li>
-            ))}
-          </ul>
-          <div className="pt-2.5 border-t border-amber-200/70 text-xs text-amber-900 font-medium leading-relaxed">
-            Topic pattern: {GUIDE_OVERVIEW_STEPS.join(' → ')}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-};
-
 // ─── Quick Revision Table Component ────────────────────────────────────────
 const QuickRevisionSection: React.FC<{ unitScope: GuideUnitKey | 'all' }> = ({
   unitScope,
@@ -1847,7 +1685,7 @@ export const AptitudeMasteryGuide: React.FC<AptitudeMasteryGuideProps> = ({
             {/* Interactive Practice Test */}
             <InteractivePracticeQuiz activeTopic={selectedTopic} unitScope={unitScope} />
 
-            {/* Unit-Closing Formula Sheet, Completion Tracker & Study Plan (Rendered ONLY at the end of the whole unit) */}
+            {/* Unit-Closing Formula Sheet & Completion Tracker (Rendered ONLY at the end of the whole unit) */}
             {isEndOfUnit && (
               <>
                 <QuickRevisionSection unitScope={endUnitScope} />
@@ -1909,13 +1747,7 @@ export const AptitudeMasteryGuide: React.FC<AptitudeMasteryGuideProps> = ({
                       );
                     })}
                   </div>
-
-                  <p className="text-xs text-slate-600 bg-amber-50/70 border border-amber-200 rounded-xl p-3 font-medium">
-                    <strong>Study Suggestion:</strong> Don&apos;t just read these notes. Practise each concept until you can explain why an answer is correct and why the other options are incorrect. Aim for 30–50 placement questions per topic.
-                  </p>
                 </div>
-
-                <StudyPlanSection unitScope={endUnitScope} />
               </>
             )}
           </article>

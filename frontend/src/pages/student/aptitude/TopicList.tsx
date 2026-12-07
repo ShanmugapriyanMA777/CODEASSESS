@@ -6,8 +6,6 @@ import {
   AptitudeCategoryKey,
   APTITUDE_QUESTION_BANK,
   BankQuestion,
-  SUGGESTED_STUDY_PLAN,
-  GOLDEN_RULES,
   getGrandAssessmentQuestions,
   getUnitMockQuestions,
 } from '../../../data/aptitude';
@@ -24,7 +22,6 @@ import {
   ArrowRight,
   BookOpen,
   Star,
-  Calendar,
 } from 'lucide-react';
 import { AptitudeMockExam } from '../../../components/aptitude/AptitudeMockExam';
 
@@ -366,70 +363,6 @@ export const TopicList: React.FC = () => {
               </div>
             );
           })}
-        </div>
-      </div>
-
-      {/* 4. SUGGESTED 10-WEEK STUDY PLAN & GOLDEN RULES FROM PDF PAGE 1 */}
-      <div className="p-6 md:p-8 rounded-3xl bg-white dark:bg-slate-900/60 border border-sky-200 dark:border-slate-800 shadow-sm space-y-5">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-sky-100 dark:border-slate-800 pb-4">
-          <div className="flex items-center space-x-2">
-            <Calendar className="w-5 h-5 text-blue-600" />
-            <div>
-              <h2 className="text-lg font-bold text-slate-900 dark:text-white">
-                Suggested 10-Week Study Plan & Golden Rules
-              </h2>
-              <p className="text-xs text-slate-500">
-                Recommended sequence across Unit 2 (Foundation), Unit 3 (Engineering Math), Unit 1 (Reasoning) & Mock Tests
-              </p>
-            </div>
-          </div>
-          <Link
-            to="/student/aptitude/guide"
-            className="text-xs font-bold text-blue-600 hover:underline"
-          >
-            View full study guide & formula sheets →
-          </Link>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 min-w-0">
-          <div className="w-full max-w-full overflow-x-auto rounded-2xl border border-sky-200">
-            <table className="w-full text-xs sm:text-sm">
-              <thead>
-                <tr className="bg-sky-100/90 text-sky-950 font-bold border-b border-sky-200">
-                  <th className="px-4 py-3 text-left border-r border-sky-200">Phase</th>
-                  <th className="px-4 py-3 text-left border-r border-sky-200">Duration</th>
-                  <th className="px-4 py-3 text-left">Focus</th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-sky-100">
-                {SUGGESTED_STUDY_PLAN.map((p, idx) => (
-                  <tr key={p.phase} className={idx % 2 === 1 ? 'bg-sky-50/40' : 'bg-white'}>
-                    <td className="px-4 py-3 font-bold text-slate-900 border-r border-sky-100 align-top">
-                      {p.phase}
-                    </td>
-                    <td className="px-4 py-3 font-semibold text-blue-700 border-r border-sky-100 align-top">
-                      {p.duration}
-                    </td>
-                    <td className="px-4 py-3 text-slate-700 leading-relaxed align-top [word-spacing:0.03em]">{p.focus}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-
-          <div className="p-5 rounded-2xl bg-sky-50/70 border border-sky-100 space-y-3 min-w-0">
-            <h3 className="text-xs sm:text-sm font-black uppercase tracking-wider text-sky-900">
-              Golden Rules for Aptitude Tests
-            </h3>
-            <ul className="space-y-2.5 text-xs sm:text-sm text-slate-700 leading-relaxed [word-spacing:0.03em]">
-              {GOLDEN_RULES.map((r, i) => (
-                <li key={i} className="flex items-start gap-2.5">
-                  <CheckCircle2 className="w-4 h-4 text-emerald-600 mt-0.5 flex-shrink-0" />
-                  <span className="min-w-0">{r}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
       </div>
     </div>
