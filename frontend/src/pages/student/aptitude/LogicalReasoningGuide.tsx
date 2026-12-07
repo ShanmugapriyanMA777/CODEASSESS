@@ -1482,6 +1482,12 @@ export const AptitudeMasteryGuide: React.FC<AptitudeMasteryGuideProps> = ({
     currentIdxInVisible < visibleTopics.length - 1
       ? visibleTopics[currentIdxInVisible + 1]
       : null;
+  const isEndOfUnit =
+    visibleTopics.length > 0 &&
+    (currentIdxInVisible === visibleTopics.length - 1 ||
+      Boolean(nextTopic && nextTopic.unitId !== selectedTopic.unitId));
+  const endUnitScope: GuideUnitKey | 'all' =
+    unitScope === 'all' && nextTopic ? selectedTopic.unitId : unitScope;
 
   const sidebarTitle =
     unitScope === 'all' ? `All ${ALL_MASTERY_TOPICS.length} Topics` : getUnitMeta(unitScope).shortTitle;
@@ -1838,78 +1844,80 @@ export const AptitudeMasteryGuide: React.FC<AptitudeMasteryGuideProps> = ({
               )}
             </div>
 
-            {/* Quick Revision Table */}
-            <QuickRevisionSection unitScope={unitScope} />
-
-            {/* Interactive Unit Completion Tracker (0/9 for Unit 1, matching 24SD311 p.20) */}
-            <div className="mt-8 p-6 rounded-3xl bg-white border border-sky-200 shadow-sm space-y-4">
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <div>
-                  <div className="text-[10px] font-black uppercase tracking-wider text-sky-600">
-                    {unitScope === 'all' ? 'Complete Guide' : getUnitMeta(unitScope).shortTitle} Completion Tracker
-                  </div>
-                  <h2 className="text-lg font-black text-slate-900">
-                    Your Progress: {completedInScopeCount}/{visibleTopics.length} Topics Completed
-                  </h2>
-                </div>
-                <button
-                  type="button"
-                  onClick={handleResetUnitProgress}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition"
-                >
-                  <RotateCcw className="w-3.5 h-3.5" />
-                  <span>Reset progress</span>
-                </button>
-              </div>
-
-              <div className="h-2.5 w-full rounded-full bg-sky-100 overflow-hidden">
-                <div
-                  className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-all duration-300"
-                  style={{
-                    width: `${
-                      visibleTopics.length
-                        ? Math.round((completedInScopeCount / visibleTopics.length) * 100)
-                        : 0
-                    }%`,
-                  }}
-                />
-              </div>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
-                {visibleTopics.map((t) => {
-                  const done = Boolean(localStorage.getItem(`aptitude_completed_${t.id}`));
-                  return (
-                    <button
-                      key={t.id}
-                      type="button"
-                      onClick={() => handleSelectTopic(t)}
-                      className={`flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-left text-xs font-semibold transition ${
-                        done
-                          ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
-                          : 'bg-sky-50/40 border-sky-100 text-slate-700 hover:border-sky-300'
-                      }`}
-                    >
-                      <span className="truncate">{t.title}</span>
-                      <CheckCircle2
-                        className={`w-3.5 h-3.5 flex-shrink-0 ${
-                          done ? 'text-emerald-600' : 'text-slate-300'
-                        }`}
-                      />
-                    </button>
-                  );
-                })}
-              </div>
-
-              <p className="text-xs text-slate-600 bg-amber-50/70 border border-amber-200 rounded-xl p-3 font-medium">
-                <strong>Study Suggestion:</strong> Don&apos;t just read these notes. Practise each concept until you can explain why an answer is correct and why the other options are incorrect. Aim for 30–50 placement questions per topic.
-              </p>
-            </div>
-
             {/* Interactive Practice Test */}
             <InteractivePracticeQuiz activeTopic={selectedTopic} unitScope={unitScope} />
 
-            {/* Study Plan & Golden Rules */}
-            <StudyPlanSection unitScope={unitScope} />
+            {/* Unit-Closing Formula Sheet, Completion Tracker & Study Plan (Rendered ONLY at the end of the whole unit) */}
+            {isEndOfUnit && (
+              <>
+                <QuickRevisionSection unitScope={endUnitScope} />
+
+                <div className="mt-8 p-6 rounded-3xl bg-white border border-sky-200 shadow-sm space-y-4">
+                  <div className="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <div className="text-[10px] font-black uppercase tracking-wider text-sky-600">
+                        {unitScope === 'all' ? 'Complete Guide' : getUnitMeta(unitScope).shortTitle} Completion Tracker
+                      </div>
+                      <h2 className="text-lg font-black text-slate-900">
+                        Your Progress: {completedInScopeCount}/{visibleTopics.length} Topics Completed
+                      </h2>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={handleResetUnitProgress}
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-bold transition"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" />
+                      <span>Reset progress</span>
+                    </button>
+                  </div>
+
+                  <div className="h-2.5 w-full rounded-full bg-sky-100 overflow-hidden">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-all duration-300"
+                      style={{
+                        width: `${
+                          visibleTopics.length
+                            ? Math.round((completedInScopeCount / visibleTopics.length) * 100)
+                            : 0
+                        }%`,
+                      }}
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+                    {visibleTopics.map((t) => {
+                      const done = Boolean(localStorage.getItem(`aptitude_completed_${t.id}`));
+                      return (
+                        <button
+                          key={t.id}
+                          type="button"
+                          onClick={() => handleSelectTopic(t)}
+                          className={`flex items-center justify-between gap-2 px-3 py-2 rounded-xl border text-left text-xs font-semibold transition ${
+                            done
+                              ? 'bg-emerald-50 border-emerald-300 text-emerald-900'
+                              : 'bg-sky-50/40 border-sky-100 text-slate-700 hover:border-sky-300'
+                          }`}
+                        >
+                          <span className="truncate">{t.title}</span>
+                          <CheckCircle2
+                            className={`w-3.5 h-3.5 flex-shrink-0 ${
+                              done ? 'text-emerald-600' : 'text-slate-300'
+                            }`}
+                          />
+                        </button>
+                      );
+                    })}
+                  </div>
+
+                  <p className="text-xs text-slate-600 bg-amber-50/70 border border-amber-200 rounded-xl p-3 font-medium">
+                    <strong>Study Suggestion:</strong> Don&apos;t just read these notes. Practise each concept until you can explain why an answer is correct and why the other options are incorrect. Aim for 30–50 placement questions per topic.
+                  </p>
+                </div>
+
+                <StudyPlanSection unitScope={endUnitScope} />
+              </>
+            )}
           </article>
         </main>
       </div>
