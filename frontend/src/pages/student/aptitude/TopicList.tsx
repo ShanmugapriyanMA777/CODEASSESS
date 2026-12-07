@@ -6,7 +6,6 @@ import {
   AptitudeCategoryKey,
   APTITUDE_QUESTION_BANK,
   BankQuestion,
-  getGrandAssessmentQuestions,
   getUnitMockQuestions,
 } from '../../../data/aptitude';
 import {
@@ -20,7 +19,6 @@ import {
   CheckCircle2,
   Sparkles,
   ArrowRight,
-  BookOpen,
   Star,
 } from 'lucide-react';
 import { AptitudeMockExam } from '../../../components/aptitude/AptitudeMockExam';
@@ -87,18 +85,6 @@ export const TopicList: React.FC = () => {
     });
   };
 
-  const handleLaunchGrandAssessment = () => {
-    const questions = getGrandAssessmentQuestions();
-    setActiveMock({
-      title: 'Full Aptitude Mastery Assessment — Units 1, 2 & 3 (100 Questions)',
-      categoryKey: 'all',
-      questions,
-      durationMinutes: 100,
-      positiveMarks: 1.0,
-      negativeMarks: 0.25,
-    });
-  };
-
   if (activeMock) {
     return (
       <AptitudeMockExam
@@ -131,31 +117,6 @@ export const TopicList: React.FC = () => {
                 Quantitative Aptitude
               </span>
             </h1>
-
-            <p className="text-sm md:text-base text-slate-600 dark:text-slate-300 leading-[1.8] [word-spacing:0.03em]">
-              Complete 21-topic interactive study material covering{' '}
-              <strong className="text-slate-900 dark:text-white">Unit 1 (24SD311 Logical Reasoning)</strong>,{' '}
-              <strong className="text-slate-900 dark:text-white">Unit 2 (Foundational Quant)</strong>, and{' '}
-              <strong className="text-slate-900 dark:text-white">Unit 3 (Engineering Maths)</strong> — with colourful Mind Maps, Solving Flowcharts, Visual Diagrams, Worked Examples, Completion Tracker, and Practice Sets A & B.
-            </p>
-
-            <div className="pt-2 flex flex-wrap items-center justify-center lg:justify-start gap-4">
-              <Link
-                to="/student/aptitude/guide"
-                className="px-6 py-3 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 hover:from-blue-500 hover:to-indigo-500 text-white font-bold text-xs md:text-sm shadow-xl shadow-blue-600/25 transition flex items-center space-x-2"
-              >
-                <BookOpen className="w-4 h-4" />
-                <span>Open 21-Topic Study Guide</span>
-              </Link>
-
-              <button
-                onClick={handleLaunchGrandAssessment}
-                className="px-6 py-3 rounded-2xl bg-white dark:bg-slate-800 hover:bg-sky-50 dark:hover:bg-slate-700 text-slate-800 dark:text-white font-bold text-xs md:text-sm border border-sky-200 dark:border-slate-700 transition flex items-center space-x-2 shadow-sm"
-              >
-                <Award className="w-4 h-4" />
-                <span>Start Full Practice Assessment</span>
-              </button>
-            </div>
           </div>
 
           {/* KPI Dashboard Box */}
