@@ -208,10 +208,17 @@ html:not(.dark), html.light {
     background-color: #f0f7ff !important;
   }
 
-  /* Code blocks & Pre in light mode */
-  pre, code:not(.hljs) {
+  /* Code blocks & Pre in light mode (skip explicit dark/styled blocks and .keep-white) */
+  pre:not(.keep-white):not([class*="bg-"]),
+  code:not(.hljs):not(.keep-white):not([class*="bg-"]) {
     background-color: #eef6ff;
     color: #0b162c;
+  }
+
+  .keep-white > pre:not([class*="bg-"]),
+  .keep-white code:not(.hljs):not([class*="bg-"]) {
+    background-color: transparent;
+    color: inherit;
   }
 }
 
