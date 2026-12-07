@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect, useMemo, useRef } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
 import rawDataset from '../../data/codingPrep/coding_dataset.json';
 import {
@@ -287,7 +287,9 @@ export const CodingPrep: React.FC = () => {
     navigate(`/student/coding-prep/${p.topicId}/${p.slug}`);
   };
 
-  const handleSelectTopic = (tid: string) => {
+  const workspaceTopRef = useRef<HTMLDivElement | null>(null);
+
+  const handleSelectTopic = (tid: string, scrollToTop = false) => {
     setSelectedTopicId(tid);
     setSelectedSubtopicFilter('ALL');
     if (tid === 'ALL') {
@@ -296,6 +298,11 @@ export const CodingPrep: React.FC = () => {
       const meta = DATASET.topics.find((t) => t.id === tid);
       if (meta) setActiveSection(meta.sectionKey);
       navigate(`/student/coding-prep/${tid}`);
+    }
+    if (scrollToTop) {
+      setTimeout(() => {
+        workspaceTopRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 40);
     }
   };
 
@@ -1210,76 +1217,8 @@ export const CodingPrep: React.FC = () => {
         ))}
       </div>
 
-      {/* Main Split: 18-Topic Sidebar + Problem Table / Topic 3 Complexity Lab */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 min-w-0 items-start">
-        {/* Left Topic Navigator (18 Topics Grouped by A, B, C, D) */}
-        <aside className="lg:col-span-4 xl:col-span-3 bg-white border border-sky-200 rounded-2xl p-4 shadow-xs space-y-4 min-w-0">
-          <div className="flex items-center justify-between border-b border-sky-100 pb-3">
-            <h2 className="text-sm font-black text-slate-900 flex items-center gap-2">
-              <Layers className="w-4 h-4 text-blue-600" />
-              <span>18 Coding Topics</span>
-            </h2>
-            <button
-              type="button"
-              onClick={() => handleSelectTopic('ALL')}
-              className={`text-xs font-bold cursor-pointer ${
-                selectedTopicId === 'ALL' ? 'text-blue-700 underline' : 'text-slate-500 hover:text-blue-600'
-              }`}
-            >
-              Show All
-            </button>
-          </div>
-
-          <div className="space-y-4 max-h-[680px] overflow-y-auto pr-1">
-            {DATASET.sections
-              .filter((sec) => activeSection === 'ALL' || sec.key === activeSection)
-              .map((sec) => {
-                const secTopics = visibleTopics.filter((t) => t.sectionKey === sec.key);
-                return (
-                  <div key={sec.key} className="space-y-1.5">
-                    <div className="px-2 text-[10px] font-black uppercase tracking-wider text-sky-700">
-                      {sec.title}
-                    </div>
-                    {secTopics.map((t) => {
-                      const tProbs = DATASET.problems.filter((p) => p.topicId === t.id);
-                      const tSolved = tProbs.filter((p) => solvedIds.has(p.id)).length;
-                      const isSel = selectedTopicId === t.id;
-                      return (
-                        <button
-                          key={t.id}
-                          type="button"
-                          onClick={() => handleSelectTopic(t.id)}
-                          className={`w-full text-left px-3 py-2 rounded-xl border text-xs transition flex items-center justify-between gap-2 cursor-pointer ${
-                            isSel
-                              ? 'bg-sky-100 border-sky-300 text-sky-950 font-bold'
-                              : 'bg-white border-transparent hover:bg-sky-50 text-slate-700'
-                          }`}
-                        >
-                          <span className="truncate">{t.title}</span>
-                          <span
-                            className={`text-[10px] px-2 py-0.5 rounded-full font-bold flex-shrink-0 ${
-                              t.id === 'time-space-complexity'
-                                ? 'bg-indigo-100 text-indigo-800'
-                                : tSolved === tProbs.length && tProbs.length > 0
-                                ? 'bg-emerald-100 text-emerald-800'
-                                : 'bg-sky-50 text-slate-600'
-                            }`}
-                          >
-                            {t.id === 'time-space-complexity'
-                              ? 'Study Lab'
-                              : `${tSolved}/${tProbs.length}`}
-                          </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                );
-              })}
-          </div>
-        </aside>
-
-        {/* Right Problem Sheet or Topic 3 Complexity Lab */}
-        <div className="lg:col-span-8 xl:col-span-9 space-y-5 min-w-0">
+      {/* Main Content Area (Full Width): Active Problem Table / Topic 3 Complexity Lab */}
+      <div ref={workspaceTopRef} className="w-full space-y-5 min-w-0">
           {/* Active Topic Overview + Curriculum Subtopic Tags */}
           {activeTopicMeta && (
             <div className="rounded-2xl bg-white border border-sky-200 p-5 sm:p-6 shadow-xs space-y-4">
@@ -1623,8 +1562,90 @@ export const CodingPrep: React.FC = () => {
               </div>
             </div>
           )}
-        </div>
       </div>
+
+      {/* Full-Width 18 Coding Topics Directory (Placed at Bottom of Page) */}
+      <section className="w-full min-w-0 bg-white border border-sky-200 rounded-2xl p-5 sm:p-6 shadow-xs space-y-5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-sky-100 pb-4">
+          <div className="space-y-0.5">
+            <h2 className="text-base sm:text-lg font-black text-slate-900 flex items-center gap-2">
+              <Layers className="w-5 h-5 text-blue-600" />
+              <span>18 Coding Topics</span>
+            </h2>
+            <p className="text-xs text-slate-500">
+              Complete Sections A–D curriculum roadmap. Click any topic card to filter and solve problems above.
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => handleSelectTopic('ALL', true)}
+            className={`px-3.5 py-1.5 rounded-xl border text-xs font-bold transition cursor-pointer ${
+              selectedTopicId === 'ALL'
+                ? 'bg-blue-600 text-white border-blue-600 keep-white shadow-xs'
+                : 'bg-sky-50 text-blue-700 border-sky-200 hover:bg-sky-100'
+            }`}
+          >
+            <span className={selectedTopicId === 'ALL' ? 'keep-white' : ''}>Show All Topics</span>
+          </button>
+        </div>
+
+        <div className="space-y-6">
+          {DATASET.sections
+            .filter((sec) => activeSection === 'ALL' || sec.key === activeSection)
+            .map((sec) => {
+              const secTopics = visibleTopics.filter((t) => t.sectionKey === sec.key);
+              return (
+                <div key={sec.key} className="space-y-3">
+                  <div className="text-xs font-black uppercase tracking-wider text-sky-700 border-l-4 border-blue-600 pl-2.5">
+                    {sec.title}
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
+                    {secTopics.map((t) => {
+                      const tProbs = DATASET.problems.filter((p) => p.topicId === t.id);
+                      const tSolved = tProbs.filter((p) => solvedIds.has(p.id)).length;
+                      const isSel = selectedTopicId === t.id;
+                      return (
+                        <button
+                          key={t.id}
+                          type="button"
+                          onClick={() => handleSelectTopic(t.id, true)}
+                          className={`w-full min-w-0 text-left p-4 rounded-xl border transition flex flex-col justify-between gap-2.5 cursor-pointer ${
+                            isSel
+                              ? 'bg-sky-100/90 border-2 border-blue-500 text-sky-950 font-bold shadow-xs'
+                              : 'bg-sky-50/40 border-sky-200/80 hover:border-blue-400 hover:bg-sky-50 text-slate-800'
+                          }`}
+                        >
+                          <div className="flex items-start justify-between gap-2 w-full">
+                            <span className="text-sm font-bold leading-snug break-words">
+                              {t.title}
+                            </span>
+                            <span
+                              className={`text-[11px] px-2.5 py-0.5 rounded-full font-bold flex-shrink-0 ${
+                                t.id === 'time-space-complexity'
+                                  ? 'bg-indigo-100 text-indigo-800'
+                                  : tSolved === tProbs.length && tProbs.length > 0
+                                  ? 'bg-emerald-100 text-emerald-800'
+                                  : 'bg-white border border-sky-200 text-slate-700'
+                              }`}
+                            >
+                              {t.id === 'time-space-complexity'
+                                ? 'Study Lab'
+                                : `${tSolved}/${tProbs.length}`}
+                            </span>
+                          </div>
+                          <div className="text-[11px] text-slate-500 leading-snug line-clamp-2">
+                            {t.subtopics.slice(0, 4).join(' · ')}
+                            {t.subtopics.length > 4 ? ` +${t.subtopics.length - 4} more` : ''}
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              );
+            })}
+        </div>
+      </section>
     </div>
   );
 };
