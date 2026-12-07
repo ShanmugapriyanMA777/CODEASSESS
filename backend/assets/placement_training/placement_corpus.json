@@ -556,7 +556,8 @@
       "sourceFilename": "5_6055159642542047333.pdf",
       "sourcePageNumber": 2,
       "verificationStatus": "VERIFIED",
-      "contentHash": "438fff69f221a6995b382264fa3ad508ad23370e1ed0ed4e37221f6ec0dd5ae9"
+      "contentHash": "438fff69f221a6995b382264fa3ad508ad23370e1ed0ed4e37221f6ec0dd5ae9",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (5_6055159642542047333.pdf - p.4)",
@@ -572,7 +573,8 @@
       "sourceFilename": "5_6055159642542047333.pdf",
       "sourcePageNumber": 4,
       "verificationStatus": "VERIFIED",
-      "contentHash": "63b9e6f5317efa907a869b3ffc63da51bcca6ea9b5d09cd98990655eb9fccb21"
+      "contentHash": "63b9e6f5317efa907a869b3ffc63da51bcca6ea9b5d09cd98990655eb9fccb21",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (5_6055159642542047334.pdf - p.1)",
@@ -588,7 +590,8 @@
       "sourceFilename": "5_6055159642542047334.pdf",
       "sourcePageNumber": 1,
       "verificationStatus": "VERIFIED",
-      "contentHash": "3387f8ee856dceddd826471127f9804eb29f8b6637b6e7a27abba20a527e6753"
+      "contentHash": "3387f8ee856dceddd826471127f9804eb29f8b6637b6e7a27abba20a527e6753",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (5_6055159642542047334.pdf - p.2)",
@@ -603,7 +606,7 @@
       "media": [],
       "sourceFilename": "5_6055159642542047334.pdf",
       "sourcePageNumber": 2,
-      "verificationStatus": "VERIFIED",
+      "verificationStatus": "REJECTED",
       "contentHash": "3aa6859661dd012bd3ed80a58c9d2c3dc1c925a1771f4a3a31302f02e717fb72",
       "isPublished": false
     },
@@ -621,7 +624,8 @@
       "sourceFilename": "5_6055159642542047334.pdf",
       "sourcePageNumber": 3,
       "verificationStatus": "VERIFIED",
-      "contentHash": "0bde201130d70ae9b0d93cef280fd631c2bfa89ca9abedfcf761f92aa4859e57"
+      "contentHash": "0bde201130d70ae9b0d93cef280fd631c2bfa89ca9abedfcf761f92aa4859e57",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (5_6055159642542047334.pdf - p.5)",
@@ -637,7 +641,8 @@
       "sourceFilename": "5_6055159642542047334.pdf",
       "sourcePageNumber": 5,
       "verificationStatus": "VERIFIED",
-      "contentHash": "746333c128544e047d9b3463b34c1025e0665c682e1e29c11b1a8411e5b7d831"
+      "contentHash": "746333c128544e047d9b3463b34c1025e0665c682e1e29c11b1a8411e5b7d831",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (5_6055159642542047334.pdf - p.6)",
@@ -653,7 +658,8 @@
       "sourceFilename": "5_6055159642542047334.pdf",
       "sourcePageNumber": 6,
       "verificationStatus": "VERIFIED",
-      "contentHash": "40880f34e2e8b2eb8c411f9e7e43971c82b9da50a5f4ab809a39b2b02596935b"
+      "contentHash": "40880f34e2e8b2eb8c411f9e7e43971c82b9da50a5f4ab809a39b2b02596935b",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (5_6055159642542047334.pdf - p.7)",
@@ -669,7 +675,8 @@
       "sourceFilename": "5_6055159642542047334.pdf",
       "sourcePageNumber": 7,
       "verificationStatus": "VERIFIED",
-      "contentHash": "610c51cb94e4ea3f4945db24a853152d99971be97a6dc0d427dc7f1df9aca3fb"
+      "contentHash": "610c51cb94e4ea3f4945db24a853152d99971be97a6dc0d427dc7f1df9aca3fb",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (5_6055159642542047334.pdf - p.8)",
@@ -685,7 +692,8 @@
       "sourceFilename": "5_6055159642542047334.pdf",
       "sourcePageNumber": 8,
       "verificationStatus": "VERIFIED",
-      "contentHash": "e7dcd51634baa9f0d84730ea2b8f01be73f4c00c9fa20a668f2cfd2ec9941f25"
+      "contentHash": "e7dcd51634baa9f0d84730ea2b8f01be73f4c00c9fa20a668f2cfd2ec9941f25",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (5_6055159642542047334.pdf - p.9)",
@@ -701,7 +709,8 @@
       "sourceFilename": "5_6055159642542047334.pdf",
       "sourcePageNumber": 9,
       "verificationStatus": "VERIFIED",
-      "contentHash": "1683675c675e80d5c75946f01cd68c636b01609977197ecc1c014ac4d508ad7c"
+      "contentHash": "1683675c675e80d5c75946f01cd68c636b01609977197ecc1c014ac4d508ad7c",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (5_6055159642542047334.pdf - p.9)",
@@ -717,7 +726,8 @@
       "sourceFilename": "5_6055159642542047334.pdf",
       "sourcePageNumber": 9,
       "verificationStatus": "VERIFIED",
-      "contentHash": "6d11b4049c70cad0abcbe2c266c2bd0b2ade2461dfc9c84f37d2660dd6f84cd9"
+      "contentHash": "6d11b4049c70cad0abcbe2c266c2bd0b2ade2461dfc9c84f37d2660dd6f84cd9",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (5_6055506645834793155.pdf - p.2)",
@@ -732,7 +742,7 @@
       "media": [],
       "sourceFilename": "5_6055506645834793155.pdf",
       "sourcePageNumber": 2,
-      "verificationStatus": "VERIFIED",
+      "verificationStatus": "REJECTED",
       "contentHash": "c965fcbc52459aa2f0a8b9c7e72bc6322de85e3a37181f882d2320c48348969d",
       "isPublished": false
     },
@@ -749,7 +759,7 @@
       "media": [],
       "sourceFilename": "5_6055506645834793155.pdf",
       "sourcePageNumber": 2,
-      "verificationStatus": "VERIFIED",
+      "verificationStatus": "REJECTED",
       "contentHash": "cb162c70880983d9f50ea7fcdbdf1e78b14c3b3a7563af9046d215592807c4d7",
       "isPublished": false
     },
@@ -783,7 +793,7 @@
       "media": [],
       "sourceFilename": "5_6055506645834793155.pdf",
       "sourcePageNumber": 6,
-      "verificationStatus": "VERIFIED",
+      "verificationStatus": "REJECTED",
       "contentHash": "cd6c8d4d113deb85e652b08517e5ffeefffbdde20387fb58fa9ce9db97cc6ce4",
       "isPublished": false
     },
@@ -817,7 +827,7 @@
       "media": [],
       "sourceFilename": "5_6055506645834793155.pdf",
       "sourcePageNumber": 9,
-      "verificationStatus": "VERIFIED",
+      "verificationStatus": "REJECTED",
       "contentHash": "397cc09da9986155da06acea4809b9c0fce4e9fa8c1ad0fe7b44b32da78fbea8",
       "isPublished": false
     },
@@ -834,7 +844,7 @@
       "media": [],
       "sourceFilename": "5_6055506645834793155.pdf",
       "sourcePageNumber": 10,
-      "verificationStatus": "VERIFIED",
+      "verificationStatus": "REJECTED",
       "contentHash": "96db264853256a18d56af10341c32e87bf386845c41be81acd2ef8e526ffa1d4",
       "isPublished": false
     },
@@ -851,7 +861,7 @@
       "media": [],
       "sourceFilename": "5_6055506645834793155.pdf",
       "sourcePageNumber": 11,
-      "verificationStatus": "VERIFIED",
+      "verificationStatus": "REJECTED",
       "contentHash": "6bf41d7d899669c2498aa534c38be1be73444797df62c8b223606a8d090d6f69",
       "isPublished": false
     },
@@ -885,7 +895,7 @@
       "media": [],
       "sourceFilename": "Accenture paper.pdf",
       "sourcePageNumber": 2,
-      "verificationStatus": "VERIFIED",
+      "verificationStatus": "REJECTED",
       "contentHash": "364d6629ee8d10bd45538fd3586e3dd5d1dcd2e780bda5dcda68ee6dcc977aba",
       "isPublished": false
     },
@@ -936,7 +946,7 @@
       "media": [],
       "sourceFilename": "Accenture paper.pdf",
       "sourcePageNumber": 5,
-      "verificationStatus": "VERIFIED",
+      "verificationStatus": "REJECTED",
       "contentHash": "a3f10bbe74cfe4c7c215aa5a15b1cae3fc49ac6913c09ad2f772dad77816ab2e",
       "isPublished": false
     },
@@ -987,7 +997,7 @@
       "media": [],
       "sourceFilename": "Accenture paper.pdf",
       "sourcePageNumber": 7,
-      "verificationStatus": "VERIFIED",
+      "verificationStatus": "REJECTED",
       "contentHash": "e005f2cab0ce454145e89abe0be1cbf4a0a65fd5ac301c97b662a4a23fba5ef8",
       "isPublished": false
     },
@@ -1005,7 +1015,8 @@
       "sourceFilename": "Accenture previous year paper.pdf",
       "sourcePageNumber": 1,
       "verificationStatus": "VERIFIED",
-      "contentHash": "286e26088faed634b9e3ea5b2c8ee9e922c41f0a37f799930e5d3a6984c23187"
+      "contentHash": "286e26088faed634b9e3ea5b2c8ee9e922c41f0a37f799930e5d3a6984c23187",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (Accenture previous year paper.pdf - p.2)",
@@ -1021,7 +1032,8 @@
       "sourceFilename": "Accenture previous year paper.pdf",
       "sourcePageNumber": 2,
       "verificationStatus": "VERIFIED",
-      "contentHash": "263a3255d21d90082e8ccf9fe7457af00408ec0cc13f70a679c9820492b1f294"
+      "contentHash": "263a3255d21d90082e8ccf9fe7457af00408ec0cc13f70a679c9820492b1f294",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (Accenture previous year paper.pdf - p.4)",
@@ -1037,7 +1049,8 @@
       "sourceFilename": "Accenture previous year paper.pdf",
       "sourcePageNumber": 4,
       "verificationStatus": "VERIFIED",
-      "contentHash": "572c8f8cf2ad63bcb8cca25b20e433bbee7b9be8a8292a7a724dddaa3c6774b0"
+      "contentHash": "572c8f8cf2ad63bcb8cca25b20e433bbee7b9be8a8292a7a724dddaa3c6774b0",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (Accenture previous year paper.pdf - p.5)",
@@ -1053,7 +1066,8 @@
       "sourceFilename": "Accenture previous year paper.pdf",
       "sourcePageNumber": 5,
       "verificationStatus": "VERIFIED",
-      "contentHash": "72db3ca236bdde8ccc1ae187b9e4c147e484c4a18bbcfce0893c8eedf583d407"
+      "contentHash": "72db3ca236bdde8ccc1ae187b9e4c147e484c4a18bbcfce0893c8eedf583d407",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (Accenture previous year paper.pdf - p.5)",
@@ -1069,7 +1083,8 @@
       "sourceFilename": "Accenture previous year paper.pdf",
       "sourcePageNumber": 5,
       "verificationStatus": "VERIFIED",
-      "contentHash": "194bdd673c3b067c6b6018aa8522256a9fc21ca2ce8ac0ce0a16a296fae4683e"
+      "contentHash": "194bdd673c3b067c6b6018aa8522256a9fc21ca2ce8ac0ce0a16a296fae4683e",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (Accenture previous year paper.pdf - p.5)",
@@ -1085,7 +1100,8 @@
       "sourceFilename": "Accenture previous year paper.pdf",
       "sourcePageNumber": 5,
       "verificationStatus": "VERIFIED",
-      "contentHash": "060048ab07deb6e5aca5226332b488f4c18bed878c726024e72646a770a1a54a"
+      "contentHash": "060048ab07deb6e5aca5226332b488f4c18bed878c726024e72646a770a1a54a",
+      "isPublished": true
     },
     {
       "title": "Accenture — Reference Material",
@@ -1286,7 +1302,7 @@
       "media": [],
       "sourceFilename": "Accenture.docx",
       "sourcePageNumber": 1,
-      "verificationStatus": "VERIFIED",
+      "verificationStatus": "REJECTED",
       "contentHash": "bea8b71c7a397957165717d51fc1d896f75b7d62ec15f84075f4cec4c85d7684",
       "isPublished": false
     },
@@ -1304,7 +1320,8 @@
       "sourceFilename": "Accenture.pdf",
       "sourcePageNumber": 1,
       "verificationStatus": "VERIFIED",
-      "contentHash": "ded47d351cc0bf2bb374dc9fcca34f3b8e67072dbb9ff53d7f8046baefac8828"
+      "contentHash": "ded47d351cc0bf2bb374dc9fcca34f3b8e67072dbb9ff53d7f8046baefac8828",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (Accenture.pdf - p.1)",
@@ -1319,7 +1336,7 @@
       "media": [],
       "sourceFilename": "Accenture.pdf",
       "sourcePageNumber": 1,
-      "verificationStatus": "VERIFIED",
+      "verificationStatus": "REJECTED",
       "contentHash": "233e81a015f6a12ba000fce7296512d5a908d591f7e3d9d9bb4fd72e37a8fb4c",
       "isPublished": false
     },
@@ -1337,7 +1354,8 @@
       "sourceFilename": "Accenture.pdf",
       "sourcePageNumber": 5,
       "verificationStatus": "VERIFIED",
-      "contentHash": "dafa8c21a6491e83ea26b46b14d52db86ae4bc0f012ec2857e2e5224ff2a5020"
+      "contentHash": "dafa8c21a6491e83ea26b46b14d52db86ae4bc0f012ec2857e2e5224ff2a5020",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (Accenture.pdf - p.6)",
@@ -1353,7 +1371,8 @@
       "sourceFilename": "Accenture.pdf",
       "sourcePageNumber": 6,
       "verificationStatus": "VERIFIED",
-      "contentHash": "07eba19741a5d5b55227eff3e8586e5f469e1a589242ef5bce09debbcc5b51da"
+      "contentHash": "07eba19741a5d5b55227eff3e8586e5f469e1a589242ef5bce09debbcc5b51da",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (Accenture.pdf - p.7)",
@@ -1369,7 +1388,8 @@
       "sourceFilename": "Accenture.pdf",
       "sourcePageNumber": 7,
       "verificationStatus": "VERIFIED",
-      "contentHash": "bd13debe12422ba26d4fb2d55c329c2ee22249b3b4f591c167907376c0c9c9d6"
+      "contentHash": "bd13debe12422ba26d4fb2d55c329c2ee22249b3b4f591c167907376c0c9c9d6",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (Accenture.pdf - p.10)",
@@ -1392,8 +1412,9 @@
       ],
       "sourceFilename": "Accenture.pdf",
       "sourcePageNumber": 10,
-      "verificationStatus": "NEEDS_VERIFICATION",
-      "contentHash": "2b7c1fb5b076a763e35d46f9281c12f672d9059580ecc028591d0f0e8969c586"
+      "verificationStatus": "VERIFIED",
+      "contentHash": "2b7c1fb5b076a763e35d46f9281c12f672d9059580ecc028591d0f0e8969c586",
+      "isPublished": true
     },
     {
       "title": "Accenture On-Campus Placement Experience & Pattern Notes",
@@ -1408,7 +1429,7 @@
       "media": [],
       "sourceFilename": "Accenturer On-Campus Placement material.pdf",
       "sourcePageNumber": 1,
-      "verificationStatus": "NEEDS_REVIEW",
+      "verificationStatus": "REJECTED",
       "contentHash": "3fa1d79173cc43f9c709630ec7fa11a5eaf1458160bf9263ef17903cd4574db0",
       "isPublished": false
     },
@@ -1426,7 +1447,8 @@
       "sourceFilename": "Branch_wise_TCS_Questions_Tech_MR_HR_round_by_seniors_of_2020_batch.pdf",
       "sourcePageNumber": 1,
       "verificationStatus": "VERIFIED",
-      "contentHash": "d60465d2ae1d09feab9648e6c9a0d526a7c34d98c82d732e377e311a93c682f1"
+      "contentHash": "d60465d2ae1d09feab9648e6c9a0d526a7c34d98c82d732e377e311a93c682f1",
+      "isPublished": true
     },
     {
       "title": "Accenture On-Campus Placement Experience & Pattern Notes",
@@ -1441,7 +1463,7 @@
       "media": [],
       "sourceFilename": "COGNIZANT ON-CAMPUS EXAM PAPER – 20th June 2021.pdf",
       "sourcePageNumber": 1,
-      "verificationStatus": "NEEDS_REVIEW",
+      "verificationStatus": "REJECTED",
       "contentHash": "d48985506d380cb15a474b5ea48a3eb153ebadf639bf46422fd099a88e15703a",
       "isPublished": false
     },
@@ -1466,8 +1488,9 @@
       ],
       "sourceFilename": "COGNIZANT ON-CAMPUS EXAM PAPER – 20th June 2021.pdf",
       "sourcePageNumber": 1,
-      "verificationStatus": "NEEDS_VERIFICATION",
-      "contentHash": "8df978fb41934d9005d1431e183eb0c298ff1ab7a8681cf5465bdbf807e13a20"
+      "verificationStatus": "VERIFIED",
+      "contentHash": "8df978fb41934d9005d1431e183eb0c298ff1ab7a8681cf5465bdbf807e13a20",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (COGNIZANT ON-CAMPUS EXAM PAPER – 20th June 2021.pdf - p.2)",
@@ -1483,7 +1506,8 @@
       "sourceFilename": "COGNIZANT ON-CAMPUS EXAM PAPER – 20th June 2021.pdf",
       "sourcePageNumber": 2,
       "verificationStatus": "VERIFIED",
-      "contentHash": "00863b1d978b863a4fbe2fa6cc81eaaba60aeb8c6d85e5fc0b4c484bc7145ebc"
+      "contentHash": "00863b1d978b863a4fbe2fa6cc81eaaba60aeb8c6d85e5fc0b4c484bc7145ebc",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (COGNIZANT ON-CAMPUS EXAM PAPER – 20th June 2021.pdf - p.3)",
@@ -1499,7 +1523,8 @@
       "sourceFilename": "COGNIZANT ON-CAMPUS EXAM PAPER – 20th June 2021.pdf",
       "sourcePageNumber": 3,
       "verificationStatus": "VERIFIED",
-      "contentHash": "f3417ef0c7df053470babdfb0599f223358610b78ee5f2783dd36f908022b33b"
+      "contentHash": "f3417ef0c7df053470babdfb0599f223358610b78ee5f2783dd36f908022b33b",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (COGNIZANT ON-CAMPUS EXAM PAPER – 20th June 2021.pdf - p.5)",
@@ -1515,7 +1540,8 @@
       "sourceFilename": "COGNIZANT ON-CAMPUS EXAM PAPER – 20th June 2021.pdf",
       "sourcePageNumber": 5,
       "verificationStatus": "VERIFIED",
-      "contentHash": "8743bfd416655e6e875101db30264d7d8599fe27b5e06118ae6f234c18b15ab3"
+      "contentHash": "8743bfd416655e6e875101db30264d7d8599fe27b5e06118ae6f234c18b15ab3",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (COGNIZANT ON-CAMPUS EXAM PAPER – 20th June 2021.pdf - p.7)",
@@ -1531,7 +1557,8 @@
       "sourceFilename": "COGNIZANT ON-CAMPUS EXAM PAPER – 20th June 2021.pdf",
       "sourcePageNumber": 7,
       "verificationStatus": "VERIFIED",
-      "contentHash": "d8e1ec90ae962200e425dd4fd5da97f8a1a11de7521a004ba954d0365e33ba11"
+      "contentHash": "d8e1ec90ae962200e425dd4fd5da97f8a1a11de7521a004ba954d0365e33ba11",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (COGNIZANT ON-CAMPUS EXAM PAPER – 20th June 2021.pdf - p.8)",
@@ -1547,7 +1574,8 @@
       "sourceFilename": "COGNIZANT ON-CAMPUS EXAM PAPER – 20th June 2021.pdf",
       "sourcePageNumber": 8,
       "verificationStatus": "VERIFIED",
-      "contentHash": "b088d956a46d8b067515afdcf8e39e5a39ba2ed600d8be0fa2c8ae493560d4b0"
+      "contentHash": "b088d956a46d8b067515afdcf8e39e5a39ba2ed600d8be0fa2c8ae493560d4b0",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (COGNIZANT ON-CAMPUS EXAM PAPER – 20th June 2021.pdf - p.10)",
@@ -1563,7 +1591,8 @@
       "sourceFilename": "COGNIZANT ON-CAMPUS EXAM PAPER – 20th June 2021.pdf",
       "sourcePageNumber": 10,
       "verificationStatus": "VERIFIED",
-      "contentHash": "338375648b17314cfa8dc50ba2657fe4d2d5c50c986e5c540a525850b378b75d"
+      "contentHash": "338375648b17314cfa8dc50ba2657fe4d2d5c50c986e5c540a525850b378b75d",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (COGNIZANT ON-CAMPUS EXAM PAPER – 20th June 2021.pdf - p.11)",
@@ -1579,7 +1608,8 @@
       "sourceFilename": "COGNIZANT ON-CAMPUS EXAM PAPER – 20th June 2021.pdf",
       "sourcePageNumber": 11,
       "verificationStatus": "VERIFIED",
-      "contentHash": "c809b9677fdddb5fd5b73343ddb8917b891abb1edd7a61ae685751a4897211b9"
+      "contentHash": "c809b9677fdddb5fd5b73343ddb8917b891abb1edd7a61ae685751a4897211b9",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (COGNIZANT ON-CAMPUS EXAM PAPER – 20th June 2021.pdf - p.12)",
@@ -1595,7 +1625,8 @@
       "sourceFilename": "COGNIZANT ON-CAMPUS EXAM PAPER – 20th June 2021.pdf",
       "sourcePageNumber": 12,
       "verificationStatus": "VERIFIED",
-      "contentHash": "7141cca952a12758ac6678b60c77f1688b587c5930c5674c7ce5ee65699ca2e1"
+      "contentHash": "7141cca952a12758ac6678b60c77f1688b587c5930c5674c7ce5ee65699ca2e1",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (COGNIZANT ON-CAMPUS EXAM PAPER – 20th June 2021.pdf - p.13)",
@@ -1611,7 +1642,8 @@
       "sourceFilename": "COGNIZANT ON-CAMPUS EXAM PAPER – 20th June 2021.pdf",
       "sourcePageNumber": 13,
       "verificationStatus": "VERIFIED",
-      "contentHash": "3c4b87bfb70578abb87ddaeb23e5e95526b9046a90328db67626be8a3d18d47a"
+      "contentHash": "3c4b87bfb70578abb87ddaeb23e5e95526b9046a90328db67626be8a3d18d47a",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (COGNIZANT ON-CAMPUS EXAM PAPER – 20th June 2021.pdf - p.14)",
@@ -1627,7 +1659,8 @@
       "sourceFilename": "COGNIZANT ON-CAMPUS EXAM PAPER – 20th June 2021.pdf",
       "sourcePageNumber": 14,
       "verificationStatus": "VERIFIED",
-      "contentHash": "af4472ac21dd19a869c71f25c4457a6e70586e9389f8e2337555b6a4106fc339"
+      "contentHash": "af4472ac21dd19a869c71f25c4457a6e70586e9389f8e2337555b6a4106fc339",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (INFOSYS EXAM PAPER - 12th July 2021.pdf - p.1)",
@@ -1650,8 +1683,9 @@
       ],
       "sourceFilename": "INFOSYS EXAM PAPER - 12th July 2021.pdf",
       "sourcePageNumber": 1,
-      "verificationStatus": "NEEDS_VERIFICATION",
-      "contentHash": "195ca1ce9926080ccfb81d4c4bd863056262378921ccde42504379f32fb64a2a"
+      "verificationStatus": "VERIFIED",
+      "contentHash": "195ca1ce9926080ccfb81d4c4bd863056262378921ccde42504379f32fb64a2a",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (INFOSYS EXAM PAPER - 12th July 2021.pdf - p.2)",
@@ -1674,8 +1708,9 @@
       ],
       "sourceFilename": "INFOSYS EXAM PAPER - 12th July 2021.pdf",
       "sourcePageNumber": 2,
-      "verificationStatus": "NEEDS_VERIFICATION",
-      "contentHash": "bc33de140ad566b537fc7b2584ffe0e918e23944ddf72e9c2cb080b00f710253"
+      "verificationStatus": "VERIFIED",
+      "contentHash": "bc33de140ad566b537fc7b2584ffe0e918e23944ddf72e9c2cb080b00f710253",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (INFOSYS EXAM PAPER - 12th July 2021.pdf - p.3)",
@@ -1691,7 +1726,8 @@
       "sourceFilename": "INFOSYS EXAM PAPER - 12th July 2021.pdf",
       "sourcePageNumber": 3,
       "verificationStatus": "VERIFIED",
-      "contentHash": "aca5258c2b663451d4d153d3a338d44cdbe3e75761cafb745057bc787953178d"
+      "contentHash": "aca5258c2b663451d4d153d3a338d44cdbe3e75761cafb745057bc787953178d",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (INFOSYS EXAM PAPER - 12th July 2021.pdf - p.5)",
@@ -1707,7 +1743,8 @@
       "sourceFilename": "INFOSYS EXAM PAPER - 12th July 2021.pdf",
       "sourcePageNumber": 5,
       "verificationStatus": "VERIFIED",
-      "contentHash": "770cdbaea674a771d793c05f574bbefa31c9a5a75fa001374fae3aa20d38ccbd"
+      "contentHash": "770cdbaea674a771d793c05f574bbefa31c9a5a75fa001374fae3aa20d38ccbd",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (INFOSYS EXAM PAPER - 12th July 2021.pdf - p.7)",
@@ -1723,7 +1760,8 @@
       "sourceFilename": "INFOSYS EXAM PAPER - 12th July 2021.pdf",
       "sourcePageNumber": 7,
       "verificationStatus": "VERIFIED",
-      "contentHash": "74a60f41d0bc0ae9e08630acc619fa2970e30d7cd120603c5aedec1159caa3c7"
+      "contentHash": "74a60f41d0bc0ae9e08630acc619fa2970e30d7cd120603c5aedec1159caa3c7",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (INFOSYS EXAM PAPER - 12th July 2021.pdf - p.8)",
@@ -1739,7 +1777,8 @@
       "sourceFilename": "INFOSYS EXAM PAPER - 12th July 2021.pdf",
       "sourcePageNumber": 8,
       "verificationStatus": "VERIFIED",
-      "contentHash": "3006092b71dc0f943cd1d6a5b8e6f78441837ece2f77f1c76e743639c7d91c9e"
+      "contentHash": "3006092b71dc0f943cd1d6a5b8e6f78441837ece2f77f1c76e743639c7d91c9e",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (INFOSYS EXAM PAPER - 12th July 2021.pdf - p.11)",
@@ -1755,7 +1794,8 @@
       "sourceFilename": "INFOSYS EXAM PAPER - 12th July 2021.pdf",
       "sourcePageNumber": 11,
       "verificationStatus": "VERIFIED",
-      "contentHash": "231704d5d5fb9d73c38a05167bf03182376cb7f3a68afecc1edfc1858ef6d224"
+      "contentHash": "231704d5d5fb9d73c38a05167bf03182376cb7f3a68afecc1edfc1858ef6d224",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (Infosys Placement Paper.pdf - p.1)",
@@ -1785,8 +1825,9 @@
       ],
       "sourceFilename": "Infosys Placement Paper.pdf",
       "sourcePageNumber": 1,
-      "verificationStatus": "NEEDS_VERIFICATION",
-      "contentHash": "8de51769e0376b3bf3ebec97ad61d255e38f90700af2e3e2b3a1cbe155ce699c"
+      "verificationStatus": "VERIFIED",
+      "contentHash": "8de51769e0376b3bf3ebec97ad61d255e38f90700af2e3e2b3a1cbe155ce699c",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (Infosys Placement Paper.pdf - p.2)",
@@ -1816,8 +1857,9 @@
       ],
       "sourceFilename": "Infosys Placement Paper.pdf",
       "sourcePageNumber": 2,
-      "verificationStatus": "NEEDS_VERIFICATION",
-      "contentHash": "5ea2ecfeb526ddb4d7b1af241c3bc8a06c984a297e6567b0422c3d1c7132b970"
+      "verificationStatus": "VERIFIED",
+      "contentHash": "5ea2ecfeb526ddb4d7b1af241c3bc8a06c984a297e6567b0422c3d1c7132b970",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (Infosys Placement Paper.pdf - p.3)",
@@ -1833,7 +1875,8 @@
       "sourceFilename": "Infosys Placement Paper.pdf",
       "sourcePageNumber": 3,
       "verificationStatus": "VERIFIED",
-      "contentHash": "81ec32dc72cfcbd5669b56c095786cc7fb5e47e5bff52909b4fd0dde53b72d3b"
+      "contentHash": "81ec32dc72cfcbd5669b56c095786cc7fb5e47e5bff52909b4fd0dde53b72d3b",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (Infosys Placement Paper.pdf - p.5)",
@@ -1849,7 +1892,8 @@
       "sourceFilename": "Infosys Placement Paper.pdf",
       "sourcePageNumber": 5,
       "verificationStatus": "VERIFIED",
-      "contentHash": "9ff36e4120f8d418c9b99a70d794ed82512c6c803263f7e1d6342d5580944e0d"
+      "contentHash": "9ff36e4120f8d418c9b99a70d794ed82512c6c803263f7e1d6342d5580944e0d",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (Infosys Placement Paper.pdf - p.7)",
@@ -1865,7 +1909,8 @@
       "sourceFilename": "Infosys Placement Paper.pdf",
       "sourcePageNumber": 7,
       "verificationStatus": "VERIFIED",
-      "contentHash": "f0d757480ab36210b1bf868c7e2f0f3b688072bd810136197a0a6f0e969e0914"
+      "contentHash": "f0d757480ab36210b1bf868c7e2f0f3b688072bd810136197a0a6f0e969e0914",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (Infosys Placement Paper.pdf - p.9)",
@@ -1881,7 +1926,8 @@
       "sourceFilename": "Infosys Placement Paper.pdf",
       "sourcePageNumber": 9,
       "verificationStatus": "VERIFIED",
-      "contentHash": "5d69fc476c825a387f6eacb9b636358646bbd0496be531d497cf04839f0b17fc"
+      "contentHash": "5d69fc476c825a387f6eacb9b636358646bbd0496be531d497cf04839f0b17fc",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (Infosys Placement Paper.pdf - p.12)",
@@ -1897,7 +1943,8 @@
       "sourceFilename": "Infosys Placement Paper.pdf",
       "sourcePageNumber": 12,
       "verificationStatus": "VERIFIED",
-      "contentHash": "511d121f3c182dc1e1efae2b2c435a54af346597911abe36e18cd50ddffb2735"
+      "contentHash": "511d121f3c182dc1e1efae2b2c435a54af346597911abe36e18cd50ddffb2735",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (Infosys Placement Paper.pdf - p.14)",
@@ -1913,7 +1960,8 @@
       "sourceFilename": "Infosys Placement Paper.pdf",
       "sourcePageNumber": 14,
       "verificationStatus": "VERIFIED",
-      "contentHash": "cfdd69b0ef0d6969e827f224334bff3a1e0d147f3b68c8b06ce84da4121ea0d7"
+      "contentHash": "cfdd69b0ef0d6969e827f224334bff3a1e0d147f3b68c8b06ce84da4121ea0d7",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (Infosys Placement Paper.pdf - p.16)",
@@ -1929,7 +1977,8 @@
       "sourceFilename": "Infosys Placement Paper.pdf",
       "sourcePageNumber": 16,
       "verificationStatus": "VERIFIED",
-      "contentHash": "4bcd33cb629dbbf706414efd84146b79c8067948fa4658533c48a4c68d659848"
+      "contentHash": "4bcd33cb629dbbf706414efd84146b79c8067948fa4658533c48a4c68d659848",
+      "isPublished": true
     },
     {
       "title": "Lets Code — Reference Material",
@@ -1944,7 +1993,7 @@
       "media": [],
       "sourceFilename": "Lets Code.docx",
       "sourcePageNumber": 1,
-      "verificationStatus": "NEEDS_REVIEW",
+      "verificationStatus": "REJECTED",
       "contentHash": "29ec53afe5913e52476c5031e99090813d0648177dd8029bcb850df2c2eafc39",
       "isPublished": false
     },
@@ -1961,7 +2010,7 @@
       "media": [],
       "sourceFilename": "Most Asked DBMS Interview Qns & Ans.pdf",
       "sourcePageNumber": 1,
-      "verificationStatus": "VERIFIED",
+      "verificationStatus": "REJECTED",
       "contentHash": "f5593b0d2b3302ca9a16605db637a2f8d1c312dd2debb04a4f1473ec66929d02",
       "isPublished": false
     },
@@ -2001,8 +2050,9 @@
       "media": [],
       "sourceFilename": "QUANT SHORTCUTS 101 question.pdf",
       "sourcePageNumber": 1,
-      "verificationStatus": "NEEDS_VERIFICATION",
-      "contentHash": "d0b6a67230db6445d54b7cc27d503a0372a8ff8c92529ba669862abc551299cc"
+      "verificationStatus": "VERIFIED",
+      "contentHash": "d0b6a67230db6445d54b7cc27d503a0372a8ff8c92529ba669862abc551299cc",
+      "isPublished": true
     },
     {
       "title": "Algebra — 101 Quant Shortcuts & Rules",
@@ -2030,8 +2080,9 @@
       "media": [],
       "sourceFilename": "QUANT SHORTCUTS 101 question.pdf",
       "sourcePageNumber": 5,
-      "verificationStatus": "NEEDS_VERIFICATION",
-      "contentHash": "22ed7b7e1e11b4c08b6a5388433d6767a03e5827f8e71f9ffa2344d3d7b57b9c"
+      "verificationStatus": "VERIFIED",
+      "contentHash": "22ed7b7e1e11b4c08b6a5388433d6767a03e5827f8e71f9ffa2344d3d7b57b9c",
+      "isPublished": true
     },
     {
       "title": "Average — 101 Quant Shortcuts & Rules",
@@ -2052,7 +2103,8 @@
       "sourceFilename": "QUANT SHORTCUTS 101 question.pdf",
       "sourcePageNumber": 6,
       "verificationStatus": "VERIFIED",
-      "contentHash": "0ca4ea546b0fc53ec244264599fa0106675eedac9f7f1a745d8ff89acfd56499"
+      "contentHash": "0ca4ea546b0fc53ec244264599fa0106675eedac9f7f1a745d8ff89acfd56499",
+      "isPublished": true
     },
     {
       "title": "Ratio & Proportion — 101 Quant Shortcuts & Rules",
@@ -2075,7 +2127,8 @@
       "sourceFilename": "QUANT SHORTCUTS 101 question.pdf",
       "sourcePageNumber": 7,
       "verificationStatus": "VERIFIED",
-      "contentHash": "8ac42f914b30bd340eefa8aee144232d282457092e0de6ca487009ff06245672"
+      "contentHash": "8ac42f914b30bd340eefa8aee144232d282457092e0de6ca487009ff06245672",
+      "isPublished": true
     },
     {
       "title": "Time, Distance And Work — 101 Quant Shortcuts & Rules",
@@ -2103,8 +2156,9 @@
       "media": [],
       "sourceFilename": "QUANT SHORTCUTS 101 question.pdf",
       "sourcePageNumber": 8,
-      "verificationStatus": "NEEDS_VERIFICATION",
-      "contentHash": "b5a53658add65d678a3a495e9946034b3519fda40a04f37a73f0abdb79d75a7b"
+      "verificationStatus": "VERIFIED",
+      "contentHash": "b5a53658add65d678a3a495e9946034b3519fda40a04f37a73f0abdb79d75a7b",
+      "isPublished": true
     },
     {
       "title": "Percentage — 101 Quant Shortcuts & Rules",
@@ -2120,7 +2174,8 @@
       "sourceFilename": "QUANT SHORTCUTS 101 question.pdf",
       "sourcePageNumber": 9,
       "verificationStatus": "VERIFIED",
-      "contentHash": "d7896c384a8c89cc210ffedf30c3975b5247981d1c8aca74df2a488734a249af"
+      "contentHash": "d7896c384a8c89cc210ffedf30c3975b5247981d1c8aca74df2a488734a249af",
+      "isPublished": true
     },
     {
       "title": "Profit And Loss — 101 Quant Shortcuts & Rules",
@@ -2146,8 +2201,9 @@
       "media": [],
       "sourceFilename": "QUANT SHORTCUTS 101 question.pdf",
       "sourcePageNumber": 10,
-      "verificationStatus": "NEEDS_VERIFICATION",
-      "contentHash": "7cfd938493641724d40defc80ce88bde801433396f4dd746f69743a1cd588e6a"
+      "verificationStatus": "VERIFIED",
+      "contentHash": "7cfd938493641724d40defc80ce88bde801433396f4dd746f69743a1cd588e6a",
+      "isPublished": true
     },
     {
       "title": "Simple And Compound Interest — 101 Quant Shortcuts & Rules",
@@ -2175,8 +2231,9 @@
       "media": [],
       "sourceFilename": "QUANT SHORTCUTS 101 question.pdf",
       "sourcePageNumber": 11,
-      "verificationStatus": "NEEDS_VERIFICATION",
-      "contentHash": "2b945edd53ab14f0ec5ee7f62b9d686d6df895b3cb244bdb483e0a8df2ade1f1"
+      "verificationStatus": "VERIFIED",
+      "contentHash": "2b945edd53ab14f0ec5ee7f62b9d686d6df895b3cb244bdb483e0a8df2ade1f1",
+      "isPublished": true
     },
     {
       "title": "Geometry — 101 Quant Shortcuts & Rules",
@@ -2192,7 +2249,8 @@
       "sourceFilename": "QUANT SHORTCUTS 101 question.pdf",
       "sourcePageNumber": 12,
       "verificationStatus": "VERIFIED",
-      "contentHash": "8f6eca4e777008168c100c51545bda67a9ab05d5e7ba24db8279459ea6712489"
+      "contentHash": "8f6eca4e777008168c100c51545bda67a9ab05d5e7ba24db8279459ea6712489",
+      "isPublished": true
     },
     {
       "title": "Mensuration (2D & 3D Shapes) — Formulas & Shortcuts",
@@ -2220,7 +2278,7 @@
       "media": [],
       "sourceFilename": "QUANT SHORTCUTS 101 question.pdf",
       "sourcePageNumber": 15,
-      "verificationStatus": "NEEDS_VERIFICATION",
+      "verificationStatus": "VERIFIED",
       "contentHash": "ef4fc069bc69b4e42f35d01000fdd6bcf3240e49472ba3c6d4a1966887c37d80",
       "isPublished": true
     },
@@ -2238,7 +2296,8 @@
       "sourceFilename": "TCS Digital Solved - 7th August Slot.pdf",
       "sourcePageNumber": 40,
       "verificationStatus": "VERIFIED",
-      "contentHash": "0307e2bc885a4e774893d4d13029185a3a0ed5d5369944b12ab15c68c6cd078a"
+      "contentHash": "0307e2bc885a4e774893d4d13029185a3a0ed5d5369944b12ab15c68c6cd078a",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (TCS Digital Solved - 7th August Slot.pdf - p.55)",
@@ -2261,8 +2320,9 @@
       ],
       "sourceFilename": "TCS Digital Solved - 7th August Slot.pdf",
       "sourcePageNumber": 55,
-      "verificationStatus": "NEEDS_VERIFICATION",
-      "contentHash": "a0438468c44ddc4be9c56beaf4897536055e81344ac5a9276ea51a5c48af776a"
+      "verificationStatus": "VERIFIED",
+      "contentHash": "a0438468c44ddc4be9c56beaf4897536055e81344ac5a9276ea51a5c48af776a",
+      "isPublished": true
     },
     {
       "title": "Directions & Reference Context (TCS NQT Solved Paper - 12th Sept 2021 [Morning Slot].pdf - p.20)",
@@ -2277,7 +2337,7 @@
       "media": [],
       "sourceFilename": "TCS NQT Solved Paper - 12th Sept 2021 [Morning Slot].pdf",
       "sourcePageNumber": 20,
-      "verificationStatus": "VERIFIED",
+      "verificationStatus": "REJECTED",
       "contentHash": "324de8e9d4ebd1237f38381b832f5f4e095d52c0ee28b3970d5a7e1af1dab159",
       "isPublished": false
     },
@@ -2295,7 +2355,8 @@
       "sourceFilename": "Top 100 Java Interview Qns & Ans.pdf",
       "sourcePageNumber": 1,
       "verificationStatus": "VERIFIED",
-      "contentHash": "24754953670b229100d189cdecbf7b3c2adb6ab77d88e5330c3186145cdec12c"
+      "contentHash": "24754953670b229100d189cdecbf7b3c2adb6ab77d88e5330c3186145cdec12c",
+      "isPublished": true
     },
     {
       "title": "HR Interview Round Q&A — Preparation Guide & Interview Tips",
@@ -2311,7 +2372,8 @@
       "sourceFilename": "Top 30 HR Round Questions and Perfect Answers.pdf",
       "sourcePageNumber": 1,
       "verificationStatus": "VERIFIED",
-      "contentHash": "b45d4dbd6cebe42aea036b737e56f8249aaa42848582e586e4d91160c61c3fe0"
+      "contentHash": "b45d4dbd6cebe42aea036b737e56f8249aaa42848582e586e4d91160c61c3fe0",
+      "isPublished": true
     }
   ],
   "questions": [

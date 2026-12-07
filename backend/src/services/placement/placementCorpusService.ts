@@ -802,7 +802,11 @@ export async function persistExtractedDocumentToDb(
   for (let idx = 0; idx < learningMaterials.length; idx++) {
     const m = learningMaterials[idx];
     const { subjectId, topicId, subtopicId } = await ensureHierarchy(m.subject, m.topic, m.subtopic);
-    const shouldPublish = opts.autoPublishClean && m.verificationStatus === 'VERIFIED';
+    const shouldPublish = Boolean(
+      opts.autoPublishClean &&
+        m.isPublished !== false &&
+        (m.isPublished === true || m.verificationStatus === 'VERIFIED')
+    );
     await prisma.placementLearningMaterial.create({
       data: {
         subjectId,
@@ -848,7 +852,10 @@ export async function persistExtractedDocumentToDb(
         : 'PENDING_REVIEW';
 
     const shouldPublish = Boolean(
-      opts.autoPublishClean && !isDup && status === 'VERIFIED'
+      opts.autoPublishClean &&
+        !isDup &&
+        q.isPublished !== false &&
+        (q.isPublished === true || status === 'VERIFIED')
     );
 
     const uniqueCode =
