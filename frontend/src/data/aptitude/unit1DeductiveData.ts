@@ -10,7 +10,7 @@ export const UNIT1_DEDUCTIVE_TOPICS: MasteryTopic[] = [
     shortTitle: 'Deductive Reasoning',
     difficulty: 'Foundational',
     subtopics: [
-      makeSubTopic('Overview, Learning Outcomes & Contents'),
+      makeSubTopic('Overview & Learning Outcomes'),
       makeSubTopic('Unit 1 – Fundamentals of Deductive Reasoning'),
       makeSubTopic('Unit 2 – Four Types of Categorical Statements'),
       makeSubTopic('Unit 3 – Conversion, Contradiction and Obversion'),
@@ -29,7 +29,7 @@ Complete Detailed Study Material
 Concepts • Logical Rules • Venn Diagrams • Solved Examples • Placement Practice
 :::
 
-### **Overview, Learning Outcomes & Contents**
+### **Overview & Learning Outcomes**
 
 #### **PURPOSE OF THIS MATERIAL**
 
@@ -42,22 +42,6 @@ A structured classroom-style resource for understanding deductive reasoning and 
 - Apply conversion and contradiction rules carefully.
 - Solve syllogisms using middle terms and Venn diagrams.
 - Evaluate Either/Or conclusions, assumptions and arguments.
-
-#### **CONTENTS**
-
-| Unit | Topic |
-| --- | --- |
-| 1 | Fundamentals of Deductive Reasoning |
-| 2 | Four Types of Categorical Statements |
-| 3 | Conversion, Contradiction and Obversion Rules |
-| 4 | Syllogism and Middle-Term Relationships |
-| 5 | Three-Statement Syllogisms |
-| 6 | Either/Or Conclusions |
-| 7 | Statement and Assumption |
-| 8 | Statement and Argument |
-| 9 | Master Solving Strategies |
-| 10 | Comprehensive Placement Practice |
-| 11 | Answer Key and Final Revision |
 
 :::callout
 How to use this guide: Read the concept, study the diagram, work through the solved example, and then attempt the practice questions without looking at the answer key.
@@ -569,7 +553,7 @@ This guide is a foundation for placement aptitude preparation. Build accuracy fi
     shortTitle: 'Blood Relations',
     difficulty: 'Foundational',
     subtopics: [
-      makeSubTopic('About This Guide, Objectives & Contents'),
+      makeSubTopic('About This Guide & Learning Objectives'),
       makeSubTopic('1. Meaning and Fundamental Principles'),
       makeSubTopic('2. Basic Relationship Terminology'),
       makeSubTopic('3. Understanding Generations'),
@@ -594,7 +578,7 @@ Complete Detailed Study Material
 20-page placement training guide | Family trees | Flowcharts | Solved examples | Practice test
 :::
 
-### **About This Guide, Objectives & Contents**
+### **About This Guide & Learning Objectives**
 
 #### **ABOUT THIS GUIDE**
 
@@ -614,31 +598,6 @@ This guide explains how to decode family relationships in aptitude and placement
 :::callout
 Translate one relationship at a time. Keep track of whose perspective is being used, and never infer gender from a name alone.
 :::
-
-#### **CONTENTS & LEARNING MAP**
-
-| Page | Topic |
-| --- | --- |
-| 1 | Cover and learning objectives |
-| 2 | Contents and visual overview |
-| 3 | Meaning, question structure and solving principles |
-| 4 | Basic relationship terminology |
-| 5 | Generation levels and family hierarchy |
-| 6 | Paternal and maternal relationships |
-| 7 | Family-tree notation and diagram construction |
-| 8 | Direct relationship chains |
-| 9 | Indirect and multi-step statements |
-| 10 | Pointing-to-photograph questions |
-| 11 | Coded blood relations |
-| 12 | Marriage, in-laws and extended family |
-| 13 | Only son, only daughter and uniqueness clues |
-| 14 | Direction of relationship and perspective reversal |
-| 15 | Advanced worked examples |
-| 16 | Common traps and ambiguity checks |
-| 17 | Master solving flowchart and checklist |
-| 18 | Practice test – Questions 1 to 8 |
-| 19 | Practice test – Questions 9 to 15 |
-| 20 | Answer key and final revision |
 
 #### **THE FAMILY-RELATIONSHIP MAP**
 
