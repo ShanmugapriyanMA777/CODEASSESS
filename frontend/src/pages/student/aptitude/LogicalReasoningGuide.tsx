@@ -49,6 +49,8 @@ import {
   Award,
   Network,
   RotateCcw,
+  PlayCircle,
+  ExternalLink,
 } from 'lucide-react';
 import { useAiContext } from '../../../contexts/AiContext';
 
@@ -1652,6 +1654,51 @@ export const AptitudeMasteryGuide: React.FC<AptitudeMasteryGuideProps> = ({
                 </button>
               </div>
             </header>
+
+            {/* Topic Video Lesson Box */}
+            {selectedTopic.youtubeVideoId && (
+              <section
+                aria-label={`${selectedTopic.shortTitle} YouTube Video Lesson`}
+                className="mb-6 rounded-3xl bg-white border border-sky-200 p-4 sm:p-5 shadow-xs space-y-3"
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2.5">
+                    <div className="w-9 h-9 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center flex-shrink-0">
+                      <PlayCircle className="w-5 h-5" />
+                    </div>
+                    <div>
+                      <div className="text-[10px] font-black uppercase tracking-wider text-rose-600">
+                        Video Lesson
+                      </div>
+                      <h2 className="text-sm sm:text-base font-bold text-slate-900 leading-tight">
+                        {selectedTopic.shortTitle} — Concept Walkthrough
+                      </h2>
+                    </div>
+                  </div>
+                  <a
+                    href={`https://youtu.be/${selectedTopic.youtubeVideoId}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-sky-200 bg-sky-50 hover:bg-sky-100 text-blue-700 text-xs font-bold transition"
+                  >
+                    <span>Watch on YouTube</span>
+                    <ExternalLink className="w-3.5 h-3.5" />
+                  </a>
+                </div>
+
+                <div className="relative w-full aspect-video rounded-2xl overflow-hidden border border-sky-200 bg-slate-950">
+                  <iframe
+                    key={selectedTopic.youtubeVideoId}
+                    src={`https://www.youtube.com/embed/${selectedTopic.youtubeVideoId}?rel=0`}
+                    title={`${selectedTopic.shortTitle} Video Lesson`}
+                    className="absolute inset-0 w-full h-full border-0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    loading="lazy"
+                  />
+                </div>
+              </section>
+            )}
 
             {/* Colourful Mind Map, Solving Flowchart & Visual Diagram */}
             {selectedTopic.visual && <TopicVisualShowcase visual={selectedTopic.visual} />}

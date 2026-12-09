@@ -89,6 +89,7 @@ export interface MasteryTopic {
   subtopics: MasterySubTopic[];
   markdown: string;
   visual?: TopicVisualSpec;
+  youtubeVideoId?: string;
 }
 
 export interface MasteryUnitMeta {

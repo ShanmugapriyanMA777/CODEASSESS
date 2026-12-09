@@ -29,10 +29,23 @@ export * from './practiceSetAData';
 export * from './practiceSetBData';
 export { TOPIC_VISUAL_SPECS };
 
+const TOPIC_YOUTUBE_VIDEOS: Record<string, string> = {
+  'deductive-reasoning': '8gluZVA9L_Q', // Objective Reasoning in Logical Reasoning
+  'blood-relations': 'JnxibbLc5AA',
+  'directional-sense': 'urQ0P58v0uI',
+  puzzles: '_86C0VJY0yk',
+  hcf: 'qhr-Ty8Bi9o',
+  'numbers-basics': 'QSyTXNoiRY8',
+  'permutations-and-combinations': 'ayzF4-W9xoA',
+  probability: 'QrbiRyHfTd0',
+  'number-system-advanced': 'qaIRdY0hWwo',
+};
+
 function attachVisuals(topics: MasteryTopic[]): MasteryTopic[] {
   return topics.map((t) => ({
     ...t,
     visual: TOPIC_VISUAL_SPECS[t.id],
+    youtubeVideoId: TOPIC_YOUTUBE_VIDEOS[t.id],
   }));
 }
 
