@@ -30,15 +30,30 @@ export * from './practiceSetBData';
 export { TOPIC_VISUAL_SPECS };
 
 const TOPIC_YOUTUBE_VIDEOS: Record<string, string> = {
+  // Unit 1: Logical Reasoning
   'deductive-reasoning': '8gluZVA9L_Q', // Objective Reasoning in Logical Reasoning
   'blood-relations': 'JnxibbLc5AA',
   'directional-sense': 'urQ0P58v0uI',
   puzzles: '_86C0VJY0yk',
+  'selection-tables': 'XBDqcdiQ9qs',
+  coding: '4al8Y-d6kn8',
+  'logical-word-sequence': 'YOsCogz5CU4',
+  'data-sufficiency': '7sCWJdT2kVU',
+  // Unit 2: Foundational Quantitative Aptitude
   hcf: 'qhr-Ty8Bi9o',
+  lcm: 'Cna1vWqkFYs',
   'numbers-basics': 'QSyTXNoiRY8',
+  'decimal-fractions': 'kmfIuxsjwHY',
+  'powers-exponents': '85NCtdt4CuA',
+  // Unit 3: Engineering / Moderate Quantitative Aptitude
+  'profit-and-loss': 'skMlUkY4zeo',
+  'simple-interest': 'eS-AFyiBgmI',
+  'compound-interest': 'keLRToJKFVI',
+  logarithms: 'uUngYI7ZjkE',
   'permutations-and-combinations': 'ayzF4-W9xoA',
   probability: 'QrbiRyHfTd0',
   'number-system-advanced': 'qaIRdY0hWwo',
+  percentage: 'iC-2edlB8b4',
 };
 
 function attachVisuals(topics: MasteryTopic[]): MasteryTopic[] {
