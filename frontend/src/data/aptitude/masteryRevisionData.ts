@@ -47,11 +47,11 @@ export const MASTERY_UNITS: MasteryUnitMeta[] = [
     unitNumber: 4,
     title: 'Unit 4: Quantitative Aptitude – Advanced Problems I',
     shortTitle: 'Unit 4 · Quant Advanced I',
-    subtitle: 'Problems on Ages · Scenarios, Ratio Shifts & Practice Bank',
-    badge: 'Topic 1 · 16 Interactive MCQs',
+    subtitle: 'Problems on Ages & Speed, Time and Distance · 32 Interactive MCQs',
+    badge: 'Topics 1–2 · 32 Interactive MCQs',
     description:
-      'Quantitative Aptitude, Advanced Problems I: Problems on Ages — invariant age differences, ratio-unit & k shift formulas, 7 scenario examples, and 16 interactive placement & exercise MCQs.',
-    chapterRange: 'Topic 1 · Problems on Ages',
+      'Quantitative Aptitude, Advanced Problems I: Problems on Ages and Speed, Time & Distance (trains, boats, circular tracks & races) — 14 scenario examples & 32 interactive placement/exercise MCQs.',
+    chapterRange: 'Topics 1–2',
     route: '/student/aptitude/unit-4',
   },
 ];
@@ -200,6 +200,13 @@ export const FORMULA_SHEET_ROWS: QuickRevisionRow[] = [
     topic: '1. Problems on Ages',
     mainSkill: 'Constant age difference, past/future ratio shifts & group averages',
     trick: 'k = t(c − d)/(ad − bc) · 2A = B + C · New − Old = m × ΔAvg · "3 times" = 3x',
+  },
+  {
+    no: 23,
+    unitId: 'unit-4',
+    topic: '2. Speed, Time and Distance',
+    mainSkill: 'Unit conversions, equal-D average, relative speed, trains, boats & races',
+    trick: '×5/18 → m/s · Avg = 2xy/(x+y) · Opp: S₁+S₂ · Same: S₁−S₂ · Boat: u=(D+U)/2, v=(D−U)/2',
   },
 ];
 

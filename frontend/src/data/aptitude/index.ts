@@ -64,7 +64,9 @@ export function getMockQuestions(
     if (categoryKey === 'data-interpretation') {
       filtered = filtered.filter((q) => q.unitId === 'unit-3');
     } else if (categoryKey === 'unit-4-quant') {
-      filtered = filtered.filter((q) => q.unitId === 'unit-4' || q.topicTag === 'Ages');
+      filtered = filtered.filter(
+        (q) => q.unitId === 'unit-4' || q.topicTag === 'Ages' || q.topicTag === 'Speed, Time & Distance'
+      );
     } else if (categoryKey === 'puzzles') {
       filtered = filtered.filter((q) => q.unitId === 'unit-1' || q.categoryId === 'puzzles');
     } else if (categoryKey === 'logical') {
@@ -114,7 +116,9 @@ export function getUnitMockQuestions(
 ): BankQuestion[] {
   let pool: BankQuestion[] =
     unitScope === 'unit-4'
-      ? APTITUDE_QUESTION_BANK.filter((q) => q.unitId === 'unit-4' || q.topicTag === 'Ages')
+      ? APTITUDE_QUESTION_BANK.filter(
+          (q) => q.unitId === 'unit-4' || q.topicTag === 'Ages' || q.topicTag === 'Speed, Time & Distance'
+        )
       : PRACTICE_BANK_QUESTIONS;
 
   if (unitScope !== 'all' && unitScope !== 'unit-4') {

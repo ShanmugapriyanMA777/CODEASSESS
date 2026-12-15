@@ -118,6 +118,9 @@ const LEGACY_TOPIC_ALIASES: Record<string, string> = {
   'exponents': 'powers-exponents',
   ages: 'problems-on-ages',
   'problems-ages': 'problems-on-ages',
+  std: 'speed-time-distance',
+  'time-speed-distance': 'speed-time-distance',
+  'speed-and-distance': 'speed-time-distance',
 };
 
 export function resolveTopicId(rawId?: string): string | undefined {

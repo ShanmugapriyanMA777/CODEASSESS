@@ -1403,4 +1403,66 @@ export const TOPIC_VISUAL_SPECS: Record<string, TopicVisualSpec> = {
       ],
     },
   },
+
+  'speed-time-distance': {
+    topicId: 'speed-time-distance',
+    specialDiagram: 'std_motion_grid',
+    specialDiagramTitle: 'Speed-Time-Distance Conversions, Relative Speed, Trains, Boats & Races',
+    mindMap: {
+      centerTitle: 'Speed, Time & Distance',
+      centerSubtitle: 'D = S × T · Units Match First · Proportionality & Relative Motion',
+      branches: [
+        {
+          title: 'Units & Proportionality',
+          color: 'sky',
+          items: [
+            'km/h → m/s: × 5/18 · m/s → km/h: × 18/5',
+            'Const D: S ∝ 1/T (Speed a/b ⇒ Time b/a)',
+            'Round trip equal D: Avg = 2xy/(x+y)',
+            'Late/Early D = [s₁s₂/(s₂−s₁)] × Δt(hrs)',
+          ],
+        },
+        {
+          title: 'Relative Speed & Tracks',
+          color: 'indigo',
+          items: [
+            'Opposite directions: Add (S₁ + S₂)',
+            'Same direction / Chase: Subtract (S₁ − S₂)',
+            'Circular Track Meet: Track ÷ Rel Speed',
+            'Races: "Beats by d m" vs "by t sec"',
+          ],
+        },
+        {
+          title: 'Trains & Crossings',
+          color: 'emerald',
+          items: [
+            'Pole / standing person: Length_train ÷ S',
+            'Platform / tunnel / bridge: (L + P) ÷ S',
+            'Two trains crossing: (L₁ + L₂) ÷ S_rel',
+            'Moving walker/train: use relative speed!',
+          ],
+        },
+        {
+          title: 'Boats & Streams',
+          color: 'amber',
+          items: [
+            'Downstream = u + v · Upstream = u − v',
+            'Still water u = (Down + Up) ÷ 2',
+            'Stream speed v = (Down − Up) ÷ 2',
+            'Round trip time T = D/(u+v) + D/(u−v)',
+          ],
+        },
+      ],
+    },
+    flowchart: {
+      title: 'Speed, Time & Distance Solving Flowchart',
+      subtitle: 'Pick unit scale, relative speed sign, and effective crossing distance cleanly',
+      steps: [
+        { id: 'std1', type: 'start', title: 'Align Units First (km & h OR m & s)', detail: 'Convert km/h × 5/18 → m/s (for metres/seconds) and minutes ÷ 60 → hours.', color: 'emerald' },
+        { id: 'std2', type: 'decision', title: 'Single Object, Two Moving Objects, or Stream?', detail: 'Identify proportionality / round trip vs relative motion / train / boat model.', color: 'amber', yesBranch: { label: 'TWO MOVING → Relative Speed', outcome: 'Same dir: |S₁−S₂| · Opposite: S₁+S₂ · Trains sum L₁+L₂ · Boat: u±v' }, noBranch: { label: 'SINGLE → Constant D or T', outcome: 'Speed×(a/b) ⇒ Time×(b/a) · Equal D avg = 2xy/(x+y)' } },
+        { id: 'std3', type: 'process', title: 'Verify Crossing Length & Time Delta Signs', detail: 'Include platform/second train length; add late+early min when signs differ.', color: 'sky' },
+        { id: 'std4', type: 'end', title: 'Back-Check Distance = Speed × Time', detail: 'Verify output matches requested unit (km/h, m/s, km, or min/sec).', color: 'emerald' },
+      ],
+    },
+  },
 };

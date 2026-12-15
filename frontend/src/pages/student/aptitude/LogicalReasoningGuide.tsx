@@ -82,6 +82,7 @@ const TOPIC_ICONS_BY_ID: Record<string, React.ReactNode> = {
   'number-system-advanced': <Binary className="w-4 h-4" />,
   percentage: <Percent className="w-4 h-4" />,
   'problems-on-ages': <Clock className="w-4 h-4" />,
+  'speed-time-distance': <Zap className="w-4 h-4" />,
 };
 
 const TOPIC_ICONS: Record<number, React.ReactNode> = {

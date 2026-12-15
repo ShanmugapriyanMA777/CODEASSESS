@@ -200,6 +200,223 @@ Select the correct option for each of the 10 age-problem exercises below.
 
 **END OF STUDY MATERIAL**`,
   },
+  {
+    id: 'speed-time-distance',
+    unitId: 'unit-4',
+    partLabel: 'Unit 4 · Quantitative Aptitude, Advanced Problems I',
+    number: 2,
+    title: '2. Speed, Time and Distance',
+    shortTitle: 'Speed, Time & Distance',
+    difficulty: 'Placement Core',
+    subtopics: [
+      makeSubTopic('1. Concept Explanation'),
+      makeSubTopic('2. Important Formulas'),
+      makeSubTopic('3. Shortcut Techniques and Tricks'),
+      makeSubTopic('4. Seven Solved Scenario-Based Examples'),
+      makeSubTopic('5. Common Mistakes and Tips'),
+      makeSubTopic('6. Advanced Placement Practice Questions'),
+      makeSubTopic('7. Practice Exercises with Answers'),
+    ],
+    markdown: `:::pdf-hero
+SPEED, TIME AND DISTANCE
+Quantitative Aptitude · Advanced Problems I
+Unit Conversion (5/18) • Relative Speed • Trains • Boats & Streams • Circular Tracks & Races
+:::
+
+### **1. Concept Explanation**
+
+Speed, Time and Distance (STD) problems relate three quantities:
+
+- **Speed** is how fast an object moves (distance covered per unit time).
+- **Time** is how long the journey takes.
+- **Distance** is the length of the path covered.
+
+Their relationship is **Distance = Speed × Time**. Every STD problem uses this, directly or indirectly.
+
+#### **KEY IDEAS**
+
+1. **Constant distance:** speed and time are *inversely proportional*. If speed rises by a factor, time falls by the same factor.
+2. **Constant time:** speed and distance are *directly proportional*.
+3. **Constant speed:** distance and time are *directly proportional*.
+4. **Relative speed:** when two objects move, their speed with respect to each other depends on direction. Add speeds for opposite directions and subtract for the same direction.
+5. **Average speed** is always *total distance ÷ total time*, never the simple average of speeds (unless the times are equal).
+6. **Trains, boats and circular tracks** are applications of the same formula with extra factors such as length, stream speed and track length.
+
+#### **METHOD**
+
+1. Convert all units to the same system (km/h with km, or m/s with m).
+2. Identify what stays constant (distance, time or speed).
+3. Apply the matching formula or ratio.
+4. Verify the answer against the problem.
+
+:::callout
+Golden Rule: Never average two speeds with (x + y)/2 for equal distances — always use Total Distance ÷ Total Time = 2xy/(x + y), and convert km/h to m/s with ×5/18 before solving train lengths in metres.
+:::
+
+### **2. Important Formulas**
+
+| Situation | Formula |
+| --- | --- |
+| Basic relation | Distance = Speed × Time |
+| km/h to m/s | Multiply by 5/18 |
+| m/s to km/h | Multiply by 18/5 |
+| Average speed (any journey) | Total distance ÷ Total time |
+| Average speed, equal distances at speeds *x* and *y* | \`2xy / (x + y)\` |
+| Average speed, equal times at speeds *x* and *y* | \`(x + y) / 2\` |
+| Same distance, speeds in ratio *a* : *b* | Times are in ratio *b* : *a* |
+| Relative speed, opposite directions | S₁ + S₂ |
+| Relative speed, same direction | S₁ − S₂ |
+| Train crossing a pole or a person | Time = Length of train ÷ Speed |
+| Train crossing a platform or bridge | Time = (Train length + Platform length) ÷ Speed |
+| Two trains crossing | Time = (L₁ + L₂) ÷ Relative speed |
+| Downstream speed | *u* + *v* (*u* = boat speed in still water, *v* = stream speed) |
+| Upstream speed | *u* − *v* |
+| Boat speed in still water | (Downstream + Upstream) ÷ 2 |
+| Stream speed | (Downstream − Upstream) ÷ 2 |
+| Distance when late at *s₁* and early at *s₂* | \`D = [s₁ × s₂ ÷ (s₂ − s₁)] × (total time difference)\` |
+| Circular track, same direction | Meeting time = Track length ÷ (S₁ − S₂) |
+| Circular track, opposite direction | Meeting time = Track length ÷ (S₁ + S₂) |
+| Speed changes from *S* to (*a*/*b*)*S* | New time = (*b*/*a*) × Old time |
+
+### **3. Shortcut Techniques and Tricks**
+
+1. **Unit conversion first.** Convert before calculating. Use \`×5/18\` for km/h to m/s.
+2. **Inverse ratio trick.** If speed becomes 3/4 of the usual, time becomes 4/3 of the usual. The extra time is 1/3 of the usual time.
+3. **Equal-distance average.** For a round trip, never average the speeds. Use \`2xy / (x + y)\`.
+4. **Late/early trick.** Use the distance formula above and keep the time difference in hours.
+5. **Same-start meeting.** When two objects start together toward each other, the distance covered by each is in the ratio of their speeds.
+6. **Head-start catch-up.** Time to catch up = Head-start distance ÷ Relative speed.
+7. **Train crossing a stationary object.** If the object has no length (a pole, a person, a signal), use only the train's length.
+8. **Boats.** Add or subtract the stream speed. Remember that stream speed does not affect still-water speed.
+9. **Race language.** "A beats B by 20 m" means that when A finishes, B is 20 m short. "A beats B by 4 s" means B finishes 4 s after A.
+10. **Reading from options.** Use options to check answers when the equations are lengthy.
+
+### **4. Seven Solved Scenario-Based Examples**
+
+#### **Example 1: The Round Trip**
+
+A person travels 60 km to a town at 30 km/h and returns at 20 km/h. Find the average speed for the whole journey.
+
+- Time going = 60 ÷ 30 = 2 h
+- Time returning = 60 ÷ 20 = 3 h
+- Total distance = 120 km, total time = 5 h
+- Average speed = 120 ÷ 5 = **24 km/h**
+- Shortcut check: \`2 × 30 × 20 ÷ 50 = 24\` ✓
+
+#### **Example 2: Late and Early**
+
+A man walking at 5 km/h reaches his office 12 minutes late. Walking at 6 km/h, he reaches 10 minutes early. Find the distance to his office.
+
+- Total time difference = 12 + 10 = 22 min = 22/60 = 11/30 h
+- Let the distance be *D* km. Then \`D/5 − D/6 = 11/30\`
+- \`D/30 = 11/30\`, so **D = 11 km**
+- Check: \`11/5 = 2.2 h\` and \`11/6 ≈ 1.833 h\`. The difference is \`0.367 h = 22 min\` ✓
+
+#### **Example 3: Train and Platform**
+
+A train 150 m long passes a pole in 15 seconds and crosses a platform in 33 seconds. Find the length of the platform.
+
+- Speed = 150 ÷ 15 = 10 m/s
+- Distance covered while crossing the platform = 10 × 33 = 330 m
+- This equals train length + platform length, so platform = 330 − 150 = **180 m**
+
+#### **Example 4: Two Trains in Opposite Directions**
+
+Two trains 120 m and 180 m long run in opposite directions at 54 km/h and 36 km/h. How long do they take to cross each other?
+
+- Relative speed = 54 + 36 = 90 km/h = \`90 × 5/18 = 25 m/s\`
+- Total length = 120 + 180 = 300 m
+- Time = 300 ÷ 25 = **12 seconds**
+
+#### **Example 5: Boat in a Stream**
+
+A boat covers 24 km upstream in 6 hours and 20 km downstream in 2 hours. Find the speed of the boat in still water and the speed of the stream.
+
+- Upstream speed = 24 ÷ 6 = 4 km/h
+- Downstream speed = 20 ÷ 2 = 10 km/h
+- Still water = (10 + 4) ÷ 2 = **7 km/h**
+- Stream = (10 − 4) ÷ 2 = **3 km/h**
+
+#### **Example 6: Delayed Start Meeting**
+
+Two towns are 300 km apart. A car leaves Town A at 8:00 AM at 40 km/h toward Town B. Another car leaves Town B at 10:00 AM at 60 km/h toward Town A. At what time do they meet?
+
+- By 10:00 AM, car A has covered 40 × 2 = 80 km. Remaining gap = 220 km.
+- Relative speed = 40 + 60 = 100 km/h
+- Time to meet after 10:00 AM = 220 ÷ 100 = 2.2 h = 2 h 12 min
+- Meeting time = **12:12 PM**
+- Check: A travels \`40 × 4.2 = 168 km\` and B travels \`60 × 2.2 = 132 km\`. Total = 300 km ✓
+
+#### **Example 7: The Chase**
+
+A policeman sees a thief 200 m ahead. The thief runs at 10 km/h and the policeman at 11 km/h. How far does the thief run before being caught?
+
+- Relative speed = 11 − 10 = 1 km/h
+- Gap = 200 m = 0.2 km
+- Time to catch = 0.2 ÷ 1 = 0.2 h
+- Distance run by thief = 10 × 0.2 = **2 km**
+- Check: Policeman runs \`11 × 0.2 = 2.2 km\`, which equals 2 km + 0.2 km head start ✓
+
+### **5. Common Mistakes and Tips**
+
+#### **Common Mistakes**
+
+- Using the simple average of speeds for a round trip.
+- Mixing units (km/h with metres, or minutes with hours).
+- Forgetting to add the platform length when a train crosses a platform.
+- Adding the speeds for objects moving in the same direction (or subtracting for opposite).
+- Treating a time difference in minutes as hours without converting.
+- Applying the stream speed to still-water speed instead of to downstream and upstream speeds.
+- Misreading "beats by 20 m" as "beats by 20 seconds".
+
+#### **Tips**
+
+- Write the given data in a small table of Speed, Time and Distance first.
+- Draw a quick diagram for meeting, chase and train problems.
+- If speed changes by a fraction, apply the inverse fraction to time.
+- Convert km/h to m/s only when train lengths are in metres.
+- Always verify by recomputing the distance or time.
+
+### **6. Advanced Placement Practice Questions**
+
+Choose the best option for each placement question and check your answer immediately or reveal the answer key below.
+
+:::practice-mcq speed-time-distance|Advanced Placement
+
+:::spoiler Show Answer Key & Explanations (Q1–Q6)
+| Q | Answer | Explanation |
+| --- | --- | --- |
+| 1 | (b) 48 km/h | \`2 × 40 × 60 ÷ 100 = 48 km/h\`. |
+| 2 | (b) 45 s | Relative speed = 20 km/h = 50/9 m/s. Time = 250 ÷ (50/9) = 45 s. |
+| 3 | (c) 45 km | Downstream = 15, upstream = 9. \`D/15 + D/9 = 8 ⇒ 8D/45 = 8 ⇒ D = 45 km\`. |
+| 4 | (b) 100 s | Relative speed = 10 − 6 = 4 m/s. Time = 400 ÷ 4 = 100 s. |
+| 5 | (c) 60 min | New time = 4/3 of usual, so extra 1/3 of usual time = 20 min ⇒ usual time = 60 min. |
+| 6 | (b) 16 s | B covers the last 20 m in 4 s ⇒ B speed = 5 m/s ⇒ B time = 20 s ⇒ A time = 20 − 4 = 16 s. |
+:::
+
+### **7. Practice Exercises with Answers**
+
+Select the correct option for each of the 10 Speed, Time & Distance exercises below.
+
+:::practice-mcq speed-time-distance|Practice Exercises
+
+:::spoiler Show Exercise Answer Key & Explanations (Q1–Q10)
+| Q | Answer | Solution |
+| --- | --- | --- |
+| 1 | 20 m/s | \`72 × 5/18 = 20 m/s\`. |
+| 2 | 1500 m | \`90 km/h = 25 m/s\`; distance in 60 s = \`25 × 60 = 1500 m\`. |
+| 3 | 9.6 km/h | \`2 × 12 × 8 ÷ (12 + 8) = 192 ÷ 20 = 9.6 km/h\`. |
+| 4 | 42 km/h | Relative speed = 200/20 = 10 m/s = 36 km/h; train speed = 36 + 6 = 42 km/h. |
+| 5 | 50 seconds | Total distance = 300 + 700 = 1000 m; speed = 20 m/s ⇒ 1000 ÷ 20 = 50 seconds. |
+| 6 | 3 hours | Downstream speed = 9 + 3 = 12 km/h; time = 36 ÷ 12 = 3 hours. |
+| 7 | 6 km | \`D = [6 × 8 ÷ (8 − 6)] × (15/60) = 24 × 1/4 = 6 km\`. |
+| 8 | After 5 hours | Relative speed = 12 − 8 = 4 km/h; time = 20 ÷ 4 = 5 hours. |
+| 9 | 45 km/h each | Relative speed = (100 + 100) ÷ 8 = 25 m/s = 90 km/h ⇒ 45 km/h each. |
+| 10 | Still water = 7.5 km/h, stream = 2.5 km/h | Upstream = 5 km/h, downstream = 10 km/h ⇒ still = 7.5, stream = 2.5. |
+:::
+
+**END OF STUDY MATERIAL**`,
+  },
 ];
 
 export const UNIT4_PRACTICE_QUESTIONS: MasteryPracticeQuestion[] = [
@@ -433,5 +650,219 @@ export const UNIT4_PRACTICE_QUESTIONS: MasteryPracticeQuestion[] = [
     correctAnswer: 2,
     explanation:
       'Sum of 3 brothers = 3 × 20 = 60. New total for 4 siblings = 4 × 22 = 88. Sister age = 88 − 60 = 28 years.',
+  },
+
+  // ── TOPIC 2 · SECTION 6: ADVANCED PLACEMENT PRACTICE QUESTIONS (Q1–Q6) ─────
+  {
+    id: 4017,
+    unitId: 'unit-4',
+    topicId: 'speed-time-distance',
+    topicNumber: 2,
+    topicTag: 'Unit 4 · Advanced Placement · Q1',
+    question:
+      'A car covers the first half of a journey at 40 km/h and the second half at 60 km/h. What is its average speed?',
+    options: ['45 km/h', '48 km/h', '50 km/h', '52 km/h'],
+    correctAnswer: 1,
+    explanation:
+      'For equal distances at speeds x and y, average speed = 2xy/(x + y) = (2 × 40 × 60)/(40 + 60) = 4800/100 = 48 km/h.',
+  },
+  {
+    id: 4018,
+    unitId: 'unit-4',
+    topicId: 'speed-time-distance',
+    topicNumber: 2,
+    topicTag: 'Unit 4 · Advanced Placement · Q2',
+    question:
+      'Two trains of lengths 100 m and 150 m run in the same direction at 60 km/h and 40 km/h. The faster train overtakes the slower one completely. How long does this take?',
+    options: ['36 s', '45 s', '54 s', '60 s'],
+    correctAnswer: 1,
+    explanation:
+      'Total distance = 100 + 150 = 250 m. Relative speed = 60 − 40 = 20 km/h = 20 × 5/18 = 50/9 m/s. Time = 250 ÷ (50/9) = 45 s.',
+  },
+  {
+    id: 4019,
+    unitId: 'unit-4',
+    topicId: 'speed-time-distance',
+    topicNumber: 2,
+    topicTag: 'Unit 4 · Advanced Placement · Q3',
+    question:
+      "A boat's speed in still water is 12 km/h and the stream's speed is 3 km/h. The boat goes to a place and comes back in 8 hours. How far is the place?",
+    options: ['36 km', '40 km', '45 km', '48 km'],
+    correctAnswer: 2,
+    explanation:
+      'Downstream = 12 + 3 = 15 km/h and upstream = 12 − 3 = 9 km/h. Solve D/15 + D/9 = 8 ⇒ 8D/45 = 8 ⇒ D = 45 km.',
+  },
+  {
+    id: 4020,
+    unitId: 'unit-4',
+    topicId: 'speed-time-distance',
+    topicNumber: 2,
+    topicTag: 'Unit 4 · Advanced Placement · Q4',
+    question:
+      'Two runners start together from the same point of a circular track 400 m long, running in the same direction at 10 m/s and 6 m/s. After how many seconds will they meet for the first time?',
+    options: ['80 s', '100 s', '120 s', '160 s'],
+    correctAnswer: 1,
+    explanation:
+      'Running in the same direction, relative speed = 10 − 6 = 4 m/s. First meeting time = Track length ÷ Relative speed = 400 ÷ 4 = 100 s.',
+  },
+  {
+    id: 4021,
+    unitId: 'unit-4',
+    topicId: 'speed-time-distance',
+    topicNumber: 2,
+    topicTag: 'Unit 4 · Advanced Placement · Q5',
+    question:
+      'A train running at 3/4 of its usual speed arrives 20 minutes late. What is its usual time for the journey?',
+    options: ['40 min', '50 min', '60 min', '75 min'],
+    correctAnswer: 2,
+    explanation:
+      'At 3/4 speed, new time = 4/3 of usual time. Extra time = 1/3 of usual time = 20 minutes ⇒ usual time = 60 minutes.',
+  },
+  {
+    id: 4022,
+    unitId: 'unit-4',
+    topicId: 'speed-time-distance',
+    topicNumber: 2,
+    topicTag: 'Unit 4 · Advanced Placement · Q6',
+    question:
+      'In a 100 m race, A beats B by 20 m or by 4 seconds. How long does A take to finish the race?',
+    options: ['12 s', '16 s', '18 s', '20 s'],
+    correctAnswer: 1,
+    explanation:
+      "B covers the remaining 20 m in 4 seconds, so B's speed = 5 m/s and B takes 100 ÷ 5 = 20 s. A finishes 4 s earlier in 20 − 4 = 16 s.",
+  },
+
+  // ── TOPIC 2 · SECTION 7: PRACTICE EXERCISES WITH OPTIONS (Q1–Q10) ───────────
+  {
+    id: 4023,
+    unitId: 'unit-4',
+    topicId: 'speed-time-distance',
+    topicNumber: 2,
+    topicTag: 'Unit 4 · Practice Exercises · Ex 1',
+    question: 'Convert 72 km/h into m/s.',
+    options: ['15 m/s', '18 m/s', '20 m/s', '24 m/s'],
+    correctAnswer: 2,
+    explanation: 'Multiply km/h by 5/18: 72 × (5/18) = 4 × 5 = 20 m/s.',
+  },
+  {
+    id: 4024,
+    unitId: 'unit-4',
+    topicId: 'speed-time-distance',
+    topicNumber: 2,
+    topicTag: 'Unit 4 · Practice Exercises · Ex 2',
+    question: 'A car travels at 90 km/h. How many metres does it cover in 1 minute?',
+    options: ['1200 m', '1500 m', '1800 m', '900 m'],
+    correctAnswer: 1,
+    explanation:
+      '90 km/h = 90 × (5/18) = 25 m/s. In 1 minute (60 seconds), distance covered = 25 × 60 = 1500 m.',
+  },
+  {
+    id: 4025,
+    unitId: 'unit-4',
+    topicId: 'speed-time-distance',
+    topicNumber: 2,
+    topicTag: 'Unit 4 · Practice Exercises · Ex 3',
+    question:
+      'A person goes to the office at 12 km/h and returns at 8 km/h. Find the average speed.',
+    options: ['10 km/h', '9.6 km/h', '9.2 km/h', '10.4 km/h'],
+    correctAnswer: 1,
+    explanation:
+      'Using 2xy/(x + y) for equal distance: (2 × 12 × 8) ÷ (12 + 8) = 192 ÷ 20 = 9.6 km/h.',
+  },
+  {
+    id: 4026,
+    unitId: 'unit-4',
+    topicId: 'speed-time-distance',
+    topicNumber: 2,
+    topicTag: 'Unit 4 · Practice Exercises · Ex 4',
+    question:
+      'A train 200 m long crosses a man walking at 6 km/h in the same direction in 20 seconds. Find the speed of the train in km/h.',
+    options: ['36 km/h', '40 km/h', '42 km/h', '48 km/h'],
+    correctAnswer: 2,
+    explanation:
+      'Relative speed = 200 ÷ 20 = 10 m/s = 10 × (18/5) = 36 km/h. Same direction: Train − 6 = 36 ⇒ Train = 42 km/h.',
+  },
+  {
+    id: 4027,
+    unitId: 'unit-4',
+    topicId: 'speed-time-distance',
+    topicNumber: 2,
+    topicTag: 'Unit 4 · Practice Exercises · Ex 5',
+    question:
+      'A train 300 m long running at 72 km/h crosses a tunnel 700 m long. How long does it take?',
+    options: ['35 seconds', '45 seconds', '50 seconds', '55 seconds'],
+    correctAnswer: 2,
+    explanation:
+      'Total distance = 300 + 700 = 1000 m. Speed = 72 × 5/18 = 20 m/s. Time = 1000 ÷ 20 = 50 seconds.',
+  },
+  {
+    id: 4028,
+    unitId: 'unit-4',
+    topicId: 'speed-time-distance',
+    topicNumber: 2,
+    topicTag: 'Unit 4 · Practice Exercises · Ex 6',
+    question:
+      'A boat with still-water speed 9 km/h and stream speed 3 km/h goes 36 km downstream. How long does it take?',
+    options: ['2 hours', '3 hours', '4 hours', '6 hours'],
+    correctAnswer: 1,
+    explanation:
+      'Downstream speed = u + v = 9 + 3 = 12 km/h. Time = 36 ÷ 12 = 3 hours.',
+  },
+  {
+    id: 4029,
+    unitId: 'unit-4',
+    topicId: 'speed-time-distance',
+    topicNumber: 2,
+    topicTag: 'Unit 4 · Practice Exercises · Ex 7',
+    question:
+      'A man walking at 6 km/h reaches 10 minutes late. Walking at 8 km/h, he reaches 5 minutes early. Find the distance.',
+    options: ['4 km', '5 km', '6 km', '8 km'],
+    correctAnswer: 2,
+    explanation:
+      'Total time difference = 10 + 5 = 15 min = 1/4 h. D = [6 × 8 ÷ (8 − 6)] × (1/4) = 24 × 1/4 = 6 km.',
+  },
+  {
+    id: 4030,
+    unitId: 'unit-4',
+    topicId: 'speed-time-distance',
+    topicNumber: 2,
+    topicTag: 'Unit 4 · Practice Exercises · Ex 8',
+    question:
+      'Two persons 20 km apart walk in the same direction at 12 km/h (behind) and 8 km/h (ahead). When will the first catch the second?',
+    options: ['After 3 hours', 'After 4 hours', 'After 5 hours', 'After 6 hours'],
+    correctAnswer: 2,
+    explanation:
+      'Relative speed in the same direction = 12 − 8 = 4 km/h. Catch-up time = 20 ÷ 4 = 5 hours.',
+  },
+  {
+    id: 4031,
+    unitId: 'unit-4',
+    topicId: 'speed-time-distance',
+    topicNumber: 2,
+    topicTag: 'Unit 4 · Practice Exercises · Ex 9',
+    question:
+      'Two trains of 100 m each run in opposite directions at equal speeds and cross each other in 8 seconds. Find the speed of each in km/h.',
+    options: ['36 km/h each', '40 km/h each', '45 km/h each', '50 km/h each'],
+    correctAnswer: 2,
+    explanation:
+      'Total distance = 100 + 100 = 200 m. Relative speed (2S) = 200 ÷ 8 = 25 m/s = 90 km/h ⇒ each speed S = 45 km/h.',
+  },
+  {
+    id: 4032,
+    unitId: 'unit-4',
+    topicId: 'speed-time-distance',
+    topicNumber: 2,
+    topicTag: 'Unit 4 · Practice Exercises · Ex 10',
+    question:
+      "A man rows 30 km upstream in 6 hours and 30 km downstream in 3 hours. Find his speed in still water and the stream's speed.",
+    options: [
+      'Still water = 7.5 km/h, stream = 2.5 km/h',
+      'Still water = 8 km/h, stream = 2 km/h',
+      'Still water = 7 km/h, stream = 3 km/h',
+      'Still water = 6.5 km/h, stream = 2.5 km/h',
+    ],
+    correctAnswer: 0,
+    explanation:
+      'Upstream = 30 ÷ 6 = 5 km/h; downstream = 30 ÷ 3 = 10 km/h. Still water = (10 + 5)/2 = 7.5 km/h; stream = (10 − 5)/2 = 2.5 km/h.',
   },
 ];

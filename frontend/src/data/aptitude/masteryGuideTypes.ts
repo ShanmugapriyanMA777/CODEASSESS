@@ -64,7 +64,8 @@ export type SpecialDiagramType =
   | 'probability_paths'
   | 'modular_arithmetic'
   | 'percentage_base_flow'
-  | 'ages_timeline';
+  | 'ages_timeline'
+  | 'std_motion_grid';
 
 export interface TopicVisualSpec {
   topicId: string;

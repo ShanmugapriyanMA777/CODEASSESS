@@ -1097,6 +1097,11 @@ export const TopicSpecialDiagram: React.FC<{
             { title: 'Direct Ratio Shift k', color: 'indigo', detail: 'Present a:b, after t yrs c:d ⇒ k = t(c−d)/(ad−bc) · n yrs ago: t=n, use (d−c).' },
             { title: 'Group Sum & Replacement', color: 'emerald', detail: 'Sum after t yrs = Present + m·t · Replace 1 in m: New − Old = m × ΔAverage.' },
           ],
+          std_motion_grid: [
+            { title: 'Units & Equal-D Average', color: 'sky', detail: 'km/h × 5/18 = m/s · Speed × a/b ⇒ Time × b/a · Equal-D avg = 2xy/(x + y).' },
+            { title: 'Relative Speed & Trains', color: 'indigo', detail: 'Opposite: S₁ + S₂ · Same: |S₁ − S₂| · Train crossing adds L₁ + L₂ (or Platform).' },
+            { title: 'Boats, Streams & Tracks', color: 'emerald', detail: 'Still = (Down + Up)/2 · Stream = (Down − Up)/2 · Circular Meet = L ÷ Rel Speed.' },
+          ],
         };
         const cards = QUANT_VISUAL_CARDS[type] || [
           { title: '1. Recognise Trigger', color: 'sky', detail: 'Spot exact base/denominator before computing.' },
