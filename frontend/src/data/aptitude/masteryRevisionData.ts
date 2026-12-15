@@ -47,11 +47,11 @@ export const MASTERY_UNITS: MasteryUnitMeta[] = [
     unitNumber: 4,
     title: 'Unit 4: Quantitative Aptitude – Advanced Problems I',
     shortTitle: 'Unit 4 · Quant Advanced I',
-    subtitle: 'Ages, Speed-Time-Distance & Arithmetic Progression · 48 Interactive MCQs',
-    badge: 'Topics 1–3 · 48 Interactive MCQs',
+    subtitle: 'Ages, Speed-Time-Distance, AP & Ratio and Proportion · 64 Interactive MCQs',
+    badge: 'Topics 1–4 · 64 Interactive MCQs',
     description:
-      'Quantitative Aptitude, Advanced Problems I: Problems on Ages, Speed, Time & Distance (trains, boats & races), and Arithmetic Progression (AP sums, means & multiples) — 21 scenario examples & 48 interactive MCQs.',
-    chapterRange: 'Topics 1–3',
+      'Quantitative Aptitude, Advanced Problems I: Problems on Ages, Speed, Time & Distance, Arithmetic Progression (AP), and Ratio & Proportion — 28 scenario examples & 64 interactive MCQs.',
+    chapterRange: 'Topics 1–4',
     route: '/student/aptitude/unit-4',
   },
 ];
@@ -214,6 +214,13 @@ export const FORMULA_SHEET_ROWS: QuickRevisionRow[] = [
     topic: '3. Arithmetic Progression (AP)',
     mainSkill: 'nth term, finite sums, equidistant pairs, symmetric selection & multiples',
     trick: 'aₙ = a+(n−1)d · n = (l−a)/d + 1 · Sₙ = (n/2)(a+l) · Sₙ = An²+Bn ⇒ d=2A, a=A+B',
+  },
+  {
+    no: 25,
+    unitId: 'unit-4',
+    topic: '4. Ratio and Proportion',
+    mainSkill: 'Linking ratios, proportionals, componendo-dividendo, variation & mixtures',
+    trick: 'Mean √(ab) · 3rd b²/a · 4th bc/a · (x+y)/(x−y) = k ⇒ x/y = (k+1)/(k−1) · Lock unchanged mixture part',
   },
 ];
 

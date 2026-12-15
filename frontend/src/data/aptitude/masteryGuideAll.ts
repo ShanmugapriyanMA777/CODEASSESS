@@ -123,6 +123,9 @@ const LEGACY_TOPIC_ALIASES: Record<string, string> = {
   'speed-and-distance': 'speed-time-distance',
   ap: 'arithmetic-progression',
   'arithmetic-progressions': 'arithmetic-progression',
+  ratio: 'ratio-and-proportion',
+  proportion: 'ratio-and-proportion',
+  'ratio-proportion': 'ratio-and-proportion',
 };
 
 export function resolveTopicId(rawId?: string): string | undefined {

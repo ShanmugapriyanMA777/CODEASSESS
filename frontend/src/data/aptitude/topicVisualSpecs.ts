@@ -1527,4 +1527,66 @@ export const TOPIC_VISUAL_SPECS: Record<string, TopicVisualSpec> = {
       ],
     },
   },
+
+  'ratio-and-proportion': {
+    topicId: 'ratio-and-proportion',
+    specialDiagram: 'ratio_proportion_grid',
+    specialDiagramTitle: 'Ratio & Proportion: Unit Alignment, Proportionals, Componendo-Dividendo & Mixtures',
+    mindMap: {
+      centerTitle: 'Ratio & Proportion',
+      centerSubtitle: 'a : b = a/b · ad = bc · Same Units & Constant Anchors',
+      branches: [
+        {
+          title: 'Proportionals & Powers',
+          color: 'sky',
+          items: [
+            'Mean proportional: √(ab) (b² = ac)',
+            'Third: b²/a · Fourth: bc/a',
+            'Compounded: (a:b)×(c:d) = ac : bd',
+            'Duplicate: a²:b² · Triplicate: a³:b³',
+          ],
+        },
+        {
+          title: 'Linking & Componendo-Div.',
+          color: 'indigo',
+          items: [
+            'Link A:B & B:C ⇒ equalize B (LCM)',
+            '(a+b)/(a−b) = m/n ⇒ a/b = (m+n)/(m−n)',
+            'Shares in a:b:c ⇒ N×a/(a+b+c)',
+            'Equal units × Unit value (coins)',
+          ],
+        },
+        {
+          title: 'Direct vs Inverse Variation',
+          color: 'emerald',
+          items: [
+            'Direct: y = kx ⇒ x₁/y₁ = x₂/y₂',
+            'Inverse: xy = k ⇒ x₁y₁ = x₂y₂',
+            'Workers × Days = Constant Work',
+            'Speed : Time = a : b ⇔ b : a',
+          ],
+        },
+        {
+          title: 'Mixtures & Shifts',
+          color: 'amber',
+          items: [
+            'Lock unchanged component (milk/acid)!',
+            'Weighted mix = Σ fractionᵢ × qtyᵢ',
+            'Sum S: 1 unit = S÷(a+b) · Diff d: d÷|a−b|',
+            'Order & identical units come first!',
+          ],
+        },
+      ],
+    },
+    flowchart: {
+      title: 'Ratio, Proportion & Mixture Solving Flowchart',
+      subtitle: 'Pick unit-value scaling, B-linking, or invariant mixture locking',
+      steps: [
+        { id: 'rp1', type: 'start', title: 'Match Physical Units & Term Order', detail: 'Convert km/m, ₹/paise, hours/min cleanly before writing a : b.', color: 'emerald' },
+        { id: 'rp2', type: 'decision', title: 'Chaining Ratios, Mixture Shift, or Variation?', detail: 'Identify whether terms chain across A:B:C, hold one ingredient constant, or vary inversely.', color: 'amber', yesBranch: { label: 'LINK / MIXTURE', outcome: 'Chain A:B & B:C by LCM(B) · Lock unchanged mixture component first' }, noBranch: { label: 'VARIATION / ALGEBRA', outcome: 'Inverse: x₁y₁ = x₂y₂ · Componendo-div: (x+y)/(x−y) = k ⇒ x/y' } },
+        { id: 'rp3', type: 'process', title: 'Find Value of 1 Ratio Unit (k)', detail: 'Solve for k from sum, difference, coin value, or cross-product ad = bc.', color: 'sky' },
+        { id: 'rp4', type: 'end', title: 'Scale Back & Recompute Ratio Check', detail: 'Verify every share/quantity reproduces original and shifted ratios.', color: 'emerald' },
+      ],
+    },
+  },
 };

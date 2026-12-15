@@ -1107,6 +1107,11 @@ export const TopicSpecialDiagram: React.FC<{
             { title: 'Sum & Sₙ = An² + Bn Trick', color: 'indigo', detail: 'Sₙ = (n/2)(a + l) = n × middle term (odd n) · Sₙ = An² + Bn ⇒ d = 2A, a = A + B.' },
             { title: 'Symmetric Selection', color: 'emerald', detail: '3 terms: a − d, a, a + d · 4 terms: a ± d, a ± 3d · k means in [a, b]: d = (b − a)/(k + 1).' },
           ],
+          ratio_proportion_grid: [
+            { title: 'Proportionals & Linking', color: 'sky', detail: 'Mean √(ab) · Third b²/a · Fourth bc/a · Link A:B & B:C via LCM(B).' },
+            { title: 'Variation & Componendo-Div.', color: 'indigo', detail: 'Direct x₁/y₁ = x₂/y₂ · Inverse x₁y₁ = x₂y₂ · (a+b)/(a−b) = m/n ⇒ a/b = (m+n)/(m−n).' },
+            { title: 'Mixtures & Coin Value Units', color: 'emerald', detail: 'Lock unchanged ingredient units! Coins: sum(count_unit × face_value) = 1 unit ₹.' },
+          ],
         };
         const cards = QUANT_VISUAL_CARDS[type] || [
           { title: '1. Recognise Trigger', color: 'sky', detail: 'Spot exact base/denominator before computing.' },

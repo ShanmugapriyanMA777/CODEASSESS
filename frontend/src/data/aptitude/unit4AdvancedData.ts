@@ -628,6 +628,219 @@ Select the correct option for each of the 10 Arithmetic Progression exercises be
 
 **END OF STUDY MATERIAL**`,
   },
+  {
+    id: 'ratio-and-proportion',
+    unitId: 'unit-4',
+    partLabel: 'Unit 4 · Quantitative Aptitude, Advanced Problems I',
+    number: 4,
+    title: '4. Ratio and Proportion',
+    shortTitle: 'Ratio & Proportion',
+    difficulty: 'Placement Core',
+    subtopics: [
+      makeSubTopic('1. Concept Explanation'),
+      makeSubTopic('2. Important Formulas'),
+      makeSubTopic('3. Shortcut Techniques and Tricks'),
+      makeSubTopic('4. Seven Solved Scenario-Based Examples'),
+      makeSubTopic('5. Common Mistakes and Tips'),
+      makeSubTopic('6. Advanced Placement Practice Questions'),
+      makeSubTopic('7. Practice Exercises with Answers'),
+    ],
+    markdown: `:::pdf-hero
+RATIO AND PROPORTION
+Quantitative Aptitude · Advanced Problems I
+Unit Alignment • Direct & Inverse Variation • Mean, Third & Fourth Proportionals • Componendo-Dividendo • Mixtures
+:::
+
+### **1. Concept Explanation**
+
+A **ratio** compares two quantities of the same kind by division. The ratio of *a* to *b* is written \`a : b\` or \`a/b\` (with \`b ≠ 0\`). A **proportion** is an equation stating that two ratios are equal: \`a : b = c : d\`.
+
+#### **KEY IDEAS**
+
+1. **Order matters.** \`3 : 4\` is not the same as \`4 : 3\`.
+2. **Units must match.** Convert both quantities to the same unit before forming a ratio.
+3. **Equivalent ratios.** Multiplying or dividing both terms by the same non-zero number keeps the ratio unchanged.
+4. **Ratio has no unit.** It is a pure number.
+5. **Types of proportion:**
+  - **Direct proportion:** if one quantity increases, the other increases in the same ratio (\`y = kx\`).
+  - **Inverse proportion:** if one increases, the other decreases (\`xy = k\`).
+  - **Continued proportion:** \`a : b = b : c\`, where *b* is the mean proportional between *a* and *c*.
+6. **Compounded ratio:** the product of ratios. The compound of \`a : b\` and \`c : d\` is \`ac : bd\`.
+
+#### **METHOD**
+
+1. Express the quantities as ratio units (*ak*, *bk*).
+2. Translate each condition into an equation.
+3. Solve for *k* and then for the required quantity.
+4. Verify against the original conditions.
+
+:::callout
+Golden Rule: Always convert quantities to identical units before comparing. When chaining A:B and B:C, match B's unit value; when updating a mixture, lock the ingredient whose quantity does NOT change!
+:::
+
+### **2. Important Formulas**
+
+| Concept | Formula |
+| --- | --- |
+| Ratio | \`a : b = a/b\` |
+| Proportion | \`a : b = c : d ⇔ ad = bc\` |
+| Mean proportional of *a* and *b* | \`√(ab)\` |
+| Third proportional to *a* and *b* | \`b²/a\` |
+| Fourth proportional to *a*, *b*, *c* | \`bc/a\` |
+| Compounded ratio | \`(a : b) × (c : d) = ac : bd\` |
+| Duplicate ratio of \`a : b\` | \`a² : b²\` |
+| Triplicate ratio of \`a : b\` | \`a³ : b³\` |
+| Sub-duplicate ratio | \`√a : √b\` |
+| Componendo | \`a/b = c/d ⇒ (a + b)/b = (c + d)/d\` |
+| Dividendo | \`a/b = c/d ⇒ (a − b)/b = (c − d)/d\` |
+| Componendo-dividendo | \`a/b = c/d ⇒ (a + b)/(a − b) = (c + d)/(c − d)\` |
+| Dividing *N* in ratio \`a : b : c\` | Shares = \`Na/(a+b+c), Nb/(a+b+c), Nc/(a+b+c)\` |
+| Direct variation | \`x₁/y₁ = x₂/y₂\` |
+| Inverse variation | \`x₁ × y₁ = x₂ × y₂\` |
+| Ratio of \`a:b\` and \`b:c\` combined | \`a : b : c\` (make the *b* value equal) |
+| Mixture, adding *x* to \`a : b\` to get \`c : d\` | \`(a + x)/b = c/d\` (when only the first term changes) |
+| Equal quantities from mixtures | Compare the ratio of each ingredient in total |
+
+### **3. Shortcut Techniques and Tricks**
+
+1. **Ratio-unit method.** Write the quantities as *ak* and *bk*. This reduces two unknowns to one.
+2. **Linking ratios.** For \`A : B = 2 : 3\` and \`B : C = 4 : 5\`, multiply the first by 4 and the second by 3: \`A : B : C = 8 : 12 : 15\`.
+3. **Cross-multiplication.** Solve \`a : b = c : d\` by \`ad = bc\`.
+4. **Componendo-dividendo.** Use it when the equation has the form \`(x + y)/(x − y) = number\`.
+5. **Unchanged quantity.** If one quantity does not change while the ratio shifts, make that quantity's units equal in both ratios.
+6. **Difference method.** If the ratio is \`a : b\` and the difference is *d*, one unit = \`d ÷ (a − b)\`.
+7. **Sum method.** If the ratio is \`a : b\` and the total is *S*, one unit = \`S ÷ (a + b)\`.
+8. **Inverse ratio for work, speed and time.** For a fixed total, a quantity in ratio \`a : b\` needs time in ratio \`b : a\`.
+9. **Mean proportional check.** If *b* is the mean proportional of *a* and *c*, then \`b² = ac\`.
+10. **Using options.** Test options against the given ratio conditions when the equations are heavy.
+
+### **4. Seven Solved Scenario-Based Examples**
+
+#### **Example 1: Dividing an Amount**
+
+₹7,200 is divided among A, B and C in the ratio \`2 : 3 : 4\`. Find each share.
+
+- Total units = \`2 + 3 + 4 = 9\`
+- One unit = \`7200 ÷ 9 = ₹800\`
+- A = \`2 × 800\` = **₹1,600**, B = \`3 × 800\` = **₹2,400**, C = \`4 × 800\` = **₹3,200**
+- Check: \`1600 + 2400 + 3200 = 7200\` ✓
+
+#### **Example 2: Linking Two Ratios**
+
+\`A : B = 2 : 3\` and \`B : C = 4 : 5\`. Find \`A : B : C\` and the value of A if C = 150.
+
+- Make B equal in both ratios (LCM of 3 and 4 = 12).
+- \`A : B = 2 : 3 = 8 : 12\` and \`B : C = 4 : 5 = 12 : 15\`
+- So \`A : B : C\` = **8 : 12 : 15**
+- C = 15 units = 150, so one unit = 10
+- **A = 80**
+
+#### **Example 3: Ratio After Adding a Number**
+
+What number must be added to each of 6, 15, 20 and 43 so that the resulting numbers are in proportion?
+
+- Let the number be *x*. Then \`(6 + x) : (15 + x) = (20 + x) : (43 + x)\`
+- \`(6 + x)(43 + x) = (15 + x)(20 + x)\`
+- \`258 + 49x + x² = 300 + 35x + x²\`
+- \`14x = 42\`, so **x = 3**
+- Check: \`9 : 18 = 1 : 2\` and \`23 : 46 = 1 : 2\` ✓
+
+#### **Example 4: Ratio of Ages and Money**
+
+The ratio of the incomes of two people is \`5 : 4\` and the ratio of their expenditures is \`3 : 2\`. Each saves ₹1,600. Find their incomes.
+
+- Incomes: *5x* and *4x*. Expenditures: *3y* and *2y*.
+- \`5x − 3y = 1600\` and \`4x − 2y = 1600\`
+- From the second, \`y = 2x − 800\`
+- Substitute: \`5x − 3(2x − 800) = 1600\`, so \`−x + 2400 = 1600\`, giving \`x = 800\`
+- Incomes: \`5 × 800\` = **₹4,000** and \`4 × 800\` = **₹3,200**
+- Check: expenditures = *3y* and *2y* with *y = 800* (₹2,400 and ₹1,600); savings are ₹1,600 each ✓
+
+#### **Example 5: Mixture Problem**
+
+A mixture of 70 litres contains milk and water in the ratio \`5 : 2\`. How much water must be added to make the ratio \`5 : 3\`?
+
+- Milk = \`70 × 5/7 = 50 L\` and water = \`20 L\`
+- Milk stays 50 L. For ratio \`5 : 3\`, water should be \`50 × 3/5 = 30 L\`
+- Water to add = \`30 − 20\` = **10 litres**
+- Check: \`50 : 30 = 5 : 3\` ✓
+
+#### **Example 6: Inverse Proportion**
+
+12 workers complete a job in 18 days. How many workers are needed to complete the same job in 8 days?
+
+- Workers and days are inversely proportional: \`12 × 18 = w × 8\`
+- \`w = 216 ÷ 8\` = **27 workers**
+- Check: \`27 × 8 = 216 = 12 × 18\` ✓
+
+#### **Example 7: Componendo-Dividendo**
+
+If \`(x + y)/(x − y) = 7/3\`, find \`x : y\`.
+
+- Apply componendo-dividendo: \`x/y = (7 + 3)/(7 − 3) = 10/4\`
+- **x : y = 5 : 2**
+- Check: with *x = 5* and *y = 2*, \`(5 + 2)/(5 − 2) = 7/3\` ✓
+
+### **5. Common Mistakes and Tips**
+
+#### **Common Mistakes**
+
+- Writing the ratio in the wrong order.
+- Comparing quantities with different units (for example metres and centimetres).
+- Adding the same number to both terms and expecting the ratio to stay the same.
+- Forgetting to make the common term equal when combining ratios.
+- Using direct proportion where the relationship is inverse (workers and days, speed and time).
+- Treating the total of the ratio as a quantity (taking \`2 + 3 = 5\` as the amount instead of the number of units).
+- Applying componendo-dividendo with the signs reversed.
+
+#### **Tips**
+
+- Always find the value of one unit first.
+- Convert to the same unit before forming a ratio.
+- In mixture problems, track the quantity that stays unchanged.
+- Check the final answer by recomputing the ratio.
+- Ask "direct or inverse?" before setting up any proportion.
+
+### **6. Advanced Placement Practice Questions**
+
+Choose the best option for each placement question and check your answer immediately or reveal the answer key below.
+
+:::practice-mcq ratio-and-proportion|Advanced Placement
+
+:::spoiler Show Answer Key & Explanations (Q1–Q6)
+| Q | Answer | Explanation |
+| --- | --- | --- |
+| 1 | (a) ₹6,000 | \`(3k + 2000)/(5k + 2000) = 2/3 ⇒ 9k + 6000 = 10k + 4000 ⇒ k = 2000 ⇒ A = ₹6,000\`. |
+| 2 | (a) 5 : 12 | \`A : B : C = 15 : 20 : 24\` and \`C : D = 24 : 36 ⇒ A : D = 15 : 36 = 5 : 12\`. |
+| 3 | (b) 12 | Mean proportional = \`√(9 × 16) = √144 = 12\`. |
+| 4 | (c) 120 | Value per unit = \`3×1 + 4×0.5 + 8×0.25 = ₹7\`; \`210 ÷ 7 = 30 units\`; 50p coins = \`4 × 30 = 120\`. |
+| 5 | (c) 140 | Boys = *7k*, girls = *5k*. \`7k/(5k + 20) = 7/6 ⇒ 6k = 5k + 20 ⇒ k = 20 ⇒ Boys = 140\`. |
+| 6 | (b) 18 : 7 | Milk = \`2(3/5) + 3(4/5) = 18/5\`; Water = \`2(2/5) + 3(1/5) = 7/5\`; Ratio = \`18 : 7\`. |
+:::
+
+### **7. Practice Exercises with Answers**
+
+Select the correct option for each of the 10 Ratio and Proportion exercises below.
+
+:::practice-mcq ratio-and-proportion|Practice Exercises
+
+:::spoiler Show Exercise Answer Key & Explanations (Q1–Q10)
+| Q | Answer | Solution |
+| --- | --- | --- |
+| 1 | A = ₹280, B = ₹420, C = ₹560 | \`2 + 3 + 4 = 9 units = ₹1,260 ⇒ 1 unit = ₹140 ⇒ 280, 420, 560\`. |
+| 2 | 27 | Fourth proportional = \`9 × 12 ÷ 4 = 27\`. |
+| 3 | 81 | Third proportional = \`36² ÷ 16 = 1296 ÷ 16 = 81\`. |
+| 4 | 6 : 8 : 9 | \`a : b = 3 : 4 = 6 : 8\` and \`b : c = 8 : 9 ⇒ 6 : 8 : 9\`. |
+| 5 | 15 and 25 | \`3 : 5\` shifts +2 units (+10) to \`5 : 7 ⇒ 1 unit = 5 ⇒ 15 and 25\`. |
+| 6 | 24 : 35 | \`(2 × 4 × 9) : (3 × 5 × 7) = 72 : 105 = 24 : 35\`. |
+| 7 | 3 : 2 | Componendo-dividendo: \`a/b = (5 + 1)/(5 − 1) = 6/4 = 3 : 2\`. |
+| 8 | 10 litres | Milk = 30 L, water = 10 L; for \`3 : 2\`, water must be 20 L ⇒ add 10 litres. |
+| 9 | 12 days | \`15 × 20 = 25 × d ⇒ d = 300 ÷ 25 = 12 days\`. |
+| 10 | 30 | \`A : B : C = 10 : 15 : 24\` (49 units = 98 ⇒ 1 unit = 2); second = \`15 × 2 = 30\`. |
+:::
+
+**END OF STUDY MATERIAL**`,
+  },
 ];
 
 export const UNIT4_PRACTICE_QUESTIONS: MasteryPracticeQuestion[] = [
@@ -1281,5 +1494,214 @@ export const UNIT4_PRACTICE_QUESTIONS: MasteryPracticeQuestion[] = [
     correctAnswer: 1,
     explanation:
       'Let the terms be a − d, a, a + d. Sum = 3a = 21 ⇒ a = 7. Product 7(49 − d²) = 315 ⇒ 49 − d² = 45 ⇒ d = ±2, giving 5, 7, 9.',
+  },
+
+  // ── TOPIC 4 · SECTION 6: ADVANCED PLACEMENT PRACTICE QUESTIONS (Q1–Q6) ─────
+  {
+    id: 4049,
+    unitId: 'unit-4',
+    topicId: 'ratio-and-proportion',
+    topicNumber: 4,
+    topicTag: 'Unit 4 · Advanced Placement · Q1',
+    question:
+      "The ratio of A's and B's salaries is 3 : 5. If each receives a raise of ₹2,000, the ratio becomes 2 : 3. Find A's original salary.",
+    options: ['₹6,000', '₹8,000', '₹10,000', '₹12,000'],
+    correctAnswer: 0,
+    explanation:
+      '(3k + 2000)/(5k + 2000) = 2/3 ⇒ 9k + 6000 = 10k + 4000 ⇒ k = 2000. Therefore A’s original salary = 3 × 2000 = ₹6,000.',
+  },
+  {
+    id: 4050,
+    unitId: 'unit-4',
+    topicId: 'ratio-and-proportion',
+    topicNumber: 4,
+    topicTag: 'Unit 4 · Advanced Placement · Q2',
+    question: 'A : B = 3 : 4, B : C = 5 : 6 and C : D = 2 : 3. Find A : D.',
+    options: ['5 : 12', '5 : 8', '1 : 2', '3 : 8'],
+    correctAnswer: 0,
+    explanation:
+      'Make B equal at 20: A : B : C = 15 : 20 : 24. Then C : D = 2 : 3 = 24 : 36, so A : D = 15 : 36 = 5 : 12.',
+  },
+  {
+    id: 4051,
+    unitId: 'unit-4',
+    topicId: 'ratio-and-proportion',
+    topicNumber: 4,
+    topicTag: 'Unit 4 · Advanced Placement · Q3',
+    question: 'The mean proportional between 9 and 16 is:',
+    options: ['11', '12', '12.5', '14'],
+    correctAnswer: 1,
+    explanation:
+      'The mean proportional of a and b is √(ab) = √(9 × 16) = √144 = 12.',
+  },
+  {
+    id: 4052,
+    unitId: 'unit-4',
+    topicId: 'ratio-and-proportion',
+    topicNumber: 4,
+    topicTag: 'Unit 4 · Advanced Placement · Q4',
+    question:
+      'A bag contains ₹1, 50 paise and 25 paise coins in the ratio 3 : 4 : 8. The total value is ₹210. How many 50 paise coins are there?',
+    options: ['80', '100', '120', '160'],
+    correctAnswer: 2,
+    explanation:
+      'Value per unit: 3 × ₹1 + 4 × ₹0.50 + 8 × ₹0.25 = 3 + 2 + 2 = ₹7 per unit. Units = 210 ÷ 7 = 30. Number of 50 paise coins = 4 × 30 = 120.',
+  },
+  {
+    id: 4053,
+    unitId: 'unit-4',
+    topicId: 'ratio-and-proportion',
+    topicNumber: 4,
+    topicTag: 'Unit 4 · Advanced Placement · Q5',
+    question:
+      'In a school, the ratio of boys to girls is 7 : 5. If 20 more girls join, the ratio becomes 7 : 6. Find the original number of boys.',
+    options: ['100', '120', '140', '160'],
+    correctAnswer: 2,
+    explanation:
+      'Boys = 7k and girls = 5k. Since 7k/(5k + 20) = 7/6, adding 20 girls increases girls by 1 unit (k = 20). Original boys = 7 × 20 = 140.',
+  },
+  {
+    id: 4054,
+    unitId: 'unit-4',
+    topicId: 'ratio-and-proportion',
+    topicNumber: 4,
+    topicTag: 'Unit 4 · Advanced Placement · Q6',
+    question:
+      'Two vessels contain milk and water in the ratios 3 : 2 and 4 : 1. They are mixed in the ratio 2 : 3. Find the ratio of milk to water in the final mixture.',
+    options: ['9 : 6', '18 : 7', '3 : 2', '9 : 4'],
+    correctAnswer: 1,
+    explanation:
+      'Take 2 parts of the first (3/5 milk, 2/5 water) and 3 parts of the second (4/5 milk, 1/5 water). Milk = 6/5 + 12/5 = 18/5; Water = 4/5 + 3/5 = 7/5 ⇒ Ratio = 18 : 7.',
+  },
+
+  // ── TOPIC 4 · SECTION 7: PRACTICE EXERCISES WITH OPTIONS (Q1–Q10) ───────────
+  {
+    id: 4055,
+    unitId: 'unit-4',
+    topicId: 'ratio-and-proportion',
+    topicNumber: 4,
+    topicTag: 'Unit 4 · Practice Exercises · Ex 1',
+    question: 'Divide ₹1,260 among A, B and C in the ratio 2 : 3 : 4.',
+    options: [
+      'A = ₹240, B = ₹360, C = ₹660',
+      'A = ₹280, B = ₹420, C = ₹560',
+      'A = ₹300, B = ₹420, C = ₹540',
+      'A = ₹260, B = ₹400, C = ₹600',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Total units = 2 + 3 + 4 = 9. One unit = 1260 ÷ 9 = ₹140. Shares are A = ₹280, B = ₹420, C = ₹560.',
+  },
+  {
+    id: 4056,
+    unitId: 'unit-4',
+    topicId: 'ratio-and-proportion',
+    topicNumber: 4,
+    topicTag: 'Unit 4 · Practice Exercises · Ex 2',
+    question: 'Find the fourth proportional to 4, 9 and 12.',
+    options: ['24', '27', '32', '36'],
+    correctAnswer: 1,
+    explanation:
+      'Fourth proportional to a, b, c is (b × c) ÷ a = (9 × 12) ÷ 4 = 27.',
+  },
+  {
+    id: 4057,
+    unitId: 'unit-4',
+    topicId: 'ratio-and-proportion',
+    topicNumber: 4,
+    topicTag: 'Unit 4 · Practice Exercises · Ex 3',
+    question: 'Find the third proportional to 16 and 36.',
+    options: ['64', '72', '81', '90'],
+    correctAnswer: 2,
+    explanation:
+      'Third proportional to a and b is b² ÷ a = 36² ÷ 16 = 1296 ÷ 16 = 81.',
+  },
+  {
+    id: 4058,
+    unitId: 'unit-4',
+    topicId: 'ratio-and-proportion',
+    topicNumber: 4,
+    topicTag: 'Unit 4 · Practice Exercises · Ex 4',
+    question: 'If a : b = 3 : 4 and b : c = 8 : 9, find a : b : c.',
+    options: ['3 : 4 : 9', '6 : 8 : 9', '6 : 9 : 8', '8 : 6 : 9'],
+    correctAnswer: 1,
+    explanation:
+      'Scale a : b = 3 : 4 by 2 to match b = 8, giving a : b = 6 : 8 and b : c = 8 : 9 ⇒ a : b : c = 6 : 8 : 9.',
+  },
+  {
+    id: 4059,
+    unitId: 'unit-4',
+    topicId: 'ratio-and-proportion',
+    topicNumber: 4,
+    topicTag: 'Unit 4 · Practice Exercises · Ex 5',
+    question:
+      'The ratio of two numbers is 3 : 5. If 10 is added to each, the ratio becomes 5 : 7. Find the numbers.',
+    options: ['12 and 20', '15 and 25', '18 and 30', '21 and 35'],
+    correctAnswer: 1,
+    explanation:
+      'Both terms grow from 3:5 to 5:7 (+2 units = +10 ⇒ 1 unit = 5). Numbers are 3×5 = 15 and 5×5 = 25.',
+  },
+  {
+    id: 4060,
+    unitId: 'unit-4',
+    topicId: 'ratio-and-proportion',
+    topicNumber: 4,
+    topicTag: 'Unit 4 · Practice Exercises · Ex 6',
+    question: 'Find the compounded ratio of 2 : 3, 4 : 5 and 9 : 7.',
+    options: ['18 : 35', '24 : 35', '16 : 35', '24 : 25'],
+    correctAnswer: 1,
+    explanation:
+      'Compounded ratio = (2 × 4 × 9) : (3 × 5 × 7) = 72 : 105 = 24 : 35.',
+  },
+  {
+    id: 4061,
+    unitId: 'unit-4',
+    topicId: 'ratio-and-proportion',
+    topicNumber: 4,
+    topicTag: 'Unit 4 · Practice Exercises · Ex 7',
+    question: 'If (a + b)/(a − b) = 5/1, find a : b.',
+    options: ['2 : 1', '3 : 2', '5 : 3', '4 : 3'],
+    correctAnswer: 1,
+    explanation:
+      'By componendo-dividendo, a/b = (5 + 1)/(5 − 1) = 6/4 = 3 : 2.',
+  },
+  {
+    id: 4062,
+    unitId: 'unit-4',
+    topicId: 'ratio-and-proportion',
+    topicNumber: 4,
+    topicTag: 'Unit 4 · Practice Exercises · Ex 8',
+    question:
+      'A mixture of 40 litres has milk and water in the ratio 3 : 1. How much water should be added to make the ratio 3 : 2?',
+    options: ['8 litres', '10 litres', '12 litres', '15 litres'],
+    correctAnswer: 1,
+    explanation:
+      'Milk = 40 × 3/4 = 30 L, water = 10 L. Milk stays 30 L, so for 3 : 2 water needs to be 20 L ⇒ add 20 − 10 = 10 litres.',
+  },
+  {
+    id: 4063,
+    unitId: 'unit-4',
+    topicId: 'ratio-and-proportion',
+    topicNumber: 4,
+    topicTag: 'Unit 4 · Practice Exercises · Ex 9',
+    question:
+      '15 men can finish a job in 20 days. How many days will 25 men take?',
+    options: ['10 days', '12 days', '15 days', '16 days'],
+    correctAnswer: 1,
+    explanation:
+      'Men and days vary inversely: 15 × 20 = 25 × d ⇒ d = 300 ÷ 25 = 12 days.',
+  },
+  {
+    id: 4064,
+    unitId: 'unit-4',
+    topicId: 'ratio-and-proportion',
+    topicNumber: 4,
+    topicTag: 'Unit 4 · Practice Exercises · Ex 10',
+    question:
+      'The sum of three numbers is 98. The ratio of the first to the second is 2 : 3 and the second to the third is 5 : 8. Find the second number.',
+    options: ['20', '25', '30', '48'],
+    correctAnswer: 2,
+    explanation:
+      'Match second term at LCM(3, 5) = 15: A : B : C = 10 : 15 : 24 (sum = 49 units). Since 49 units = 98, 1 unit = 2 and the second number = 15 × 2 = 30.',
   },
 ];

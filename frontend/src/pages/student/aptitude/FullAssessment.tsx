@@ -99,15 +99,15 @@ export const FullAssessment: React.FC = () => {
     {
       id: 'unit-4-ages-mock',
       categoryKey: 'unit-4-quant',
-      title: 'Unit 4 Mock Test: Advanced Problems I (Ages, STD & AP)',
+      title: 'Unit 4 Mock Test: Advanced Problems I (Ages, STD, AP & Ratio)',
       description:
-        'Timed Unit 4 Advanced Problems I placement mock covering Problems on Ages, Speed, Time & Distance (trains, boats, circular tracks & races), and Arithmetic Progression (AP).',
-      durationMinutes: 75,
-      totalQuestions: 72,
-      totalMarks: 72,
+        'Timed Unit 4 Advanced Problems I placement mock covering Problems on Ages, Speed, Time & Distance, Arithmetic Progression (AP), and Ratio & Proportion.',
+      durationMinutes: 90,
+      totalQuestions: 88,
+      totalMarks: 88,
       positiveMarks: 1.0,
       negativeMarks: 0.25,
-      badge: 'Unit 4 · 72 Qs',
+      badge: 'Unit 4 · 88 Qs',
       fetchQuestions: () => getUnitMockQuestions('unit-4'),
     },
     {
