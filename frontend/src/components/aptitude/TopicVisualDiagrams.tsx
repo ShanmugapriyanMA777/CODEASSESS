@@ -1102,6 +1102,11 @@ export const TopicSpecialDiagram: React.FC<{
             { title: 'Relative Speed & Trains', color: 'indigo', detail: 'Opposite: S₁ + S₂ · Same: |S₁ − S₂| · Train crossing adds L₁ + L₂ (or Platform).' },
             { title: 'Boats, Streams & Tracks', color: 'emerald', detail: 'Still = (Down + Up)/2 · Stream = (Down − Up)/2 · Circular Meet = L ÷ Rel Speed.' },
           ],
+          ap_progression_grid: [
+            { title: 'Direct Difference & Shift', color: 'sky', detail: 'd = (aₘ − aₙ)/(m − n) · aₙ = a + (n − 1)d · n = (l − a)/d + 1 (don’t skip +1!).' },
+            { title: 'Sum & Sₙ = An² + Bn Trick', color: 'indigo', detail: 'Sₙ = (n/2)(a + l) = n × middle term (odd n) · Sₙ = An² + Bn ⇒ d = 2A, a = A + B.' },
+            { title: 'Symmetric Selection', color: 'emerald', detail: '3 terms: a − d, a, a + d · 4 terms: a ± d, a ± 3d · k means in [a, b]: d = (b − a)/(k + 1).' },
+          ],
         };
         const cards = QUANT_VISUAL_CARDS[type] || [
           { title: '1. Recognise Trigger', color: 'sky', detail: 'Spot exact base/denominator before computing.' },

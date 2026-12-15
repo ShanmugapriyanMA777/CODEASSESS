@@ -47,11 +47,11 @@ export const MASTERY_UNITS: MasteryUnitMeta[] = [
     unitNumber: 4,
     title: 'Unit 4: Quantitative Aptitude – Advanced Problems I',
     shortTitle: 'Unit 4 · Quant Advanced I',
-    subtitle: 'Problems on Ages & Speed, Time and Distance · 32 Interactive MCQs',
-    badge: 'Topics 1–2 · 32 Interactive MCQs',
+    subtitle: 'Ages, Speed-Time-Distance & Arithmetic Progression · 48 Interactive MCQs',
+    badge: 'Topics 1–3 · 48 Interactive MCQs',
     description:
-      'Quantitative Aptitude, Advanced Problems I: Problems on Ages and Speed, Time & Distance (trains, boats, circular tracks & races) — 14 scenario examples & 32 interactive placement/exercise MCQs.',
-    chapterRange: 'Topics 1–2',
+      'Quantitative Aptitude, Advanced Problems I: Problems on Ages, Speed, Time & Distance (trains, boats & races), and Arithmetic Progression (AP sums, means & multiples) — 21 scenario examples & 48 interactive MCQs.',
+    chapterRange: 'Topics 1–3',
     route: '/student/aptitude/unit-4',
   },
 ];
@@ -207,6 +207,13 @@ export const FORMULA_SHEET_ROWS: QuickRevisionRow[] = [
     topic: '2. Speed, Time and Distance',
     mainSkill: 'Unit conversions, equal-D average, relative speed, trains, boats & races',
     trick: '×5/18 → m/s · Avg = 2xy/(x+y) · Opp: S₁+S₂ · Same: S₁−S₂ · Boat: u=(D+U)/2, v=(D−U)/2',
+  },
+  {
+    no: 24,
+    unitId: 'unit-4',
+    topic: '3. Arithmetic Progression (AP)',
+    mainSkill: 'nth term, finite sums, equidistant pairs, symmetric selection & multiples',
+    trick: 'aₙ = a+(n−1)d · n = (l−a)/d + 1 · Sₙ = (n/2)(a+l) · Sₙ = An²+Bn ⇒ d=2A, a=A+B',
   },
 ];
 

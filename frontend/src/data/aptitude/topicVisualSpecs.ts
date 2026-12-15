@@ -1465,4 +1465,66 @@ export const TOPIC_VISUAL_SPECS: Record<string, TopicVisualSpec> = {
       ],
     },
   },
+
+  'arithmetic-progression': {
+    topicId: 'arithmetic-progression',
+    specialDiagram: 'ap_progression_grid',
+    specialDiagramTitle: 'Arithmetic Progression (AP): Linear nth Term, Symmetric Choice & Quadratic Sum',
+    mindMap: {
+      centerTitle: 'Arithmetic Progression (AP)',
+      centerSubtitle: 'Constant d = aₙ − aₙ₋₁ · Linear Term · Quadratic Sum',
+      branches: [
+        {
+          title: 'Core Term Formulas',
+          color: 'sky',
+          items: [
+            'aₙ = a + (n − 1)d · End: l − (n − 1)d',
+            'Count n = (l − a)/d + 1 (keep +1!)',
+            'Jump terms: d = (aₘ − aₙ)/(m − n)',
+            'k means in [a,b]: d = (b − a)/(k + 1)',
+          ],
+        },
+        {
+          title: 'Sum & Mean Identities',
+          color: 'indigo',
+          items: [
+            'Sₙ = (n/2)[2a + (n − 1)d] = (n/2)(a + l)',
+            'Odd n: Sₙ = n × (middle term)',
+            'Equidistant: a₁ + aₙ = a₂ + aₙ₋₁',
+            'Sₙ = An² + Bn ⇒ d = 2A, a = A + B',
+          ],
+        },
+        {
+          title: 'Symmetric Selection',
+          color: 'emerald',
+          items: [
+            '3 terms: a − d, a, a + d (sum = 3a)',
+            '4 terms: a ± d, a ± 3d (diff = 2d)',
+            '5 terms: a, a ± d, a ± 2d (sum = 5a)',
+            'Sum → a first, then Product → d!',
+          ],
+        },
+        {
+          title: 'Special Sums & Traps',
+          color: 'amber',
+          items: [
+            'Σn = n(n+1)/2 · ΣOdd = n² · ΣEven = n(n+1)',
+            'Decreasing AP can give TWO valid n!',
+            'Multiples: find inside bounds first',
+            'Don’t confuse aₙ (term) vs Sₙ (sum)',
+          ],
+        },
+      ],
+    },
+    flowchart: {
+      title: 'Arithmetic Progression Solving Flowchart',
+      subtitle: 'Pick direct formula, symmetric choice, or Sₙ − Sₙ₋₁ shortcut',
+      steps: [
+        { id: 'ap1', type: 'start', title: 'Identify a, d, n, l or Given Equations', detail: 'Find d directly from two terms using d = (aₘ − aₙ)/(m − n) without solving for a first.', color: 'emerald' },
+        { id: 'ap2', type: 'decision', title: 'Sum Formula Given (Sₙ = An² + Bn) OR 3/4/5 Terms Sum+Product?', detail: 'Choose the quadratic coefficient trick or symmetric cancellation template.', color: 'amber', yesBranch: { label: 'Sₙ FORMULA / SYMMETRIC', outcome: 'Quadratic Sₙ: d=2A, a=A+B · 3/4/5 terms: pick a±d so d cancels' }, noBranch: { label: 'TERM / SUM / MULTIPLES', outcome: 'Use aₙ = a+(n−1)d, n = (l−a)/d + 1, or Sₙ = (n/2)(a+l)' } },
+        { id: 'ap3', type: 'process', title: 'Check Negative Terms & Both Quadratic Roots', detail: 'In decreasing APs verify if zero-sum trailing terms permit two valid values of n.', color: 'sky' },
+        { id: 'ap4', type: 'end', title: 'Plug Back into aₙ and Sₙ', detail: 'Confirm term counts (+1) and exact range endpoints for multiples.', color: 'emerald' },
+      ],
+    },
+  },
 };

@@ -417,6 +417,217 @@ Select the correct option for each of the 10 Speed, Time & Distance exercises be
 
 **END OF STUDY MATERIAL**`,
   },
+  {
+    id: 'arithmetic-progression',
+    unitId: 'unit-4',
+    partLabel: 'Unit 4 · Quantitative Aptitude, Advanced Problems I',
+    number: 3,
+    title: '3. Arithmetic Progression (AP)',
+    shortTitle: 'Arithmetic Progression (AP)',
+    difficulty: 'Placement Core',
+    subtopics: [
+      makeSubTopic('1. Concept Explanation'),
+      makeSubTopic('2. Important Formulas'),
+      makeSubTopic('3. Shortcut Techniques and Tricks'),
+      makeSubTopic('4. Seven Solved Scenario-Based Examples'),
+      makeSubTopic('5. Common Mistakes and Tips'),
+      makeSubTopic('6. Advanced Placement Practice Questions'),
+      makeSubTopic('7. Practice Exercises with Answers'),
+    ],
+    markdown: `:::pdf-hero
+ARITHMETIC PROGRESSION (AP)
+Quantitative Aptitude · Advanced Problems I
+Constant Common Difference • nth Term & Sum • Symmetric Choice • Quadratic Sₙ Trick • Multiples
+:::
+
+### **1. Concept Explanation**
+
+An **Arithmetic Progression (AP)** is a sequence in which the difference between any two consecutive terms is constant. This constant is the **common difference (d)**.
+
+Example: \`5, 9, 13, 17, ...\` is an AP with first term *a* = 5 and *d* = 4.
+
+#### **KEY IDEAS**
+
+1. **Constant difference.** *d* = (any term) − (previous term).
+2. **Increasing, decreasing or constant.** If *d > 0* the AP increases, if *d < 0* it decreases, and if *d = 0* all terms are equal.
+3. **Linear nature.** The *n*th term is a linear expression in *n*, and the sum of *n* terms is a quadratic expression in *n*.
+4. **Arithmetic mean.** Each term (except the first and last) is the average of the terms on either side of it.
+5. **Equidistant terms.** The sum of two terms equally far from the two ends is always the same.
+6. **Notation.** *a* = first term, *d* = common difference, *n* = number of terms, *l* = last term, *Sₙ* = sum of *n* terms.
+
+#### **METHOD**
+
+1. Identify *a*, *d* and *n* (or form two equations if they are not given directly).
+2. Choose the right formula: *n*th term, sum, or number of terms.
+3. Solve and verify by substituting back.
+
+:::callout
+Golden Rule: When Sₙ = An² + Bn, skip subtraction tricks — read d = 2A and a = A + B directly. When picking 3 numbers in AP with a given sum, always use (a − d), a, (a + d) so d cancels immediately!
+:::
+
+### **2. Important Formulas**
+
+| Concept | Formula |
+| --- | --- |
+| Common difference | \`d = aₙ − aₙ₋₁\` |
+| *n*th term | \`aₙ = a + (n − 1)d\` |
+| *n*th term from the end | \`l − (n − 1)d\` |
+| Number of terms | \`n = (l − a)/d + 1\` |
+| Sum of *n* terms (using *d*) | \`Sₙ = (n/2)[2a + (n − 1)d]\` |
+| Sum of *n* terms (using *l*) | \`Sₙ = (n/2)(a + l)\` |
+| Term from sum | \`aₙ = Sₙ − Sₙ₋₁\` |
+| Arithmetic mean of *a* and *b* | \`(a + b)/2\` |
+| Relation between any two terms | \`aₘ − aₙ = (m − n)d\` |
+| Sum of first *n* natural numbers | \`n(n + 1)/2\` |
+| Sum of first *n* odd numbers | \`n²\` |
+| Sum of first *n* even numbers | \`n(n + 1)\` |
+| Inserting *k* means between *a* and *b* | \`d = (b − a)/(k + 1)\` |
+| If \`Sₙ = An² + Bn\` | \`d = 2A\` and \`a = A + B\` |
+| Odd number of terms | \`Sₙ = n × (middle term)\` |
+| Terms equidistant from the ends | \`a₁ + aₙ = a₂ + aₙ₋₁ = ...\` |
+
+### **3. Shortcut Techniques and Tricks**
+
+1. **Finding *d* from two terms.** \`d = (aₘ − aₙ)/(m − n)\`. You do not need to find *a* first.
+2. **Shifting along the AP.** \`aₙ = aₘ + (n − m)d\`. Jump directly from a known term.
+3. **Choosing terms smartly:**
+  - **3 terms:** \`a − d, a, a + d\`
+  - **4 terms:** \`a − 3d, a − d, a + d, a + 3d\`
+  - **5 terms:** \`a − 2d, a − d, a, a + d, a + 2d\`
+   The sum then depends only on *a*, which makes the algebra short.
+4. **Sum from the middle term.** For an odd number of terms, \`Sₙ = n × middle term\`.
+5. **Quadratic sum trick.** If \`Sₙ = An² + Bn\`, then \`d = 2A\` and \`a = A + B\` directly, with no subtraction needed.
+6. **Counting multiples.** For multiples of *k* between two numbers, find the first and last multiples, then use \`n = (l − a)/d + 1\`.
+7. **Zero-sum caution.** In a decreasing AP, a sum can be reached at two different values of *n* because the terms turn negative. Check both roots.
+8. **Reverse sum trick.** Writing the AP forwards and backwards gives *n* pairs, each adding to (*a + l*). This is the origin of \`Sₙ = (n/2)(a + l)\`.
+
+### **4. Seven Solved Scenario-Based Examples**
+
+#### **Example 1: Finding a Term**
+
+Find the 20th term of the AP \`5, 9, 13, 17, ...\`
+
+- *a* = 5, *d* = 9 − 5 = 4, *n* = 20
+- \`a₂₀ = 5 + (20 − 1) × 4 = 5 + 76 = 81\`
+- **a₂₀ = 81**
+
+#### **Example 2: Sum of an AP**
+
+Find the sum of the first 25 terms of \`3, 7, 11, ...\`
+
+- *a* = 3, *d* = 4, *n* = 25
+- \`S₂₅ = (25/2)[2(3) + 24(4)] = (25/2)(6 + 96) = (25/2)(102)\`
+- **S₂₅ = 1275**
+
+#### **Example 3: Which Term?**
+
+Which term of the AP \`4, 9, 14, 19, ...\` is 99?
+
+- *a* = 4, *d* = 5. Set \`aₙ = 99\`.
+- \`4 + (n − 1)5 = 99\`, so \`(n − 1)5 = 95\` and \`n − 1 = 19\`
+- **n = 20**. So 99 is the 20th term.
+- Check: \`4 + 19 × 5 = 99\` ✓
+
+#### **Example 4: Two Terms Given**
+
+The 5th term of an AP is 17 and the 12th term is 38. Find the first term, the common difference and the sum of the first 20 terms.
+
+- \`a + 4d = 17\` and \`a + 11d = 38\`
+- Subtracting: \`7d = 21\`, so **d = 3**
+- \`a = 17 − 12 = 5\`
+- \`S₂₀ = (20/2)[2(5) + 19(3)] = 10(10 + 57) = 670\`
+
+#### **Example 5: Sum Formula Given**
+
+The sum of the first *n* terms of a sequence is \`Sₙ = 3n² + 2n\`. Find the 10th term and show that the sequence is an AP.
+
+- \`a₁₀ = S₁₀ − S₉\`
+- \`S₁₀ = 3(100) + 20 = 320\` and \`S₉ = 3(81) + 18 = 261\`
+- **a₁₀ = 320 − 261 = 59**
+- General term: \`aₙ = Sₙ − Sₙ₋₁ = 3(2n − 1) + 2 = 6n − 1\`, which is linear in *n*.
+- First term = 5 and *d* = 6, so it is an AP.
+- Shortcut check: *A* = 3 gives \`d = 2A = 6\` ✓ and \`a = A + B = 3 + 2 = 5\` ✓
+
+#### **Example 6: Three Numbers in AP**
+
+Three numbers in AP have a sum of 27 and a product of 693. Find them.
+
+- Let the numbers be *a − d*, *a*, *a + d*.
+- Sum: \`3a = 27\`, so *a* = 9
+- Product: \`9(81 − d²) = 693\`, so \`81 − d² = 77\` and \`d² = 4\`, so \`d = ±2\`
+- The numbers are **7, 9, 11** (or **11, 9, 7**).
+- Check: \`7 × 9 × 11 = 693\` ✓
+
+#### **Example 7: Counting Multiples**
+
+Find the sum of all multiples of 7 between 100 and 500.
+
+- First multiple above 100 = 105. Last multiple below 500 = 497.
+- *a* = 105, *d* = 7, *l* = 497
+- \`n = (497 − 105)/7 + 1 = 56 + 1 = 57\`
+- \`S = (57/2)(105 + 497) = (57/2)(602) = 57 × 301\`
+- **Sum = 17,157**
+
+### **5. Common Mistakes and Tips**
+
+#### **Common Mistakes**
+
+- Using *n* instead of *(n − 1)* in \`aₙ = a + (n − 1)d\`.
+- Forgetting the "+1" in \`n = (l − a)/d + 1\`.
+- Making sign errors when *d* is negative.
+- Mixing up *aₙ* (a single term) and *Sₙ* (a sum).
+- Counting multiples carelessly. The first and last multiples inside the range must be found first.
+- Giving only one value of *n* in decreasing APs when two values satisfy the sum.
+- Assuming a sequence is an AP without checking that the difference is constant.
+
+#### **Tips**
+
+- Always compute *d* first and check it with two pairs of terms.
+- Use *a − d, a, a + d* for three terms in AP with a known sum.
+- Use \`aₙ = Sₙ − Sₙ₋₁\` when a sum formula is given. Remember that \`a₁ = S₁\`.
+- Verify by substituting your *a*, *d* and *n* back into the formula.
+- Before computing a long sum, ask whether a pairing or middle-term shortcut applies.
+
+### **6. Advanced Placement Practice Questions**
+
+Choose the best option for each placement question and check your answer immediately or reveal the answer key below.
+
+:::practice-mcq arithmetic-progression|Advanced Placement
+
+:::spoiler Show Answer Key & Explanations (Q1–Q6)
+| Q | Answer | Explanation |
+| --- | --- | --- |
+| 1 | (b) 58 | \`d = (34 − 14)/(9 − 4) = 4\`. \`a₁₅ = a₉ + 6d = 34 + 24 = 58\`. |
+| 2 | (b) 1188 | First = 12, last = 96. \`n = (96 − 12)/4 + 1 = 22\`. Sum = \`(22/2)(12 + 96) = 11 × 108 = 1188\`. |
+| 3 | (b) 61 | A = 2, B = 3 ⇒ d = 4, a = 5. \`a₁₅ = 5 + 14 × 4 = 61\` (S₁₅ − S₁₄ = 495 − 434 = 61). |
+| 4 | (c) 40 | \`n = (198 − 3)/5 + 1 = 39 + 1 = 40\`. |
+| 5 | (c) 4 or 9 | \`Sₙ = n(26 − 2n) = 72 ⇒ n² − 13n + 36 = 0 ⇒ n = 4 or 9\` (5th–9th terms sum to 0). |
+| 6 | (c) 59 | \`2a + 9d = 20\` and \`2a + 19d = 40\` ⇒ d = 2, a = 1 ⇒ \`a₃₀ = 1 + 29 × 2 = 59\`. |
+:::
+
+### **7. Practice Exercises with Answers**
+
+Select the correct option for each of the 10 Arithmetic Progression exercises below.
+
+:::practice-mcq arithmetic-progression|Practice Exercises
+
+:::spoiler Show Exercise Answer Key & Explanations (Q1–Q10)
+| Q | Answer | Solution |
+| --- | --- | --- |
+| 1 | 44 | \`a = 2, d = 3 ⇒ a₁₅ = 2 + 14 × 3 = 44\`. |
+| 2 | 1920 | \`a = 6, d = 4, n = 30 ⇒ S₃₀ = 15(12 + 29 × 4) = 15 × 128 = 1920\`. |
+| 3 | 25th term | \`7 + (n − 1)6 = 151 ⇒ (n − 1)6 = 144 ⇒ n = 25\`. |
+| 4 | 1275 | \`50 × 51 / 2 = 25 × 51 = 1275\`. |
+| 5 | 400 | Sum of first *n* odd natural numbers = \`n² = 20² = 400\`. |
+| 6 | a = 6, d = 3 | \`a + 2d = 12\` and \`a + 6d = 24 ⇒ 4d = 12 ⇒ d = 3, a = 6\`. |
+| 7 | 8, 13, 18, 23 | \`d = (28 − 3)/(4 + 1) = 5\`, giving 8, 13, 18, 23. |
+| 8 | 1683 | Multiples 3 to 99 gives \`n = 33\`; \`S = (33/2)(3 + 99) = 33 × 51 = 1683\`. |
+| 9 | 51 | \`A = 4, B = −1 ⇒ d = 8, a = 3\`, so \`aₙ = 8n − 5 ⇒ a₇ = 51\`. |
+| 10 | 5, 7, 9 | \`3a = 21 ⇒ a = 7\`; \`7(49 − d²) = 315 ⇒ d² = 4 ⇒ d = ±2\`, giving 5, 7, 9. |
+:::
+
+**END OF STUDY MATERIAL**`,
+  },
 ];
 
 export const UNIT4_PRACTICE_QUESTIONS: MasteryPracticeQuestion[] = [
@@ -864,5 +1075,211 @@ export const UNIT4_PRACTICE_QUESTIONS: MasteryPracticeQuestion[] = [
     correctAnswer: 0,
     explanation:
       'Upstream = 30 ÷ 6 = 5 km/h; downstream = 30 ÷ 3 = 10 km/h. Still water = (10 + 5)/2 = 7.5 km/h; stream = (10 − 5)/2 = 2.5 km/h.',
+  },
+
+  // ── TOPIC 3 · SECTION 6: ADVANCED PLACEMENT PRACTICE QUESTIONS (Q1–Q6) ─────
+  {
+    id: 4033,
+    unitId: 'unit-4',
+    topicId: 'arithmetic-progression',
+    topicNumber: 3,
+    topicTag: 'Unit 4 · Advanced Placement · Q1',
+    question:
+      'The 4th term of an AP is 14 and the 9th term is 34. Find the 15th term.',
+    options: ['54', '58', '62', '66'],
+    correctAnswer: 1,
+    explanation:
+      'd = (34 − 14) ÷ (9 − 4) = 20 ÷ 5 = 4. Using a₁₅ = a₉ + 6d gives 34 + 6×4 = 34 + 24 = 58.',
+  },
+  {
+    id: 4034,
+    unitId: 'unit-4',
+    topicId: 'arithmetic-progression',
+    topicNumber: 3,
+    topicTag: 'Unit 4 · Advanced Placement · Q2',
+    question: 'Find the sum of all two-digit numbers divisible by 4.',
+    options: ['1080', '1188', '1200', '1296'],
+    correctAnswer: 1,
+    explanation:
+      'First two-digit multiple = 12, last = 96. Number of terms n = (96 − 12)/4 + 1 = 22. Sum = (22/2)(12 + 96) = 11 × 108 = 1188.',
+  },
+  {
+    id: 4035,
+    unitId: 'unit-4',
+    topicId: 'arithmetic-progression',
+    topicNumber: 3,
+    topicTag: 'Unit 4 · Advanced Placement · Q3',
+    question:
+      'The sum of the first n terms of a sequence is Sₙ = 2n² + 3n. Find its 15th term.',
+    options: ['57', '61', '65', '69'],
+    correctAnswer: 1,
+    explanation:
+      'With Sₙ = 2n² + 3n (A = 2, B = 3), d = 2A = 4 and a = A + B = 5. Hence a₁₅ = 5 + 14×4 = 61 (also S₁₅ − S₁₄ = 495 − 434 = 61).',
+  },
+  {
+    id: 4036,
+    unitId: 'unit-4',
+    topicId: 'arithmetic-progression',
+    topicNumber: 3,
+    topicTag: 'Unit 4 · Advanced Placement · Q4',
+    question: 'How many terms are there in the AP 3, 8, 13, ..., 198?',
+    options: ['38', '39', '40', '41'],
+    correctAnswer: 2,
+    explanation:
+      'Here a = 3, d = 5, and last term l = 198. n = (198 − 3)/5 + 1 = 195/5 + 1 = 39 + 1 = 40.',
+  },
+  {
+    id: 4037,
+    unitId: 'unit-4',
+    topicId: 'arithmetic-progression',
+    topicNumber: 3,
+    topicTag: 'Unit 4 · Advanced Placement · Q5',
+    question:
+      'How many terms of the AP 24, 20, 16, ... must be taken so that the sum is 72?',
+    options: ['4 only', '9 only', '4 or 9', '6'],
+    correctAnswer: 2,
+    explanation:
+      'Sₙ = (n/2)[48 − 4(n − 1)] = n(26 − 2n) = 72 ⇒ n² − 13n + 36 = 0 ⇒ (n − 4)(n − 9) = 0, so n = 4 or 9 (terms 5 to 9 are 8, 4, 0, −4, −8 summing to 0).',
+  },
+  {
+    id: 4038,
+    unitId: 'unit-4',
+    topicId: 'arithmetic-progression',
+    topicNumber: 3,
+    topicTag: 'Unit 4 · Advanced Placement · Q6',
+    question:
+      'The sum of the first 10 terms of an AP is 100 and the sum of the first 20 terms is 400. Find the 30th term.',
+    options: ['55', '57', '59', '61'],
+    correctAnswer: 2,
+    explanation:
+      'S₁₀ = 5(2a + 9d) = 100 ⇒ 2a + 9d = 20, and S₂₀ = 10(2a + 19d) = 400 ⇒ 2a + 19d = 40. Subtracting gives 10d = 20 ⇒ d = 2 and a = 1, so a₃₀ = 1 + 29×2 = 59.',
+  },
+
+  // ── TOPIC 3 · SECTION 7: PRACTICE EXERCISES WITH OPTIONS (Q1–Q10) ───────────
+  {
+    id: 4039,
+    unitId: 'unit-4',
+    topicId: 'arithmetic-progression',
+    topicNumber: 3,
+    topicTag: 'Unit 4 · Practice Exercises · Ex 1',
+    question: 'Find the 15th term of the AP 2, 5, 8, 11, ...',
+    options: ['41', '44', '47', '50'],
+    correctAnswer: 1,
+    explanation:
+      'First term a = 2 and common difference d = 5 − 2 = 3. Thus a₁₅ = 2 + (15 − 1)×3 = 2 + 42 = 44.',
+  },
+  {
+    id: 4040,
+    unitId: 'unit-4',
+    topicId: 'arithmetic-progression',
+    topicNumber: 3,
+    topicTag: 'Unit 4 · Practice Exercises · Ex 2',
+    question: 'Find the sum of the first 30 terms of 6, 10, 14, ...',
+    options: ['1860', '1920', '1950', '2040'],
+    correctAnswer: 1,
+    explanation:
+      'Here a = 6, d = 4, n = 30. S₃₀ = (30/2)[2(6) + 29(4)] = 15 × (12 + 116) = 15 × 128 = 1920.',
+  },
+  {
+    id: 4041,
+    unitId: 'unit-4',
+    topicId: 'arithmetic-progression',
+    topicNumber: 3,
+    topicTag: 'Unit 4 · Practice Exercises · Ex 3',
+    question: 'Which term of the AP 7, 13, 19, ... is 151?',
+    options: ['23rd term', '24th term', '25th term', '26th term'],
+    correctAnswer: 2,
+    explanation:
+      'With a = 7 and d = 6, solve 7 + (n − 1)×6 = 151 ⇒ 6(n − 1) = 144 ⇒ n − 1 = 24 ⇒ n = 25 (25th term).',
+  },
+  {
+    id: 4042,
+    unitId: 'unit-4',
+    topicId: 'arithmetic-progression',
+    topicNumber: 3,
+    topicTag: 'Unit 4 · Practice Exercises · Ex 4',
+    question: 'Find the sum of the first 50 natural numbers.',
+    options: ['1225', '1250', '1275', '1325'],
+    correctAnswer: 2,
+    explanation:
+      'Using Sₙ = n(n + 1)/2 for n = 50: 50 × 51 ÷ 2 = 25 × 51 = 1275.',
+  },
+  {
+    id: 4043,
+    unitId: 'unit-4',
+    topicId: 'arithmetic-progression',
+    topicNumber: 3,
+    topicTag: 'Unit 4 · Practice Exercises · Ex 5',
+    question: 'Find the sum of the first 20 odd natural numbers.',
+    options: ['380', '400', '420', '440'],
+    correctAnswer: 1,
+    explanation:
+      'The sum of the first n odd natural numbers is always n². For n = 20, 20² = 400.',
+  },
+  {
+    id: 4044,
+    unitId: 'unit-4',
+    topicId: 'arithmetic-progression',
+    topicNumber: 3,
+    topicTag: 'Unit 4 · Practice Exercises · Ex 6',
+    question: 'The 3rd term of an AP is 12 and the 7th term is 24. Find a and d.',
+    options: ['a = 6, d = 3', 'a = 4, d = 4', 'a = 8, d = 2', 'a = 3, d = 4'],
+    correctAnswer: 0,
+    explanation:
+      'a + 2d = 12 and a + 6d = 24 ⇒ 4d = 12 ⇒ d = 3. Substituting back gives a = 12 − 6 = 6.',
+  },
+  {
+    id: 4045,
+    unitId: 'unit-4',
+    topicId: 'arithmetic-progression',
+    topicNumber: 3,
+    topicTag: 'Unit 4 · Practice Exercises · Ex 7',
+    question: 'Insert 4 arithmetic means between 3 and 28.',
+    options: [
+      '7, 12, 17, 22',
+      '8, 13, 18, 23',
+      '9, 14, 19, 24',
+      '6, 12, 18, 24',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Common difference d = (b − a)/(k + 1) = (28 − 3)/(4 + 1) = 25/5 = 5. Adding 5 successively from 3 gives 8, 13, 18, 23.',
+  },
+  {
+    id: 4046,
+    unitId: 'unit-4',
+    topicId: 'arithmetic-progression',
+    topicNumber: 3,
+    topicTag: 'Unit 4 · Practice Exercises · Ex 8',
+    question: 'Find the sum of all multiples of 3 between 1 and 100.',
+    options: ['1583', '1650', '1683', '1716'],
+    correctAnswer: 2,
+    explanation:
+      'Multiples run from 3 to 99 with n = (99 − 3)/3 + 1 = 33. Sum = (33/2)(3 + 99) = 33 × 51 = 1683.',
+  },
+  {
+    id: 4047,
+    unitId: 'unit-4',
+    topicId: 'arithmetic-progression',
+    topicNumber: 3,
+    topicTag: 'Unit 4 · Practice Exercises · Ex 9',
+    question: 'The sum of n terms of a sequence is Sₙ = 4n² − n. Find its 7th term.',
+    options: ['47', '51', '55', '59'],
+    correctAnswer: 1,
+    explanation:
+      'With Sₙ = 4n² − n (A = 4, B = −1), d = 8 and a = 3 so aₙ = 8n − 5. Thus a₇ = 8(7) − 5 = 51 (check: S₇ − S₆ = 189 − 138 = 51).',
+  },
+  {
+    id: 4048,
+    unitId: 'unit-4',
+    topicId: 'arithmetic-progression',
+    topicNumber: 3,
+    topicTag: 'Unit 4 · Practice Exercises · Ex 10',
+    question:
+      'Three numbers in AP have a sum of 21 and a product of 315. Find them.',
+    options: ['3, 7, 11', '5, 7, 9', '6, 7, 8', '4, 7, 10'],
+    correctAnswer: 1,
+    explanation:
+      'Let the terms be a − d, a, a + d. Sum = 3a = 21 ⇒ a = 7. Product 7(49 − d²) = 315 ⇒ 49 − d² = 45 ⇒ d = ±2, giving 5, 7, 9.',
   },
 ];
