@@ -69,7 +69,8 @@ export type SpecialDiagramType =
   | 'ap_progression_grid'
   | 'ratio_proportion_grid'
   | 'surds_indices_grid'
-  | 'boats_streams_grid';
+  | 'boats_streams_grid'
+  | 'pipes_cisterns_grid';
 
 export interface TopicVisualSpec {
   topicId: string;

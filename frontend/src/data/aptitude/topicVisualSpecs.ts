@@ -1716,4 +1716,66 @@ export const TOPIC_VISUAL_SPECS: Record<string, TopicVisualSpec> = {
       ],
     },
   },
+
+  'pipes-and-cisterns': {
+    topicId: 'pipes-and-cisterns',
+    specialDiagram: 'pipes_cisterns_grid',
+    specialDiagramTitle: 'Pipes & Cisterns: LCM Capacity Units, Signed Rates (±), Leaks & Alternating Cycles',
+    mindMap: {
+      centerTitle: 'Pipes & Cisterns',
+      centerSubtitle: 'Inlets (+) · Outlets (−) · Capacity = LCM(times) · Time = 1 ÷ Rate',
+      branches: [
+        {
+          title: 'Signed Rates & Signs',
+          color: 'sky',
+          items: [
+            'Inlet filling in x h ⇒ +1/x per h',
+            'Outlet / Leak in y h ⇒ −1/y per h',
+            'Net rate > 0 fills · < 0 empties · 0 constant',
+            '2 inlets: xy/(x+y) · In+Out: xy/|x−y|',
+          ],
+        },
+        {
+          title: 'LCM Capacity & Staged',
+          color: 'indigo',
+          items: [
+            'Pick Capacity = LCM(pipe times)',
+            'Pipe rate = LCM ÷ time (zero fractions!)',
+            'Closed midway: sum staged parts = 1',
+            'n identical pipes ⇒ time = x / n',
+          ],
+        },
+        {
+          title: 'Leaks & Cistern Emptying',
+          color: 'rose',
+          items: [
+            'Pipe x h alone, y h with leak (y > x):',
+            'Leak alone empties in xy/(y − x) hours',
+            'Opening all on full tank uses −|net rate|',
+            'Delayed outlet removes excess > 1 filled',
+          ],
+        },
+        {
+          title: 'Alternating Pipes & Checks',
+          color: 'emerald',
+          items: [
+            '2-hr cycle work = 1/x + 1/y (A then B)',
+            'Count whole cycles ≤ Capacity, step remainder!',
+            'Order matters on final partial hour!',
+            '2 inlets ALWAYS faster than fastest pipe',
+          ],
+        },
+      ],
+    },
+    flowchart: {
+      title: 'Pipes & Cisterns Solving Flowchart',
+      subtitle: 'Pick LCM integer units, leak shortcut, or cycle-remainder stepping',
+      steps: [
+        { id: 'pc1', type: 'start', title: 'Set Capacity = LCM(Pipe Times) & Assign Signs', detail: 'Make every Inlet positive (+LCM/tᵢ) and every Outlet / Leak negative (−LCM/tⱼ).', color: 'emerald' },
+        { id: 'pc2', type: 'decision', title: 'Steady Combined Flow, Staged Closing, or Alternating Turns?', detail: 'Distinguish simultaneous rates, delayed/midway pipes, or 2-hour cycle openings.', color: 'amber', yesBranch: { label: 'STAGED / ALTERNATING', outcome: 'Staged: run stage units, assign remainder · Alternate: count full cycles, step A then B' }, noBranch: { label: 'STEADY / LEAK', outcome: 'Div Capacity by Net Rate · Leak only: xy/(y−x) · Stop if Net Rate = 0' } },
+        { id: 'pc3', type: 'process', title: 'Guard Partial Final Hour & Sign Direction', detail: 'In alternating turn, divide final shortfall ONLY by active pipe’s hourly units.', color: 'sky' },
+        { id: 'pc4', type: 'end', title: 'Verify Total Contributions Equal 1 Tank', detail: 'Check Σ(tᵢ/Tᵢ) − Σ(tⱼ/Tⱼ) = 1 (or −1 when emptying full tank).', color: 'emerald' },
+      ],
+    },
+  },
 };

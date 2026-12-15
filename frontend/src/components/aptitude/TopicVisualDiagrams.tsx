@@ -1122,6 +1122,11 @@ export const TopicSpecialDiagram: React.FC<{
             { title: 'Round-Trip & Avg Speed', color: 'indigo', detail: 'd = T × D × U / (D + U) = T(u²−v²)/(2u) · Avg round-trip speed = (u² − v²)/u < u.' },
             { title: 'Time-Ratio Shortcut', color: 'emerald', detail: 'If t_up = n × t_down (equal d): u : v = (n + 1) : (n − 1) (n=2 ⇒ 3:1, n=3 ⇒ 2:1).' },
           ],
+          pipes_cisterns_grid: [
+            { title: 'LCM Integer Capacity & Signs', color: 'sky', detail: 'Capacity = LCM(times) · Inlets (+LCM/t) · Outlets/Leaks (−LCM/t) · Check net sign!' },
+            { title: 'Leak & Two-Pipe Shortcuts', color: 'indigo', detail: 'Two inlets: xy/(x+y) · Inlet + Outlet: xy/|x−y| · Leak empties full tank in xy/(y−x) h.' },
+            { title: 'Staged & Alternating Turns', color: 'emerald', detail: 'Sum staged units to Capacity · Count full 2-h cycles, then finish remainder with A then B!' },
+          ],
         };
         const cards = QUANT_VISUAL_CARDS[type] || [
           { title: '1. Recognise Trigger', color: 'sky', detail: 'Spot exact base/denominator before computing.' },

@@ -425,6 +425,211 @@ Select the correct option for each of the 10 Boats and Streams exercises below.
 
 **END OF STUDY MATERIAL**`,
   },
+  {
+    id: 'pipes-and-cisterns',
+    unitId: 'unit-5',
+    partLabel: 'Unit 5 · Quantitative Aptitude, Advanced Problems II',
+    number: 3,
+    title: '3. Pipes and Cisterns',
+    shortTitle: 'Pipes & Cisterns',
+    difficulty: 'Placement Core',
+    subtopics: [
+      makeSubTopic('1. Concept Explanation'),
+      makeSubTopic('2. Important Formulas'),
+      makeSubTopic('3. Shortcut Techniques and Tricks'),
+      makeSubTopic('4. Seven Solved Scenario-Based Examples'),
+      makeSubTopic('5. Common Mistakes and Tips'),
+      makeSubTopic('6. Advanced Placement Practice Questions'),
+      makeSubTopic('7. Practice Exercises with Answers'),
+    ],
+    markdown: `:::pdf-hero
+PIPES AND CISTERNS
+Quantitative Aptitude · Advanced Problems II
+Inlet (+1/x) & Outlet (−1/y) • LCM Capacity Method • Leaks xy/(y−x) • Staged Opening • Alternating Cycles
+:::
+
+### **1. Concept Explanation**
+
+Pipes and Cisterns problems are an application of Time and Work. A **cistern** (tank) is filled or emptied by pipes, and the volume of the tank plays the role of the "work".
+
+#### **KEY TERMS**
+
+- **Inlet pipe:** a pipe that fills the cistern. Its work is positive.
+- **Outlet pipe:** a pipe that empties the cistern. Its work is negative.
+- **Leak:** an unintended outlet. It is treated exactly like an outlet pipe.
+
+#### **KEY IDEAS**
+
+1. **Rate of a pipe.** If a pipe fills a tank in *x* hours, it fills \`1/x\` of the tank in one hour.
+2. **Inlets add, outlets subtract.** The net rate is the sum of the inlet rates minus the sum of the outlet rates.
+3. **Time for a full tank = \`1 ÷ net rate\`.**
+4. **If the net rate is negative,** the tank empties, and the time to empty is \`1 ÷ (magnitude of the net rate)\`.
+5. **If the net rate is zero,** the level never changes.
+6. **Pipes opened at different times** are handled by working out the part filled in each stage.
+
+#### **METHOD**
+
+1. Write the rate of each pipe as \`1/time\` (positive for inlets, negative for outlets).
+2. Add the rates to get the net rate.
+3. \`Time = 1 ÷ net rate\`, or use the part-filled method for staged problems.
+4. Verify that the parts add up to 1 (a full tank).
+
+:::callout
+Golden Rule: Never add pipe times directly! Pick Capacity = LCM(times) so each pipe fills or empties integer units per hour, keep outlets negative, and verify staged fractions add up cleanly to 1!
+:::
+
+### **2. Important Formulas**
+
+| Concept | Formula |
+| --- | --- |
+| Rate of an inlet filling in *x* hours | \`1/x\` per hour |
+| Rate of an outlet emptying in *y* hours | \`−1/y\` per hour |
+| Two inlets (*x* and *y* hours) together | Time = \`xy/(x + y)\` |
+| Inlet (*x*) and outlet (*y*), with \`x < y\` | Time to fill = \`xy/(y − x)\` |
+| Inlet (*x*) and outlet (*y*), with \`y < x\` | Time to empty = \`xy/(x − y)\` |
+| Several pipes | Net rate = \`Σ(1/inlet) − Σ(1/outlet)\` |
+| Time to fill | \`1 ÷ net rate\` |
+| Part filled in *t* hours | \`t × net rate\` |
+| Pipe fills in *x* hours, with a leak in *y* hours (\`y > x\`) | Leak empties a full tank in \`xy/(y − x)\` hours |
+| *n* identical pipes, each filling in *x* hours | Together they take \`x/n\` hours |
+| Alternate opening of A and B (1 hour each) | Work per 2-hour cycle = \`1/x + 1/y\` |
+| Efficiency method | Capacity = LCM of the times; rate = \`LCM ÷ time\` |
+
+### **3. Shortcut Techniques and Tricks**
+
+1. **LCM (efficiency) method.** Take the LCM of all the times as the capacity. Each pipe's rate is \`LCM ÷ time\`, negative for outlets. This avoids fractions.
+2. **Two-pipe shortcut.** Two inlets take \`xy/(x + y)\`. An inlet and an outlet take \`xy/(difference)\`.
+3. **Leak trick.** If a pipe fills a tank in *x* hours but takes *y* hours with a leak, the leak alone empties the full tank in \`xy/(y − x)\` hours.
+4. **Part-filled method.** For staged problems, find the part filled in each stage and subtract from 1 to get what remains.
+5. **Alternate opening.** Find the work in one cycle, count the complete cycles, then handle the remainder separately.
+6. **Sign check.** A positive net rate fills the tank, a negative net rate empties it, and zero means it never fills.
+7. **Equal pipes.** *n* identical pipes take \`1/n\` of the time of one pipe.
+8. **Sanity check.** Two inlets together must take less time than the faster one alone.
+
+### **4. Seven Solved Scenario-Based Examples**
+
+#### **Example 1: Two Inlets**
+
+Pipe A fills a tank in 12 hours and pipe B fills it in 15 hours. How long will they take together?
+
+- Rate = \`1/12 + 1/15 = 5/60 + 4/60 = 9/60 = 3/20\`
+- Time = \`20/3\` = **6 h 40 min**
+- Formula check: \`(12 × 15)/(12 + 15) = 180/27 = 20/3\` ✓
+
+#### **Example 2: Inlet and Outlet**
+
+A pipe fills a tank in 6 hours and an outlet empties the full tank in 8 hours. If both are opened together, how long will it take to fill the tank?
+
+- Net rate = \`1/6 − 1/8 = 4/24 − 3/24 = 1/24\`
+- **Time = 24 hours**
+- Formula check: \`(6 × 8)/(8 − 6) = 24\` ✓
+
+#### **Example 3: Three Pipes**
+
+Pipes A and B fill a tank in 20 and 30 hours, and pipe C empties it in 40 hours. If all three are opened together, how long will the tank take to fill?
+
+- LCM of 20, 30 and 40 = 120, so capacity = 120 units
+- Rates: A = 6, B = 4, C = −3
+- Net rate = \`6 + 4 − 3 = 7\` units/hour
+- Time = \`120/7\` = **17 1/7 hours**
+
+#### **Example 4: The Leak**
+
+A pipe can fill a tank in 6 hours. Because of a leak, it takes 8 hours. How long will the leak take to empty the full tank?
+
+- Leak rate = \`1/6 − 1/8 = 1/24\`
+- **The leak empties the full tank in 24 hours.**
+- Formula check: \`(6 × 8)/(8 − 6) = 24\` ✓
+
+#### **Example 5: Pipe Closed Midway**
+
+Pipes A and B fill a tank in 10 and 15 hours. Both are opened together, but A is closed after 4 hours. How long does the whole tank take to fill?
+
+- Capacity = 30 units. A = 3 units/h and B = 2 units/h.
+- In 4 hours, both fill \`4 × 5 = 20\` units.
+- Remaining = 10 units, filled by B alone at 2 units/h, which takes 5 hours.
+- Total time = \`4 + 5\` = **9 hours**
+- Check: \`4/10 + 9/15 = 0.4 + 0.6 = 1\` ✓
+
+#### **Example 6: Alternate Opening**
+
+Pipes A and B fill a tank in 12 and 16 hours. They are opened alternately, A first, each for 1 hour. How long does the tank take to fill?
+
+- Capacity = 48 units. A = 4 units/h and B = 3 units/h.
+- One 2-hour cycle fills \`4 + 3 = 7\` units.
+- After 6 cycles (12 hours): 42 units filled. Remaining = 6 units.
+- In the 13th hour, A fills 4 units, leaving 2 units.
+- In the 14th hour, B fills the last 2 units, taking \`2/3\` hour.
+- Total time = \`13 + 2/3\` = **13 hours 40 minutes**
+
+#### **Example 7: Zero Net Rate**
+
+Two inlets fill a tank in 6 and 12 hours, and an outlet empties it in 4 hours. If all three are opened together, what happens?
+
+- Net rate = \`1/6 + 1/12 − 1/4 = 2/12 + 1/12 − 3/12 = 0\`
+- **The tank never fills.** Inflow exactly equals outflow, so the level stays constant.
+- Always check the sign of the net rate before dividing.
+
+### **5. Common Mistakes and Tips**
+
+#### **Common Mistakes**
+
+- Adding the times (\`12 + 15\`) instead of adding the rates.
+- Treating an outlet as an inlet (wrong sign).
+- Forgetting to take the reciprocal at the end (\`time = 1 ÷ rate\`).
+- Giving a time when the net rate is negative or zero.
+- Mishandling pipes closed midway. The parts must be added stage by stage.
+- Ignoring the order in alternate-opening problems. The last hour may be partial.
+- Mixing units (litres per minute with hours).
+
+#### **Tips**
+
+- Use the LCM method to avoid fractions.
+- State the sign of every rate before adding.
+- Use the part-filled method for staged problems.
+- Verify that the parts filled add up to exactly 1.
+- Sanity-check: two inlets together must take less time than the faster one alone.
+
+### **6. Advanced Placement Practice Questions**
+
+Choose the best option for each placement question and check your answer immediately or reveal the answer key below.
+
+:::practice-mcq pipes-and-cisterns|Advanced Placement
+
+:::spoiler Show Answer Key & Explanations (Q1–Q6)
+| Q | Answer | Explanation |
+| --- | --- | --- |
+| 1 | (b) 4 h | LCM = 60. Rates = \`6 + 5 + 4 = 15\`, so time = \`60 ÷ 15 = 4 h\`. |
+| 2 | (b) 30 h | Leak time = \`(5 × 6)/(6 − 5) = 30 h\`. |
+| 3 | (c) 15 h | LCM = 60. Rates = \`3 + 2 − 1 = 4\`, so time = \`60 ÷ 4 = 15 h\`. |
+| 4 | (c) 15 h | A fills \`30/20 = 3/2\` over 30 h; B must empty \`1/2\` in 15 h ⇒ B opened after \`30 − 15 = 15 h\`. |
+| 5 | (b) 10 h | C rate = \`(1/12 + 1/15) − 1/20 = 3/20 − 1/20 = 1/10\`, so C empties in \`10 h\`. |
+| 6 | (d) 12 h | LCM = 120 (rates 5 and 3). Second runs 20 h (60 units); first supplies 60 units in \`60 ÷ 5 = 12 h\`. |
+:::
+
+### **7. Practice Exercises with Answers**
+
+Select the correct option for each of the 10 Pipes and Cisterns exercises below.
+
+:::practice-mcq pipes-and-cisterns|Practice Exercises
+
+:::spoiler Show Exercise Answer Key & Explanations (Q1–Q10)
+| Q | Answer | Solution |
+| --- | --- | --- |
+| 1 | 4 h 48 min | \`(8 × 12)/(8 + 12) = 96/20 = 24/5 = 4 h 48 min\`. |
+| 2 | 30 hours | \`(10 × 15)/(15 − 10) = 150/5 = 30 hours\`. |
+| 3 | 2 h 40 min | LCM = 24 (rates 4, 3, 2; sum 9) ⇒ \`24/9 = 8/3 = 2 h 40 min\`. |
+| 4 | 20 hours | \`(4 × 5)/(5 − 4) = 20 hours\`. |
+| 5 | 12 hours | First 6 h fill \`7/10\`; second pipe fills \`3/10\` in 6 h ⇒ total 12 hours. |
+| 6 | 10 hours | Remaining \`2/3\` takes twice the 5 h needed for \`1/3\` = 10 hours. |
+| 7 | 4 h 48 min | Net rate = \`1/6 + 1/8 − 1/12 = 5/24\`; time = \`24/5 = 4 h 48 min\`. |
+| 8 | 24 hours | LCM = 60 (rates 3 & 2); 5 units per 2-h cycle ⇒ 12 cycles = 24 hours. |
+| 9 | 18 hours | One pipe alone takes \`12 × 3 = 36 h\`; 2 pipes take \`36 ÷ 2 = 18 hours\`. |
+| 10 | 15 hours | Net empty rate = \`1/6 − 1/10 = 1/15\`; empties in 15 hours. |
+:::
+
+**END OF STUDY MATERIAL**`,
+  },
 ];
 
 export const UNIT5_PRACTICE_QUESTIONS: MasteryPracticeQuestion[] = [
@@ -858,5 +1063,217 @@ export const UNIT5_PRACTICE_QUESTIONS: MasteryPracticeQuestion[] = [
     correctAnswer: 2,
     explanation:
       'Still-water speed u = 40 ÷ 5 = 8 km/h. Upstream speed U = 8 − 2 = 6 km/h. Time = 36 ÷ 6 = 6 hours.',
+  },
+
+  // ── TOPIC 3 · SECTION 6: ADVANCED PLACEMENT PRACTICE QUESTIONS (Q1–Q6) ─────
+  {
+    id: 5033,
+    unitId: 'unit-5',
+    topicId: 'pipes-and-cisterns',
+    topicNumber: 3,
+    topicTag: 'Unit 5 · Advanced Placement · Q1',
+    question:
+      'Pipes A, B and C can fill a tank in 10, 12 and 15 hours. All three are opened together. How long will they take to fill the tank?',
+    options: ['3 h', '4 h', '5 h', '6 h'],
+    correctAnswer: 1,
+    explanation:
+      'Taking Capacity = LCM(10, 12, 15) = 60 units, rates are A = 6, B = 5, C = 4. Total rate = 15 units/h, so time = 60 ÷ 15 = 4 h.',
+  },
+  {
+    id: 5034,
+    unitId: 'unit-5',
+    topicId: 'pipes-and-cisterns',
+    topicNumber: 3,
+    topicTag: 'Unit 5 · Advanced Placement · Q2',
+    question:
+      'A tank is filled by a pipe in 5 hours. Because of a leak at the bottom, it takes 6 hours. If the tank is full, how long will the leak take to empty it?',
+    options: ['24 h', '30 h', '36 h', '40 h'],
+    correctAnswer: 1,
+    explanation:
+      'Using the leak shortcut xy/(y − x) = (5 × 6)/(6 − 5) = 30 hours.',
+  },
+  {
+    id: 5035,
+    unitId: 'unit-5',
+    topicId: 'pipes-and-cisterns',
+    topicNumber: 3,
+    topicTag: 'Unit 5 · Advanced Placement · Q3',
+    question:
+      'Two pipes can fill a tank in 20 and 30 hours. A third pipe can empty it in 60 hours. If all three are opened together, how long will the tank take to fill?',
+    options: ['10 h', '12 h', '15 h', '20 h'],
+    correctAnswer: 2,
+    explanation:
+      'Using Capacity = LCM(20, 30, 60) = 60 units, rates are 3 + 2 − 1 = 4 units/h. Time = 60 ÷ 4 = 15 h.',
+  },
+  {
+    id: 5036,
+    unitId: 'unit-5',
+    topicId: 'pipes-and-cisterns',
+    topicNumber: 3,
+    topicTag: 'Unit 5 · Advanced Placement · Q4',
+    question:
+      'Pipe A fills a tank in 20 hours and pipe B empties it in 30 hours. A is opened first. After how many hours should B be opened so that the tank fills in exactly 30 hours?',
+    options: ['6 h', '8 h', '15 h', '12 h'],
+    correctAnswer: 2,
+    explanation:
+      'A runs all 30 hours and fills 30/20 = 3/2 of the tank. Pipe B must empty the extra 1/2, taking (1/2) ÷ (1/30) = 15 hours, so B opens after 30 − 15 = 15 h.',
+  },
+  {
+    id: 5037,
+    unitId: 'unit-5',
+    topicId: 'pipes-and-cisterns',
+    topicNumber: 3,
+    topicTag: 'Unit 5 · Advanced Placement · Q5',
+    question:
+      'A cistern has two inlets, A and B, filling it in 12 and 15 hours. A third pipe C empties it. When all are opened, the cistern fills in 20 hours. How long does C alone take to empty the full cistern?',
+    options: ['8 h', '10 h', '12 h', '15 h'],
+    correctAnswer: 1,
+    explanation:
+      'Combined inlet rate = 1/12 + 1/15 = 9/60 = 3/20. Since net rate = 1/20, C empties at 3/20 − 1/20 = 2/20 = 1/10 per hour ⇒ 10 h.',
+  },
+  {
+    id: 5038,
+    unitId: 'unit-5',
+    topicId: 'pipes-and-cisterns',
+    topicNumber: 3,
+    topicTag: 'Unit 5 · Advanced Placement · Q6',
+    question:
+      'Two pipes fill a tank in 24 and 40 hours. Both are opened together, but the first is closed after some time and the tank is full in 20 hours in total. After how many hours was the first pipe closed?',
+    options: ['6 h', '8 h', '10 h', '12 h'],
+    correctAnswer: 3,
+    explanation:
+      'Capacity = LCM(24, 40) = 120 units (rates 5 and 3). The second runs all 20 h (20 × 3 = 60 units). First supplies remaining 60 units in 60 ÷ 5 = 12 h.',
+  },
+
+  // ── TOPIC 3 · SECTION 7: PRACTICE EXERCISES WITH OPTIONS (Q1–Q10) ───────────
+  {
+    id: 5039,
+    unitId: 'unit-5',
+    topicId: 'pipes-and-cisterns',
+    topicNumber: 3,
+    topicTag: 'Unit 5 · Practice Exercises · Ex 1',
+    question:
+      'A pipe fills a tank in 8 hours and another fills it in 12 hours. How long will both take together?',
+    options: ['4 h 20 min', '4 h 48 min', '5 h 12 min', '6 h'],
+    correctAnswer: 1,
+    explanation:
+      'Together time = (8 × 12)/(8 + 12) = 96/20 = 24/5 hours = 4 h 48 min.',
+  },
+  {
+    id: 5040,
+    unitId: 'unit-5',
+    topicId: 'pipes-and-cisterns',
+    topicNumber: 3,
+    topicTag: 'Unit 5 · Practice Exercises · Ex 2',
+    question:
+      'An inlet fills a tank in 10 hours and an outlet empties it in 15 hours. How long to fill with both open?',
+    options: ['20 hours', '25 hours', '30 hours', '35 hours'],
+    correctAnswer: 2,
+    explanation:
+      'Net rate = 1/10 − 1/15 = 1/30 per hour (or (10 × 15)/(15 − 10) = 30), so the tank fills in 30 hours.',
+  },
+  {
+    id: 5041,
+    unitId: 'unit-5',
+    topicId: 'pipes-and-cisterns',
+    topicNumber: 3,
+    topicTag: 'Unit 5 · Practice Exercises · Ex 3',
+    question:
+      'Pipes A, B and C fill a tank in 6, 8 and 12 hours. Find the time with all three open.',
+    options: ['2 h 20 min', '2 h 40 min', '3 h', '3 h 20 min'],
+    correctAnswer: 1,
+    explanation:
+      'Capacity = LCM(6, 8, 12) = 24 units; rates = 4 + 3 + 2 = 9 units/h. Time = 24/9 = 8/3 hours = 2 h 40 min.',
+  },
+  {
+    id: 5042,
+    unitId: 'unit-5',
+    topicId: 'pipes-and-cisterns',
+    topicNumber: 3,
+    topicTag: 'Unit 5 · Practice Exercises · Ex 4',
+    question:
+      'A pipe fills a tank in 4 hours. Due to a leak, it takes 5 hours. How long will the leak take to empty the full tank?',
+    options: ['15 hours', '18 hours', '20 hours', '24 hours'],
+    correctAnswer: 2,
+    explanation:
+      'Leak empty time = xy/(y − x) = (4 × 5)/(5 − 4) = 20 hours.',
+  },
+  {
+    id: 5043,
+    unitId: 'unit-5',
+    topicId: 'pipes-and-cisterns',
+    topicNumber: 3,
+    topicTag: 'Unit 5 · Practice Exercises · Ex 5',
+    question:
+      'Two pipes fill a tank in 15 and 20 hours. Both are opened, and the first is closed after 6 hours. Find the total time to fill the tank.',
+    options: ['10 hours', '12 hours', '14 hours', '15 hours'],
+    correctAnswer: 1,
+    explanation:
+      'Capacity = 60 units (rates 4 and 3). First 6 h together = 6 × 7 = 42 units. Remaining 18 units take second pipe 18 ÷ 3 = 6 hours. Total = 6 + 6 = 12 hours.',
+  },
+  {
+    id: 5044,
+    unitId: 'unit-5',
+    topicId: 'pipes-and-cisterns',
+    topicNumber: 3,
+    topicTag: 'Unit 5 · Practice Exercises · Ex 6',
+    question:
+      'A pipe fills 1/3 of a tank in 5 hours. How long will it take to fill the rest?',
+    options: ['8 hours', '10 hours', '12 hours', '15 hours'],
+    correctAnswer: 1,
+    explanation:
+      'Remaining fraction is 2/3, which is twice 1/3. Since 1/3 takes 5 hours, the rest takes 2 × 5 = 10 hours.',
+  },
+  {
+    id: 5045,
+    unitId: 'unit-5',
+    topicId: 'pipes-and-cisterns',
+    topicNumber: 3,
+    topicTag: 'Unit 5 · Practice Exercises · Ex 7',
+    question:
+      'Two inlets fill a tank in 6 and 8 hours, and an outlet empties it in 12 hours. How long will it take with all three open?',
+    options: ['4 h 15 min', '4 h 30 min', '4 h 48 min', '5 h 20 min'],
+    correctAnswer: 2,
+    explanation:
+      'Net rate = 1/6 + 1/8 − 1/12 = (4 + 3 − 2)/24 = 5/24 per hour. Time = 24/5 = 4 h 48 min.',
+  },
+  {
+    id: 5046,
+    unitId: 'unit-5',
+    topicId: 'pipes-and-cisterns',
+    topicNumber: 3,
+    topicTag: 'Unit 5 · Practice Exercises · Ex 8',
+    question:
+      'Pipes A and B fill a tank in 20 and 30 hours. They are opened alternately for 1 hour each, starting with A. Find the time to fill the tank.',
+    options: ['22 hours', '23 hours', '24 hours', '25 hours'],
+    correctAnswer: 2,
+    explanation:
+      'Capacity = 60 units (A = 3, B = 2). Each 2-hour cycle fills 5 units, so 12 complete cycles take 12 × 2 = 24 hours.',
+  },
+  {
+    id: 5047,
+    unitId: 'unit-5',
+    topicId: 'pipes-and-cisterns',
+    topicNumber: 3,
+    topicTag: 'Unit 5 · Practice Exercises · Ex 9',
+    question:
+      'Three identical pipes fill a tank in 12 hours. How long would 2 of these pipes take?',
+    options: ['15 hours', '16 hours', '18 hours', '24 hours'],
+    correctAnswer: 2,
+    explanation:
+      'One pipe alone takes 3 × 12 = 36 hours. Two identical pipes together take 36 ÷ 2 = 18 hours.',
+  },
+  {
+    id: 5048,
+    unitId: 'unit-5',
+    topicId: 'pipes-and-cisterns',
+    topicNumber: 3,
+    topicTag: 'Unit 5 · Practice Exercises · Ex 10',
+    question:
+      'A pipe fills a tank in 10 hours and another empties it in 6 hours. If the tank is full and both are opened, how long will it take to empty?',
+    options: ['12 hours', '15 hours', '16 hours', '18 hours'],
+    correctAnswer: 1,
+    explanation:
+      'Net emptying rate = 1/6 − 1/10 = (5 − 3)/30 = 2/30 = 1/15 per hour, so the full tank empties in 15 hours.',
   },
 ];

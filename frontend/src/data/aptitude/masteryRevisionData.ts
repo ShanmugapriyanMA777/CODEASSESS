@@ -59,11 +59,11 @@ export const MASTERY_UNITS: MasteryUnitMeta[] = [
     unitNumber: 5,
     title: 'Unit 5: Quantitative Aptitude – Advanced Problems II',
     shortTitle: 'Unit 5 · Quant Advanced II',
-    subtitle: 'Surds & Indices and Boats & Streams · 32 Interactive MCQs',
-    badge: 'Topics 1–2 · 32 Interactive MCQs',
+    subtitle: 'Surds & Indices, Boats & Streams, Pipes & Cisterns · 48 Interactive MCQs',
+    badge: 'Topics 1–3 · 48 Interactive MCQs',
     description:
-      'Quantitative Aptitude, Advanced Problems II: Surds & Indices and Boats & Streams (u ± v, round-trip formula & time-ratio shortcut) — 14 scenario examples & 32 interactive MCQs.',
-    chapterRange: 'Topics 1–2',
+      'Quantitative Aptitude, Advanced Problems II: Surds & Indices, Boats & Streams, and Pipes & Cisterns (LCM capacity, leaks, staged & alternating pipes) — 21 scenario examples & 48 interactive MCQs.',
+    chapterRange: 'Topics 1–3',
     route: '/student/aptitude/unit-5',
   },
 ];
@@ -247,6 +247,13 @@ export const FORMULA_SHEET_ROWS: QuickRevisionRow[] = [
     topic: '2. Boats and Streams',
     mainSkill: 'Downstream/upstream effective speeds, time ratio (n+1):(n−1) & round-trip distance',
     trick: 'u=(D+U)/2, v=(D−U)/2 · d = T·D·U/(D+U) · Avg = (u²−v²)/u · t_up = n·t_down ⇒ u:v = (n+1):(n−1)',
+  },
+  {
+    no: 28,
+    unitId: 'unit-5',
+    topic: '3. Pipes and Cisterns',
+    mainSkill: 'LCM capacity units, signed inlet/outlet rates, leaks, staged & alternating pipes',
+    trick: 'Cap = LCM(times) · 2 inlets: xy/(x+y) · Leak: xy/(y−x) · Sum staged parts = 1 · Never add times!',
   },
 ];
 
