@@ -1,4 +1,4 @@
-export type GuideUnitKey = 'unit-1' | 'unit-2' | 'unit-3' | 'unit-4';
+export type GuideUnitKey = 'unit-1' | 'unit-2' | 'unit-3' | 'unit-4' | 'unit-5';
 
 export type VisualColorKey =
   | 'sky'
@@ -67,7 +67,8 @@ export type SpecialDiagramType =
   | 'ages_timeline'
   | 'std_motion_grid'
   | 'ap_progression_grid'
-  | 'ratio_proportion_grid';
+  | 'ratio_proportion_grid'
+  | 'surds_indices_grid';
 
 export interface TopicVisualSpec {
   topicId: string;

@@ -54,6 +54,18 @@ export const MASTERY_UNITS: MasteryUnitMeta[] = [
     chapterRange: 'Topics 1–4',
     route: '/student/aptitude/unit-4',
   },
+  {
+    id: 'unit-5',
+    unitNumber: 5,
+    title: 'Unit 5: Quantitative Aptitude – Advanced Problems II',
+    shortTitle: 'Unit 5 · Quant Advanced II',
+    subtitle: 'Surds & Indices · Exponents, Conjugates, Nested Roots & Practice',
+    badge: 'Topic 1 · 16 Interactive MCQs',
+    description:
+      'Quantitative Aptitude, Advanced Problems II: Surds and Indices — prime-power reductions, fractional/negative indices, conjugate rationalisation, telescoping sums, √(a+2√b) & order comparison.',
+    chapterRange: 'Topic 1 · Surds and Indices',
+    route: '/student/aptitude/unit-5',
+  },
 ];
 
 export const GUIDE_OVERVIEW_STEPS = [
@@ -221,6 +233,13 @@ export const FORMULA_SHEET_ROWS: QuickRevisionRow[] = [
     topic: '4. Ratio and Proportion',
     mainSkill: 'Linking ratios, proportionals, componendo-dividendo, variation & mixtures',
     trick: 'Mean √(ab) · 3rd b²/a · 4th bc/a · (x+y)/(x−y) = k ⇒ x/y = (k+1)/(k−1) · Lock unchanged mixture part',
+  },
+  {
+    no: 26,
+    unitId: 'unit-5',
+    topic: '1. Surds and Indices',
+    mainSkill: 'Index laws, conjugate rationalisation, nested roots √(a+2√b) & order comparison',
+    trick: 'a⁻ⁿ = 1/aⁿ · √(a+2√b) = √x+√y (x+y=a, xy=b) · x+1/x = k ⇒ x²+1/x² = k²−2 · LCM orders to compare',
   },
 ];
 

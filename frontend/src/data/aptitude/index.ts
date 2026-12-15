@@ -20,6 +20,7 @@ export const ALL_CHAPTERS_MAP: Record<AptitudeCategoryKey, AptitudeChapter[]> = 
   verbal: VERBAL_CHAPTERS,
   'data-interpretation': DATA_INTERPRETATION_CHAPTERS,
   'unit-4-quant': [],
+  'unit-5-quant': [],
   puzzles: PUZZLES_CHAPTERS,
   'full-assessment': [],
 };
@@ -67,6 +68,8 @@ export function getMockQuestions(
       filtered = filtered.filter(
         (q) => q.unitId === 'unit-4' || q.topicTag === 'Ages' || q.topicTag === 'Speed, Time & Distance'
       );
+    } else if (categoryKey === 'unit-5-quant') {
+      filtered = filtered.filter((q) => q.unitId === 'unit-5');
     } else if (categoryKey === 'puzzles') {
       filtered = filtered.filter((q) => q.unitId === 'unit-1' || q.categoryId === 'puzzles');
     } else if (categoryKey === 'logical') {
@@ -109,7 +112,7 @@ export function getMockQuestions(
  * Preserves sequential order when count is omitted (for full unit or full 300-Q bank tests).
  */
 export function getUnitMockQuestions(
-  unitScope: 'unit-1' | 'unit-2' | 'unit-3' | 'unit-4' | 'all',
+  unitScope: 'unit-1' | 'unit-2' | 'unit-3' | 'unit-4' | 'unit-5' | 'all',
   targetCount?: number,
   shuffle: boolean = false,
   topicLabel?: string
@@ -119,9 +122,11 @@ export function getUnitMockQuestions(
       ? APTITUDE_QUESTION_BANK.filter(
           (q) => q.unitId === 'unit-4' || q.topicTag === 'Ages' || q.topicTag === 'Speed, Time & Distance'
         )
+      : unitScope === 'unit-5'
+      ? APTITUDE_QUESTION_BANK.filter((q) => q.unitId === 'unit-5')
       : PRACTICE_BANK_QUESTIONS;
 
-  if (unitScope !== 'all' && unitScope !== 'unit-4') {
+  if (unitScope !== 'all' && unitScope !== 'unit-4' && unitScope !== 'unit-5') {
     pool = pool.filter((q) => q.unitId === unitScope);
   }
   if (topicLabel) {

@@ -1112,6 +1112,11 @@ export const TopicSpecialDiagram: React.FC<{
             { title: 'Variation & Componendo-Div.', color: 'indigo', detail: 'Direct x₁/y₁ = x₂/y₂ · Inverse x₁y₁ = x₂y₂ · (a+b)/(a−b) = m/n ⇒ a/b = (m+n)/(m−n).' },
             { title: 'Mixtures & Coin Value Units', color: 'emerald', detail: 'Lock unchanged ingredient units! Coins: sum(count_unit × face_value) = 1 unit ₹.' },
           ],
+          surds_indices_grid: [
+            { title: 'Prime Base & Factor Out', color: 'sky', detail: 'Reduce to 2³, 3³, 5³ first · Factor common 2ˣ(8 − 1) · Equal powers = k ⇒ a = k^(1/x).' },
+            { title: 'Conjugates & Reciprocals', color: 'indigo', detail: '1/(a+√b) = (a−√b)/(a²−b) · When x+1/x = k ⇒ x²+1/x² = k²−2 · Chains telescope!' },
+            { title: 'Nested Roots & Surd Order', color: 'emerald', detail: '√(a+2√b) = √x+√y (x+y=a, xy=b) · Compare √2, ∛3, ⁶√5 by raising to LCM(orders).' },
+          ],
         };
         const cards = QUANT_VISUAL_CARDS[type] || [
           { title: '1. Recognise Trigger', color: 'sky', detail: 'Spot exact base/denominator before computing.' },

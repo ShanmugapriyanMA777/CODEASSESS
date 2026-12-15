@@ -85,6 +85,7 @@ const TOPIC_ICONS_BY_ID: Record<string, React.ReactNode> = {
   'speed-time-distance': <Zap className="w-4 h-4" />,
   'arithmetic-progression': <Sigma className="w-4 h-4" />,
   'ratio-and-proportion': <Divide className="w-4 h-4" />,
+  'surds-and-indices': <Zap className="w-4 h-4" />,
 };
 
 const TOPIC_ICONS: Record<number, React.ReactNode> = {
@@ -1176,6 +1177,7 @@ export const AptitudeMasteryGuide: React.FC<AptitudeMasteryGuideProps> = ({
       paramUnitId === 'unit-2' ||
       paramUnitId === 'unit-3' ||
       paramUnitId === 'unit-4' ||
+      paramUnitId === 'unit-5' ||
       paramUnitId === 'all'
     ) {
       return paramUnitId;
@@ -1340,7 +1342,7 @@ export const AptitudeMasteryGuide: React.FC<AptitudeMasteryGuideProps> = ({
     unitScope === 'all' ? `All ${ALL_MASTERY_TOPICS.length} Topics` : getUnitMeta(unitScope).shortTitle;
   const sidebarSubtitle =
     unitScope === 'all'
-      ? 'Units 1–4 Complete Study Material'
+      ? 'Units 1–5 Complete Study Material'
       : getUnitMeta(unitScope).badge;
 
   // ── Sidebar Inner Content ────────────────────────────────────────────────
@@ -1832,6 +1834,8 @@ export const CategoryGuidePage: React.FC = () => {
     unit = 'unit-3';
   } else if (categoryKey === 'unit-4-quant') {
     unit = 'unit-4';
+  } else if (categoryKey === 'unit-5-quant') {
+    unit = 'unit-5';
   } else if (categoryKey === 'puzzles') {
     unit = 'unit-1';
     if (!topicId) topicId = 'puzzles';
@@ -1841,7 +1845,8 @@ export const CategoryGuidePage: React.FC = () => {
     categoryKey === 'unit-1' ||
     categoryKey === 'unit-2' ||
     categoryKey === 'unit-3' ||
-    categoryKey === 'unit-4'
+    categoryKey === 'unit-4' ||
+    categoryKey === 'unit-5'
   ) {
     unit = categoryKey;
   }

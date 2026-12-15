@@ -4,6 +4,7 @@ export type AptitudeCategoryKey =
   | 'verbal' 
   | 'data-interpretation' 
   | 'unit-4-quant'
+  | 'unit-5-quant'
   | 'puzzles' 
   | 'full-assessment';
 

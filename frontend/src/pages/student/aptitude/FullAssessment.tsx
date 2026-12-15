@@ -111,6 +111,20 @@ export const FullAssessment: React.FC = () => {
       fetchQuestions: () => getUnitMockQuestions('unit-4'),
     },
     {
+      id: 'unit-5-surds-mock',
+      categoryKey: 'unit-5-quant',
+      title: 'Unit 5 Mock Test: Advanced Problems II (Surds & Indices)',
+      description:
+        'Timed Unit 5 Advanced Problems II placement mock covering Surds and Indices (exponent laws, conjugate rationalisation, nested roots & order comparison).',
+      durationMinutes: 25,
+      totalQuestions: 16,
+      totalMarks: 16,
+      positiveMarks: 1.0,
+      negativeMarks: 0.25,
+      badge: 'Unit 5 · 16 Qs',
+      fetchQuestions: () => getUnitMockQuestions('unit-5'),
+    },
+    {
       id: 'full-300-bank',
       categoryKey: 'all',
       title: 'Complete 300-Question Aptitude Bank Mock Exam',

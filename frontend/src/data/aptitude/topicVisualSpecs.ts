@@ -1589,4 +1589,69 @@ export const TOPIC_VISUAL_SPECS: Record<string, TopicVisualSpec> = {
       ],
     },
   },
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // UNIT 5: QUANTITATIVE APTITUDE – ADVANCED PROBLEMS II
+  // ═══════════════════════════════════════════════════════════════════════════
+  'surds-and-indices': {
+    topicId: 'surds-and-indices',
+    specialDiagram: 'surds_indices_grid',
+    specialDiagramTitle: 'Surds & Indices: Prime Power Matching, Conjugate Rationalisation & Order Comparison',
+    mindMap: {
+      centerTitle: 'Surds & Indices',
+      centerSubtitle: 'a^(m/n) = ⁿ√(aᵐ) · Conjugates · Equal-Base Exponents',
+      branches: [
+        {
+          title: 'Core Laws of Indices',
+          color: 'sky',
+          items: [
+            'aᵐ×aⁿ = aᵐ⁺ⁿ · aᵐ÷aⁿ = aᵐ⁻ⁿ',
+            '(aᵐ)ⁿ = aᵐⁿ · a⁻ⁿ = 1/aⁿ (reciprocal)',
+            'a^(m/n) = (ⁿ√a)ᵐ (den = root, num = power)',
+            'aˣ = aʸ ⇒ x = y · aˣ = bˣ ⇒ a = b',
+          ],
+        },
+        {
+          title: 'Conjugates & Rationalising',
+          color: 'indigo',
+          items: [
+            '(a+√b)(a−√b) = a² − b (rational!)',
+            '1/(a+√b) = (a−√b)/(a²−b)',
+            'Telescoping sum: √n − √(n−1) cancels!',
+            'x + 1/x = k ⇒ x² + 1/x² = k² − 2',
+          ],
+        },
+        {
+          title: 'Nested Roots & Order',
+          color: 'emerald',
+          items: [
+            '√(a + 2√b) = √x + √y (x+y=a, xy=b)',
+            '√(a + b√c): use sum = a, prod = b²c/4',
+            'Compare surds via LCM of root orders!',
+            'ᵐ√(ⁿ√a) = ᵐⁿ√a · ⁿ√a×ⁿ√b = ⁿ√(ab)',
+          ],
+        },
+        {
+          title: 'Prime Base & Common Factor',
+          color: 'amber',
+          items: [
+            'Reduce 8→2³, 27→3³, 125→5³ first',
+            '2^(x+3) − 2ˣ ⇒ factor out 2ˣ(8−1)',
+            'Chain 2ˣ = 3ʸ = 6⁻ᶻ = k ⇒ k^(1/x)...',
+            'Warning: aᵐ+aⁿ ≠ aᵐ⁺ⁿ & √(a+b) ≠ √a+√b',
+          ],
+        },
+      ],
+    },
+    flowchart: {
+      title: 'Surds & Indices Solving Flowchart',
+      subtitle: 'Pick prime-base matching, conjugate cancellation, or LCM order raising',
+      steps: [
+        { id: 'si1', type: 'start', title: 'Inspect Form (Exponents vs Surds / Nested Root)', detail: 'Factor composite numbers to primes or write roots in fractional-power a^(1/n) form.', color: 'emerald' },
+        { id: 'si2', type: 'decision', title: 'Denominator Surds OR Equal Powers OR Order Comparison?', detail: 'Route immediately to conjugate rationalisation, k-substitution, or LCM root scaling.', color: 'amber', yesBranch: { label: 'SURDS → Conjugate / Nested / LCM', outcome: 'Rationalise 1/(√n+√m) · Split √(a+2√b) · Raise to LCM(orders)' }, noBranch: { label: 'INDICES → Common Base / Factor Out', outcome: 'Equate exponents on same prime base or pull smallest 2ˣ outside' } },
+        { id: 'si3', type: 'process', title: 'Check Cancellation & Missing Cross Terms', detail: 'Include 2√(ab) when squaring (√a+√b)²; keep reciprocal a⁻ⁿ = 1/aⁿ positive.', color: 'sky' },
+        { id: 'si4', type: 'end', title: 'Sanity-Check Numerically (√2 ≈ 1.414, √3 ≈ 1.732)', detail: 'Substitute roots back into original equation or verify order inequality.', color: 'emerald' },
+      ],
+    },
+  },
 };
