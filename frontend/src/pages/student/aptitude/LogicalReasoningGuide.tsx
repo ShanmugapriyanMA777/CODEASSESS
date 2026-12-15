@@ -86,6 +86,7 @@ const TOPIC_ICONS_BY_ID: Record<string, React.ReactNode> = {
   'arithmetic-progression': <Sigma className="w-4 h-4" />,
   'ratio-and-proportion': <Divide className="w-4 h-4" />,
   'surds-and-indices': <Zap className="w-4 h-4" />,
+  'boats-and-streams': <Compass className="w-4 h-4" />,
 };
 
 const TOPIC_ICONS: Record<number, React.ReactNode> = {

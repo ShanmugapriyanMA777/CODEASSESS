@@ -59,11 +59,11 @@ export const MASTERY_UNITS: MasteryUnitMeta[] = [
     unitNumber: 5,
     title: 'Unit 5: Quantitative Aptitude – Advanced Problems II',
     shortTitle: 'Unit 5 · Quant Advanced II',
-    subtitle: 'Surds & Indices · Exponents, Conjugates, Nested Roots & Practice',
-    badge: 'Topic 1 · 16 Interactive MCQs',
+    subtitle: 'Surds & Indices and Boats & Streams · 32 Interactive MCQs',
+    badge: 'Topics 1–2 · 32 Interactive MCQs',
     description:
-      'Quantitative Aptitude, Advanced Problems II: Surds and Indices — prime-power reductions, fractional/negative indices, conjugate rationalisation, telescoping sums, √(a+2√b) & order comparison.',
-    chapterRange: 'Topic 1 · Surds and Indices',
+      'Quantitative Aptitude, Advanced Problems II: Surds & Indices and Boats & Streams (u ± v, round-trip formula & time-ratio shortcut) — 14 scenario examples & 32 interactive MCQs.',
+    chapterRange: 'Topics 1–2',
     route: '/student/aptitude/unit-5',
   },
 ];
@@ -240,6 +240,13 @@ export const FORMULA_SHEET_ROWS: QuickRevisionRow[] = [
     topic: '1. Surds and Indices',
     mainSkill: 'Index laws, conjugate rationalisation, nested roots √(a+2√b) & order comparison',
     trick: 'a⁻ⁿ = 1/aⁿ · √(a+2√b) = √x+√y (x+y=a, xy=b) · x+1/x = k ⇒ x²+1/x² = k²−2 · LCM orders to compare',
+  },
+  {
+    no: 27,
+    unitId: 'unit-5',
+    topic: '2. Boats and Streams',
+    mainSkill: 'Downstream/upstream effective speeds, time ratio (n+1):(n−1) & round-trip distance',
+    trick: 'u=(D+U)/2, v=(D−U)/2 · d = T·D·U/(D+U) · Avg = (u²−v²)/u · t_up = n·t_down ⇒ u:v = (n+1):(n−1)',
   },
 ];
 

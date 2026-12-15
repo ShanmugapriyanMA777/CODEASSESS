@@ -223,6 +223,208 @@ Select the correct option for each of the 10 Surds and Indices exercises below.
 
 **END OF STUDY MATERIAL**`,
   },
+  {
+    id: 'boats-and-streams',
+    unitId: 'unit-5',
+    partLabel: 'Unit 5 · Quantitative Aptitude, Advanced Problems II',
+    number: 2,
+    title: '2. Boats and Streams',
+    shortTitle: 'Boats & Streams',
+    difficulty: 'Placement Core',
+    subtopics: [
+      makeSubTopic('1. Concept Explanation'),
+      makeSubTopic('2. Important Formulas'),
+      makeSubTopic('3. Shortcut Techniques and Tricks'),
+      makeSubTopic('4. Seven Solved Scenario-Based Examples'),
+      makeSubTopic('5. Common Mistakes and Tips'),
+      makeSubTopic('6. Advanced Placement Practice Questions'),
+      makeSubTopic('7. Practice Exercises with Answers'),
+    ],
+    markdown: `:::pdf-hero
+BOATS AND STREAMS
+Quantitative Aptitude · Advanced Problems II
+Downstream (u + v) • Upstream (u − v) • Still-Water Speed • Time Ratio (n+1):(n−1) • Round-Trip Formula
+:::
+
+### **1. Concept Explanation**
+
+Boats and Streams problems apply Speed, Time and Distance to a boat moving in flowing water. The stream either helps or opposes the boat.
+
+#### **KEY TERMS**
+
+- **Still water:** water with no current.
+- **Speed of the boat in still water (*u*):** the speed the boat would have if the water were not flowing.
+- **Speed of the stream (*v*):** the speed of the water current.
+- **Downstream:** moving in the direction of the current.
+- **Upstream:** moving against the current.
+
+#### **KEY IDEAS**
+
+1. **Downstream speed (*D*) = *u + v*.** The stream adds to the boat's speed.
+2. **Upstream speed (*U*) = *u − v*.** The stream subtracts from it. For the boat to move upstream, *u* must be greater than *v*.
+3. **Distance = Speed × Time** still holds, but you must use the correct effective speed (*D* or *U*).
+4. **For the same distance,** time and speed are inversely proportional.
+5. **The same method applies to swimmers, and to a person walking on a moving walkway.**
+
+#### **METHOD**
+
+1. Identify whether each leg is downstream or upstream.
+2. Write the effective speed for each leg (*u + v* or *u − v*).
+3. Use \`Distance = Speed × Time\` for each leg.
+4. Solve for the unknown and verify.
+
+:::callout
+Golden Rule: Always find D = u + v and U = u − v first — then u = (D + U)/2 and v = (D − U)/2 immediately follow, and the average round-trip speed is (u² − v²)/u, NEVER (D + U)/2!
+:::
+
+### **2. Important Formulas**
+
+| Concept | Formula |
+| --- | --- |
+| Downstream speed | \`D = u + v\` |
+| Upstream speed | \`U = u − v\` |
+| Speed in still water | \`u = (D + U) / 2\` |
+| Speed of the stream | \`v = (D − U) / 2\` |
+| Distance, speed, time | \`Distance = Speed × Time\` |
+| Time for a round trip of distance *d* each way | \`d/(u + v) + d/(u − v) = 2ud / (u² − v²)\` |
+| Distance of a round trip when total time *T* is given | \`d = T(u² − v²) / (2u)\` |
+| Same, using *D* and *U* | \`d = T × D × U / (D + U)\` |
+| Average speed over a round trip | \`(u² − v²) / u\` |
+| Upstream time is *n* times downstream time (same distance) | \`u : v = (n + 1) : (n − 1)\` |
+| Ratio of times for the same distance | \`Time downstream : Time upstream = U : D\` |
+| Speed of the boat relative to the bank | \`u ± v\` |
+| Speed of the stream when time ratio is given | \`v = u(n − 1)/(n + 1)\` |
+
+### **3. Shortcut Techniques and Tricks**
+
+1. **Find *D* and *U* first.** Almost every problem reduces to finding these two speeds. Then \`u = (D + U)/2\` and \`v = (D − U)/2\`.
+2. **Use the time-ratio trick.** If the upstream time is *n* times the downstream time for the same distance, then \`u : v = (n + 1) : (n − 1)\`. For *n* = 2, \`u : v = 3 : 1\`. For *n* = 3, \`u : v = 2 : 1\`.
+3. **Use the round-trip distance formula.** When the total time for going and returning is given, \`d = T × D × U / (D + U)\` saves setting up the equation.
+4. **Do not average the speeds.** The average speed over a round trip is \`(u² − v²)/u\`, which is always less than *u*.
+5. **Keep *v* out of the still-water answer.** The stream speed matters only for downstream and upstream legs.
+6. **Convert units first.** Minutes to hours, m/s to km/h (multiply by \`18/5\`).
+7. **Check that *u > v*.** If your answer gives \`v ≥ u\`, the boat could not go upstream, so recheck.
+8. **Use the options.** In multiple-choice questions, test candidate values of *u* and *v* against both speeds.
+
+### **4. Seven Solved Scenario-Based Examples**
+
+#### **Example 1: Basic Speeds**
+
+A boat's speed in still water is 15 km/h and the stream flows at 5 km/h. Find the time to go 60 km downstream and 60 km upstream.
+
+- \`D = 15 + 5 = 20 km/h\` and \`U = 15 − 5 = 10 km/h\`
+- Time downstream = \`60 ÷ 20\` = **3 hours**
+- Time upstream = \`60 ÷ 10\` = **6 hours**
+
+#### **Example 2: Finding u and v**
+
+A boat goes 36 km downstream in 2 hours and returns the same distance upstream in 6 hours. Find the speed of the boat in still water and the speed of the stream.
+
+- \`D = 36 ÷ 2 = 18 km/h\` and \`U = 36 ÷ 6 = 6 km/h\`
+- \`u = (18 + 6)/2\` = **12 km/h**
+- \`v = (18 − 6)/2\` = **6 km/h**
+- Check: \`u + v = 18\` ✓ and \`u − v = 6\` ✓
+
+#### **Example 3: Round-Trip Time**
+
+A boat has a still-water speed of 8 km/h and the stream flows at 2 km/h. How long does it take to go 30 km downstream and come back?
+
+- \`D = 10 km/h\` and \`U = 6 km/h\`
+- Time down = \`30 ÷ 10 = 3 h\` and time up = \`30 ÷ 6 = 5 h\`
+- Total time = **8 hours**
+- Formula check: \`2 × 8 × 30 ÷ (64 − 4) = 480 ÷ 60 = 8\` ✓
+
+#### **Example 4: Time Ratio**
+
+A boat takes twice as long to go upstream as downstream over the same distance. If the stream flows at 4 km/h, find the boat's speed in still water.
+
+- *n* = 2, so \`u : v = (2 + 1) : (2 − 1) = 3 : 1\`
+- *v* = 4, so **u = 12 km/h**
+- Check: \`D = 16\` and \`U = 8\`. The same distance takes half the time downstream ✓
+
+#### **Example 5: Distance from Total Time**
+
+A boat's speed in still water is 9 km/h and the stream flows at 3 km/h. It goes to a place and returns in 8 hours. How far is the place?
+
+- \`D = 12 km/h\` and \`U = 6 km/h\`
+- \`d = T × D × U / (D + U) = 8 × 12 × 6 ÷ 18\` = **32 km**
+- Check: \`32/12 + 32/6 = 8/3 + 16/3 = 8 hours\` ✓
+
+#### **Example 6: Two Legs with Different Distances**
+
+A man rows 24 km downstream and 12 km upstream, taking 6 hours each time. Find his speed in still water and the speed of the stream.
+
+- \`D = 24 ÷ 6 = 4 km/h\` and \`U = 12 ÷ 6 = 2 km/h\`
+- \`u = (4 + 2)/2\` = **3 km/h**
+- \`v = (4 − 2)/2\` = **1 km/h**
+
+#### **Example 7: Average Speed**
+
+A boat has a still-water speed of 10 km/h and the stream flows at 6 km/h. Find its average speed for a round trip.
+
+- Average speed = \`(u² − v²)/u = (100 − 36)/10\` = **6.4 km/h**
+- Check with \`d = 16 km\`: \`D = 16\` and \`U = 4\`, so times are 1 h and 4 h. Total 32 km in 5 h gives \`6.4 km/h\` ✓
+
+### **5. Common Mistakes and Tips**
+
+#### **Common Mistakes**
+
+- Using the boat's still-water speed directly when the stream is present.
+- Swapping downstream and upstream (adding when you should subtract).
+- Averaging *D* and *U* to get the round-trip average speed. The correct average is \`(u² − v²)/u\`.
+- Forgetting to convert minutes to hours.
+- Mixing up the time ratio with the speed ratio. For the same distance they are inverse.
+- Using the stream speed as the answer for *u*, or the reverse.
+- Accepting an answer with \`v ≥ u\`.
+
+#### **Tips**
+
+- Write *D* and *U* at the very start of every problem.
+- Remember: *u* is the average of *D* and *U*, and *v* is half their difference.
+- Use the time-ratio trick for problems stated as "takes *n* times as long".
+- Always verify by recomputing both times or both speeds.
+- Treat swimmers and walkways exactly like boats.
+
+### **6. Advanced Placement Practice Questions**
+
+Choose the best option for each placement question and check your answer immediately or reveal the answer key below.
+
+:::practice-mcq boats-and-streams|Advanced Placement
+
+:::spoiler Show Answer Key & Explanations (Q1–Q6)
+| Q | Answer | Explanation |
+| --- | --- | --- |
+| 1 | (b) 10.5 km/h | \`D = 30 ÷ 2 = 15\`, \`U = 18 ÷ 3 = 6\`; \`u = (15 + 6)/2 = 10.5 km/h\`. |
+| 2 | (b) 3 km | \`D = 9, U = 6, T = 50/60 = 5/6 h\`; \`d = (5/6) × 9 × 6 ÷ 15 = 3 km\`. |
+| 3 | (c) 10 km/h | \`n = 3 ⇒ u : v = 4 : 2 = 2 : 1\`; with \`u = 20\`, \`v = 10 km/h\`. |
+| 4 | (b) 3 hours | \`U = 36 ÷ 6 = 6 ⇒ u = 6 + 3 = 9 ⇒ D = 12\`; time = \`36 ÷ 12 = 3 hours\`. |
+| 5 | (a) 1 km/h | \`D = 24 ÷ 4 = 6\`, \`U = 24 ÷ 6 = 4\`; \`v = (6 − 4)/2 = 1 km/h\`. |
+| 6 | (b) 32/3 km/h | Average speed = \`(u² − v²)/u = (144 − 16)/12 = 128/12 = 32/3 km/h\`. |
+:::
+
+### **7. Practice Exercises with Answers**
+
+Select the correct option for each of the 10 Boats and Streams exercises below.
+
+:::practice-mcq boats-and-streams|Practice Exercises
+
+:::spoiler Show Exercise Answer Key & Explanations (Q1–Q10)
+| Q | Answer | Solution |
+| --- | --- | --- |
+| 1 | Downstream = 14 km/h, upstream = 6 km/h | \`D = 10 + 4 = 14\`; \`U = 10 − 4 = 6\`. |
+| 2 | u = 12 km/h, v = 4 km/h | \`u = (16 + 8)/2 = 12\`; \`v = (16 − 8)/2 = 4\`. |
+| 3 | 3 hours | \`D = 8 + 2 = 10 km/h\`; \`30 ÷ 10 = 3 hours\`. |
+| 4 | 5 hours | \`U = 8 − 2 = 6 km/h\`; \`30 ÷ 6 = 5 hours\`. |
+| 5 | 5 hours | \`D = 12\`, \`U = 8\`; \`24/12 + 24/8 = 2 + 3 = 5 hours\`. |
+| 6 | u = 5 km/h, v = 2 km/h | \`U = 15 ÷ 5 = 3\`, \`D = 21 ÷ 3 = 7 ⇒ u = 5, v = 2\`. |
+| 7 | 6 km/h | \`n = 2 ⇒ u : v = 3 : 1\`; with \`v = 2\`, \`u = 6 km/h\`. |
+| 8 | 48 km | \`D = 12, U = 8, T = 10 ⇒ d = 10 × 12 × 8 ÷ 20 = 48 km\`. |
+| 9 | 3.2 km/h | Average speed = \`(25 − 9)/5 = 16/5 = 3.2 km/h\`. |
+| 10 | 6 hours | \`u = 40 ÷ 5 = 8 ⇒ U = 8 − 2 = 6\`; \`36 ÷ 6 = 6 hours\`. |
+:::
+
+**END OF STUDY MATERIAL**`,
+  },
 ];
 
 export const UNIT5_PRACTICE_QUESTIONS: MasteryPracticeQuestion[] = [
@@ -431,5 +633,230 @@ export const UNIT5_PRACTICE_QUESTIONS: MasteryPracticeQuestion[] = [
     correctAnswer: 2,
     explanation:
       'Every denominator has a² − b² = 1, so rationalising gives (3 + √8) − (√8 + √7) + (√7 + √6) − (√6 + √5) + (√5 + 2) = 3 + 2 = 5.',
+  },
+
+  // ── TOPIC 2 · SECTION 6: ADVANCED PLACEMENT PRACTICE QUESTIONS (Q1–Q6) ─────
+  {
+    id: 5017,
+    unitId: 'unit-5',
+    topicId: 'boats-and-streams',
+    topicNumber: 2,
+    topicTag: 'Unit 5 · Advanced Placement · Q1',
+    question:
+      'A boat goes 30 km downstream in 2 hours and 18 km upstream in 3 hours. Find the speed of the boat in still water.',
+    options: ['9 km/h', '10.5 km/h', '12 km/h', '13.5 km/h'],
+    correctAnswer: 1,
+    explanation:
+      'D = 30 ÷ 2 = 15 km/h and U = 18 ÷ 3 = 6 km/h. Still-water speed u = (D + U)/2 = (15 + 6)/2 = 10.5 km/h.',
+  },
+  {
+    id: 5018,
+    unitId: 'unit-5',
+    topicId: 'boats-and-streams',
+    topicNumber: 2,
+    topicTag: 'Unit 5 · Advanced Placement · Q2',
+    question:
+      "A boat's still-water speed is 7.5 km/h and the stream flows at 1.5 km/h. It rows to a place and comes back in 50 minutes. How far is the place?",
+    options: ['2 km', '3 km', '4 km', '5 km'],
+    correctAnswer: 1,
+    explanation:
+      'D = 7.5 + 1.5 = 9 km/h and U = 7.5 − 1.5 = 6 km/h. Total time T = 50/60 = 5/6 h. Distance d = (5/6) × 9 × 6 ÷ (9 + 6) = 45/15 = 3 km.',
+  },
+  {
+    id: 5019,
+    unitId: 'unit-5',
+    topicId: 'boats-and-streams',
+    topicNumber: 2,
+    topicTag: 'Unit 5 · Advanced Placement · Q3',
+    question:
+      "A boat takes three times as long to go upstream as downstream over the same distance. If the boat's still-water speed is 20 km/h, find the speed of the stream.",
+    options: ['5 km/h', '8 km/h', '10 km/h', '12 km/h'],
+    correctAnswer: 2,
+    explanation:
+      'For n = 3, u : v = (n + 1) : (n − 1) = 4 : 2 = 2 : 1. With u = 20 km/h, stream speed v = 10 km/h (D = 30, U = 10).',
+  },
+  {
+    id: 5020,
+    unitId: 'unit-5',
+    topicId: 'boats-and-streams',
+    topicNumber: 2,
+    topicTag: 'Unit 5 · Advanced Placement · Q4',
+    question:
+      'A boat goes 36 km upstream in 6 hours. The stream flows at 3 km/h. How long will it take to go 36 km downstream?',
+    options: ['2 hours', '3 hours', '4 hours', '5 hours'],
+    correctAnswer: 1,
+    explanation:
+      'Upstream speed U = 36 ÷ 6 = 6 km/h. Hence u = 6 + 3 = 9 km/h and downstream speed D = 9 + 3 = 12 km/h. Time downstream = 36 ÷ 12 = 3 hours.',
+  },
+  {
+    id: 5021,
+    unitId: 'unit-5',
+    topicId: 'boats-and-streams',
+    topicNumber: 2,
+    topicTag: 'Unit 5 · Advanced Placement · Q5',
+    question:
+      'A boat covers 24 km downstream in 4 hours and the same distance upstream in 6 hours. Find the speed of the stream.',
+    options: ['1 km/h', '1.5 km/h', '2 km/h', '2.5 km/h'],
+    correctAnswer: 0,
+    explanation:
+      'D = 24 ÷ 4 = 6 km/h and U = 24 ÷ 6 = 4 km/h. Stream speed v = (D − U)/2 = (6 − 4)/2 = 1 km/h.',
+  },
+  {
+    id: 5022,
+    unitId: 'unit-5',
+    topicId: 'boats-and-streams',
+    topicNumber: 2,
+    topicTag: 'Unit 5 · Advanced Placement · Q6',
+    question:
+      'A boat has a still-water speed of 12 km/h and the stream flows at 4 km/h. What is its average speed for a round trip?',
+    options: ['10 km/h', '32/3 km/h', '11 km/h', '12 km/h'],
+    correctAnswer: 1,
+    explanation:
+      'Round-trip average speed = (u² − v²)/u = (144 − 16)/12 = 128/12 = 32/3 km/h (≈ 10.67 km/h).',
+  },
+
+  // ── TOPIC 2 · SECTION 7: PRACTICE EXERCISES WITH OPTIONS (Q1–Q10) ───────────
+  {
+    id: 5023,
+    unitId: 'unit-5',
+    topicId: 'boats-and-streams',
+    topicNumber: 2,
+    topicTag: 'Unit 5 · Practice Exercises · Ex 1',
+    question:
+      "A boat's speed in still water is 10 km/h and the stream flows at 4 km/h. Find its downstream and upstream speeds.",
+    options: [
+      'Downstream = 12 km/h, upstream = 8 km/h',
+      'Downstream = 14 km/h, upstream = 6 km/h',
+      'Downstream = 16 km/h, upstream = 4 km/h',
+      'Downstream = 15 km/h, upstream = 5 km/h',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'Downstream D = u + v = 10 + 4 = 14 km/h and upstream U = u − v = 10 − 4 = 6 km/h.',
+  },
+  {
+    id: 5024,
+    unitId: 'unit-5',
+    topicId: 'boats-and-streams',
+    topicNumber: 2,
+    topicTag: 'Unit 5 · Practice Exercises · Ex 2',
+    question:
+      'The downstream speed of a boat is 16 km/h and its upstream speed is 8 km/h. Find u and v.',
+    options: [
+      'u = 10 km/h, v = 6 km/h',
+      'u = 12 km/h, v = 4 km/h',
+      'u = 14 km/h, v = 2 km/h',
+      'u = 8 km/h, v = 4 km/h',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'u = (D + U)/2 = (16 + 8)/2 = 12 km/h and v = (D − U)/2 = (16 − 8)/2 = 4 km/h.',
+  },
+  {
+    id: 5025,
+    unitId: 'unit-5',
+    topicId: 'boats-and-streams',
+    topicNumber: 2,
+    topicTag: 'Unit 5 · Practice Exercises · Ex 3',
+    question:
+      'A boat with still-water speed 8 km/h and stream speed 2 km/h goes 30 km downstream. How long does it take?',
+    options: ['2.5 hours', '3 hours', '4 hours', '5 hours'],
+    correctAnswer: 1,
+    explanation: 'Downstream speed D = 8 + 2 = 10 km/h. Time = 30 ÷ 10 = 3 hours.',
+  },
+  {
+    id: 5026,
+    unitId: 'unit-5',
+    topicId: 'boats-and-streams',
+    topicNumber: 2,
+    topicTag: 'Unit 5 · Practice Exercises · Ex 4',
+    question:
+      'A boat with still-water speed 8 km/h and stream speed 2 km/h goes 30 km upstream. How long does it take?',
+    options: ['3 hours', '4 hours', '5 hours', '6 hours'],
+    correctAnswer: 2,
+    explanation: 'Upstream speed U = 8 − 2 = 6 km/h. Time = 30 ÷ 6 = 5 hours.',
+  },
+  {
+    id: 5027,
+    unitId: 'unit-5',
+    topicId: 'boats-and-streams',
+    topicNumber: 2,
+    topicTag: 'Unit 5 · Practice Exercises · Ex 5',
+    question:
+      'A boat with still-water speed 10 km/h and stream speed 2 km/h goes 24 km each way. Find the total time for the round trip.',
+    options: ['4 hours', '5 hours', '6 hours', '6.5 hours'],
+    correctAnswer: 1,
+    explanation:
+      'D = 12 km/h and U = 8 km/h. Total time = 24/12 + 24/8 = 2 + 3 = 5 hours.',
+  },
+  {
+    id: 5028,
+    unitId: 'unit-5',
+    topicId: 'boats-and-streams',
+    topicNumber: 2,
+    topicTag: 'Unit 5 · Practice Exercises · Ex 6',
+    question:
+      'A boat goes 15 km upstream in 5 hours and 21 km downstream in 3 hours. Find u and v.',
+    options: [
+      'u = 4 km/h, v = 1 km/h',
+      'u = 5 km/h, v = 2 km/h',
+      'u = 6 km/h, v = 2 km/h',
+      'u = 5 km/h, v = 3 km/h',
+    ],
+    correctAnswer: 1,
+    explanation:
+      'U = 15 ÷ 5 = 3 km/h and D = 21 ÷ 3 = 7 km/h. Thus u = (7 + 3)/2 = 5 km/h and v = (7 − 3)/2 = 2 km/h.',
+  },
+  {
+    id: 5029,
+    unitId: 'unit-5',
+    topicId: 'boats-and-streams',
+    topicNumber: 2,
+    topicTag: 'Unit 5 · Practice Exercises · Ex 7',
+    question:
+      "A boat takes twice as long upstream as downstream over the same distance. If the stream flows at 2 km/h, find the boat's still-water speed.",
+    options: ['4 km/h', '6 km/h', '8 km/h', '10 km/h'],
+    correctAnswer: 1,
+    explanation:
+      'For n = 2, u : v = (2 + 1) : (2 − 1) = 3 : 1. Given v = 2 km/h, still-water speed u = 3 × 2 = 6 km/h.',
+  },
+  {
+    id: 5030,
+    unitId: 'unit-5',
+    topicId: 'boats-and-streams',
+    topicNumber: 2,
+    topicTag: 'Unit 5 · Practice Exercises · Ex 8',
+    question:
+      'A man rows at 10 km/h in still water and the stream flows at 2 km/h. He goes to a place and returns in 10 hours. How far is the place?',
+    options: ['40 km', '45 km', '48 km', '50 km'],
+    correctAnswer: 2,
+    explanation:
+      'D = 12 km/h, U = 8 km/h, T = 10 h. Using d = T × D × U / (D + U) = 10 × 12 × 8 ÷ 20 = 48 km (48/12 + 48/8 = 4 + 6 = 10 h).',
+  },
+  {
+    id: 5031,
+    unitId: 'unit-5',
+    topicId: 'boats-and-streams',
+    topicNumber: 2,
+    topicTag: 'Unit 5 · Practice Exercises · Ex 9',
+    question:
+      'Find the average speed for a round trip if u = 5 km/h and v = 3 km/h.',
+    options: ['3 km/h', '3.2 km/h', '3.5 km/h', '4 km/h'],
+    correctAnswer: 1,
+    explanation:
+      'Round-trip average speed = (u² − v²)/u = (25 − 9)/5 = 16/5 = 3.2 km/h.',
+  },
+  {
+    id: 5032,
+    unitId: 'unit-5',
+    topicId: 'boats-and-streams',
+    topicNumber: 2,
+    topicTag: 'Unit 5 · Practice Exercises · Ex 10',
+    question:
+      'A boat covers 40 km in 5 hours in still water. The stream flows at 2 km/h. How long will it take to go 36 km upstream?',
+    options: ['4.5 hours', '5 hours', '6 hours', '7.2 hours'],
+    correctAnswer: 2,
+    explanation:
+      'Still-water speed u = 40 ÷ 5 = 8 km/h. Upstream speed U = 8 − 2 = 6 km/h. Time = 36 ÷ 6 = 6 hours.',
   },
 ];

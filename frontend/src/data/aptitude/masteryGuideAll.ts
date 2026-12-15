@@ -134,6 +134,8 @@ const LEGACY_TOPIC_ALIASES: Record<string, string> = {
   surds: 'surds-and-indices',
   indices: 'surds-and-indices',
   'surds-indices': 'surds-and-indices',
+  boats: 'boats-and-streams',
+  'boats-streams': 'boats-and-streams',
 };
 
 export function resolveTopicId(rawId?: string): string | undefined {

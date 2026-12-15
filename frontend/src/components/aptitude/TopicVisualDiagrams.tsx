@@ -1117,6 +1117,11 @@ export const TopicSpecialDiagram: React.FC<{
             { title: 'Conjugates & Reciprocals', color: 'indigo', detail: '1/(a+√b) = (a−√b)/(a²−b) · When x+1/x = k ⇒ x²+1/x² = k²−2 · Chains telescope!' },
             { title: 'Nested Roots & Surd Order', color: 'emerald', detail: '√(a+2√b) = √x+√y (x+y=a, xy=b) · Compare √2, ∛3, ⁶√5 by raising to LCM(orders).' },
           ],
+          boats_streams_grid: [
+            { title: 'Still Water & Stream Core', color: 'sky', detail: 'D = u + v · U = u − v (require u > v) · u = (D + U)/2 · v = (D − U)/2.' },
+            { title: 'Round-Trip & Avg Speed', color: 'indigo', detail: 'd = T × D × U / (D + U) = T(u²−v²)/(2u) · Avg round-trip speed = (u² − v²)/u < u.' },
+            { title: 'Time-Ratio Shortcut', color: 'emerald', detail: 'If t_up = n × t_down (equal d): u : v = (n + 1) : (n − 1) (n=2 ⇒ 3:1, n=3 ⇒ 2:1).' },
+          ],
         };
         const cards = QUANT_VISUAL_CARDS[type] || [
           { title: '1. Recognise Trigger', color: 'sky', detail: 'Spot exact base/denominator before computing.' },

@@ -1654,4 +1654,66 @@ export const TOPIC_VISUAL_SPECS: Record<string, TopicVisualSpec> = {
       ],
     },
   },
+
+  'boats-and-streams': {
+    topicId: 'boats-and-streams',
+    specialDiagram: 'boats_streams_grid',
+    specialDiagramTitle: 'Boats & Streams: Effective Speeds (u ± v), Time Ratio (n+1):(n−1) & Round-Trip Models',
+    mindMap: {
+      centerTitle: 'Boats & Streams',
+      centerSubtitle: 'Downstream D = u + v · Upstream U = u − v (u > v)',
+      branches: [
+        {
+          title: 'Core Effective Speeds',
+          color: 'sky',
+          items: [
+            'D = u + v (with stream)',
+            'U = u − v (against stream, u > v)',
+            'u = (D + U) ÷ 2 (still water)',
+            'v = (D − U) ÷ 2 (stream speed)',
+          ],
+        },
+        {
+          title: 'Round-Trip & Distance',
+          color: 'indigo',
+          items: [
+            'Time T = d/(u+v) + d/(u−v) = 2ud/(u²−v²)',
+            'Dist d = T(u²−v²)/(2u) = T·D·U/(D+U)',
+            'Round-trip avg speed = (u² − v²)/u',
+            'Never average D & U — avg is ALWAYS < u!',
+          ],
+        },
+        {
+          title: 'Time-Ratio Shortcut',
+          color: 'emerald',
+          items: [
+            'If t_up = n × t_down (equal d):',
+            'u : v = (n + 1) : (n − 1)',
+            'n = 2 ⇒ u:v = 3:1 · n = 3 ⇒ u:v = 2:1',
+            'v = u(n − 1)/(n + 1)',
+          ],
+        },
+        {
+          title: 'Exam Checks & Analogies',
+          color: 'amber',
+          items: [
+            'Valid motion requires u > v always!',
+            'Swimmers & airport walkways use same law',
+            'Align units: min ÷ 60 → h · m/s × 18/5',
+            'Verify solved u ± v against leg times',
+          ],
+        },
+      ],
+    },
+    flowchart: {
+      title: 'Boats & Streams Solving Flowchart',
+      subtitle: 'Extract D and U first or jump directly via (n+1):(n−1) / T·D·U/(D+U)',
+      steps: [
+        { id: 'bs1', type: 'start', title: 'Convert Units & Tag Leg Directions', detail: 'Separate Downstream (with current, u + v) and Upstream (against current, u − v).', color: 'emerald' },
+        { id: 'bs2', type: 'decision', title: 'Both Leg Speeds Given, Total Round-Trip Time, or Time Ratio n?', detail: 'Select the direct closed-form shortcut instead of solving simultaneous fractions.', color: 'amber', yesBranch: { label: 'TIME RATIO / TOTAL T', outcome: 'Ratio t_up = n·t_down ⇒ u:v = (n+1):(n−1) · Round-trip T ⇒ d = T·D·U/(D+U)' }, noBranch: { label: 'DIRECT D & U LEGS', outcome: 'Compute D = d₁/t₁ and U = d₂/t₂ ⇒ u = (D+U)/2, v = (D−U)/2' } },
+        { id: 'bs3', type: 'process', title: 'Check Average Speed Trap', detail: 'Use (u² − v²)/u for equal-distance round trips rather than (D + U)/2.', color: 'sky' },
+        { id: 'bs4', type: 'end', title: 'Verify u > v & Leg Times', detail: 'Check v ≥ 0, u > v, and confirm d/(u+v) + d/(u−v) equals given time.', color: 'emerald' },
+      ],
+    },
+  },
 };

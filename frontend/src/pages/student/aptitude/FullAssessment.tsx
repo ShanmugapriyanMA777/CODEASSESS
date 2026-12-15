@@ -113,15 +113,15 @@ export const FullAssessment: React.FC = () => {
     {
       id: 'unit-5-surds-mock',
       categoryKey: 'unit-5-quant',
-      title: 'Unit 5 Mock Test: Advanced Problems II (Surds & Indices)',
+      title: 'Unit 5 Mock Test: Advanced Problems II (Surds & Boats)',
       description:
-        'Timed Unit 5 Advanced Problems II placement mock covering Surds and Indices (exponent laws, conjugate rationalisation, nested roots & order comparison).',
-      durationMinutes: 25,
-      totalQuestions: 16,
-      totalMarks: 16,
+        'Timed Unit 5 Advanced Problems II placement mock covering Surds & Indices and Boats & Streams (u ± v speeds, round-trip formula & time-ratio shortcut).',
+      durationMinutes: 40,
+      totalQuestions: 32,
+      totalMarks: 32,
       positiveMarks: 1.0,
       negativeMarks: 0.25,
-      badge: 'Unit 5 · 16 Qs',
+      badge: 'Unit 5 · 32 Qs',
       fetchQuestions: () => getUnitMockQuestions('unit-5'),
     },
     {

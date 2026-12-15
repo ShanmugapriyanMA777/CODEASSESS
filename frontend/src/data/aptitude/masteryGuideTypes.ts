@@ -68,7 +68,8 @@ export type SpecialDiagramType =
   | 'std_motion_grid'
   | 'ap_progression_grid'
   | 'ratio_proportion_grid'
-  | 'surds_indices_grid';
+  | 'surds_indices_grid'
+  | 'boats_streams_grid';
 
 export interface TopicVisualSpec {
   topicId: string;
