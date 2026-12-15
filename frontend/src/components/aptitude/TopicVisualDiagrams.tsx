@@ -1092,6 +1092,11 @@ export const TopicSpecialDiagram: React.FC<{
             { title: 'Successive Multiplier', color: 'amber', detail: 'Net = a + b + ab/100 (+20%, −20% ⇒ −4%) · Chain ×1.2 × 0.75.' },
             { title: 'Swap & Weighted Tricks', color: 'emerald', detail: 'x% of y = y% of x (8% of 50 = 4) · Weighted avg sits between % bounds.' },
           ],
+          ages_timeline: [
+            { title: 'Constant Difference Invariant', color: 'sky', detail: 'After ±t years, both ages shift equally by ±t so (A − B) never changes.' },
+            { title: 'Direct Ratio Shift k', color: 'indigo', detail: 'Present a:b, after t yrs c:d ⇒ k = t(c−d)/(ad−bc) · n yrs ago: t=n, use (d−c).' },
+            { title: 'Group Sum & Replacement', color: 'emerald', detail: 'Sum after t yrs = Present + m·t · Replace 1 in m: New − Old = m × ΔAverage.' },
+          ],
         };
         const cards = QUANT_VISUAL_CARDS[type] || [
           { title: '1. Recognise Trigger', color: 'sky', detail: 'Spot exact base/denominator before computing.' },

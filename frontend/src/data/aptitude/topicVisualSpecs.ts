@@ -1338,4 +1338,69 @@ export const TOPIC_VISUAL_SPECS: Record<string, TopicVisualSpec> = {
       ],
     },
   },
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // UNIT 4: QUANTITATIVE APTITUDE, ADVANCED PROBLEMS I (PROBLEMS ON AGES)
+  // ═══════════════════════════════════════════════════════════════════════════
+  'problems-on-ages': {
+    topicId: 'problems-on-ages',
+    specialDiagram: 'ages_timeline',
+    specialDiagramTitle: 'Past ↔ Present ↔ Future Timeline: Constant Difference & Ratio Shifts',
+    mindMap: {
+      centerTitle: 'Problems on Ages',
+      centerSubtitle: 'Equal Shift (+t) · Constant Difference (A − B) · Ratio Unit k',
+      branches: [
+        {
+          title: 'Three Core Invariants',
+          color: 'sky',
+          items: [
+            'Everyone ages equally (+t years)',
+            'Age difference (A − B) NEVER changes',
+            'Ratios shift because +t adds equally',
+            'Middle: A − B = C − A ⇒ 2A = B + C',
+          ],
+        },
+        {
+          title: 'Ratio Shift Formulas',
+          color: 'indigo',
+          items: [
+            'Present a:b, after t yrs c:d ⇒ k = t(c−d)/(ad−bc)',
+            'Present a:b, n yrs ago c:d ⇒ k = n(d−c)/(ad−bc)',
+            'Cross-multiply (ak±t)/(bk±t) = c/d',
+            '1 unit = difference ÷ |a − b| when diff equal',
+          ],
+        },
+        {
+          title: 'Group Total & Averages',
+          color: 'emerald',
+          items: [
+            'Total = Average × Members',
+            'm people after t yrs: Sum + m×t',
+            'Replace 1 in m: New − Old = m × ΔAvg',
+            'Birth year trap: exclude unborn child count!',
+          ],
+        },
+        {
+          title: 'Exam Speed & Traps',
+          color: 'amber',
+          items: [
+            '"3 times as old" = 3x (NOT x + 3)',
+            'Check signs: −n (ago) vs +t (hence)',
+            'Back-substitute middle option to verify',
+            'Build Past | Present | Future table',
+          ],
+        },
+      ],
+    },
+    flowchart: {
+      title: 'Problems on Ages Solving Flowchart',
+      subtitle: 'Pick Ratio-Unit k, Difference Alignment, or Group-Total Algebra',
+      steps: [
+        { id: 'ag1', type: 'start', title: 'Draw Past / Present / Future Columns', detail: 'Assign variables (ak, bk or x, y) cleanly to PRESENT ages first.', color: 'emerald' },
+        { id: 'ag2', type: 'decision', title: 'Single Ratio + Time Shift OR Group Average?', detail: 'Distinguish two-person ratio equations from multi-member sum/average problems.', color: 'amber', yesBranch: { label: 'RATIO SHIFT → Use k / Difference', outcome: 'Set (ak±t)/(bk±t) = c/d or equalize |a−b| and |c−d| differences' }, noBranch: { label: 'GROUP / RELATION → Total = Avg×m', outcome: 'Shift total by m×t; subtract unborn baby years carefully at birth' } },
+        { id: 'ag3', type: 'process', title: 'Verify Both Past & Future Conditions', detail: 'Check every clause ("times as old" vs "years older than") matches solved ages.', color: 'sky' },
+        { id: 'ag4', type: 'end', title: 'Check Exact Target Asked', detail: 'Confirm whether question asks present age, age after t years, or sum/ratio.', color: 'emerald' },
+      ],
+    },
+  },
 };

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import {
+  ALL_MASTERY_TOPICS,
   APTITUDE_CATEGORIES,
   UNIT_TOPICS_MAP,
   AptitudeCategoryKey,
@@ -20,6 +21,7 @@ import {
   Sparkles,
   ArrowRight,
   Star,
+  Clock,
 } from 'lucide-react';
 import { AptitudeMockExam } from '../../../components/aptitude/AptitudeMockExam';
 
@@ -27,6 +29,7 @@ function getFeaturedTopicsForCategory(key: AptitudeCategoryKey) {
   if (key === 'logical') return UNIT_TOPICS_MAP['unit-1'];
   if (key === 'quantitative') return UNIT_TOPICS_MAP['unit-2'];
   if (key === 'data-interpretation') return UNIT_TOPICS_MAP['unit-3'];
+  if (key === 'unit-4-quant') return UNIT_TOPICS_MAP['unit-4'];
   if (key === 'puzzles') return UNIT_TOPICS_MAP['all'];
   return [];
 }
@@ -73,6 +76,8 @@ export const TopicList: React.FC = () => {
         ? 'unit-2'
         : catKey === 'data-interpretation'
         ? 'unit-3'
+        : catKey === 'unit-4-quant'
+        ? 'unit-4'
         : 'all';
     const questions = getUnitMockQuestions(unitScope, 20, true);
     setActiveMock({
@@ -108,7 +113,7 @@ export const TopicList: React.FC = () => {
           <div className="space-y-4 max-w-2xl text-center lg:text-left">
             <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-600/10 border border-blue-600/20 text-blue-700 dark:text-indigo-400 text-xs font-bold uppercase tracking-wider">
               <Sparkles className="w-3.5 h-3.5" />
-              <span>Aptitude Mastery Guide · Units 1, 2 & 3</span>
+              <span>Aptitude Mastery Guide · Units 1, 2, 3 &amp; 4</span>
             </div>
 
             <h1 className="text-3xl md:text-5xl font-black text-slate-900 dark:text-white tracking-tight leading-tight">
@@ -124,7 +129,7 @@ export const TopicList: React.FC = () => {
             <div className="p-4 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-sky-200 dark:border-slate-800 text-center space-y-1 shadow-sm">
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Topics Done</span>
               <p className="text-2xl font-black text-emerald-600 dark:text-emerald-400">
-                {completedLessonsCount}/21
+                {completedLessonsCount}/{ALL_MASTERY_TOPICS.length}
               </p>
             </div>
             <div className="p-4 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-sky-200 dark:border-slate-800 text-center space-y-1 shadow-sm">
@@ -135,7 +140,7 @@ export const TopicList: React.FC = () => {
             </div>
             <div className="p-4 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-sky-200 dark:border-slate-800 text-center space-y-1 shadow-sm">
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Mind Maps & Flows</span>
-              <p className="text-2xl font-black text-blue-600 dark:text-indigo-400">21 Sets</p>
+              <p className="text-2xl font-black text-blue-600 dark:text-indigo-400">{ALL_MASTERY_TOPICS.length} Sets</p>
             </div>
             <div className="p-4 rounded-2xl bg-white/90 dark:bg-slate-900/90 border border-sky-200 dark:border-slate-800 text-center space-y-1 shadow-sm">
               <span className="text-[10px] font-bold uppercase tracking-wider text-slate-500">Mock Question Bank</span>
@@ -238,10 +243,10 @@ export const TopicList: React.FC = () => {
         <div>
           <h2 className="text-xl font-bold text-slate-900 dark:text-white flex items-center space-x-2">
             <BookOpenCheck className="w-5 h-5 text-blue-600 dark:text-indigo-400" />
-            <span>Aptitude Mastery Curriculum (Units 1, 2 & 3)</span>
+            <span>Aptitude Mastery Curriculum (Units 1, 2, 3 &amp; 4)</span>
           </h2>
           <p className="text-xs text-slate-600 dark:text-slate-400">
-            Every unit opens in the unified interactive study guide with collapsible subtopics, 7 worked examples per chapter, quick revision sheets, and Practice Sets A & B.
+            Every unit opens in the unified interactive study guide with collapsible subtopics, 7 worked examples per chapter, quick revision sheets, and interactive Practice Sets.
           </p>
         </div>
 
@@ -260,6 +265,7 @@ export const TopicList: React.FC = () => {
                       {cat.key === 'logical' && <Brain className="w-6 h-6" />}
                       {cat.key === 'quantitative' && <Calculator className="w-6 h-6" />}
                       {cat.key === 'data-interpretation' && <BarChart3 className="w-6 h-6" />}
+                      {cat.key === 'unit-4-quant' && <Clock className="w-6 h-6" />}
                       {cat.key === 'puzzles' && <BookOpenCheck className="w-6 h-6" />}
                       {cat.key === 'full-assessment' && <Award className="w-6 h-6" />}
                     </div>

@@ -6,7 +6,7 @@ export interface BankQuestion {
   categoryId: 'quantitative' | 'logical' | 'verbal' | 'data-interpretation' | 'puzzles';
   chapterId: string;
   topicId: string;
-  unitId?: 'unit-1' | 'unit-2' | 'unit-3';
+  unitId?: 'unit-1' | 'unit-2' | 'unit-3' | 'unit-4';
   topicTag?: string;
   modeTag?: 'Basic' | 'Scenario';
   difficulty: 'Beginner' | 'Intermediate' | 'Advanced' | 'Expert';
@@ -74,7 +74,7 @@ const LEGACY_MASTERY_QUESTIONS: BankQuestion[] = ALL_MASTERY_PRACTICE_QUESTIONS.
       : 'quantitative';
 
   const difficulty: BankQuestion['difficulty'] =
-    q.unitId === 'unit-3' ? 'Intermediate' : 'Beginner';
+    q.unitId === 'unit-3' || q.unitId === 'unit-4' ? 'Intermediate' : 'Beginner';
 
   return {
     id: `mastery-q-${q.id}`,

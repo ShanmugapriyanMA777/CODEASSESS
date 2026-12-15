@@ -42,6 +42,18 @@ export const MASTERY_UNITS: MasteryUnitMeta[] = [
     chapterRange: 'Topics 14–21',
     route: '/student/aptitude/unit-3',
   },
+  {
+    id: 'unit-4',
+    unitNumber: 4,
+    title: 'Unit 4: Quantitative Aptitude – Advanced Problems I',
+    shortTitle: 'Unit 4 · Quant Advanced I',
+    subtitle: 'Problems on Ages · Scenarios, Ratio Shifts & Practice Bank',
+    badge: 'Topic 1 · 16 Interactive MCQs',
+    description:
+      'Quantitative Aptitude, Advanced Problems I: Problems on Ages — invariant age differences, ratio-unit & k shift formulas, 7 scenario examples, and 16 interactive placement & exercise MCQs.',
+    chapterRange: 'Topic 1 · Problems on Ages',
+    route: '/student/aptitude/unit-4',
+  },
 ];
 
 export const GUIDE_OVERVIEW_STEPS = [
@@ -181,6 +193,13 @@ export const FORMULA_SHEET_ROWS: QuickRevisionRow[] = [
     topic: 'Percentage',
     mainSkill: 'Base comparison, successive change & weighted ratios',
     trick: 'A is x% more than B: B is x/(100+x) less; successive a + b + ab/100',
+  },
+  {
+    no: 22,
+    unitId: 'unit-4',
+    topic: '1. Problems on Ages',
+    mainSkill: 'Constant age difference, past/future ratio shifts & group averages',
+    trick: 'k = t(c − d)/(ad − bc) · 2A = B + C · New − Old = m × ΔAvg · "3 times" = 3x',
   },
 ];
 

@@ -9,6 +9,7 @@ import { UNIT1_DEDUCTIVE_TOPICS } from './unit1DeductiveData';
 import { UNIT1_INDUCTIVE_TOPICS } from './unit1InductiveData';
 import { UNIT2_FOUNDATIONAL_TOPICS } from './unit2FoundationalData';
 import { UNIT3_MODERATE_TOPICS } from './unit3ModerateData';
+import { UNIT4_ADVANCED_TOPICS, UNIT4_PRACTICE_QUESTIONS } from './unit4AdvancedData';
 import { TOPIC_VISUAL_SPECS } from './topicVisualSpecs';
 import {
   MASTERY_UNITS,
@@ -73,16 +74,19 @@ export const UNIT2_TOPICS: MasteryTopic[] = attachVisuals(UNIT2_FOUNDATIONAL_TOP
 export const UNIT3_TOPICS: MasteryTopic[] = attachVisuals(
   [...UNIT3_MODERATE_TOPICS].sort((a, b) => a.number - b.number)
 );
+export const UNIT4_TOPICS: MasteryTopic[] = attachVisuals(UNIT4_ADVANCED_TOPICS);
 
 export const ALL_MASTERY_TOPICS: MasteryTopic[] = [
   ...UNIT1_TOPICS,
   ...UNIT2_TOPICS,
   ...UNIT3_TOPICS,
+  ...UNIT4_TOPICS,
 ];
 
 export const ALL_MASTERY_PRACTICE_QUESTIONS: MasteryPracticeQuestion[] = [
   ...PRACTICE_SET_A_QUESTIONS,
   ...PRACTICE_SET_B_QUESTIONS,
+  ...UNIT4_PRACTICE_QUESTIONS,
 ];
 
 export const ALL_QUICK_REVISION_ROWS: QuickRevisionRow[] = [
@@ -95,6 +99,7 @@ export const UNIT_TOPICS_MAP: Record<GuideUnitKey | 'all', MasteryTopic[]> = {
   'unit-1': UNIT1_TOPICS,
   'unit-2': UNIT2_TOPICS,
   'unit-3': UNIT3_TOPICS,
+  'unit-4': UNIT4_TOPICS,
 };
 
 const LEGACY_TOPIC_ALIASES: Record<string, string> = {
@@ -111,6 +116,8 @@ const LEGACY_TOPIC_ALIASES: Record<string, string> = {
   'decimals': 'decimal-fractions',
   'powers': 'powers-exponents',
   'exponents': 'powers-exponents',
+  ages: 'problems-on-ages',
+  'problems-ages': 'problems-on-ages',
 };
 
 export function resolveTopicId(rawId?: string): string | undefined {
@@ -137,6 +144,7 @@ export function getRevisionRowsForUnit(unitScope: GuideUnitKey | 'all'): QuickRe
   if (unitScope === 'unit-1') return REASONING_TOOLKIT_ROWS;
   if (unitScope === 'unit-2') return FORMULA_SHEET_ROWS.filter((r) => r.unitId === 'unit-2');
   if (unitScope === 'unit-3') return FORMULA_SHEET_ROWS.filter((r) => r.unitId === 'unit-3');
+  if (unitScope === 'unit-4') return FORMULA_SHEET_ROWS.filter((r) => r.unitId === 'unit-4');
   return ALL_QUICK_REVISION_ROWS;
 }
 

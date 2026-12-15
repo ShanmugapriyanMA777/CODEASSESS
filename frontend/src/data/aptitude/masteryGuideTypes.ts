@@ -1,4 +1,4 @@
-export type GuideUnitKey = 'unit-1' | 'unit-2' | 'unit-3';
+export type GuideUnitKey = 'unit-1' | 'unit-2' | 'unit-3' | 'unit-4';
 
 export type VisualColorKey =
   | 'sky'
@@ -63,7 +63,8 @@ export type SpecialDiagramType =
   | 'pnc_decision_tree'
   | 'probability_paths'
   | 'modular_arithmetic'
-  | 'percentage_base_flow';
+  | 'percentage_base_flow'
+  | 'ages_timeline';
 
 export interface TopicVisualSpec {
   topicId: string;

@@ -6,7 +6,7 @@ import {
   MASTERY_UNITS,
   MasteryPracticeQuestion,
   MasteryTopic,
-  PRACTICE_SET_A_QUESTIONS,
+  ALL_MASTERY_PRACTICE_QUESTIONS,
   getPracticeForTopic,
   getPracticeForUnit,
   getRevisionRowsForUnit,
@@ -51,6 +51,7 @@ import {
   RotateCcw,
   PlayCircle,
   ExternalLink,
+  Clock,
 } from 'lucide-react';
 import { useAiContext } from '../../../contexts/AiContext';
 
@@ -80,6 +81,7 @@ const TOPIC_ICONS_BY_ID: Record<string, React.ReactNode> = {
   probability: <Dices className="w-4 h-4" />,
   'number-system-advanced': <Binary className="w-4 h-4" />,
   percentage: <Percent className="w-4 h-4" />,
+  'problems-on-ages': <Clock className="w-4 h-4" />,
 };
 
 const TOPIC_ICONS: Record<number, React.ReactNode> = {
@@ -277,11 +279,12 @@ const MarkdownRenderer: React.FC<{ markdown: string }> = ({ markdown }) => {
         continue;
       }
 
-      // 0c2. Inline Interactive Practice MCQ Block (:::practice-mcq <topicId>)
+      // 0c2. Inline Interactive Practice MCQ Block (:::practice-mcq <topicId> or <topicId>|<tagFilter>)
       if (trimmed.startsWith(':::practice-mcq ')) {
-        const targetTopicId = trimmed.replace(':::practice-mcq ', '').trim();
-        const topicQuestions = PRACTICE_SET_A_QUESTIONS.filter(
-          (q) => q.topicId === targetTopicId
+        const rawTarget = trimmed.replace(':::practice-mcq ', '').trim();
+        const [targetTopicId, tagFilter] = rawTarget.split('|').map((s) => s.trim());
+        const topicQuestions = ALL_MASTERY_PRACTICE_QUESTIONS.filter(
+          (q) => q.topicId === targetTopicId && (!tagFilter || q.topicTag.includes(tagFilter))
         );
         rawBlocks.push({
           kind: 'other',
@@ -1169,6 +1172,7 @@ export const AptitudeMasteryGuide: React.FC<AptitudeMasteryGuideProps> = ({
       paramUnitId === 'unit-1' ||
       paramUnitId === 'unit-2' ||
       paramUnitId === 'unit-3' ||
+      paramUnitId === 'unit-4' ||
       paramUnitId === 'all'
     ) {
       return paramUnitId;
@@ -1333,7 +1337,7 @@ export const AptitudeMasteryGuide: React.FC<AptitudeMasteryGuideProps> = ({
     unitScope === 'all' ? `All ${ALL_MASTERY_TOPICS.length} Topics` : getUnitMeta(unitScope).shortTitle;
   const sidebarSubtitle =
     unitScope === 'all'
-      ? 'Units 1, 2 & 3 Complete Study Material'
+      ? 'Units 1–4 Complete Study Material'
       : getUnitMeta(unitScope).badge;
 
   // ── Sidebar Inner Content ────────────────────────────────────────────────
@@ -1823,12 +1827,19 @@ export const CategoryGuidePage: React.FC = () => {
     unit = 'unit-2';
   } else if (categoryKey === 'data-interpretation') {
     unit = 'unit-3';
+  } else if (categoryKey === 'unit-4-quant') {
+    unit = 'unit-4';
   } else if (categoryKey === 'puzzles') {
     unit = 'unit-1';
     if (!topicId) topicId = 'puzzles';
   } else if (categoryKey === 'verbal') {
     unit = 'all';
-  } else if (categoryKey === 'unit-1' || categoryKey === 'unit-2' || categoryKey === 'unit-3') {
+  } else if (
+    categoryKey === 'unit-1' ||
+    categoryKey === 'unit-2' ||
+    categoryKey === 'unit-3' ||
+    categoryKey === 'unit-4'
+  ) {
     unit = categoryKey;
   }
 

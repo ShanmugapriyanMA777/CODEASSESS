@@ -145,6 +145,7 @@ export const App: React.FC = () => {
         <Route path="aptitude/unit-1" element={<AptitudeMasteryGuide defaultUnit="unit-1" />} />
         <Route path="aptitude/unit-2" element={<AptitudeMasteryGuide defaultUnit="unit-2" />} />
         <Route path="aptitude/unit-3" element={<AptitudeMasteryGuide defaultUnit="unit-3" />} />
+        <Route path="aptitude/unit-4" element={<AptitudeMasteryGuide defaultUnit="unit-4" />} />
         <Route path="aptitude/quantitative" element={<Quantitative />} />
         <Route path="aptitude/logical" element={<LogicalReasoning />} />
         <Route path="aptitude/logical-reasoning" element={<LogicalReasoningGuide />} />

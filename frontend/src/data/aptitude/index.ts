@@ -19,6 +19,7 @@ export const ALL_CHAPTERS_MAP: Record<AptitudeCategoryKey, AptitudeChapter[]> = 
   logical: LOGICAL_CHAPTERS,
   verbal: VERBAL_CHAPTERS,
   'data-interpretation': DATA_INTERPRETATION_CHAPTERS,
+  'unit-4-quant': [],
   puzzles: PUZZLES_CHAPTERS,
   'full-assessment': [],
 };
@@ -62,6 +63,8 @@ export function getMockQuestions(
   if (categoryKey && categoryKey !== 'all' && categoryKey !== 'full-assessment') {
     if (categoryKey === 'data-interpretation') {
       filtered = filtered.filter((q) => q.unitId === 'unit-3');
+    } else if (categoryKey === 'unit-4-quant') {
+      filtered = filtered.filter((q) => q.unitId === 'unit-4' || q.topicTag === 'Ages');
     } else if (categoryKey === 'puzzles') {
       filtered = filtered.filter((q) => q.unitId === 'unit-1' || q.categoryId === 'puzzles');
     } else if (categoryKey === 'logical') {
@@ -104,14 +107,17 @@ export function getMockQuestions(
  * Preserves sequential order when count is omitted (for full unit or full 300-Q bank tests).
  */
 export function getUnitMockQuestions(
-  unitScope: 'unit-1' | 'unit-2' | 'unit-3' | 'all',
+  unitScope: 'unit-1' | 'unit-2' | 'unit-3' | 'unit-4' | 'all',
   targetCount?: number,
   shuffle: boolean = false,
   topicLabel?: string
 ): BankQuestion[] {
-  let pool = PRACTICE_BANK_QUESTIONS;
+  let pool: BankQuestion[] =
+    unitScope === 'unit-4'
+      ? APTITUDE_QUESTION_BANK.filter((q) => q.unitId === 'unit-4' || q.topicTag === 'Ages')
+      : PRACTICE_BANK_QUESTIONS;
 
-  if (unitScope !== 'all') {
+  if (unitScope !== 'all' && unitScope !== 'unit-4') {
     pool = pool.filter((q) => q.unitId === unitScope);
   }
   if (topicLabel) {

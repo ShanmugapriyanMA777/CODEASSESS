@@ -97,6 +97,20 @@ export const FullAssessment: React.FC = () => {
       fetchQuestions: () => getUnitMockQuestions('unit-3'),
     },
     {
+      id: 'unit-4-ages-mock',
+      categoryKey: 'unit-4-quant',
+      title: 'Unit 4 Mock Test: Problems on Ages (Advanced Problems I)',
+      description:
+        'Timed Problems on Ages placement mock combining Unit 4 Advanced Placement MCQs, Exercise drills, and Bank Ages questions.',
+      durationMinutes: 30,
+      totalQuestions: 26,
+      totalMarks: 26,
+      positiveMarks: 1.0,
+      negativeMarks: 0.25,
+      badge: 'Unit 4 · 26 Qs',
+      fetchQuestions: () => getUnitMockQuestions('unit-4'),
+    },
+    {
       id: 'full-300-bank',
       categoryKey: 'all',
       title: 'Complete 300-Question Aptitude Bank Mock Exam',

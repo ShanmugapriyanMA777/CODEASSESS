@@ -82,6 +82,8 @@ export const AptitudeResultAnalysis: React.FC<AptitudeResultAnalysisProps> = ({
         ? '/student/aptitude/unit-1'
         : q.unitId === 'unit-3'
         ? '/student/aptitude/unit-3'
+        : q.unitId === 'unit-4'
+        ? '/student/aptitude/unit-4'
         : '/student/aptitude/unit-2';
 
     if (!topicMap[key]) {

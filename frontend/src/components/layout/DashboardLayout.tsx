@@ -10,6 +10,7 @@ const GUIDE_WORKSPACE_PREFIXES = [
   '/student/aptitude/unit-1',
   '/student/aptitude/unit-2',
   '/student/aptitude/unit-3',
+  '/student/aptitude/unit-4',
   '/student/aptitude/logical',
   '/student/aptitude/quantitative',
   '/student/aptitude/data-interpretation',
