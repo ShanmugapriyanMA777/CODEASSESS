@@ -1778,4 +1778,66 @@ export const TOPIC_VISUAL_SPECS: Record<string, TopicVisualSpec> = {
       ],
     },
   },
+
+  'allegation-and-mixtures': {
+    topicId: 'allegation-and-mixtures',
+    specialDiagram: 'allegation_mixtures_grid',
+    specialDiagramTitle: 'Allegation & Mixtures: Cross Rule (D − M) : (M − C), Anchor Constancy & Replacement x(1 − y/x)ⁿ',
+    mindMap: {
+      centerTitle: 'Allegation & Mixtures',
+      centerSubtitle: 'Cheaper (C) < Mean (M) < Dearer (D) · Qty(C):Qty(D) = (D−M):(M−C)',
+      branches: [
+        {
+          title: 'Cross Rule & Mean Price',
+          color: 'sky',
+          items: [
+            'Cheaper (C) & Dearer (D) top; Mean (M) center',
+            'Opposite diffs ⇒ Qty(C) : Qty(D) = (D−M) : (M−C)',
+            'Weighted mean = (q₁p₁ + q₂p₂) / (q₁ + q₂)',
+            'Check C < M < D; closer price gets more qty',
+          ],
+        },
+        {
+          title: 'CP Conversion & Water = 0',
+          color: 'indigo',
+          items: [
+            'NEVER use SP as Mean M!',
+            'CP = SP × 100/(100 + p%) or 100/(100 − l%)',
+            'Pure water price & strength = 0 (pure = 100%)',
+            'Concentrations mix cleanly via (s₂−m) : (m−s₁)',
+          ],
+        },
+        {
+          title: 'Anchor-Constant Dilution',
+          color: 'rose',
+          items: [
+            'Fix whichever ingredient is NOT added',
+            'Pure qty = Total × a/(a + b)',
+            'Water added ⇒ New water = Milk × d/c',
+            'Add = New − Old (milk stays unchanged!)',
+          ],
+        },
+        {
+          title: 'Repeated Replacement',
+          color: 'emerald',
+          items: [
+            'Remove y of x & replace with water n times:',
+            'Pure left = x × (1 − y/x)ⁿ',
+            'Pure fraction remaining = (1 − y/x)ⁿ',
+            'Water in vessel = x − Pure left',
+          ],
+        },
+      ],
+    },
+    flowchart: {
+      title: 'Allegation & Mixtures Solving Flowchart',
+      subtitle: 'Pick Alligation Cross, Unchanged-Anchor Dilution, or Repeated Replacement',
+      steps: [
+        { id: 'am1', type: 'start', title: 'Identify Problem Type & Convert Selling Price', detail: 'Classify as Ratio Mixing (price/strength/vessels), Dilution (add milk/water), or Replacement; convert SP to CP if profit/loss is given.', color: 'emerald' },
+        { id: 'am2', type: 'decision', title: 'Mixing Two Lots vs Single-Vessel Dilution / Replacement?', detail: 'Use Cross Alligation for two prices/concentrations, Anchor Constancy when adding one ingredient, or power formula for draw-and-replace.', color: 'amber', yesBranch: { label: 'CROSS ALLIGATION', outcome: 'Set C < M < D (water = 0) ⇒ Qty(C):Qty(D) = (D−M):(M−C), then scale to qty' }, noBranch: { label: 'DILUTION / REPLACE', outcome: 'Add ingredient ⇒ fix opposite anchor qty · Draw & Replace n× ⇒ x(1−y/x)ⁿ' } },
+        { id: 'am3', type: 'process', title: 'Guard Order & Opposite Subtraction', detail: 'Match left cross (D − M) to Cheaper qty and right cross (M − C) to Dearer qty.', color: 'sky' },
+        { id: 'am4', type: 'end', title: 'Verify Mean & Final Ratio Bounds', detail: 'Confirm (q₁C + q₂D)/(q₁ + q₂) = M, C < M < D, and final milk:water ratio matches target.', color: 'emerald' },
+      ],
+    },
+  },
 };

@@ -70,7 +70,8 @@ export type SpecialDiagramType =
   | 'ratio_proportion_grid'
   | 'surds_indices_grid'
   | 'boats_streams_grid'
-  | 'pipes_cisterns_grid';
+  | 'pipes_cisterns_grid'
+  | 'allegation_mixtures_grid';
 
 export interface TopicVisualSpec {
   topicId: string;

@@ -630,6 +630,207 @@ Select the correct option for each of the 10 Pipes and Cisterns exercises below.
 
 **END OF STUDY MATERIAL**`,
   },
+  {
+    id: 'allegation-and-mixtures',
+    unitId: 'unit-5',
+    partLabel: 'Unit 5 · Quantitative Aptitude, Advanced Problems II',
+    number: 4,
+    title: '4. Allegation and Mixtures',
+    shortTitle: 'Allegation & Mixtures',
+    difficulty: 'Placement Core',
+    subtopics: [
+      makeSubTopic('1. Concept Explanation'),
+      makeSubTopic('2. Important Formulas'),
+      makeSubTopic('3. Shortcut Techniques and Tricks'),
+      makeSubTopic('4. Seven Solved Scenario-Based Examples'),
+      makeSubTopic('5. Common Mistakes and Tips'),
+      makeSubTopic('6. Advanced Placement Practice Questions'),
+      makeSubTopic('7. Practice Exercises with Answers'),
+    ],
+    markdown: `:::pdf-hero
+ALLEGATION AND MIXTURES
+Quantitative Aptitude · Advanced Problems II
+Cross Rule (D−M):(M−C) • Mean Price & CP Conversion • Anchor-Constancy Dilution • Replacement x(1−y/x)ⁿ
+:::
+
+### **1. Concept Explanation**
+
+A **mixture** is formed by combining two or more ingredients of different quality, price or concentration. **Alligation** is a quick method for finding the ratio in which the ingredients must be mixed to get a required mean (average) value.
+
+#### **KEY TERMS**
+
+- **Cheaper (*C*):** the price or concentration of the lower-valued ingredient.
+- **Dearer (*D*):** the price or concentration of the higher-valued ingredient.
+- **Mean (*M*):** the price or concentration of the final mixture.
+
+#### **KEY IDEAS**
+
+1. **The mean always lies between the cheaper and the dearer value:** \`C < M < D\`.
+2. **Alligation rule:** the ratio of the quantities is the ratio of the *opposite* differences.
+3. **Mean price** is \`total cost ÷ total quantity\`, never the simple average of the prices unless the quantities are equal.
+4. **The quantity that is not changed is your anchor.** In dilution problems, the pure ingredient stays constant while water is added.
+5. **Replacement problems:** each time part of a mixture is removed and replaced, the pure content falls by the same fraction.
+6. **Alligation works for anything averaged:** price, concentration, speed, profit percentage, and so on.
+
+#### **METHOD**
+
+1. Identify *C*, *D* and *M* (convert profit or loss to cost price if needed).
+2. Apply \`(Cheaper quantity) : (Dearer quantity) = (D − M) : (M − C)\`.
+3. Scale the ratio to the actual quantity given.
+4. Verify by recomputing the mean.
+
+:::callout
+Golden Rule: Always convert Selling Price to Cost Price before putting M in the cross diagram! Write Cheaper (C) and Dearer (D) on top, subtract diagonally opposite from M so Qty(C) : Qty(D) = (D − M) : (M − C), and verify C < M < D.
+:::
+
+### **2. Important Formulas**
+
+| Concept | Formula |
+| --- | --- |
+| Mean price of two lots | \`(q₁p₁ + q₂p₂) / (q₁ + q₂)\` |
+| Alligation rule | \`Cheaper qty : Dearer qty = (D − M) : (M − C)\` |
+| Cost price from selling price with profit \`p%\` | \`CP = SP × 100 / (100 + p)\` |
+| Cost price from selling price with loss \`l%\` | \`CP = SP × 100 / (100 − l)\` |
+| Pure water as an ingredient | Price or concentration of milk-in-water = \`0\` |
+| Pure ingredient in a mixture of ratio \`a : b\` | \`a/(a + b)\` of the total |
+| Water to add to change milk : water from \`a : b\` to \`c : d\` (milk fixed) | New water = \`milk × d/c\`; add \`(new water − old water)\` |
+| Replacement: container of \`x\` units, \`y\` replaced, \`n\` times | Pure left = \`x(1 − y/x)ⁿ\` |
+| Ratio of pure to total after \`n\` replacements | \`(1 − y/x)ⁿ\` |
+| Mixing two solutions of strengths \`s₁\` and \`s₂\` to get \`m\` | \`Qty₁ : Qty₂ = (s₂ − m) : (m − s₁)\` |
+| Equal quantities mixed | \`Mean = (p₁ + p₂) / 2\` |
+
+### **3. Shortcut Techniques and Tricks**
+
+1. **Cross method.** Write *C* and *D* on the top line and *M* in the middle. Subtract diagonally (\`D − M\` and \`M − C\`) to get the ratio directly.
+2. **Check the range first.** If *M* is not between *C* and *D*, the data or the setup is wrong.
+3. **Pure water is price 0** (or concentration 0%). Pure ingredient is 100%.
+4. **Profit in alligation.** First convert the selling price into a cost price, then use that as *M*.
+5. **Keep the constant constant.** In "add water" problems, fix the milk quantity, compute the water needed and subtract the water already there.
+6. **Replacement trick.** The fraction of the original ingredient left is \`(1 − y/x)\` per operation, so multiply it *n* times.
+7. **Scale the ratio last.** Find the ratio, then divide the given quantity by the matching ratio part.
+8. **Equal quantities.** The mean is simply the average of the two values.
+9. **Sanity check.** The ingredient closer to the mean is used in the larger quantity.
+
+### **4. Seven Solved Scenario-Based Examples**
+
+#### **Example 1: Mean Price**
+
+20 kg of rice at ₹40/kg is mixed with 30 kg of rice at ₹50/kg. Find the price per kg of the mixture.
+
+- Total cost = \`20 × 40 + 30 × 50 = 800 + 1500\` = ₹2,300
+- Total quantity = 50 kg
+- Mean price = \`2300 ÷ 50\` = **₹46/kg**
+- The mean lies between 40 and 50 ✓
+
+#### **Example 2: Basic Alligation**
+
+In what ratio must rice at ₹36/kg be mixed with rice at ₹42/kg so that the mixture is worth ₹40/kg?
+
+- *C* = 36, *D* = 42, *M* = 40
+- Cheaper : Dearer = \`(42 − 40) : (40 − 36) = 2 : 4\` = **1 : 2**
+- Check: \`(1 × 36 + 2 × 42)/3 = 120/3 = 40\` ✓
+
+#### **Example 3: Adding Water**
+
+A 60 litre mixture contains milk and water in the ratio 2 : 1. How much water must be added to make the ratio 1 : 2?
+
+- Milk = 40 L and water = 20 L
+- Milk stays 40 L. For a ratio of 1 : 2, water must be 80 L.
+- Water to add = \`80 − 20\` = **60 litres**
+- Check: \`40 : 80 = 1 : 2\` ✓
+
+#### **Example 4: Replacement**
+
+A container holds 50 litres of pure milk. 10 litres are removed and replaced with water. This is repeated once more. How much milk is left?
+
+- Milk left = \`50 × (1 − 10/50)² = 50 × (4/5)² = 50 × 16/25\` = **32 litres**
+- Step check: after the first operation, milk = 40 L. The second removal takes out \`10 × 40/50 = 8 L\` of milk, so \`40 − 8 = 32\` ✓
+- Water in the container = \`50 − 32\` = 18 L
+
+#### **Example 5: Profit on a Mixture**
+
+A shopkeeper mixes tea at ₹300/kg and ₹400/kg in the ratio 3 : 2 and sells the mixture at ₹374/kg. Find his profit percentage.
+
+- Cost price per kg = \`(3 × 300 + 2 × 400)/5 = (900 + 800)/5\` = ₹340
+- Profit per kg = \`374 − 340\` = ₹34
+- Profit % = \`34/340 × 100\` = **10%**
+
+#### **Example 6: Concentration**
+
+In what ratio must a 20% alcohol solution be mixed with a 50% alcohol solution to get a 30% solution?
+
+- *C* = 20, *D* = 50, *M* = 30
+- Ratio (20% : 50%) = \`(50 − 30) : (30 − 20) = 20 : 10\` = **2 : 1**
+- Check: \`(2 × 20 + 1 × 50)/3 = 90/3 = 30\` ✓
+
+#### **Example 7: Ratio from a Profit Condition**
+
+A trader mixes sugar at ₹32/kg and ₹38/kg and sells the mixture at ₹39.60/kg, gaining 10%. Find the ratio of the two varieties.
+
+- CP of the mixture = \`39.60 × 100/110\` = ₹36/kg, so *M* = 36
+- Cheaper : Dearer = \`(38 − 36) : (36 − 32) = 2 : 4\` = **1 : 2**
+- Check: \`(1 × 32 + 2 × 38)/3 = 108/3 = 36\` ✓ and \`36 × 1.10 = 39.60\` ✓
+
+### **5. Common Mistakes and Tips**
+
+#### **Common Mistakes**
+
+- Subtracting in the wrong direction and swapping the ratio. The difference with the *dearer* value goes to the *cheaper* quantity.
+- Using the selling price as the mean instead of converting it to the cost price.
+- Taking the simple average of two prices when the quantities are unequal.
+- In dilution problems, changing the milk quantity instead of keeping it fixed.
+- Using \`x(1 − y/x)\` once when the operation was repeated *n* times.
+- Forgetting that pure water has price 0 and concentration 0%.
+- Giving the ratio in the wrong order (dearer : cheaper instead of cheaper : dearer).
+
+#### **Tips**
+
+- Label *C*, *D* and *M* clearly before subtracting.
+- Always verify by recalculating the mean.
+- Convert profit or loss to cost price first.
+- State which ingredient each part of the ratio refers to.
+- For replacements, track the pure ingredient only.
+
+### **6. Advanced Placement Practice Questions**
+
+Choose the best option for each placement question and check your answer immediately or reveal the answer key below.
+
+:::practice-mcq allegation-and-mixtures|Advanced Placement
+
+:::spoiler Show Answer Key & Explanations (Q1–Q6)
+| Q | Answer | Explanation |
+| --- | --- | --- |
+| 1 | (a) 1 : 2 | *C* = 0 (water), *D* = 12 (milk), *M* = 8. Water : milk = \`(12 − 8) : (8 − 0) = 4 : 8 = 1 : 2\`. |
+| 2 | (c) 64.8 L | \`80 × (1 − 8/80)² = 80 × (9/10)² = 80 × 0.81 = 64.8 L\`. |
+| 3 | (c) 15 L | Milk = 36 L, water = 9 L. For ratio 3 : 2, water = \`36 × 2/3 = 24 L\`, so add \`24 − 9 = 15 L\`. |
+| 4 | (c) 20% | CP = \`(2 × 30 + 3 × 45)/5 = 195/5 = ₹39\`. Profit = \`7.80/39 × 100 = 20%\`. |
+| 5 | (b) 2 : 1 | \`(40 − 30) : (30 − 25) = 10 : 5 = 2 : 1\`. Check: \`(2 × 25 + 40)/3 = 30\` ✓. |
+| 6 | (a) 1 : 2 | Milk fractions: \`1/5\` (A), \`4/5\` (B), target \`3/5\`. A : B = \`(4/5 − 3/5) : (3/5 − 1/5) = 1 : 2\`. |
+:::
+
+### **7. Practice Exercises with Answers**
+
+Select the correct option for each of the 10 Allegation and Mixtures exercises below.
+
+:::practice-mcq allegation-and-mixtures|Practice Exercises
+
+:::spoiler Show Exercise Answer Key & Explanations (Q1–Q10)
+| Q | Answer | Solution |
+| --- | --- | --- |
+| 1 | ₹75/kg | \`(5 × 60 + 15 × 80) ÷ 20 = 1500 ÷ 20 = ₹75/kg\`. |
+| 2 | 1 : 2 | Sugar ₹40 : ₹55 = \`(55 − 50) : (50 − 40) = 5 : 10 = 1 : 2\`. |
+| 3 | 15 litres | Initially milk = 21 L, water = 9 L. For 4 : 1, milk = \`9 × 4 = 36 L\` ⇒ add \`36 − 21 = 15 L\`. |
+| 4 | 11.25 litres | \`20 × (1 − 5/20)² = 20 × (3/4)² = 20 × 9/16 = 11.25 litres\`. |
+| 5 | 3 : 2 | 15% : 40% = \`(40 − 25) : (25 − 15) = 15 : 10 = 3 : 2\`. |
+| 6 | 10% | CP = \`(2 × 100 + 3 × 150)/5 = ₹130\`; profit = \`₹13 ⇒ 13/130 × 100 = 10%\`. |
+| 7 | 36 litres | \`64 × (1 − 16/64)² = 64 × (3/4)² = 64 × 9/16 = 36 litres\`. |
+| 8 | 10 litres | Milk = 30 L, water = 20 L. For 1 : 1, water = 30 L ⇒ add \`30 − 20 = 10 litres\`. |
+| 9 | 3 : 2 | CP = \`30 × 100/125 = ₹24\`. ₹20 : ₹30 = \`(30 − 24) : (24 − 20) = 6 : 4 = 3 : 2\`. |
+| 10 | 10 kg | ₹50 : ₹70 = \`(70 − 55) : (55 − 50) = 3 : 1\`. With 30 kg of ₹50/kg, ₹70/kg needed = 10 kg. |
+:::
+
+**END OF STUDY MATERIAL**`,
+  },
 ];
 
 export const UNIT5_PRACTICE_QUESTIONS: MasteryPracticeQuestion[] = [
@@ -1275,5 +1476,217 @@ export const UNIT5_PRACTICE_QUESTIONS: MasteryPracticeQuestion[] = [
     correctAnswer: 1,
     explanation:
       'Net emptying rate = 1/6 − 1/10 = (5 − 3)/30 = 2/30 = 1/15 per hour, so the full tank empties in 15 hours.',
+  },
+
+  // ── TOPIC 4 · SECTION 6: ADVANCED PLACEMENT PRACTICE QUESTIONS (Q1–Q6) ─────
+  {
+    id: 5049,
+    unitId: 'unit-5',
+    topicId: 'allegation-and-mixtures',
+    topicNumber: 4,
+    topicTag: 'Unit 5 · Advanced Placement · Q1',
+    question:
+      'In what ratio must water be mixed with milk costing ₹12 per litre to get a mixture worth ₹8 per litre? (water : milk)',
+    options: ['1 : 2', '2 : 1', '1 : 3', '3 : 1'],
+    correctAnswer: 0,
+    explanation:
+      'Take C = 0 (water), D = 12 (milk), M = 8. By alligation, Water : Milk = (12 − 8) : (8 − 0) = 4 : 8 = 1 : 2.',
+  },
+  {
+    id: 5050,
+    unitId: 'unit-5',
+    topicId: 'allegation-and-mixtures',
+    topicNumber: 4,
+    topicTag: 'Unit 5 · Advanced Placement · Q2',
+    question:
+      'A vessel contains 80 litres of pure milk. 8 litres are removed and replaced with water, and the process is repeated once more. How much milk is left?',
+    options: ['62.4 L', '64 L', '64.8 L', '66 L'],
+    correctAnswer: 2,
+    explanation:
+      'Repeated replacement (n = 2): Milk left = 80 × (1 − 8/80)² = 80 × (9/10)² = 80 × 0.81 = 64.8 L.',
+  },
+  {
+    id: 5051,
+    unitId: 'unit-5',
+    topicId: 'allegation-and-mixtures',
+    topicNumber: 4,
+    topicTag: 'Unit 5 · Advanced Placement · Q3',
+    question:
+      'A mixture of 45 litres contains milk and water in the ratio 4 : 1. How much water must be added to make the ratio 3 : 2?',
+    options: ['10 L', '12 L', '15 L', '18 L'],
+    correctAnswer: 2,
+    explanation:
+      'Milk = 45 × 4/5 = 36 L and water = 9 L. Keeping milk constant at 36 L, new water for 3 : 2 is 36 × 2/3 = 24 L, so add 24 − 9 = 15 L.',
+  },
+  {
+    id: 5052,
+    unitId: 'unit-5',
+    topicId: 'allegation-and-mixtures',
+    topicNumber: 4,
+    topicTag: 'Unit 5 · Advanced Placement · Q4',
+    question:
+      'Rice at ₹30/kg and ₹45/kg is mixed in the ratio 2 : 3 and sold at ₹46.80/kg. Find the profit percentage.',
+    options: ['10%', '15%', '20%', '25%'],
+    correctAnswer: 2,
+    explanation:
+      'Mean CP = (2 × 30 + 3 × 45)/5 = 195/5 = ₹39/kg. Profit = 46.80 − 39 = ₹7.80, so Profit % = (7.80/39) × 100 = 20%.',
+  },
+  {
+    id: 5053,
+    unitId: 'unit-5',
+    topicId: 'allegation-and-mixtures',
+    topicNumber: 4,
+    topicTag: 'Unit 5 · Advanced Placement · Q5',
+    question:
+      'In what ratio must a 25% acid solution be mixed with a 40% acid solution to get a 30% solution? (25% : 40%)',
+    options: ['1 : 2', '2 : 1', '3 : 2', '1 : 1'],
+    correctAnswer: 1,
+    explanation:
+      'By alligation: (40 − 30) : (30 − 25) = 10 : 5 = 2 : 1. Check: (2 × 25 + 40)/3 = 30%.',
+  },
+  {
+    id: 5054,
+    unitId: 'unit-5',
+    topicId: 'allegation-and-mixtures',
+    topicNumber: 4,
+    topicTag: 'Unit 5 · Advanced Placement · Q6',
+    question:
+      'Vessel A has milk and water in the ratio 1 : 4 and vessel B has them in the ratio 4 : 1. In what ratio must the contents of A and B be mixed to get milk and water in the ratio 3 : 2? (A : B)',
+    options: ['1 : 2', '2 : 1', '1 : 1', '3 : 2'],
+    correctAnswer: 0,
+    explanation:
+      'Milk fractions are 1/5 (A), 4/5 (B) and target 3/5. A : B = (4/5 − 3/5) : (3/5 − 1/5) = 1/5 : 2/5 = 1 : 2.',
+  },
+
+  // ── TOPIC 4 · SECTION 7: PRACTICE EXERCISES WITH OPTIONS (Q1–Q10) ───────────
+  {
+    id: 5055,
+    unitId: 'unit-5',
+    topicId: 'allegation-and-mixtures',
+    topicNumber: 4,
+    topicTag: 'Unit 5 · Practice Exercises · Ex 1',
+    question:
+      'Find the mean price when 5 kg at ₹60/kg is mixed with 15 kg at ₹80/kg.',
+    options: ['₹70/kg', '₹72/kg', '₹75/kg', '₹78/kg'],
+    correctAnswer: 2,
+    explanation:
+      'Mean price = (5 × 60 + 15 × 80) ÷ (5 + 15) = (300 + 1200) ÷ 20 = 1500 ÷ 20 = ₹75/kg.',
+  },
+  {
+    id: 5056,
+    unitId: 'unit-5',
+    topicId: 'allegation-and-mixtures',
+    topicNumber: 4,
+    topicTag: 'Unit 5 · Practice Exercises · Ex 2',
+    question:
+      'In what ratio must sugar at ₹40/kg be mixed with sugar at ₹55/kg to get a mixture worth ₹50/kg?',
+    options: ['1 : 2', '2 : 1', '1 : 3', '2 : 3'],
+    correctAnswer: 0,
+    explanation:
+      'Cheaper (₹40) : Dearer (₹55) = (55 − 50) : (50 − 40) = 5 : 10 = 1 : 2.',
+  },
+  {
+    id: 5057,
+    unitId: 'unit-5',
+    topicId: 'allegation-and-mixtures',
+    topicNumber: 4,
+    topicTag: 'Unit 5 · Practice Exercises · Ex 3',
+    question:
+      'A 30 litre mixture contains milk and water in the ratio 7 : 3. How much milk must be added to make the ratio 4 : 1?',
+    options: ['10 litres', '12 litres', '15 litres', '18 litres'],
+    correctAnswer: 2,
+    explanation:
+      'Initially milk = 21 L and water = 9 L. Water stays constant at 9 L; for 4 : 1, milk must be 9 × 4 = 36 L ⇒ add 36 − 21 = 15 litres.',
+  },
+  {
+    id: 5058,
+    unitId: 'unit-5',
+    topicId: 'allegation-and-mixtures',
+    topicNumber: 4,
+    topicTag: 'Unit 5 · Practice Exercises · Ex 4',
+    question:
+      'A vessel contains 20 litres of pure milk. 5 litres are removed and replaced with water, and this is repeated once more. How much milk is left?',
+    options: ['10 litres', '11.25 litres', '12.5 litres', '13.5 litres'],
+    correctAnswer: 1,
+    explanation:
+      'Milk left = 20 × (1 − 5/20)² = 20 × (3/4)² = 20 × 9/16 = 11.25 litres.',
+  },
+  {
+    id: 5059,
+    unitId: 'unit-5',
+    topicId: 'allegation-and-mixtures',
+    topicNumber: 4,
+    topicTag: 'Unit 5 · Practice Exercises · Ex 5',
+    question:
+      'In what ratio must a 15% solution be mixed with a 40% solution to get a 25% solution? (15% : 40%)',
+    options: ['2 : 3', '3 : 2', '3 : 5', '5 : 3'],
+    correctAnswer: 1,
+    explanation:
+      'By alligation: (40 − 25) : (25 − 15) = 15 : 10 = 3 : 2.',
+  },
+  {
+    id: 5060,
+    unitId: 'unit-5',
+    topicId: 'allegation-and-mixtures',
+    topicNumber: 4,
+    topicTag: 'Unit 5 · Practice Exercises · Ex 6',
+    question:
+      'Tea at ₹100/kg and ₹150/kg is mixed in the ratio 2 : 3 and sold at ₹143/kg. Find the profit percentage.',
+    options: ['8%', '10%', '12%', '15%'],
+    correctAnswer: 1,
+    explanation:
+      'Mean CP = (2 × 100 + 3 × 150)/5 = 650/5 = ₹130/kg. Profit = 143 − 130 = ₹13, so Profit % = 13/130 × 100 = 10%.',
+  },
+  {
+    id: 5061,
+    unitId: 'unit-5',
+    topicId: 'allegation-and-mixtures',
+    topicNumber: 4,
+    topicTag: 'Unit 5 · Practice Exercises · Ex 7',
+    question:
+      'A container holds 64 litres of milk. 16 litres are replaced with water, and this is repeated once more. How much milk is left?',
+    options: ['32 litres', '36 litres', '40 litres', '42 litres'],
+    correctAnswer: 1,
+    explanation:
+      'Milk left = 64 × (1 − 16/64)² = 64 × (3/4)² = 64 × 9/16 = 36 litres.',
+  },
+  {
+    id: 5062,
+    unitId: 'unit-5',
+    topicId: 'allegation-and-mixtures',
+    topicNumber: 4,
+    topicTag: 'Unit 5 · Practice Exercises · Ex 8',
+    question:
+      'A 50 litre mixture has milk and water in the ratio 3 : 2. How much water must be added to make the ratio 1 : 1?',
+    options: ['5 litres', '8 litres', '10 litres', '15 litres'],
+    correctAnswer: 2,
+    explanation:
+      'Milk = 30 L and water = 20 L. Keeping milk constant at 30 L, a 1 : 1 ratio needs 30 L water ⇒ add 30 − 20 = 10 litres.',
+  },
+  {
+    id: 5063,
+    unitId: 'unit-5',
+    topicId: 'allegation-and-mixtures',
+    topicNumber: 4,
+    topicTag: 'Unit 5 · Practice Exercises · Ex 9',
+    question:
+      'A trader mixes grain at ₹20/kg and ₹30/kg and sells it at ₹30/kg, gaining 25%. In what ratio were they mixed? (₹20 : ₹30)',
+    options: ['2 : 3', '3 : 2', '1 : 2', '4 : 3'],
+    correctAnswer: 1,
+    explanation:
+      'First convert SP to CP: CP = 30 × 100/125 = ₹24/kg. Cheaper : Dearer = (30 − 24) : (24 − 20) = 6 : 4 = 3 : 2.',
+  },
+  {
+    id: 5064,
+    unitId: 'unit-5',
+    topicId: 'allegation-and-mixtures',
+    topicNumber: 4,
+    topicTag: 'Unit 5 · Practice Exercises · Ex 10',
+    question:
+      'How many kg of rice at ₹70/kg must be mixed with 30 kg of rice at ₹50/kg to get a mixture worth ₹55/kg?',
+    options: ['10 kg', '12 kg', '15 kg', '20 kg'],
+    correctAnswer: 0,
+    explanation:
+      'Qty(₹50) : Qty(₹70) = (70 − 55) : (55 − 50) = 15 : 5 = 3 : 1. Since 3 parts = 30 kg, 1 part of ₹70/kg rice = 10 kg.',
   },
 ];

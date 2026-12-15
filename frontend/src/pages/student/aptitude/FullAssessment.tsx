@@ -113,15 +113,15 @@ export const FullAssessment: React.FC = () => {
     {
       id: 'unit-5-surds-mock',
       categoryKey: 'unit-5-quant',
-      title: 'Unit 5 Mock Test: Advanced Problems II (Surds, Boats & Pipes)',
+      title: 'Unit 5 Mock Test: Advanced Problems II (Surds, Boats, Pipes & Mixtures)',
       description:
-        'Timed Unit 5 Advanced Problems II placement mock covering Surds & Indices, Boats & Streams, and Pipes & Cisterns (LCM capacity, leaks & alternating cycles).',
-      durationMinutes: 60,
-      totalQuestions: 48,
-      totalMarks: 48,
+        'Timed Unit 5 Advanced Problems II placement mock covering Surds & Indices, Boats & Streams, Pipes & Cisterns, and Allegation & Mixtures.',
+      durationMinutes: 75,
+      totalQuestions: 64,
+      totalMarks: 64,
       positiveMarks: 1.0,
       negativeMarks: 0.25,
-      badge: 'Unit 5 · 48 Qs',
+      badge: 'Unit 5 · 64 Qs',
       fetchQuestions: () => getUnitMockQuestions('unit-5'),
     },
     {

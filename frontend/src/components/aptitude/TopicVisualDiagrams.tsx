@@ -1127,6 +1127,11 @@ export const TopicSpecialDiagram: React.FC<{
             { title: 'Leak & Two-Pipe Shortcuts', color: 'indigo', detail: 'Two inlets: xy/(x+y) · Inlet + Outlet: xy/|x−y| · Leak empties full tank in xy/(y−x) h.' },
             { title: 'Staged & Alternating Turns', color: 'emerald', detail: 'Sum staged units to Capacity · Count full 2-h cycles, then finish remainder with A then B!' },
           ],
+          allegation_mixtures_grid: [
+            { title: 'Cross Rule & CP Guard', color: 'sky', detail: 'Qty(C) : Qty(D) = (D − M) : (M − C) with C < M < D · Convert SP to CP = SP×100/(100+p) first!' },
+            { title: 'Water = 0 & Anchor Dilution', color: 'indigo', detail: 'Water costs ₹0 (0%) · When adding water, keep milk fixed; new water = milk × d/c ⇒ add (new − old).' },
+            { title: 'Repeated Replacement x(1−y/x)ⁿ', color: 'emerald', detail: 'Draw y from x & replace with water n times ⇒ pure left = x(1 − y/x)ⁿ · Fraction = (1 − y/x)ⁿ.' },
+          ],
         };
         const cards = QUANT_VISUAL_CARDS[type] || [
           { title: '1. Recognise Trigger', color: 'sky', detail: 'Spot exact base/denominator before computing.' },

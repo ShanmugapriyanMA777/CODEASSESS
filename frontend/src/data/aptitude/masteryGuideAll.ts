@@ -138,6 +138,10 @@ const LEGACY_TOPIC_ALIASES: Record<string, string> = {
   'boats-streams': 'boats-and-streams',
   pipes: 'pipes-and-cisterns',
   'pipes-cisterns': 'pipes-and-cisterns',
+  allegation: 'allegation-and-mixtures',
+  alligation: 'allegation-and-mixtures',
+  'alligation-and-mixtures': 'allegation-and-mixtures',
+  mixtures: 'allegation-and-mixtures',
 };
 
 export function resolveTopicId(rawId?: string): string | undefined {

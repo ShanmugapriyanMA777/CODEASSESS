@@ -59,11 +59,11 @@ export const MASTERY_UNITS: MasteryUnitMeta[] = [
     unitNumber: 5,
     title: 'Unit 5: Quantitative Aptitude – Advanced Problems II',
     shortTitle: 'Unit 5 · Quant Advanced II',
-    subtitle: 'Surds & Indices, Boats & Streams, Pipes & Cisterns · 48 Interactive MCQs',
-    badge: 'Topics 1–3 · 48 Interactive MCQs',
+    subtitle: 'Surds & Indices, Boats & Streams, Pipes & Cisterns, Allegation & Mixtures · 64 Interactive MCQs',
+    badge: 'Topics 1–4 · 64 Interactive MCQs',
     description:
-      'Quantitative Aptitude, Advanced Problems II: Surds & Indices, Boats & Streams, and Pipes & Cisterns (LCM capacity, leaks, staged & alternating pipes) — 21 scenario examples & 48 interactive MCQs.',
-    chapterRange: 'Topics 1–3',
+      'Quantitative Aptitude, Advanced Problems II: Surds & Indices, Boats & Streams, Pipes & Cisterns, and Allegation & Mixtures — 28 scenario examples & 64 interactive MCQs.',
+    chapterRange: 'Topics 1–4',
     route: '/student/aptitude/unit-5',
   },
 ];
@@ -254,6 +254,13 @@ export const FORMULA_SHEET_ROWS: QuickRevisionRow[] = [
     topic: '3. Pipes and Cisterns',
     mainSkill: 'LCM capacity units, signed inlet/outlet rates, leaks, staged & alternating pipes',
     trick: 'Cap = LCM(times) · 2 inlets: xy/(x+y) · Leak: xy/(y−x) · Sum staged parts = 1 · Never add times!',
+  },
+  {
+    no: 29,
+    unitId: 'unit-5',
+    topic: '4. Allegation and Mixtures',
+    mainSkill: 'Alligation cross ratio, CP conversion, constant-anchor dilution & n-step replacement',
+    trick: 'Qty(C):Qty(D) = (D−M):(M−C) · CP = SP·100/(100+p) · Water = ₹0 · Replace n× ⇒ x(1−y/x)ⁿ',
   },
 ];
 
