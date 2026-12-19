@@ -87,8 +87,8 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
                 isOpen ? 'animate-stagger-item' : ''
               } ${
                 isActive
-                  ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md shadow-blue-500/25 font-bold scale-[1.01]'
-                  : 'text-slate-700 dark:text-slate-400 hover:text-blue-600 dark:hover:text-white hover:bg-sky-50 dark:hover:bg-slate-800/70'
+                  ? 'bg-gradient-to-r from-blue-600 to-indigo-600 dark:from-emerald-500 dark:via-teal-500 dark:to-pink-500 text-white keep-white shadow-md shadow-blue-500/25 dark:shadow-emerald-500/25 font-bold scale-[1.01]'
+                  : 'text-slate-700 dark:text-emerald-100/80 hover:text-blue-600 dark:hover:text-pink-300 hover:bg-sky-50 dark:hover:bg-emerald-950/60'
               }`
             }
           >
@@ -108,31 +108,31 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
           isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
         }`}
       >
-        {/* Soft Blue-Tinted Backdrop Overlay (No dark/black screen) */}
+        {/* Soft Backdrop Overlay */}
         <div
-          className="fixed inset-0 bg-blue-950/25 backdrop-blur-xs transition-opacity cursor-pointer"
+          className="fixed inset-0 bg-blue-950/25 dark:bg-emerald-950/55 backdrop-blur-xs transition-opacity cursor-pointer"
           onClick={onClose}
           aria-hidden="true"
         />
 
         {/* Sliding + Inside-Out Animated Sidebar Panel */}
         <aside
-          className={`relative z-50 w-72 max-w-[85vw] bg-white dark:bg-slate-900 border-r border-sky-100 dark:border-slate-800 flex flex-col shadow-2xl shadow-blue-900/15 h-full overflow-y-auto transform transition-all duration-300 ease-out origin-left ${
+          className={`relative z-50 w-72 max-w-[85vw] bg-white dark:bg-[#06120f] border-r border-sky-100 dark:border-emerald-500/25 flex flex-col shadow-2xl shadow-blue-900/15 dark:shadow-emerald-950/70 h-full overflow-y-auto transform transition-all duration-300 ease-out origin-left ${
             isOpen ? 'translate-x-0 scale-100 opacity-100' : '-translate-x-full scale-95 opacity-0'
           }`}
         >
           {/* Drawer Header */}
-          <div className="p-4 border-b border-sky-100 dark:border-slate-800 flex items-center justify-between bg-sky-50/60 dark:bg-slate-950/50">
+          <div className="p-4 border-b border-sky-100 dark:border-emerald-500/25 flex items-center justify-between bg-sky-50/60 dark:bg-emerald-950/40">
             <div className="flex items-center space-x-2">
-              <span className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-white">
+              <span className="text-xs font-bold uppercase tracking-wider text-slate-900 dark:text-emerald-100">
                 {isAdmin ? 'Admin Console' : 'Candidate Workspace'}
               </span>
-              <span className="w-2 h-2 rounded-full bg-blue-500 animate-pulse" />
+              <span className="w-2 h-2 rounded-full bg-blue-500 dark:bg-pink-500 animate-pulse" />
             </div>
             <button
               type="button"
               onClick={onClose}
-              className="p-1.5 rounded-xl text-slate-400 hover:text-slate-900 hover:bg-sky-100 dark:hover:bg-slate-800 transition cursor-pointer"
+              className="p-1.5 rounded-xl text-slate-400 hover:text-slate-900 dark:hover:text-pink-300 hover:bg-sky-100 dark:hover:bg-emerald-950/70 transition cursor-pointer"
               aria-label="Close navigation menu"
             >
               <X className="w-5 h-5" />
@@ -145,13 +145,13 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
           </div>
 
           {/* Assessment Engine Status Footer */}
-          <div className="p-4 border-t border-sky-100 dark:border-slate-800/80 mt-auto bg-sky-50/40 dark:bg-slate-950/40">
-            <div className="bg-white dark:bg-slate-950/80 border border-sky-100 dark:border-slate-800 rounded-xl p-3.5 shadow-xs">
-              <div className="flex items-center space-x-2 text-xs font-semibold text-slate-900 dark:text-white mb-1">
+          <div className="p-4 border-t border-sky-100 dark:border-emerald-500/20 mt-auto bg-sky-50/40 dark:bg-[#040d0a]">
+            <div className="bg-white dark:bg-[#091713] border border-sky-100 dark:border-pink-500/25 rounded-xl p-3.5 shadow-xs">
+              <div className="flex items-center space-x-2 text-xs font-semibold text-slate-900 dark:text-emerald-50 mb-1">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 animate-pulse" />
                 <span>Assessment Engine</span>
               </div>
-              <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed">
+              <p className="text-[11px] text-slate-500 dark:text-pink-200/75 leading-relaxed">
                 Aptitude MCQ & Isolated Code Execution active.
               </p>
             </div>

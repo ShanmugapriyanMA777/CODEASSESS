@@ -95,7 +95,7 @@ export const DashboardLayout: React.FC = () => {
   }, []);
 
   return (
-    <div className="h-screen overflow-hidden bg-gradient-to-br from-[#f0f7ff] via-[#e8f3fe] to-[#f5f9ff] dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col transition-colors duration-200 max-w-full overflow-x-hidden">
+    <div className="h-screen overflow-hidden bg-gradient-to-br from-[#f0f7ff] via-[#e8f3fe] to-[#f5f9ff] dark:from-[#040b09] dark:via-[#071410] dark:to-[#130812] text-slate-900 dark:text-emerald-50 flex flex-col transition-colors duration-200 max-w-full overflow-x-hidden">
       <div
         className={`overflow-hidden flex-shrink-0 z-40 transition-[height,opacity] duration-300 ease-out ${
           isNavbarHidden ? 'h-0 opacity-0 pointer-events-none' : 'h-16 opacity-100'

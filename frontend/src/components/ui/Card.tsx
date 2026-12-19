@@ -14,11 +14,11 @@ export const Card: React.FC<CardProps> = ({
 }) => {
   return (
     <div
-      className={`bg-white dark:bg-slate-900/95 border border-sky-100 dark:border-slate-800/80 rounded-2xl p-5 md:p-6 shadow-sm transition-all duration-200 ${
+      className={`bg-white dark:bg-[#091713]/95 border border-sky-100 dark:border-emerald-500/25 rounded-2xl p-5 md:p-6 shadow-sm transition-all duration-200 ${
         hover
-          ? 'hover:border-blue-300 dark:hover:border-slate-700 hover:shadow-lg hover:shadow-blue-500/5 hover:-translate-y-0.5'
+          ? 'hover:border-blue-300 dark:hover:border-pink-400/50 hover:shadow-lg hover:shadow-blue-500/5 dark:hover:shadow-pink-500/10 hover:-translate-y-0.5'
           : ''
-      } ${glow ? 'border-blue-300 dark:border-indigo-500/30 shadow-blue-500/10 shadow-lg' : ''} ${className}`}
+      } ${glow ? 'border-blue-300 dark:border-pink-500/40 shadow-blue-500/10 dark:shadow-emerald-500/15 shadow-lg' : ''} ${className}`}
       {...props}
     >
       {children}

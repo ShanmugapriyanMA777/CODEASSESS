@@ -84,38 +84,38 @@ export const StudentDashboard: React.FC = () => {
 
   return (
     <div className="space-y-6">
-      {/* 1. Personalized Welcome & Learning Streak Banner - Light Blue Background */}
-      <div className="bg-gradient-to-r from-sky-100 via-blue-50 to-indigo-100 dark:from-slate-900 dark:via-blue-950/40 dark:to-slate-900 border border-sky-200 dark:border-blue-900/40 rounded-3xl p-6 md:p-8 relative overflow-hidden shadow-sm">
+      {/* 1. Personalized Welcome & Learning Streak Banner */}
+      <div className="bg-gradient-to-r from-sky-100 via-blue-50 to-indigo-100 dark:from-[#06261c] dark:via-[#0b1815] dark:to-[#2e0c21] border border-sky-200 dark:border-emerald-500/35 rounded-3xl p-6 md:p-8 relative overflow-hidden shadow-sm">
         {/* Subtle decorative glow shapes in background */}
-        <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-sky-200/50 dark:bg-sky-500/10 blur-2xl pointer-events-none" />
-        <div className="absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-blue-200/50 dark:bg-blue-500/10 blur-2xl pointer-events-none" />
+        <div className="absolute -top-16 -right-16 w-48 h-48 rounded-full bg-sky-200/50 dark:bg-emerald-500/20 blur-2xl pointer-events-none" />
+        <div className="absolute -bottom-16 -left-16 w-48 h-48 rounded-full bg-blue-200/50 dark:bg-pink-500/20 blur-2xl pointer-events-none" />
 
         <div className="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div>
-            <div className="flex items-center space-x-2 text-sky-700 dark:text-sky-400 text-xs font-bold uppercase tracking-wider mb-2">
+            <div className="flex items-center space-x-2 text-sky-700 dark:text-emerald-300 text-xs font-bold uppercase tracking-wider mb-2">
               <span>Candidate Portal</span>
               <span>•</span>
               <span>{user?.studentProfile?.department || 'Computer Science & Engineering'}</span>
             </div>
-            <h1 className="text-2xl md:text-3xl font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2.5">
+            <h1 className="text-2xl md:text-3xl font-black text-slate-900 dark:text-emerald-50 tracking-tight flex items-center gap-2.5">
               <span>Welcome back, {user?.name?.split(' ')[0]}</span>
               <span className="text-2xl">👋</span>
             </h1>
-            <p className="text-xs md:text-sm text-slate-600 dark:text-slate-300 mt-1.5 max-w-xl leading-relaxed">
-              Roll No: <span className="text-sky-800 dark:text-sky-300 font-mono font-bold">{user?.studentProfile?.rollNumber || '22CS001'}</span> • Enhance your quantitative reasoning and coding skills with targeted practice.
+            <p className="text-xs md:text-sm text-slate-600 dark:text-emerald-100/80 mt-1.5 max-w-xl leading-relaxed">
+              Roll No: <span className="text-sky-800 dark:text-pink-300 font-mono font-bold">{user?.studentProfile?.rollNumber || '22CS001'}</span> • Enhance your quantitative reasoning and coding skills with targeted practice.
             </p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             {/* Learning Streak Pill */}
-            <div className="flex items-center space-x-2 px-3.5 py-2.5 rounded-2xl bg-amber-500/15 border border-amber-500/30 text-amber-800 dark:text-amber-300 text-xs font-bold shadow-sm">
-              <Flame className="w-4 h-4 text-amber-500 fill-current animate-pulse" />
+            <div className="flex items-center space-x-2 px-3.5 py-2.5 rounded-2xl bg-amber-500/15 dark:bg-pink-950/50 border border-amber-500/30 dark:border-pink-500/40 text-amber-800 dark:text-pink-200 text-xs font-bold shadow-sm">
+              <Flame className="w-4 h-4 text-amber-500 dark:text-pink-400 fill-current animate-pulse" />
               <span>{aptitudeStats?.learningStreakDays || 3} Day Streak!</span>
             </div>
 
             <Link
               to="/student/aptitude"
-              className="flex items-center space-x-2 px-4 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition shadow-md shadow-blue-500/25"
+              className="flex items-center space-x-2 px-4 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-700 dark:bg-gradient-to-r dark:from-emerald-500 dark:to-teal-500 dark:hover:from-emerald-400 dark:hover:to-teal-400 text-white keep-white font-bold text-xs transition shadow-md shadow-blue-500/25 dark:shadow-emerald-500/25"
             >
               <Brain className="w-4 h-4" />
               <span>Aptitude Academy</span>
@@ -123,9 +123,9 @@ export const StudentDashboard: React.FC = () => {
 
             <Link
               to="/student/practice"
-              className="flex items-center space-x-2 px-4 py-2.5 rounded-2xl bg-white dark:bg-slate-800 hover:bg-sky-50 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-sky-200 dark:border-slate-700 text-xs font-bold transition shadow-sm"
+              className="flex items-center space-x-2 px-4 py-2.5 rounded-2xl bg-white dark:bg-pink-950/50 hover:bg-sky-50 dark:hover:bg-pink-900/60 text-slate-800 dark:text-pink-100 border border-sky-200 dark:border-pink-500/40 text-xs font-bold transition shadow-sm"
             >
-              <Code2 className="w-4 h-4 text-blue-600 dark:text-indigo-400" />
+              <Code2 className="w-4 h-4 text-blue-600 dark:text-pink-400" />
               <span>Coding Arena</span>
             </Link>
           </div>
@@ -253,20 +253,20 @@ export const StudentDashboard: React.FC = () => {
             {/* Shortcut 1: Aptitude Academy */}
             <Link
               to="/student/aptitude"
-              className="group p-4 rounded-xl bg-sky-50/60 dark:bg-slate-950/60 border border-sky-100 dark:border-slate-800 hover:border-blue-300 dark:hover:border-indigo-500/50 hover:bg-sky-100/60 dark:hover:bg-slate-900 transition flex flex-col justify-between"
+              className="group p-4 rounded-xl bg-sky-50/60 dark:bg-[#071410] border border-sky-100 dark:border-emerald-500/25 hover:border-blue-300 dark:hover:border-pink-400/55 hover:bg-sky-100/60 dark:hover:bg-[#0b1f19] transition flex flex-col justify-between"
             >
               <div>
-                <div className="p-2.5 rounded-xl bg-blue-500/10 text-blue-600 dark:text-indigo-400 w-fit mb-3 group-hover:scale-105 transition">
+                <div className="p-2.5 rounded-xl bg-blue-500/10 dark:bg-emerald-500/15 text-blue-600 dark:text-emerald-400 w-fit mb-3 group-hover:scale-105 transition">
                   <Brain className="w-5 h-5" />
                 </div>
-                <h4 className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-blue-600 transition">
+                <h4 className="text-xs font-bold text-slate-900 dark:text-emerald-50 group-hover:text-blue-600 dark:group-hover:text-emerald-300 transition">
                   Aptitude Academy
                 </h4>
-                <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                <p className="text-[11px] text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
                   Quantitative, Logical, Verbal & DI practice with shortcut tricks.
                 </p>
               </div>
-              <span className="text-[11px] text-blue-600 dark:text-indigo-400 font-semibold mt-3 flex items-center gap-1">
+              <span className="text-[11px] text-blue-600 dark:text-emerald-400 font-semibold mt-3 flex items-center gap-1">
                 <span>Start Practice</span>
                 <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition" />
               </span>
@@ -275,20 +275,20 @@ export const StudentDashboard: React.FC = () => {
             {/* Shortcut 2: Coding Arena */}
             <Link
               to="/student/practice"
-              className="group p-4 rounded-xl bg-sky-50/60 dark:bg-slate-950/60 border border-sky-100 dark:border-slate-800 hover:border-blue-300 dark:hover:border-violet-500/50 hover:bg-sky-100/60 dark:hover:bg-slate-900 transition flex flex-col justify-between"
+              className="group p-4 rounded-xl bg-sky-50/60 dark:bg-[#071410] border border-sky-100 dark:border-pink-500/25 hover:border-blue-300 dark:hover:border-pink-400/60 hover:bg-sky-100/60 dark:hover:bg-[#190b14] transition flex flex-col justify-between"
             >
               <div>
-                <div className="p-2.5 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-violet-400 w-fit mb-3 group-hover:scale-105 transition">
+                <div className="p-2.5 rounded-xl bg-indigo-500/10 dark:bg-pink-500/15 text-indigo-600 dark:text-pink-400 w-fit mb-3 group-hover:scale-105 transition">
                   <Code2 className="w-5 h-5" />
                 </div>
-                <h4 className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 transition">
+                <h4 className="text-xs font-bold text-slate-900 dark:text-emerald-50 group-hover:text-indigo-600 dark:group-hover:text-pink-300 transition">
                   Coding Arena
                 </h4>
-                <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                <p className="text-[11px] text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
                   Python, Java, C, C++ editor with hidden test case evaluation.
                 </p>
               </div>
-              <span className="text-[11px] text-indigo-600 dark:text-violet-400 font-semibold mt-3 flex items-center gap-1">
+              <span className="text-[11px] text-indigo-600 dark:text-pink-400 font-semibold mt-3 flex items-center gap-1">
                 <span>Solve Problems</span>
                 <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition" />
               </span>
@@ -297,20 +297,20 @@ export const StudentDashboard: React.FC = () => {
             {/* Shortcut 3: DSA & Coding Prep */}
             <Link
               to="/student/coding-prep"
-              className="group p-4 rounded-xl bg-sky-50/60 dark:bg-slate-950/60 border border-sky-100 dark:border-slate-800 hover:border-blue-300 dark:hover:border-amber-500/50 hover:bg-sky-100/60 dark:hover:bg-slate-900 transition flex flex-col justify-between"
+              className="group p-4 rounded-xl bg-sky-50/60 dark:bg-[#071410] border border-sky-100 dark:border-emerald-500/25 hover:border-blue-300 dark:hover:border-emerald-400/60 hover:bg-sky-100/60 dark:hover:bg-[#0b1f19] transition flex flex-col justify-between"
             >
               <div>
-                <div className="p-2.5 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 w-fit mb-3 group-hover:scale-105 transition">
+                <div className="p-2.5 rounded-xl bg-amber-500/10 dark:bg-gradient-to-br dark:from-emerald-500/20 dark:to-pink-500/20 text-amber-600 dark:text-pink-300 w-fit mb-3 group-hover:scale-105 transition">
                   <Layers className="w-5 h-5" />
                 </div>
-                <h4 className="text-xs font-bold text-slate-900 dark:text-white group-hover:text-amber-600 transition">
+                <h4 className="text-xs font-bold text-slate-900 dark:text-emerald-50 group-hover:text-amber-600 dark:group-hover:text-emerald-300 transition">
                   DSA & Coding Prep
                 </h4>
-                <p className="text-[11px] text-slate-600 dark:text-slate-400 mt-1 leading-relaxed">
+                <p className="text-[11px] text-slate-600 dark:text-slate-300 mt-1 leading-relaxed">
                   18-topic DSA curriculum with Python, Java, C++ & C solutions.
                 </p>
               </div>
-              <span className="text-[11px] text-amber-600 dark:text-amber-400 font-semibold mt-3 flex items-center gap-1">
+              <span className="text-[11px] text-amber-600 dark:text-pink-300 font-semibold mt-3 flex items-center gap-1">
                 <span>Explore 359 Problems</span>
                 <ArrowRight className="w-3 h-3 group-hover:translate-x-0.5 transition" />
               </span>
@@ -407,7 +407,7 @@ export const StudentDashboard: React.FC = () => {
                     ) : (
                       <Link
                         to={`/student/assessment/${assessment.id}`}
-                        className="w-full flex items-center justify-center space-x-1.5 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition shadow-md shadow-blue-500/20"
+                        className="w-full flex items-center justify-center space-x-1.5 px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 dark:bg-gradient-to-r dark:from-emerald-500 dark:to-pink-500 dark:hover:from-emerald-400 dark:hover:to-pink-400 text-white keep-white font-bold text-xs transition shadow-md shadow-blue-500/20 dark:shadow-emerald-500/20"
                       >
                         <Play className="w-3.5 h-3.5 fill-current" />
                         <span>{attempt ? 'Resume Assessment' : 'Start Assessment'}</span>

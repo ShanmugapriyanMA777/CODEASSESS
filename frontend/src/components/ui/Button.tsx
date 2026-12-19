@@ -31,11 +31,11 @@ export const Button: React.FC<ButtonProps> = ({
 
   const variantClasses = {
     primary:
-      'bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 text-white shadow-blue-500/25 hover:shadow-blue-500/40 focus:ring-blue-500 border border-blue-400/20 active:scale-[0.98]',
+      'bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 hover:from-blue-500 hover:to-violet-500 dark:from-emerald-500 dark:via-teal-500 dark:to-pink-500 dark:hover:from-emerald-400 dark:hover:to-pink-400 text-white keep-white shadow-blue-500/25 dark:shadow-emerald-500/25 hover:shadow-blue-500/40 dark:hover:shadow-pink-500/35 focus:ring-blue-500 dark:focus:ring-pink-400 border border-blue-400/20 dark:border-emerald-400/30 active:scale-[0.98]',
     violet:
-      'bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-500 hover:to-purple-500 text-white shadow-violet-500/25 hover:shadow-violet-500/40 focus:ring-violet-500 border border-violet-400/20 active:scale-[0.98]',
+      'bg-gradient-to-r from-violet-600 to-purple-600 hover:from-violet-500 hover:to-purple-500 dark:from-pink-600 dark:to-rose-500 dark:hover:from-pink-500 dark:hover:to-rose-400 text-white keep-white shadow-violet-500/25 dark:shadow-pink-500/30 focus:ring-violet-500 border border-violet-400/20 dark:border-pink-400/30 active:scale-[0.98]',
     secondary:
-      'bg-sky-50 hover:bg-sky-100 text-blue-700 border border-sky-200 focus:ring-blue-500 active:scale-[0.98]',
+      'bg-sky-50 hover:bg-sky-100 dark:bg-pink-950/45 dark:hover:bg-pink-900/55 text-blue-700 dark:text-pink-200 border border-sky-200 dark:border-pink-500/35 focus:ring-blue-500 dark:focus:ring-pink-400 active:scale-[0.98]',
     outline:
       'bg-white hover:bg-sky-50 text-slate-700 hover:text-blue-700 border border-sky-200 hover:border-blue-300 focus:ring-blue-500',
     ghost:

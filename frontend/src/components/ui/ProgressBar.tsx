@@ -28,13 +28,13 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
   }[size];
 
   const colorClasses = {
-    indigo: 'bg-indigo-500',
-    violet: 'bg-violet-500',
-    blue: 'bg-blue-500',
+    indigo: 'bg-indigo-500 dark:bg-pink-500',
+    violet: 'bg-violet-500 dark:bg-pink-400',
+    blue: 'bg-blue-500 dark:bg-emerald-500',
     emerald: 'bg-emerald-500',
     amber: 'bg-amber-500',
-    rose: 'bg-rose-500',
-    gradient: 'bg-gradient-to-r from-indigo-500 via-violet-500 to-purple-500',
+    rose: 'bg-rose-500 dark:bg-pink-500',
+    gradient: 'bg-gradient-to-r from-indigo-500 via-violet-500 to-purple-500 dark:from-emerald-400 dark:via-teal-400 dark:to-pink-500',
   }[color];
 
   return (
@@ -42,10 +42,10 @@ export const ProgressBar: React.FC<ProgressBarProps> = ({
       {(label || showPercentage) && (
         <div className="flex items-center justify-between text-xs mb-1.5">
           {label && <span className="font-semibold text-slate-700 dark:text-slate-300">{label}</span>}
-          {showPercentage && <span className="font-bold text-blue-700 dark:text-slate-400 font-mono">{percent}%</span>}
+          {showPercentage && <span className="font-bold text-blue-700 dark:text-pink-300 font-mono">{percent}%</span>}
         </div>
       )}
-      <div className={`w-full bg-sky-100 dark:bg-slate-800/80 rounded-full overflow-hidden p-0.5 border border-sky-200 dark:border-slate-700/50 ${sizeClasses}`}>
+      <div className={`w-full bg-sky-100 dark:bg-emerald-950/70 rounded-full overflow-hidden p-0.5 border border-sky-200 dark:border-emerald-500/30 ${sizeClasses}`}>
         <div
           className={`h-full rounded-full transition-all duration-500 ease-out ${colorClasses}`}
           style={{ width: `${percent}%` }}

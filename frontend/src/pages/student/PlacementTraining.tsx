@@ -218,7 +218,7 @@ export const PlacementTraining: React.FC = () => {
   return (
     <div className="w-full min-w-0 max-w-full overflow-x-hidden space-y-6 pb-12">
       {/* Header Banner */}
-      <div className="rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-700 text-white p-6 shadow-lg border border-blue-400/20">
+      <div className="rounded-2xl bg-gradient-to-br from-blue-600 via-indigo-600 to-violet-700 dark:from-emerald-900 dark:via-teal-900 dark:to-pink-900 text-white keep-white p-6 shadow-lg border border-blue-400/20 dark:border-pink-400/35">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
           <div className="space-y-1.5">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 backdrop-blur-sm text-xs font-bold tracking-wide">

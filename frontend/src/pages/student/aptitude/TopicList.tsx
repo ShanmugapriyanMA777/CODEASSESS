@@ -111,17 +111,17 @@ export const TopicList: React.FC = () => {
   return (
     <div className="space-y-10 p-4 sm:p-6 md:p-8 max-w-7xl w-full min-w-0 mx-auto text-slate-900 dark:text-slate-100">
       {/* 1. HERO BANNER */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-sky-100 via-blue-50 to-indigo-100 dark:from-indigo-950 dark:via-slate-900 dark:to-slate-950 border border-sky-200 dark:border-slate-800 p-8 md:p-10 shadow-sm">
+      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-r from-sky-100 via-blue-50 to-indigo-100 dark:from-[#06261c] dark:via-[#0b1815] dark:to-[#2e0c21] border border-sky-200 dark:border-emerald-500/35 p-8 md:p-10 shadow-sm">
         <div className="relative z-10 flex flex-col lg:flex-row items-center justify-between gap-8">
           <div className="space-y-4 max-w-2xl text-center lg:text-left">
-            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-600/10 border border-blue-600/20 text-blue-700 dark:text-indigo-400 text-xs font-bold uppercase tracking-wider">
+            <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-blue-600/10 dark:bg-pink-500/15 border border-blue-600/20 dark:border-pink-400/35 text-blue-700 dark:text-pink-300 text-xs font-bold uppercase tracking-wider">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Aptitude Mastery Guide · Units 1–5</span>
             </div>
 
-            <h1 className="text-3xl md:text-5xl font-black text-slate-900 dark:text-white tracking-tight leading-tight">
+            <h1 className="text-3xl md:text-5xl font-black text-slate-900 dark:text-emerald-50 tracking-tight leading-tight">
               Logical Reasoning &{' '}
-              <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 bg-clip-text text-transparent">
+              <span className="bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 dark:from-emerald-400 dark:via-teal-300 dark:to-pink-400 bg-clip-text text-transparent">
                 Quantitative Aptitude
               </span>
             </h1>
