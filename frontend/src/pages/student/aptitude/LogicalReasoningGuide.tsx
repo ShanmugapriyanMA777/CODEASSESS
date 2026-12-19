@@ -7,6 +7,7 @@ import {
   MasteryPracticeQuestion,
   MasteryTopic,
   TopicVideoLesson,
+  TopicVisualSpec,
   ALL_MASTERY_PRACTICE_QUESTIONS,
   getPracticeForTopic,
   getPracticeForUnit,
@@ -17,7 +18,11 @@ import {
   slugifyHeading,
 } from '../../../data/aptitude';
 import { ChooseBestOptionQuiz } from '../../../components/aptitude/ChooseBestOptionQuiz';
-import { TopicVisualShowcase } from '../../../components/aptitude/TopicVisualDiagrams';
+import {
+  ColorfulMindMap,
+  ColorfulFlowchart,
+  TopicSpecialDiagram,
+} from '../../../components/aptitude/TopicVisualDiagrams';
 import {
   GitBranch,
   ChevronDown,
@@ -167,7 +172,31 @@ type ParsedBlock =
   | { kind: 'h4'; key: string; node: React.ReactNode }
   | { kind: 'other'; key: string; node: React.ReactNode };
 
-const MarkdownRenderer: React.FC<{ markdown: string }> = ({ markdown }) => {
+function seededHash(str: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+function createSeededRandom(seedStr: string) {
+  let a = seededHash(seedStr) || 1;
+  return () => {
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+const MarkdownRenderer: React.FC<{
+  markdown: string;
+  visual?: TopicVisualSpec;
+  topicKey?: string;
+}> = ({ markdown, visual, topicKey }) => {
   const groupedElements = useMemo(() => {
     const lines = markdown.split('\n');
     const rawBlocks: ParsedBlock[] = [];
@@ -182,40 +211,12 @@ const MarkdownRenderer: React.FC<{ markdown: string }> = ({ markdown }) => {
         continue;
       }
 
-      // 0a. PDF Hero Banner (:::pdf-hero ... :::)
+      // 0a. Skip PDF Hero Banner (:::pdf-hero ... :::) so redundant dark banners do not appear
       if (trimmed === ':::pdf-hero') {
-        const heroLines: string[] = [];
         i++;
         while (i < lines.length && lines[i].trim() !== ':::') {
-          if (lines[i].trim()) heroLines.push(lines[i].trim());
           i++;
         }
-        rawBlocks.push({
-          kind: 'hero',
-          key: `hero-${i}`,
-          node: (
-            <div
-              key={`hero-${i}`}
-              className="rounded-2xl bg-[#133252] px-6 sm:px-8 py-9 md:py-11 text-center shadow-md space-y-3 border border-[#1e4a76] min-w-0"
-            >
-              {heroLines[0] && (
-                <h1 className="text-2xl sm:text-3xl md:text-4xl font-black tracking-wide uppercase keep-white break-words">
-                  {heroLines[0]}
-                </h1>
-              )}
-              {heroLines[1] && (
-                <p className="text-sm sm:text-base font-medium text-sky-100 leading-relaxed keep-white break-words">
-                  {heroLines[1]}
-                </p>
-              )}
-              {heroLines.slice(2).map((ln, li) => (
-                <p key={li} className="text-xs sm:text-sm text-sky-200 pt-1 leading-relaxed keep-white break-words">
-                  {ln}
-                </p>
-              ))}
-            </div>
-          ),
-        });
         i++;
         continue;
       }
@@ -955,6 +956,8 @@ const MarkdownRenderer: React.FC<{ markdown: string }> = ({ markdown }) => {
     };
 
     const topLevel: React.ReactNode[] = [];
+    const sectionTopIndices: number[] = [];
+    const explanationTopIndices: number[] = [];
     let looseIntro: ParsedBlock[] = [];
     let currentSection: { header: ParsedBlock; slug: string; items: ParsedBlock[] } | null = null;
 
@@ -973,6 +976,7 @@ const MarkdownRenderer: React.FC<{ markdown: string }> = ({ markdown }) => {
 
     const flushSection = () => {
       if (!currentSection) return;
+      const topIdx = topLevel.length;
       topLevel.push(
         <section
           key={`sec-${currentSection.header.key}`}
@@ -983,6 +987,14 @@ const MarkdownRenderer: React.FC<{ markdown: string }> = ({ markdown }) => {
           {renderSubtopicGroups(currentSection.items, currentSection.header.key)}
         </section>
       );
+      sectionTopIndices.push(topIdx);
+      if (
+        !/(practice-question|practice-exercise|comprehensive-placement-practice|practice-test|answer-key)/.test(
+          currentSection.slug
+        )
+      ) {
+        explanationTopIndices.push(topIdx);
+      }
       currentSection = null;
     };
 
@@ -1005,8 +1017,79 @@ const MarkdownRenderer: React.FC<{ markdown: string }> = ({ markdown }) => {
     flushIntro(rawBlocks.length);
     flushSection();
 
-    return topLevel;
-  }, [markdown]);
+    if (!visual) {
+      return topLevel;
+    }
+
+    // Build standalone visual cards and interleave them at varied non-consecutive gaps inside explanation sections
+    const visualEntries: React.ReactNode[] = [
+      <div key="vis-mindmap" id="visual-hub" className="scroll-mt-24 my-1">
+        <ColorfulMindMap mindMap={visual.mindMap} />
+      </div>,
+      <div key="vis-flowchart" className="my-1">
+        <ColorfulFlowchart flowchart={visual.flowchart} />
+      </div>,
+    ];
+    if (visual.specialDiagram) {
+      visualEntries.push(
+        <div key="vis-diagram" className="my-1">
+          <TopicSpecialDiagram
+            type={visual.specialDiagram}
+            title={visual.specialDiagramTitle}
+          />
+        </div>
+      );
+    }
+
+    const rand = createSeededRandom(topicKey || visual.topicId || 'topic');
+    for (let j = visualEntries.length - 1; j > 0; j--) {
+      const k = Math.floor(rand() * (j + 1));
+      [visualEntries[j], visualEntries[k]] = [visualEntries[k], visualEntries[j]];
+    }
+
+    const candidateSlots =
+      explanationTopIndices.length >= 2
+        ? explanationTopIndices.slice(0, explanationTopIndices.length - 1)
+        : sectionTopIndices;
+
+    const slotToVisual = new Map<number, React.ReactNode>();
+    const overflowVisuals: React.ReactNode[] = [];
+
+    if (candidateSlots.length === visualEntries.length + 1) {
+      const skipIdx = Math.floor(rand() * candidateSlots.length);
+      const picked = candidateSlots.filter((_, idx) => idx !== skipIdx);
+      picked.forEach((slotIdx, b) => slotToVisual.set(slotIdx, visualEntries[b]));
+    } else if (candidateSlots.length >= visualEntries.length) {
+      const bucketCount = visualEntries.length;
+      for (let b = 0; b < bucketCount; b++) {
+        const start = Math.floor((b * candidateSlots.length) / bucketCount);
+        const end = Math.floor(((b + 1) * candidateSlots.length) / bucketCount);
+        const span = Math.max(1, end - start);
+        const pickedIdx = candidateSlots[start + Math.floor(rand() * span)];
+        slotToVisual.set(pickedIdx, visualEntries[b]);
+      }
+    } else {
+      visualEntries.forEach((vis, vIdx) => {
+        if (vIdx < candidateSlots.length) {
+          slotToVisual.set(candidateSlots[vIdx], vis);
+        } else {
+          overflowVisuals.push(vis);
+        }
+      });
+    }
+
+    const interleaved: React.ReactNode[] = [];
+    topLevel.forEach((node, idx) => {
+      interleaved.push(node);
+      const vis = slotToVisual.get(idx);
+      if (vis) interleaved.push(vis);
+    });
+    if (overflowVisuals.length > 0) {
+      interleaved.push(...overflowVisuals);
+    }
+
+    return interleaved;
+  }, [markdown, visual, topicKey]);
 
   return <div className="space-y-6 min-w-0">{groupedElements}</div>;
 };
@@ -1763,11 +1846,12 @@ export const AptitudeMasteryGuide: React.FC<AptitudeMasteryGuideProps> = ({
               );
             })()}
 
-            {/* Colourful Mind Map, Solving Flowchart & Visual Diagram */}
-            {selectedTopic.visual && <TopicVisualShowcase visual={selectedTopic.visual} />}
-
-            {/* Detailed Topic Explanation Content */}
-            <MarkdownRenderer markdown={selectedTopic.markdown} />
+            {/* Detailed Topic Explanation Content with Interspersed Visual Diagrams */}
+            <MarkdownRenderer
+              markdown={selectedTopic.markdown}
+              visual={selectedTopic.visual}
+              topicKey={selectedTopic.id}
+            />
 
             {/* Prev / Next Topic Navigation */}
             <div className="mt-10 pt-6 border-t border-sky-100 flex items-center justify-between gap-3">
