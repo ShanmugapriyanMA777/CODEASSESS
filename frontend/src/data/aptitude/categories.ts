@@ -82,22 +82,6 @@ export const APTITUDE_CATEGORIES: AptitudeCategoryMeta[] = [
     sourceReference: 'Aptitude Mastery Guide — Unit 5: Quantitative Aptitude, Advanced Problems II',
   },
   {
-    key: 'puzzles',
-    title: 'Complete 31-Topic Mastery Study Guide',
-    shortTitle: 'All 31 Topics',
-    badge: 'Units 1–5 Combined',
-    description:
-      'Browse every chapter across Unit 1 (Logical Reasoning), Unit 2 (Quantitative Foundation), Unit 3 (Engineering & Applied Math), Unit 4 (Advanced Problems I), and Unit 5 (Advanced Problems II) with Mind Maps, Flowcharts, and Practice Sets.',
-    primaryColor: '#0d9488',
-    accentColor: '#2dd4bf',
-    gradient: 'from-sky-600 via-cyan-600 to-teal-600',
-    iconName: 'BookOpenCheck',
-    totalChapters: 31,
-    totalQuestions: 271,
-    route: '/student/aptitude/guide',
-    sourceReference: '24SD311 Units 1 & 2 + Aptitude Mastery Guide Units 3–5',
-  },
-  {
     key: 'full-assessment',
     title: 'Timed Mock Tests & Practice Question Bank',
     shortTitle: 'Mock Exams',
