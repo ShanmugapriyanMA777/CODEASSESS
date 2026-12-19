@@ -14,39 +14,191 @@ export const UNIT4_ADVANCED_TOPICS: MasteryTopic[] = [
     shortTitle: 'Problems on Ages',
     difficulty: 'Placement Core',
     subtopics: [
-      makeSubTopic('1. Concept Explanation'),
-      makeSubTopic('2. Important Formulas'),
-      makeSubTopic('3. Shortcut Techniques and Tricks'),
-      makeSubTopic('4. Seven Solved Scenario-Based Examples'),
-      makeSubTopic('5. Common Mistakes and Tips'),
-      makeSubTopic('6. Advanced Placement Practice Questions'),
-      makeSubTopic('7. Practice Exercises with Answers'),
+      makeSubTopic('1.1 Introduction to Problems on Ages'),
+      makeSubTopic('1.2 Basic Concept of Age'),
+      makeSubTopic('1.3 Present Age'),
+      makeSubTopic('1.4 Past Age'),
+      makeSubTopic('1.5 Future Age'),
+      makeSubTopic('1.6 Difference Between Ages'),
+      makeSubTopic('1.7 Sum of Ages'),
+      makeSubTopic('1.8 Ratio of Ages'),
+      makeSubTopic('1.9 Age-Based Algebraic Equations'),
+      makeSubTopic('1.10 Problems Involving Multiple Individuals'),
+      makeSubTopic('1.11 Problems on Parent and Child Ages'),
+      makeSubTopic('1.12 Problems Involving Average Age'),
+      makeSubTopic('1.13 Age Problems Involving Replacement'),
+      makeSubTopic('1.14 Important Principles of Problems on Ages'),
+      makeSubTopic('1.15 Important Formulas & Golden Rule'),
+      makeSubTopic('1.16 Shortcut Techniques and Tricks'),
+      makeSubTopic('1.17 Seven Solved Scenario-Based Examples'),
+      makeSubTopic('1.18 Common Mistakes and Tips'),
+      makeSubTopic('1.19 Advanced Placement Practice Questions'),
+      makeSubTopic('1.20 Practice Exercises with Answers'),
     ],
-    markdown: `:::pdf-hero
-PROBLEMS ON AGES
-Quantitative Aptitude · Advanced Problems I
-Constant Difference • Past & Future Ratio Shifts • Group Averages • 7 Solved Scenarios • 16 Practice MCQs
-:::
+    markdown: `## **1. Problems on Ages**
 
-### **1. Concept Explanation**
+Unit 4 brings together **Quantitative Aptitude – Advanced Problems I**, starting with **Problems on Ages**—where constant age differences, shifting ratios over time, group totals, and replacement averages form the backbone of placement aptitude questions.
 
-Age problems describe the ages of two or more people at different points in time (past, present, future) and ask you to find unknown ages. Every problem rests on three facts:
+### **1.1 Introduction to Problems on Ages**
 
-1. **Everyone ages equally.** After *t* years, each person's age increases by exactly *t*.
-2. **The age difference between two people never changes.**
-3. **Ratios do not stay constant.** If the ratio is 3:4 now, it will not be 3:4 later, because the same number is added to both ages.
+Problems on Ages are an important topic in Quantitative Aptitude that deals with determining the present, past, or future ages of individuals based on mathematical relationships and given conditions.
 
-#### **METHOD**
+These problems involve the application of basic arithmetic, algebra, equations, ratios, and mathematical reasoning to calculate unknown ages.
 
-1. Assume the unknown ages as variables (*x*, *y*) or as ratio units (*3k*, *4k*).
-2. Convert each statement into an equation.
-3. Solve and verify against every condition.
+Age-related problems generally focus on the relationship between the ages of two or more individuals at different points in time. The relationship may involve differences in age, sums of ages, ratios, multiples, or changes in age over a specified period.
+
+The fundamental principle of age problems is that the difference between the ages of two individuals remains constant throughout their lifetime, provided both individuals are considered over the same period.
+
+However, the ratio between their ages generally changes as time passes because the same number of years is added to both individuals, shifting their relative proportions. Problems on Ages are frequently used in competitive examinations, placement aptitude tests, banking examinations, and other mathematical reasoning assessments.
+
+### **1.2 Basic Concept of Age**
+
+Age refers to the length of time a person has lived, generally measured in years. In mathematical problems, age is treated as a numerical quantity that changes continuously with time: a person's age increases by one year for every year that passes.
+
+Age problems generally consider three important time references:
+
+- **Present Age:** The current age of an individual.
+- **Past Age:** The age of an individual at an earlier point in time.
+- **Future Age:** The age of an individual at a later point in time.
+
+These three time references form the foundation of almost every age-related mathematical problem.
+
+### **1.3 Present Age**
+
+Present Age refers to the current age of a person at the time considered in a mathematical problem.
+
+It is generally represented using a variable such as \\(x\\), \\(y\\), or \\(z\\) (or ratio units such as \\(ak\\) and \\(bk\\)). When the present age is unknown, an algebraic variable is assigned to represent it.
+
+The present age acts as the reference point for calculating the corresponding past and future ages. All age-related relationships should be expressed consistently using the same present-time reference.
+
+### **1.4 Past Age**
+
+Past Age refers to the age of an individual at a particular time before the present.
+
+When a person is considered a certain number of years younger than their current age, that number of years is subtracted from their present age:
+
+\\[ \\text{Past Age} = \\text{Present Age} - \\text{Number of Years Passed} \\]
+
+If the present age is represented by \\(x\\) and the number of years in the past is \\(n\\):
+
+\\[ \\text{Past Age} = x - n \\]
+
+The same number of years must be subtracted from the present ages of all individuals when considering the same past period.
+
+### **1.5 Future Age**
+
+Future Age refers to the age of an individual at a particular time after the present.
+
+When a person is considered a certain number of years older than their current age, that number of years is added to their present age:
+
+\\[ \\text{Future Age} = \\text{Present Age} + \\text{Number of Future Years} \\]
+
+If the present age is represented by \\(x\\) and the number of future years is \\(n\\):
+
+\\[ \\text{Future Age} = x + n \\]
+
+The same number of years must be added to the present ages of all individuals when considering the same future period.
+
+### **1.6 Difference Between Ages**
+
+The difference between the ages of two individuals is the numerical difference between their respective ages.
+
+An important property of age-related problems is that the **age difference between two people remains constant throughout time**, because both individuals grow older at the same rate. If two individuals have a particular age difference in the present, the same difference will exist in the past and future:
+
+\\[ \\text{Age Difference} = \\text{Older Person's Age} - \\text{Younger Person's Age} \\]
+
+The age difference does not depend on the number of years passed. This principle is particularly useful in problems involving parents and children, siblings, relatives, and individuals belonging to different age groups.
+
+### **1.7 Sum of Ages**
+
+The Sum of Ages refers to the total of the ages of two or more individuals. When the ages of individuals are considered together, their combined age changes according to the number of people involved and the time elapsed.
+
+If there are \\(n\\) individuals, the total of their ages increases by \\(n\\) years for every year that passes:
+
+\\[ \\text{Total Present Age} = \\text{Sum of Individual Present Ages} \\]
+
+\\[ \\text{Total Future Age} = \\text{Present Total Age} + (\\text{Number of Individuals} \\times \\text{Number of Future Years}) \\]
+
+\\[ \\text{Total Past Age} = \\text{Present Total Age} - (\\text{Number of Individuals} \\times \\text{Number of Past Years}) \\]
+
+This relationship is important in problems involving families, groups, and collections of individuals (especially when checking whether a child was already born in a past scenario).
+
+### **1.8 Ratio of Ages**
+
+A Ratio of Ages represents the relative relationship between the ages of two or more individuals and indicates how many times one person's age compares with another's, expressed in simplest form.
+
+Unlike the difference between ages, the **ratio of ages changes over time** because the same number of years is added to or subtracted from both individuals. When solving age problems involving ratios, always identify the exact time at which the ratio applies—a ratio given for the present cannot automatically be applied to the past or future:
+
+\\[ \\text{Ratio of Ages} = \\text{First Person's Age} : \\text{Second Person's Age} \\]
+
+### **1.9 Age-Based Algebraic Equations**
+
+Many age problems can be converted into algebraic equations by representing unknown ages using variables (or ratio multiples), translating relationships into expressions, and constructing equations by shifting the time reference accurately.
+
+These equations commonly involve:
+
+- Linear relationships between ages.
+- Sums and differences of ages.
+- Ratios of present ages.
+- Ratios of past and future ages.
+- Multiples of one person's age compared with another.
+- Combined ages of multiple individuals.
+
+Solving these equations determines the unknown ages; always verify the solution against every stated condition.
+
+### **1.10 Problems Involving Multiple Individuals**
+
+Certain age problems involve three or more individuals, such as parents, children, siblings, grandparents, or groups of relatives.
+
+Each individual's age must be represented separately unless a relationship between their ages is explicitly provided, and the same time adjustment must be applied to every individual when calculating past or future ages. With multiple individuals, total age changes by the group size multiplied by the years elapsed, often combining age differences, ratios, and combined totals.
+
+### **1.11 Problems on Parent and Child Ages**
+
+Parent and child age problems involve mathematical relationships between individuals belonging to different generations.
+
+While the age difference between parent and child remains constant throughout their lives (and equals the parent's age when the child was born), the ratio between their ages decreases over time toward 1. Problems frequently connect present ages, past multiples, future ratios, and the parent's age at the child's birth, making chronological accuracy essential.
+
+### **1.12 Problems Involving Average Age**
+
+Average Age refers to the arithmetic mean of the ages of a group of individuals, calculated by dividing total age by group size:
+
+\\[ \\text{Average Age} = \\frac{\\text{Total Age}}{\\text{Number of Individuals}} \\]
+
+When a new person joins a group or an existing member leaves, both total age and group count change, so the average must be recalculated. When the **same group** of individuals is considered after \\(t\\) years, the average age increases by exact \\(t\\) years because every member grows older by the same duration.
+
+### **1.13 Age Problems Involving Replacement**
+
+Replacement-based age problems involve situations in which an individual leaves a group and another individual joins it, keeping the group count \\(m\\) unchanged while altering total age by the difference between the incoming and departing members' ages:
+
+\\[ \\text{New Member's Age} - \\text{Old Member's Age} = m \\times (\\text{Change in Average}) \\]
+
+These problems are solved rapidly by comparing the original total age with the updated total age.
+
+### **1.14 Important Principles of Problems on Ages**
+
+- Every person's age increases by one year for every year that passes.
+- The difference between the ages of two individuals remains constant.
+- The ratio between two individuals' ages generally changes over time.
+- The same number of years must be added to or subtracted from all individuals when considering the same time period.
+- Past ages are calculated by subtracting the elapsed years from present ages.
+- Future ages are calculated by adding the future years to present ages.
+- The total age of a group increases according to the number of individuals in that group.
+- The average age of a fixed group increases by the same number of years that pass.
+- Age ratios must always be associated with the correct time reference.
+- Unknown ages can be represented using algebraic variables or ratio units.
+- Age differences remain unchanged even when the individuals grow older.
+- The final calculated age must be consistent with the chronological conditions of the problem.
+
+### **1.15 Important Formulas & Golden Rule**
+
+**Core Facts & Method:**
+
+1. **Everyone ages equally:** after *t* years, each person's age increases by *t*; age difference stays constant while ratios change.
+2. Assume unknown ages as variables (*x*, *y*) or ratio units (*3k*, *4k*), convert each statement into an equation, solve, and verify against every condition.
 
 :::callout
 Golden Rule: Time shifts add or subtract equally for every living person, so the difference between any two people's ages stays locked forever even while their ratio changes.
 :::
-
-### **2. Important Formulas**
 
 | Situation | Formula |
 | --- | --- |
@@ -61,7 +213,7 @@ Golden Rule: Time shifts add or subtract equally for every living person, so the
 | Replacement in a group of *m* | New member's age − Old member's age = *m* × (change in average) |
 | Father's age when son was born | Father's age − Son's age |
 
-### **3. Shortcut Techniques and Tricks**
+### **1.16 Shortcut Techniques and Tricks**
 
 1. **Ratio-unit method.** Write ages as *ak* and *bk*. This removes one variable.
 2. **Difference method.** If the ratio is *a*:*b*, the difference of (*a* − *b*) units equals the actual age difference, so one unit = difference ÷ (*a* − *b*).
@@ -71,7 +223,7 @@ Golden Rule: Time shifts add or subtract equally for every living person, so the
 6. **"A is as much older than B as younger than C."** This means A is the average of B and C: *2A = B + C*.
 7. **Group age shift.** For *m* people, total age rises by *m × t* over *t* years. Use this to find ages at an earlier time.
 
-### **4. Seven Solved Scenario-Based Examples**
+### **1.17 Seven Solved Scenario-Based Examples**
 
 #### **Example 1: The Father and Son**
 
@@ -142,7 +294,7 @@ The present ages of two friends are in the ratio 3:4. Ten years ago, the elder's
 Note: In Example 7, the 3k person was half the age of the 4k person ten years ago, so the younger friend was the one who was half.
 :::
 
-### **5. Common Mistakes and Tips**
+### **1.18 Common Mistakes and Tips**
 
 #### **Common Mistakes**
 
@@ -160,7 +312,7 @@ Note: In Example 7, the 3k person was half the age of the 4k person ten years ag
 - If the ratio is given, use ratio units. If the sum or difference is given, use variables.
 - Always verify every equation against the original wording.
 
-### **6. Advanced Placement Practice Questions**
+### **1.19 Advanced Placement Practice Questions**
 
 Choose the best option for each placement question and check your answer immediately or reveal the answer key below.
 
@@ -177,7 +329,7 @@ Choose the best option for each placement question and check your answer immedia
 | 6 | (b) 40 | From 2M = 7D − 25 and 4M = 9D + 25, D = 15 and M = 40. |
 :::
 
-### **7. Practice Exercises with Answers**
+### **1.20 Practice Exercises with Answers**
 
 Select the correct option for each of the 10 age-problem exercises below.
 
@@ -209,51 +361,244 @@ Select the correct option for each of the 10 age-problem exercises below.
     shortTitle: 'Speed, Time & Distance',
     difficulty: 'Placement Core',
     subtopics: [
-      makeSubTopic('1. Concept Explanation'),
-      makeSubTopic('2. Important Formulas'),
-      makeSubTopic('3. Shortcut Techniques and Tricks'),
-      makeSubTopic('4. Seven Solved Scenario-Based Examples'),
-      makeSubTopic('5. Common Mistakes and Tips'),
-      makeSubTopic('6. Advanced Placement Practice Questions'),
-      makeSubTopic('7. Practice Exercises with Answers'),
+      makeSubTopic('2.1 Introduction to Speed, Time and Distance'),
+      makeSubTopic('2.2 Distance'),
+      makeSubTopic('2.3 Displacement'),
+      makeSubTopic('2.4 Speed'),
+      makeSubTopic('2.5 Time'),
+      makeSubTopic('2.6 Relationship Between Speed, Time and Distance'),
+      makeSubTopic('2.7 Units of Speed and Conversion'),
+      makeSubTopic('2.8 Uniform Speed'),
+      makeSubTopic('2.9 Non-Uniform Speed'),
+      makeSubTopic('2.10 Average Speed'),
+      makeSubTopic('2.11 Average Speed for Equal Distances'),
+      makeSubTopic('2.12 Average Speed for Equal Time Intervals'),
+      makeSubTopic('2.13 Relative Speed'),
+      makeSubTopic('2.14 Problems on Trains'),
+      makeSubTopic('2.15 Boats and Streams'),
+      makeSubTopic('2.16 Circular Track Problems'),
+      makeSubTopic('2.17 Acceleration'),
+      makeSubTopic('2.18 Deceleration or Retardation'),
+      makeSubTopic('2.19 Important Equations of Motion'),
+      makeSubTopic('2.20 Important Principles of Speed, Time and Distance'),
+      makeSubTopic('2.21 Important Formulas & Golden Rule'),
+      makeSubTopic('2.22 Shortcut Techniques and Tricks'),
+      makeSubTopic('2.23 Seven Solved Scenario-Based Examples'),
+      makeSubTopic('2.24 Common Mistakes and Tips'),
+      makeSubTopic('2.25 Advanced Placement Practice Questions'),
+      makeSubTopic('2.26 Practice Exercises with Answers'),
     ],
-    markdown: `:::pdf-hero
-SPEED, TIME AND DISTANCE
-Quantitative Aptitude · Advanced Problems I
-Unit Conversion (5/18) • Relative Speed • Trains • Boats & Streams • Circular Tracks & Races
-:::
+    markdown: `## **2. Speed, Time and Distance**
 
-### **1. Concept Explanation**
+Speed, Time and Distance forms the core of quantitative motion reasoning—relating how fast objects move, unit conversions, average and relative speeds, train crossings, boats and streams, circular tracks, and uniformly accelerated motion.
 
-Speed, Time and Distance (STD) problems relate three quantities:
+### **2.1 Introduction to Speed, Time and Distance**
 
-- **Speed** is how fast an object moves (distance covered per unit time).
-- **Time** is how long the journey takes.
-- **Distance** is the length of the path covered.
+Speed, Time and Distance is an important topic in Quantitative Aptitude that deals with the relationship between the movement of an object and the time taken to cover a particular distance.
 
-Their relationship is **Distance = Speed × Time**. Every STD problem uses this, directly or indirectly.
+It is based on the mathematical principles of motion and is widely used in problems involving vehicles, trains, boats, streams, runners, cyclists, and other moving objects. The three fundamental quantities in this topic are speed (how fast an object moves), distance (length of the path travelled), and time (duration taken). When any two are known, the third can be determined.
 
-#### **KEY IDEAS**
+This topic also includes advanced concepts such as average speed, relative speed, uniform and non-uniform motion, trains crossing objects, boats and streams, and circular track problems.
 
-1. **Constant distance:** speed and time are *inversely proportional*. If speed rises by a factor, time falls by the same factor.
-2. **Constant time:** speed and distance are *directly proportional*.
-3. **Constant speed:** distance and time are *directly proportional*.
-4. **Relative speed:** when two objects move, their speed with respect to each other depends on direction. Add speeds for opposite directions and subtract for the same direction.
-5. **Average speed** is always *total distance ÷ total time*, never the simple average of speeds (unless the times are equal).
-6. **Trains, boats and circular tracks** are applications of the same formula with extra factors such as length, stream speed and track length.
+### **2.2 Distance**
 
-#### **METHOD**
+Distance is the total length of the path travelled by a moving object during a particular period.
 
-1. Convert all units to the same system (km/h with km, or m/s with m).
-2. Identify what stays constant (distance, time or speed).
-3. Apply the matching formula or ratio.
-4. Verify the answer against the problem.
+It represents the actual ground covered by the object, irrespective of the direction of movement. Distance is a **scalar quantity** because it has magnitude but no direction, generally measured in metres, kilometres, or centimetres.
+
+Distance is always non-negative and is zero only when no movement takes place; it tracks total path length rather than straight-line separation.
+
+### **2.3 Displacement**
+
+Displacement is the shortest straight-line distance between the initial position and final position of a moving object, measured in a specified direction.
+
+Unlike distance, displacement is a **vector quantity** because it has both magnitude and direction and depends only on the initial and final positions. The magnitude of displacement can never exceed total distance travelled, and when an object returns to its starting point, its total displacement is zero.
+
+### **2.4 Speed**
+
+Speed is the rate at which an object covers distance over a given period, indicating how much distance is travelled per unit time. Speed is a scalar quantity with standard units of \\(\\text{m/s}\\) and \\(\\text{km/hr}\\):
+
+\\[ \\text{Speed} = \\frac{\\text{Distance}}{\\text{Time}} \\]
+
+A greater speed means a larger distance is covered in the same duration.
+
+### **2.5 Time**
+
+Time is the duration taken by an object to travel a particular distance, commonly measured in seconds, minutes, or hours. It depends on both distance travelled and speed:
+
+\\[ \\text{Time} = \\frac{\\text{Distance}}{\\text{Speed}} \\]
+
+For accurate calculations, the units of distance and speed must be compatible.
+
+### **2.6 Relationship Between Speed, Time and Distance**
+
+Speed, Time and Distance are interconnected quantities whose fundamental formulas govern constant-speed motion:
+
+\\[ \\text{Speed} = \\frac{\\text{Distance}}{\\text{Time}}, \\qquad \\text{Distance} = \\text{Speed} \\times \\text{Time}, \\qquad \\text{Time} = \\frac{\\text{Distance}}{\\text{Speed}} \\]
+
+When speed varies during a journey, average speed and relative speed principles apply:
+
+- **Constant distance:** Speed and time are inversely proportional.
+- **Constant time:** Speed and distance are directly proportional.
+- **Constant speed:** Distance and time are directly proportional.
+
+### **2.7 Units of Speed and Conversion**
+
+The two most commonly used units of speed are kilometres per hour (\\(\\text{km/hr}\\), used for road travel) and metres per second (\\(\\text{m/s}\\), used in scientific calculations and train/track problems).
+
+Since \\(1\\text{ km} = 1000\\text{ m}\\) and \\(1\\text{ hour} = 3600\\text{ seconds}\\):
+
+\\[ 1\\text{ km/hr} = \\frac{1000}{3600}\\text{ m/s} = \\frac{5}{18}\\text{ m/s}, \\qquad 1\\text{ m/s} = \\frac{18}{5}\\text{ km/hr} \\]
+
+Always convert all units into one compatible system before substituting values into equations.
+
+### **2.8 Uniform Speed**
+
+Uniform Speed refers to motion in which an object covers equal distances in equal intervals of time. Because speed remains constant throughout the journey, distance increases linearly with time and one speed applies across the whole trip.
+
+### **2.9 Non-Uniform Speed**
+
+Non-Uniform Speed occurs when an object covers unequal distances in equal intervals of time (or equal distances in unequal intervals) due to traffic, acceleration, deceleration, or obstacles. Instantaneous speed varies over the trip, so **Average Speed** measures the overall rate of travel.
+
+### **2.10 Average Speed**
+
+Average Speed is the total distance travelled divided by the total time taken for the complete journey:
+
+\\[ \\text{Average Speed} = \\frac{\\text{Total Distance}}{\\text{Total Time}} \\]
+
+Average speed must **not** be confused with the arithmetic mean of individual speeds—it depends on the distance and duration spent at each stage.
+
+### **2.11 Average Speed for Equal Distances**
+
+When an object travels equal distances at two different speeds \\(a\\) and \\(b\\), the average speed equals their **harmonic mean**:
+
+\\[ \\text{Average Speed} = \\frac{2ab}{a + b} \\]
+
+This formula applies whenever each leg covers the same distance (for \\(n\\) equal-distance legs, use the harmonic mean of all \\(n\\) speeds).
+
+### **2.12 Average Speed for Equal Time Intervals**
+
+When an object travels at different speeds \\(a\\) and \\(b\\) for **equal durations of time**, each speed contributes equally over time, so the average speed is the **arithmetic mean**:
+
+\\[ \\text{Average Speed} = \\frac{a + b}{2} \\]
+
+### **2.13 Relative Speed**
+
+Relative Speed is the speed of one moving object as observed from another, representing the rate at which the distance between them changes.
+
+#### **A. Relative Speed in the Same Direction**
+
+When two objects move in the same direction, their relative speed is the difference between their speeds—the faster object gains at this net rate:
+
+\\[ \\text{Relative Speed} = \\lvert \\text{Speed}_1 - \\text{Speed}_2 \\rvert \\]
+
+#### **B. Relative Speed in Opposite Directions**
+
+When two objects move in opposite directions, their relative speed is the sum of their individual speeds:
+
+\\[ \\text{Relative Speed} = \\text{Speed}_1 + \\text{Speed}_2 \\]
+
+### **2.14 Problems on Trains**
+
+Train problems apply motion principles where the length of the train itself is significant because the entire train must clear a reference object or structure.
+
+#### **A. Train Crossing a Stationary Pole**
+
+A pole or standing person has negligible width, so the train covers a distance equal to its own length:
+
+\\[ \\text{Time} = \\frac{\\text{Length of Train}}{\\text{Speed of Train}} \\]
+
+#### **B. Train Crossing a Stationary Platform**
+
+To cross a platform or bridge completely, the train travels its own length plus the platform length:
+
+\\[ \\text{Total Distance} = \\text{Length of Train} + \\text{Length of Platform} \\]
+
+\\[ \\text{Time} = \\frac{\\text{Length of Train} + \\text{Length of Platform}}{\\text{Speed of Train}} \\]
+
+#### **C. Two Trains Crossing Each Other**
+
+When two trains cross each other, the total distance needed to clear completely equals the sum of both train lengths; add speeds for opposite directions and subtract for the same direction:
+
+\\[ \\text{Time} = \\frac{\\text{Sum of Train Lengths}}{\\text{Relative Speed}} \\]
+
+### **2.15 Boats and Streams**
+
+Boats and Streams problems apply relative speed to motion in flowing water, where current either helps or opposes the boat.
+
+#### **A. Downstream**
+
+When the boat moves along with the flow of the stream, the current assists motion:
+
+\\[ \\text{Downstream Speed} = \\text{Speed of Boat in Still Water} + \\text{Speed of Stream} \\]
+
+#### **B. Upstream**
+
+When the boat moves against the flow of the stream, the current opposes motion (so still-water speed must exceed stream speed):
+
+\\[ \\text{Upstream Speed} = \\text{Speed of Boat in Still Water} - \\text{Speed of Stream} \\]
+
+#### **C. Speed of Boat in Still Water**
+
+The boat's own speed without assistance or opposition from the stream is the average of downstream and upstream speeds:
+
+\\[ \\text{Speed of Boat in Still Water} = \\frac{\\text{Downstream Speed} + \\text{Upstream Speed}}{2} \\]
+
+#### **D. Speed of Stream**
+
+The rate of the flowing water equals half the difference between downstream and upstream speeds:
+
+\\[ \\text{Speed of Stream} = \\frac{\\text{Downstream Speed} - \\text{Upstream Speed}}{2} \\]
+
+### **2.16 Circular Track Problems**
+
+Circular Track Problems involve runners, cyclists, or vehicles moving around a closed circular path where one full lap equals the track circumference.
+
+- Moving in **opposite directions**, relative speed is \\(S_1 + S_2\\), so meeting time is \\(\\text{Circumference} / (S_1 + S_2)\\).
+- Moving in the **same direction**, relative speed is \\(\\lvert S_1 - S_2 \\rvert\\), so overtaking/first meeting time is \\(\\text{Circumference} / \\lvert S_1 - S_2 \\rvert\\).
+
+### **2.17 Acceleration**
+
+Acceleration is the rate of change of velocity with time (a vector quantity with standard unit \\(\\text{m/s}^2\\)):
+
+\\[ \\text{Acceleration} = \\frac{\\text{Change in Velocity}}{\\text{Time Taken}} \\qquad \\implies \\qquad a = \\frac{v - u}{t} \\]
+
+Where \\(u\\) is initial velocity, \\(v\\) is final velocity, \\(t\\) is time taken, and \\(a\\) is acceleration (positive or negative per sign convention).
+
+### **2.18 Deceleration or Retardation**
+
+Deceleration (or retardation) is a reduction in speed over time—negative acceleration acting opposite to velocity. It governs braking, stopping distances, and slowing motion.
+
+### **2.19 Important Equations of Motion**
+
+For an object moving with constant acceleration along a straight line, the three kinematic equations hold:
+
+\\[ v = u + at \\]
+
+\\[ s = ut + \\frac{1}{2}at^2 \\]
+
+\\[ v^2 = u^2 + 2as \\]
+
+Where \\(u\\) = Initial Velocity, \\(v\\) = Final Velocity, \\(a\\) = Constant Acceleration, \\(t\\) = Time, and \\(s\\) = Displacement.
+
+### **2.20 Important Principles of Speed, Time and Distance**
+
+- Speed is the distance travelled per unit time; distance is total path length while displacement is shortest directed separation.
+- Time is directly proportional to distance when speed stays constant, and inversely proportional to speed when distance stays constant.
+- Average speed is total distance divided by total time—the arithmetic mean applies only for equal time intervals, whereas equal distances use the harmonic mean \\(\\frac{2ab}{a + b}\\).
+- Relative speed is the difference of speeds in the same direction and the sum of speeds in opposite directions.
+- Train crossing problems must include train length (plus platform/other train length when applicable).
+- Downstream speed exceeds still-water speed, while upstream speed is lower than still-water speed.
+- Acceleration represents the rate of change of velocity.
+- All distance, speed, and time units must be made compatible before calculations.
+
+### **2.21 Important Formulas & Golden Rule**
+
+**Core Method:** Convert all units to one compatible system (km/h with km, or m/s with m), identify which quantity stays constant (distance, time, or speed), apply the matching formula or ratio, and verify against the problem.
 
 :::callout
 Golden Rule: Never average two speeds with (x + y)/2 for equal distances — always use Total Distance ÷ Total Time = 2xy/(x + y), and convert km/h to m/s with ×5/18 before solving train lengths in metres.
 :::
-
-### **2. Important Formulas**
 
 | Situation | Formula |
 | --- | --- |
@@ -278,7 +623,7 @@ Golden Rule: Never average two speeds with (x + y)/2 for equal distances — alw
 | Circular track, opposite direction | Meeting time = Track length ÷ (S₁ + S₂) |
 | Speed changes from *S* to (*a*/*b*)*S* | New time = (*b*/*a*) × Old time |
 
-### **3. Shortcut Techniques and Tricks**
+### **2.22 Shortcut Techniques and Tricks**
 
 1. **Unit conversion first.** Convert before calculating. Use \`×5/18\` for km/h to m/s.
 2. **Inverse ratio trick.** If speed becomes 3/4 of the usual, time becomes 4/3 of the usual. The extra time is 1/3 of the usual time.
@@ -291,7 +636,7 @@ Golden Rule: Never average two speeds with (x + y)/2 for equal distances — alw
 9. **Race language.** "A beats B by 20 m" means that when A finishes, B is 20 m short. "A beats B by 4 s" means B finishes 4 s after A.
 10. **Reading from options.** Use options to check answers when the equations are lengthy.
 
-### **4. Seven Solved Scenario-Based Examples**
+### **2.23 Seven Solved Scenario-Based Examples**
 
 #### **Example 1: The Round Trip**
 
@@ -357,7 +702,7 @@ A policeman sees a thief 200 m ahead. The thief runs at 10 km/h and the policema
 - Distance run by thief = 10 × 0.2 = **2 km**
 - Check: Policeman runs \`11 × 0.2 = 2.2 km\`, which equals 2 km + 0.2 km head start ✓
 
-### **5. Common Mistakes and Tips**
+### **2.24 Common Mistakes and Tips**
 
 #### **Common Mistakes**
 
@@ -377,7 +722,7 @@ A policeman sees a thief 200 m ahead. The thief runs at 10 km/h and the policema
 - Convert km/h to m/s only when train lengths are in metres.
 - Always verify by recomputing the distance or time.
 
-### **6. Advanced Placement Practice Questions**
+### **2.25 Advanced Placement Practice Questions**
 
 Choose the best option for each placement question and check your answer immediately or reveal the answer key below.
 
@@ -394,7 +739,7 @@ Choose the best option for each placement question and check your answer immedia
 | 6 | (b) 16 s | B covers the last 20 m in 4 s ⇒ B speed = 5 m/s ⇒ B time = 20 s ⇒ A time = 20 − 4 = 16 s. |
 :::
 
-### **7. Practice Exercises with Answers**
+### **2.26 Practice Exercises with Answers**
 
 Select the correct option for each of the 10 Speed, Time & Distance exercises below.
 
@@ -426,46 +771,218 @@ Select the correct option for each of the 10 Speed, Time & Distance exercises be
     shortTitle: 'Arithmetic Progression (AP)',
     difficulty: 'Placement Core',
     subtopics: [
-      makeSubTopic('1. Concept Explanation'),
-      makeSubTopic('2. Important Formulas'),
-      makeSubTopic('3. Shortcut Techniques and Tricks'),
-      makeSubTopic('4. Seven Solved Scenario-Based Examples'),
-      makeSubTopic('5. Common Mistakes and Tips'),
-      makeSubTopic('6. Advanced Placement Practice Questions'),
-      makeSubTopic('7. Practice Exercises with Answers'),
+      makeSubTopic('3.1 Introduction to Arithmetic Progression'),
+      makeSubTopic('3.2 Meaning of a Sequence'),
+      makeSubTopic('3.3 Meaning of Arithmetic Progression'),
+      makeSubTopic('3.4 First Term'),
+      makeSubTopic('3.5 Common Difference'),
+      makeSubTopic('3.6 General Form of an Arithmetic Progression'),
+      makeSubTopic('3.7 Types of Arithmetic Progression'),
+      makeSubTopic('3.8 nth Term of an Arithmetic Progression'),
+      makeSubTopic('3.9 Last Term of an Arithmetic Progression'),
+      makeSubTopic('3.10 Number of Terms in an AP'),
+      makeSubTopic('3.11 Sum of Terms in an Arithmetic Progression'),
+      makeSubTopic('3.12 Arithmetic Mean'),
+      makeSubTopic('3.13 Inserting Arithmetic Means'),
+      makeSubTopic('3.14 Properties of Arithmetic Progression'),
+      makeSubTopic('3.15 Finding Missing Terms in an AP'),
+      makeSubTopic('3.16 Arithmetic Progression and Consecutive Integers'),
+      makeSubTopic('3.17 Relationship Between AP and Linear Functions'),
+      makeSubTopic('3.18 Applications of Arithmetic Progression'),
+      makeSubTopic('3.19 Important Principles of Arithmetic Progression'),
+      makeSubTopic('3.20 Important Formulas & Golden Rule'),
+      makeSubTopic('3.21 Shortcut Techniques and Tricks'),
+      makeSubTopic('3.22 Seven Solved Scenario-Based Examples'),
+      makeSubTopic('3.23 Common Mistakes and Tips'),
+      makeSubTopic('3.24 Advanced Placement Practice Questions'),
+      makeSubTopic('3.25 Practice Exercises with Answers'),
     ],
-    markdown: `:::pdf-hero
-ARITHMETIC PROGRESSION (AP)
-Quantitative Aptitude · Advanced Problems I
-Constant Common Difference • nth Term & Sum • Symmetric Choice • Quadratic Sₙ Trick • Multiples
-:::
+    markdown: `## **3. Arithmetic Progression (AP)**
 
-### **1. Concept Explanation**
+Arithmetic Progression lays the mathematical foundation for regularly spaced sequences, salary or savings progressions, multi-term sum identities, equidistant pairs, and linear term modelling.
 
-An **Arithmetic Progression (AP)** is a sequence in which the difference between any two consecutive terms is constant. This constant is the **common difference (d)**.
+### **3.1 Introduction to Arithmetic Progression**
 
-Example: \`5, 9, 13, 17, ...\` is an AP with first term *a* = 5 and *d* = 4.
+Arithmetic Progression, commonly known as AP, is an important concept in mathematics that deals with a sequence of numbers in which the difference between consecutive terms remains constant.
 
-#### **KEY IDEAS**
+Every term after the first is obtained by adding a fixed value (the **Common Difference**) to the preceding term. AP is widely used in algebra, financial mathematics, pattern recognition, mathematical modelling, and quantitative aptitude—helping calculate specific terms, find partial sums, and analyse regularly increasing or decreasing quantities. It forms the foundation for studying other mathematical sequences and series.
 
-1. **Constant difference.** *d* = (any term) − (previous term).
-2. **Increasing, decreasing or constant.** If *d > 0* the AP increases, if *d < 0* it decreases, and if *d = 0* all terms are equal.
-3. **Linear nature.** The *n*th term is a linear expression in *n*, and the sum of *n* terms is a quadratic expression in *n*.
-4. **Arithmetic mean.** Each term (except the first and last) is the average of the terms on either side of it.
-5. **Equidistant terms.** The sum of two terms equally far from the two ends is always the same.
-6. **Notation.** *a* = first term, *d* = common difference, *n* = number of terms, *l* = last term, *Sₙ* = sum of *n* terms.
+### **3.2 Meaning of a Sequence**
 
-#### **METHOD**
+A **Sequence** is an ordered collection of numbers arranged according to a particular mathematical rule or pattern.
 
-1. Identify *a*, *d* and *n* (or form two equations if they are not given directly).
-2. Choose the right formula: *n*th term, sum, or number of terms.
-3. Solve and verify by substituting back.
+Each number in the sequence is called a **Term**, and its position is crucial because the value of a term depends on its index. A **finite sequence** contains a limited number of terms, whereas an **infinite sequence** continues without end. Sequences may follow arithmetic, geometric, or other numerical relationships.
+
+### **3.3 Meaning of Arithmetic Progression**
+
+An **Arithmetic Progression** is a sequence in which the difference between every pair of consecutive terms is constant—called the Common Difference. An AP may be increasing, decreasing, or constant depending on whether the common difference is positive, negative, or zero.
+
+The general structure of an AP with first term \\(a\\) and common difference \\(d\\) is:
+
+\\[ a, \\; a + d, \\; a + 2d, \\; a + 3d, \\; \\dots \\]
+
+### **3.4 First Term**
+
+The **First Term** is the initial number in an Arithmetic Progression, generally represented by the letter \\(a\\). It serves as the starting value from which all remaining terms are generated by repeatedly adding the common difference \\(d\\).
+
+### **3.5 Common Difference**
+
+The **Common Difference** (\\(d\\)) is the constant value obtained by subtracting any term from its immediately succeeding term:
+
+\\[ d = a_2 - a_1 \\qquad \\text{and more generally,} \\qquad d = a_n - a_{n-1} \\]
+
+The common difference determines whether an AP is increasing (\\(d > 0\\)), decreasing (\\(d < 0\\)), or constant (\\(d = 0\\)), and must remain identical across every adjacent pair for a sequence to qualify as an AP.
+
+### **3.6 General Form of an Arithmetic Progression**
+
+Using its first term \\(a\\) and common difference \\(d\\), any finite AP of \\(n\\) terms can be written as:
+
+\\[ a, \\; a + d, \\; a + 2d, \\; a + 3d, \\; \\dots, \\; a + (n - 1)d \\]
+
+Each successive term adds \\(d\\) to the previous term, and the coefficient of \\(d\\) counts how many steps have been taken from the first term—forming the basis of the \\(n\\)th-term formula.
+
+### **3.7 Types of Arithmetic Progression**
+
+An Arithmetic Progression falls into one of three categories based on the sign of \\(d\\):
+
+#### **A. Increasing AP**
+
+An Increasing Arithmetic Progression is a sequence in which each successive term is greater than the preceding term, which occurs when the common difference is positive (\\(d > 0\\)).
+
+#### **B. Decreasing AP**
+
+A Decreasing Arithmetic Progression is a sequence in which each successive term is smaller than the preceding term, which occurs when the common difference is negative (\\(d < 0\\)).
+
+#### **C. Constant AP**
+
+A Constant Arithmetic Progression is a sequence in which every term has the same value, which occurs when the common difference is zero (\\(d = 0\\)).
+
+### **3.8 nth Term of an Arithmetic Progression**
+
+The \\(n\\)th term occupies the \\(n\\)th position in an Arithmetic Progression and can be calculated directly without listing all preceding terms:
+
+\\[ a_n = a + (n - 1)d \\]
+
+Where \\(a_n\\) = \\(n\\)th Term, \\(a\\) = First Term, \\(n\\) = Position of the Required Term, and \\(d\\) = Common Difference. This formula also lets you find position \\(n\\) when a term value is given.
+
+### **3.9 Last Term of an Arithmetic Progression**
+
+The **Last Term** (\\(l\\)) is the final term of a finite Arithmetic Progression of \\(n\\) terms, given by:
+
+\\[ l = a + (n - 1)d \\]
+
+Where \\(a\\) = First Term, \\(l\\) = Last Term, \\(n\\) = Total Number of Terms, and \\(d\\) = Common Difference.
+
+### **3.10 Number of Terms in an AP**
+
+When the first term \\(a\\), last term \\(l\\), and common difference \\(d\\) of a finite AP are known, the total number of terms \\(n\\) is:
+
+\\[ n = \\frac{l - a}{d} + 1 \\]
+
+Remember that \\(n\\) must be a positive integer for a valid finite sequence (and always include the \\(+1\\)).
+
+### **3.11 Sum of Terms in an Arithmetic Progression**
+
+The sum \\(S_n\\) of the first \\(n\\) terms of an Arithmetic Progression is given in two equivalent forms depending on whether the last term \\(l\\) or common difference \\(d\\) is known:
+
+\\[ S_n = \\frac{n}{2}(a + l) \\qquad \\text{and} \\qquad S_n = \\frac{n}{2}\\left[2a + (n - 1)d\\right] \\]
+
+Where \\(S_n\\) = Sum of First \\(n\\) Terms, \\(n\\) = Number of Terms, \\(a\\) = First Term, \\(l\\) = Last Term, and \\(d\\) = Common Difference.
+
+### **3.12 Arithmetic Mean**
+
+Arithmetic Mean is the average value of a collection of numbers:
+
+\\[ \\text{Arithmetic Mean} = \\frac{\\text{Sum of Observations}}{\\text{Number of Observations}} \\]
+
+For two numbers \\(a\\) and \\(b\\), their single Arithmetic Mean (the middle term placing \\(a, \\text{AM}, b\\) in AP) is:
+
+\\[ \\text{AM} = \\frac{a + b}{2} \\]
+
+### **3.13 Inserting Arithmetic Means**
+
+Inserting \\(k\\) Arithmetic Means between two given numbers \\(a\\) and \\(b\\) means placing \\(k\\) values between \\(a\\) and \\(b\\) so all \\(k + 2\\) terms form an AP. This creates \\(k + 1\\) equal intervals, giving common difference:
+
+\\[ d = \\frac{b - a}{k + 1} \\]
+
+Once \\(d\\) is found, the inserted terms are \\(a + d, \\; a + 2d, \\; \\dots, \\; a + kd\\).
+
+### **3.14 Properties of Arithmetic Progression**
+
+#### **A. Constant Difference Property**
+
+The difference between consecutive terms stays identical everywhere in the sequence:
+
+\\[ a_2 - a_1 = a_3 - a_2 = d \\]
+
+#### **B. Equidistant Terms Property**
+
+In a finite AP, any two terms equally distant from the beginning and the end share the exact same sum:
+
+\\[ a_1 + a_n = a_2 + a_{n-1} = \\dots \\]
+
+#### **C. Middle Term Property**
+
+When the number of terms in a finite AP is odd, the middle term equals the arithmetic mean of the first and last terms:
+
+\\[ \\text{Middle Term} = \\frac{\\text{First Term} + \\text{Last Term}}{2} \\]
+
+#### **D. Average of an AP**
+
+The arithmetic mean of all terms in any finite AP equals the average of its first and last terms:
+
+\\[ \\text{Average} = \\frac{a + l}{2} \\]
+
+#### **E. Sum of an AP**
+
+The sum of a finite AP equals the number of terms multiplied by the average of its first and last terms:
+
+\\[ S_n = n \\cdot \\frac{a + l}{2} \\]
+
+### **3.15 Finding Missing Terms in an AP**
+
+A missing term is an unknown element determined from the constant difference property or the \\(n\\)th-term formula. Setting equal differences between consecutive elements (e.g. \\(x - a_1 = a_3 - x \\implies 2x = a_1 + a_3\\)) or applying \\(a_n = a + (n - 1)d\\) solves missing entries directly.
+
+### **3.16 Arithmetic Progression and Consecutive Integers**
+
+- **Consecutive integers** form an AP with common difference \\(d = 1\\) (sum of first \\(n\\) natural numbers: \\(\\frac{n(n+1)}{2}\\)).
+- **Consecutive even integers** form an AP with \\(d = 2\\) (sum of first \\(n\\) positive even numbers: \\(n(n+1)\\)).
+- **Consecutive odd integers** also form an AP with \\(d = 2\\) (sum of first \\(n\\) odd numbers: \\(n^2\\)).
+
+### **3.17 Relationship Between AP and Linear Functions**
+
+The \\(n\\)th term of an AP is a **linear function** of position index \\(n\\):
+
+\\[ a_n = a + (n - 1)d = dn + (a - d) \\]
+
+Because every step of \\(+1\\) in \\(n\\) changes the term by a constant amount \\(d\\), AP models regularly increasing or decreasing quantities (while the sum \\(S_n\\) forms a quadratic polynomial in \\(n\\) with zero constant term).
+
+### **3.18 Applications of Arithmetic Progression**
+
+- **Financial Planning:** Situations involving regular additions or deductions of fixed amounts.
+- **Salary Structures:** Representing fixed annual increments in salary over specified periods.
+- **Savings:** Modelling savings plans with equal periodic deposits.
+- **Construction:** Arranging objects, steps, or structures with equal spacing.
+- **Business:** Analysing regularly increasing or decreasing production targets.
+- **Education:** Numerical sequences, reasoning patterns, and competitive examinations.
+- **Engineering:** Mathematical modelling of uniformly spaced quantities.
+
+### **3.19 Important Principles of Arithmetic Progression**
+
+- An AP is a sequence in which the difference between consecutive terms remains constant (first term \\(a\\), common difference \\(d\\)).
+- Positive \\(d\\) yields an increasing AP, negative \\(d\\) yields a decreasing AP, and \\(d = 0\\) yields a constant AP.
+- The \\(n\\)th-term formula determines any specified term directly, and number of terms follows \\(n = \\frac{l - a}{d} + 1\\).
+- The sum of an AP depends on \\(n\\) and the average of its first and last terms (\\(\\frac{a + l}{2}\\)).
+- The arithmetic mean of two numbers \\(a\\) and \\(b\\) is \\(\\frac{a + b}{2}\\), and equidistant terms from opposite ends share equal sums.
+- Always check constant difference across pairs before concluding a sequence is an AP.
+
+### **3.20 Important Formulas & Golden Rule**
+
+**Core Method:** Identify *a*, *d* and *n* (or form two equations if not given directly), choose the matching *n*th-term or sum formula, solve, and verify by substituting back.
 
 :::callout
 Golden Rule: When Sₙ = An² + Bn, skip subtraction tricks — read d = 2A and a = A + B directly. When picking 3 numbers in AP with a given sum, always use (a − d), a, (a + d) so d cancels immediately!
 :::
-
-### **2. Important Formulas**
 
 | Concept | Formula |
 | --- | --- |
@@ -486,7 +1003,7 @@ Golden Rule: When Sₙ = An² + Bn, skip subtraction tricks — read d = 2A and 
 | Odd number of terms | \`Sₙ = n × (middle term)\` |
 | Terms equidistant from the ends | \`a₁ + aₙ = a₂ + aₙ₋₁ = ...\` |
 
-### **3. Shortcut Techniques and Tricks**
+### **3.21 Shortcut Techniques and Tricks**
 
 1. **Finding *d* from two terms.** \`d = (aₘ − aₙ)/(m − n)\`. You do not need to find *a* first.
 2. **Shifting along the AP.** \`aₙ = aₘ + (n − m)d\`. Jump directly from a known term.
@@ -501,7 +1018,7 @@ Golden Rule: When Sₙ = An² + Bn, skip subtraction tricks — read d = 2A and 
 7. **Zero-sum caution.** In a decreasing AP, a sum can be reached at two different values of *n* because the terms turn negative. Check both roots.
 8. **Reverse sum trick.** Writing the AP forwards and backwards gives *n* pairs, each adding to (*a + l*). This is the origin of \`Sₙ = (n/2)(a + l)\`.
 
-### **4. Seven Solved Scenario-Based Examples**
+### **3.22 Seven Solved Scenario-Based Examples**
 
 #### **Example 1: Finding a Term**
 
@@ -568,7 +1085,7 @@ Find the sum of all multiples of 7 between 100 and 500.
 - \`S = (57/2)(105 + 497) = (57/2)(602) = 57 × 301\`
 - **Sum = 17,157**
 
-### **5. Common Mistakes and Tips**
+### **3.23 Common Mistakes and Tips**
 
 #### **Common Mistakes**
 
@@ -588,7 +1105,7 @@ Find the sum of all multiples of 7 between 100 and 500.
 - Verify by substituting your *a*, *d* and *n* back into the formula.
 - Before computing a long sum, ask whether a pairing or middle-term shortcut applies.
 
-### **6. Advanced Placement Practice Questions**
+### **3.24 Advanced Placement Practice Questions**
 
 Choose the best option for each placement question and check your answer immediately or reveal the answer key below.
 
@@ -605,7 +1122,7 @@ Choose the best option for each placement question and check your answer immedia
 | 6 | (c) 59 | \`2a + 9d = 20\` and \`2a + 19d = 40\` ⇒ d = 2, a = 1 ⇒ \`a₃₀ = 1 + 29 × 2 = 59\`. |
 :::
 
-### **7. Practice Exercises with Answers**
+### **3.25 Practice Exercises with Answers**
 
 Select the correct option for each of the 10 Arithmetic Progression exercises below.
 
@@ -637,48 +1154,290 @@ Select the correct option for each of the 10 Arithmetic Progression exercises be
     shortTitle: 'Ratio & Proportion',
     difficulty: 'Placement Core',
     subtopics: [
-      makeSubTopic('1. Concept Explanation'),
-      makeSubTopic('2. Important Formulas'),
-      makeSubTopic('3. Shortcut Techniques and Tricks'),
-      makeSubTopic('4. Seven Solved Scenario-Based Examples'),
-      makeSubTopic('5. Common Mistakes and Tips'),
-      makeSubTopic('6. Advanced Placement Practice Questions'),
-      makeSubTopic('7. Practice Exercises with Answers'),
+      makeSubTopic('4.1 Introduction to Ratio and Proportion'),
+      makeSubTopic('4.2 Meaning of Ratio'),
+      makeSubTopic('4.3 Antecedent and Consequent'),
+      makeSubTopic('4.4 Simplest Form of a Ratio'),
+      makeSubTopic('4.5 Equivalent Ratios'),
+      makeSubTopic('4.6 Comparison of Ratios'),
+      makeSubTopic('4.7 Ratio of Three or More Quantities'),
+      makeSubTopic('4.8 Division of a Quantity in a Given Ratio'),
+      makeSubTopic('4.9 Compound Ratio'),
+      makeSubTopic('4.10 Duplicate Ratio'),
+      makeSubTopic('4.11 Triplicate Ratio'),
+      makeSubTopic('4.12 Sub-Duplicate Ratio'),
+      makeSubTopic('4.13 Sub-Triplicate Ratio'),
+      makeSubTopic('4.14 Inverse Ratio'),
+      makeSubTopic('4.15 Meaning of Proportion'),
+      makeSubTopic('4.16 Terms of a Proportion'),
+      makeSubTopic('4.17 Continued Proportion'),
+      makeSubTopic('4.18 Fourth Proportional'),
+      makeSubTopic('4.19 Third Proportional'),
+      makeSubTopic('4.20 Mean Proportional'),
+      makeSubTopic('4.21 Direct Proportion'),
+      makeSubTopic('4.22 Inverse Proportion'),
+      makeSubTopic('4.23 Direct and Inverse Variation'),
+      makeSubTopic('4.24 Ratio and Proportion in Partnership'),
+      makeSubTopic('4.25 Ratio and Proportion in Mixtures'),
+      makeSubTopic('4.26 Ratio and Proportion in Ages'),
+      makeSubTopic('4.27 Ratio and Proportion in Speed and Time'),
+      makeSubTopic('4.28 Important Properties of Ratio and Proportion'),
+      makeSubTopic('4.29 Applications of Ratio and Proportion'),
+      makeSubTopic('4.30 Important Principles of Ratio and Proportion'),
+      makeSubTopic('4.31 Important Formulas & Golden Rule'),
+      makeSubTopic('4.32 Shortcut Techniques and Tricks'),
+      makeSubTopic('4.33 Seven Solved Scenario-Based Examples'),
+      makeSubTopic('4.34 Common Mistakes and Tips'),
+      makeSubTopic('4.35 Advanced Placement Practice Questions'),
+      makeSubTopic('4.36 Practice Exercises with Answers'),
     ],
-    markdown: `:::pdf-hero
-RATIO AND PROPORTION
-Quantitative Aptitude · Advanced Problems I
-Unit Alignment • Direct & Inverse Variation • Mean, Third & Fourth Proportionals • Componendo-Dividendo • Mixtures
-:::
+    markdown: `## **4. Ratio and Proportion**
 
-### **1. Concept Explanation**
+Ratio and Proportion ties together multiplicative comparisons, unit alignment, direct and inverse variation, partnerships, mixtures, age shifts, and algebraic ratio transforms used across placement aptitude sections.
 
-A **ratio** compares two quantities of the same kind by division. The ratio of *a* to *b* is written \`a : b\` or \`a/b\` (with \`b ≠ 0\`). A **proportion** is an equation stating that two ratios are equal: \`a : b = c : d\`.
+### **4.1 Introduction to Ratio and Proportion**
 
-#### **KEY IDEAS**
+Ratio and Proportion are fundamental concepts in Quantitative Aptitude that deal with comparing quantities and establishing mathematical relationships between them.
 
-1. **Order matters.** \`3 : 4\` is not the same as \`4 : 3\`.
-2. **Units must match.** Convert both quantities to the same unit before forming a ratio.
-3. **Equivalent ratios.** Multiplying or dividing both terms by the same non-zero number keeps the ratio unchanged.
-4. **Ratio has no unit.** It is a pure number.
-5. **Types of proportion:**
-  - **Direct proportion:** if one quantity increases, the other increases in the same ratio (\`y = kx\`).
-  - **Inverse proportion:** if one increases, the other decreases (\`xy = k\`).
-  - **Continued proportion:** \`a : b = b : c\`, where *b* is the mean proportional between *a* and *c*.
-6. **Compounded ratio:** the product of ratios. The compound of \`a : b\` and \`c : d\` is \`ac : bd\`.
+These concepts are widely used in mathematics, business, finance, engineering, statistics, mixtures, partnership calculations, resource distribution, and everyday decision-making. A **Ratio** represents the relative comparison between two or more quantities of the same kind, while a **Proportion** establishes equality between two ratios. They are especially important in advanced aptitude problems involving direct variation, inverse variation, partnerships, mixtures, ages, and combined ratios.
 
-#### **METHOD**
+### **4.2 Meaning of Ratio**
 
-1. Express the quantities as ratio units (*ak*, *bk*).
-2. Translate each condition into an equation.
-3. Solve for *k* and then for the required quantity.
-4. Verify against the original conditions.
+A **Ratio** is a mathematical comparison between two quantities of the same kind, indicating how many times one quantity compares with another (written with a colon symbol or as a fraction with nonzero denominator):
+
+\\[ a : b = \\frac{a}{b} \\qquad (b \\neq 0) \\]
+
+A ratio does not state the actual magnitudes individually; it expresses their relative relationship, so both quantities must be measured in compatible units.
+
+### **4.3 Antecedent and Consequent**
+
+Every two-term ratio \\(a : b\\) consists of two ordered components:
+
+#### **A. Antecedent**
+
+The **Antecedent** is the first term (\\(a\\)) of a ratio, representing the quantity being compared with another quantity.
+
+#### **B. Consequent**
+
+The **Consequent** is the second term (\\(b\\)) of a ratio, representing the reference quantity against which the antecedent is compared. Order matters: reversing antecedent and consequent changes the ratio from \\(a:b\\) to \\(b:a\\).
+
+### **4.4 Simplest Form of a Ratio**
+
+The **Simplest Form** of a ratio is obtained by dividing all its terms by their Highest Common Factor (HCF) until the terms share no common factor other than 1. Simplifying a ratio preserves the exact relative relationship between the quantities.
+
+### **4.5 Equivalent Ratios**
+
+**Equivalent Ratios** are ratios with different numerical terms that represent the exact same proportional relationship, obtained by multiplying or dividing every term of a ratio by the same non-zero number (for example, \\(2:3 = 4:6 = 10:15\\)).
+
+### **4.6 Comparison of Ratios**
+
+Different ratios may be compared cleanly by converting them into equivalent fractions with a common denominator or decimal values (or cross-multiplying positive terms: \\(\\frac{a}{b} > \\frac{c}{d} \\iff ad > bc\\)). Ensure all compared quantities share identical units first.
+
+### **4.7 Ratio of Three or More Quantities**
+
+A multi-term ratio \\(a : b : c\\) compares three or more compatible quantities at once. Divide all terms by their common HCF to simplify, and sum all ratio parts (\\(a + b + c\\)) to find total proportional units when linking two ratios (e.g., matching the common variable in \\(A:B\\) and \\(B:C\\)).
+
+### **4.8 Division of a Quantity in a Given Ratio**
+
+To distribute a total quantity \\(N\\) according to ratio \\(a : b : c\\):
+
+1. Compute the sum of parts: \\(S = a + b + c\\).
+2. Find the value of one proportional part: \\(\\frac{N}{a + b + c}\\).
+3. Multiply each ratio term by one part to obtain individual shares:
+
+\\[ \\text{Shares} = \\frac{Na}{a + b + c}, \\quad \\frac{Nb}{a + b + c}, \\quad \\frac{Nc}{a + b + c} \\]
+
+### **4.9 Compound Ratio**
+
+A **Compound Ratio** is obtained by multiplying the corresponding terms of two or more ratios together. For ratios \\(a:b\\) and \\(c:d\\):
+
+\\[ \\text{Compound Ratio} = ac : bd \\]
+
+### **4.10 Duplicate Ratio**
+
+A **Duplicate Ratio** is formed by squaring both terms of a given ratio \\(a : b\\):
+
+\\[ \\text{Duplicate Ratio} = a^2 : b^2 \\]
+
+### **4.11 Triplicate Ratio**
+
+A **Triplicate Ratio** is formed by cubing both terms of a given ratio \\(a : b\\):
+
+\\[ \\text{Triplicate Ratio} = a^3 : b^3 \\]
+
+### **4.12 Sub-Duplicate Ratio**
+
+A **Sub-Duplicate Ratio** is formed by taking the square roots of both terms of a given ratio \\(a : b\\):
+
+\\[ \\text{Sub-Duplicate Ratio} = \\sqrt{a} : \\sqrt{b} \\]
+
+### **4.13 Sub-Triplicate Ratio**
+
+A **Sub-Triplicate Ratio** is formed by taking the cube roots of both terms of a given ratio \\(a : b\\):
+
+\\[ \\text{Sub-Triplicate Ratio} = \\sqrt[3]{a} : \\sqrt[3]{b} \\]
+
+### **4.14 Inverse Ratio**
+
+An **Inverse Ratio** is obtained by interchanging the terms of a given ratio (the reciprocal relationship). For \\(a : b\\), the inverse ratio is:
+
+\\[ b : a \\]
+
+### **4.15 Meaning of Proportion**
+
+**Proportion** establishes the equality of two ratios. Four quantities \\(a, b, c, d\\) are in proportion when:
+
+\\[ a : b = c : d \\qquad \\iff \\qquad \\frac{a}{b} = \\frac{c}{d} \\]
+
+Proportion enables finding unknown quantities whenever a consistent multiplicative relationship links two pairs of values.
+
+### **4.16 Terms of a Proportion**
+
+In the proportion \\(a : b = c : d\\):
+
+- **First & Fourth Terms (\\(a, d\\)):** Called **Extremes**.
+- **Second & Third Terms (\\(b, c\\)):** Called **Means**.
+
+By the fundamental cross-multiplication property of proportion, the product of the extremes equals the product of the means:
+
+\\[ a \\times d = b \\times c \\]
+
+### **4.17 Continued Proportion**
+
+Three quantities \\(a, b, c\\) are in **Continued Proportion** when the ratio of the first to the second equals the ratio of the second to the third:
+
+\\[ a : b = b : c \\qquad \\implies \\qquad b^2 = ac \\qquad \\implies \\qquad \\text{Mean Proportional} = \\sqrt{ac} \\]
+
+Here \\(b\\) is the **Mean Proportional** between \\(a\\) and \\(c\\).
+
+### **4.18 Fourth Proportional**
+
+If \\(a, b, c\\) are the first three quantities of a proportion \\(a : b = c : x\\), then the fourth proportional \\(x\\) is:
+
+\\[ x = \\frac{bc}{a} \\]
+
+### **4.19 Third Proportional**
+
+The **Third Proportional** to two quantities \\(a\\) and \\(b\\) is the value \\(c\\) satisfying continued proportion \\(a : b = b : c\\):
+
+\\[ c = \\frac{b^2}{a} \\]
+
+### **4.20 Mean Proportional**
+
+The **Mean Proportional** (also known as the **Geometric Mean**) between two positive quantities \\(a\\) and \\(b\\) forms a continued proportion \\(a : m = m : b\\):
+
+\\[ \\text{Mean Proportional} = \\sqrt{ab} \\]
+
+### **4.21 Direct Proportion**
+
+In **Direct Proportion**, an increase in one quantity causes a proportional increase in the other (and a decrease causes a proportional decrease), keeping their ratio constant:
+
+\\[ y \\propto x \\qquad \\implies \\qquad y = kx \\qquad \\text{or} \\qquad \\frac{x_1}{y_1} = \\frac{x_2}{y_2} \\]
+
+Where \\(k\\) is the constant of proportionality (used in fixed rates, constant-speed distances, wages, and proportional consumption).
+
+### **4.22 Inverse Proportion**
+
+In **Inverse Proportion**, an increase in one quantity causes a proportional decrease in the other (and vice versa), keeping their product constant:
+
+\\[ y \\propto \\frac{1}{x} \\qquad \\implies \\qquad xy = k \\qquad \\text{or} \\qquad x_1 y_1 = x_2 y_2 \\]
+
+This governs workers vs. days for a fixed job, and speed vs. travel time over a fixed distance.
+
+### **4.23 Direct and Inverse Variation**
+
+Variation captures how one changing quantity responds to another:
+
+- **Direct Variation** maintains a **constant ratio** (\\(\\frac{y}{x} = k\\)).
+- **Inverse Variation** maintains a **constant product** (\\(xy = k\\)).
+
+Checking "direct or inverse?" before setting up an equation prevents swapped numerators and denominators in work, speed, and pipe problems.
+
+### **4.24 Ratio and Proportion in Partnership**
+
+In partnership problems, profits or losses are shared proportionally to each partner's invested capital and investment duration:
+
+\\[ \\text{Profit-Sharing Ratio} = \\text{Capital} \\times \\text{Time} \\]
+
+When all partners invest for the same duration, profits divide directly in the capital ratio; when investments or durations vary, compare each partner's \\(\\text{Capital} \\times \\text{Time}\\) product.
+
+### **4.25 Ratio and Proportion in Mixtures**
+
+Mixture problems combine two or more ingredients in specified ratios. Ratio analysis determines ingredient amounts, final concentrations after dilution or addition, and replacement steps—always tracking the ingredient whose absolute quantity stays unchanged.
+
+### **4.26 Ratio and Proportion in Ages**
+
+Age problems frequently use ratios across present, past, and future references. Because adding the same years to two people changes their ratio while preserving their age difference, always tie each ratio to its exact time period before converting to algebraic equations.
+
+### **4.27 Ratio and Proportion in Speed and Time**
+
+Ratio analysis streamlines motion comparisons without long arithmetic:
+
+- **Fixed distance:** Speed and time follow the **inverse ratio** (\\(S_1 : S_2 \\iff T_2 : T_1\\)).
+- **Fixed speed:** Distance and time follow the **direct ratio**.
+- **Fixed time:** Distance and speed follow the **direct ratio**.
+
+### **4.28 Important Properties of Ratio and Proportion**
+
+If \\(\\frac{a}{b} = \\frac{c}{d}\\) (with non-zero denominators), five standard proportion transforms hold:
+
+#### **A. Invertendo**
+
+Taking reciprocals preserves equality:
+
+\\[ \\frac{b}{a} = \\frac{d}{c} \\]
+
+#### **B. Alternendo**
+
+Interchanging the means preserves equality:
+
+\\[ \\frac{a}{c} = \\frac{b}{d} \\]
+
+#### **C. Componendo**
+
+Adding 1 to both sides yields:
+
+\\[ \\frac{a + b}{b} = \\frac{c + d}{d} \\]
+
+#### **D. Dividendo**
+
+Subtracting 1 from both sides yields:
+
+\\[ \\frac{a - b}{b} = \\frac{c - d}{d} \\]
+
+#### **E. Componendo and Dividendo**
+
+Dividing the componendo result by the dividendo result simplifies sum-difference ratio equations:
+
+\\[ \\frac{a + b}{a - b} = \\frac{c + d}{c - d} \\]
+
+### **4.29 Applications of Ratio and Proportion**
+
+- **Business:** Profit distribution, partnerships, investment comparisons, and financial planning.
+- **Engineering:** Scale drawings, proportions, measurements, and technical specifications.
+- **Chemistry:** Concentration ratios in mixtures and chemical solutions.
+- **Construction:** Scaling blueprint dimensions and maintaining structural proportions.
+- **Finance:** Comparing incomes, expenditures, savings, and resource budgets.
+- **Statistics:** Analysing relative distributions and population shares.
+- **Education:** Quantitative aptitude and competitive placement assessments.
+
+### **4.30 Important Principles of Ratio and Proportion**
+
+- A ratio compares compatible quantities of the same kind, and term order (antecedent vs. consequent) strictly matters.
+- Multiplying or dividing all ratio terms by the same non-zero number yields equivalent ratios without changing the proportion.
+- In a proportion \\(a:b = c:d\\), the product of the extremes equals the product of the means (\\(ad = bc\\)).
+- Compound ratios multiply corresponding terms; duplicate, triplicate, sub-duplicate, sub-triplicate, and inverse ratios transform terms systematically.
+- Direct variation keeps a constant ratio (\\(y/x = k\\)), while inverse variation keeps a constant product (\\(xy = k\\)).
+- Mean proportional is \\(\\sqrt{ab}\\); third proportional is \\(b^2/a\\); fourth proportional is \\(bc/a\\).
+- Partnership sharing scales by \\(\\text{Capital} \\times \\text{Time}\\); mixture problems anchor around the unchanged ingredient.
+
+### **4.31 Important Formulas & Golden Rule**
+
+**Core Method:** Express quantities as ratio units (*ak*, *bk*), translate each condition into an equation, solve for *k* and the target value, and verify against every condition.
 
 :::callout
 Golden Rule: Always convert quantities to identical units before comparing. When chaining A:B and B:C, match B's unit value; when updating a mixture, lock the ingredient whose quantity does NOT change!
 :::
-
-### **2. Important Formulas**
 
 | Concept | Formula |
 | --- | --- |
@@ -701,7 +1460,7 @@ Golden Rule: Always convert quantities to identical units before comparing. When
 | Mixture, adding *x* to \`a : b\` to get \`c : d\` | \`(a + x)/b = c/d\` (when only the first term changes) |
 | Equal quantities from mixtures | Compare the ratio of each ingredient in total |
 
-### **3. Shortcut Techniques and Tricks**
+### **4.32 Shortcut Techniques and Tricks**
 
 1. **Ratio-unit method.** Write the quantities as *ak* and *bk*. This reduces two unknowns to one.
 2. **Linking ratios.** For \`A : B = 2 : 3\` and \`B : C = 4 : 5\`, multiply the first by 4 and the second by 3: \`A : B : C = 8 : 12 : 15\`.
@@ -714,7 +1473,7 @@ Golden Rule: Always convert quantities to identical units before comparing. When
 9. **Mean proportional check.** If *b* is the mean proportional of *a* and *c*, then \`b² = ac\`.
 10. **Using options.** Test options against the given ratio conditions when the equations are heavy.
 
-### **4. Seven Solved Scenario-Based Examples**
+### **4.33 Seven Solved Scenario-Based Examples**
 
 #### **Example 1: Dividing an Amount**
 
@@ -781,7 +1540,7 @@ If \`(x + y)/(x − y) = 7/3\`, find \`x : y\`.
 - **x : y = 5 : 2**
 - Check: with *x = 5* and *y = 2*, \`(5 + 2)/(5 − 2) = 7/3\` ✓
 
-### **5. Common Mistakes and Tips**
+### **4.34 Common Mistakes and Tips**
 
 #### **Common Mistakes**
 
@@ -801,7 +1560,7 @@ If \`(x + y)/(x − y) = 7/3\`, find \`x : y\`.
 - Check the final answer by recomputing the ratio.
 - Ask "direct or inverse?" before setting up any proportion.
 
-### **6. Advanced Placement Practice Questions**
+### **4.35 Advanced Placement Practice Questions**
 
 Choose the best option for each placement question and check your answer immediately or reveal the answer key below.
 
@@ -818,7 +1577,7 @@ Choose the best option for each placement question and check your answer immedia
 | 6 | (b) 18 : 7 | Milk = \`2(3/5) + 3(4/5) = 18/5\`; Water = \`2(2/5) + 3(1/5) = 7/5\`; Ratio = \`18 : 7\`. |
 :::
 
-### **7. Practice Exercises with Answers**
+### **4.36 Practice Exercises with Answers**
 
 Select the correct option for each of the 10 Ratio and Proportion exercises below.
 
