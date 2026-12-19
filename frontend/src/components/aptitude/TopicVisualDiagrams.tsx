@@ -21,6 +21,7 @@ import {
   Users,
   ShieldCheck,
 } from 'lucide-react';
+import { FormattedMath } from '../common/FormattedMath';
 
 interface ColorTokens {
   card: string;
@@ -137,7 +138,7 @@ export const ColorfulMindMap: React.FC<{ mindMap: MindMapSpec }> = ({ mindMap })
               key={ii}
               className={`px-3 py-2 rounded-lg border text-xs leading-relaxed [word-spacing:0.02em] font-semibold break-words ${pal.chip}`}
             >
-              {item}
+              <FormattedMath text={item} />
             </li>
           ))}
         </ul>
@@ -156,7 +157,9 @@ export const ColorfulMindMap: React.FC<{ mindMap: MindMapSpec }> = ({ mindMap })
             <h3 className="text-sm font-black text-slate-900">
               Colourful Concept Mind Map — {mindMap.centerTitle}
             </h3>
-            <p className="text-[11px] text-slate-500 font-medium">{mindMap.centerSubtitle}</p>
+            <p className="text-[11px] text-slate-500 font-medium">
+              <FormattedMath text={mindMap.centerSubtitle} />
+            </p>
           </div>
         </div>
         <span className="px-2.5 py-1 rounded-full bg-gradient-to-r from-fuchsia-100 via-indigo-100 to-sky-100 border border-indigo-200 text-indigo-800 text-[10px] font-black uppercase tracking-wider">
@@ -204,7 +207,7 @@ export const ColorfulMindMap: React.FC<{ mindMap: MindMapSpec }> = ({ mindMap })
             </div>
             <div className="text-sm font-black leading-snug">{mindMap.centerTitle}</div>
             <div className="text-[10px] text-sky-100 mt-1 leading-tight font-medium">
-              {mindMap.centerSubtitle}
+              <FormattedMath text={mindMap.centerSubtitle} />
             </div>
           </div>
 
@@ -284,8 +287,12 @@ export const ColorfulFlowchart: React.FC<{ flowchart: FlowchartSpec }> = ({ flow
                   <div className="text-[9px] font-black uppercase tracking-widest text-emerald-100">
                     START · STEP {idx + 1}
                   </div>
-                  <div className="text-xs sm:text-sm font-black">{step.title}</div>
-                  <div className="text-[11px] text-white/95 mt-0.5">{step.detail}</div>
+                  <div className="text-xs sm:text-sm font-black">
+                    <FormattedMath text={step.title} />
+                  </div>
+                  <div className="text-[11px] text-white/95 mt-0.5">
+                    <FormattedMath text={step.detail} />
+                  </div>
                 </div>
               )}
 
@@ -298,9 +305,11 @@ export const ColorfulFlowchart: React.FC<{ flowchart: FlowchartSpec }> = ({ flow
                       STEP {idx + 1} · PROCESS
                     </span>
                   </div>
-                  <div className="text-xs sm:text-sm font-black text-slate-900">{step.title}</div>
+                  <div className="text-xs sm:text-sm font-black text-slate-900">
+                    <FormattedMath text={step.title} />
+                  </div>
                   <div className="text-[11px] text-slate-700 mt-0.5 leading-relaxed">
-                    {step.detail}
+                    <FormattedMath text={step.detail} />
                   </div>
                 </div>
               )}
@@ -315,8 +324,12 @@ export const ColorfulFlowchart: React.FC<{ flowchart: FlowchartSpec }> = ({ flow
                         DECISION · STEP {idx + 1}
                       </span>
                     </div>
-                    <div className="text-xs sm:text-sm font-black text-slate-900">{step.title}</div>
-                    <div className="text-[11px] text-amber-950/90 mt-0.5">{step.detail}</div>
+                    <div className="text-xs sm:text-sm font-black text-slate-900">
+                      <FormattedMath text={step.title} />
+                    </div>
+                    <div className="text-[11px] text-amber-950/90 mt-0.5">
+                      <FormattedMath text={step.detail} />
+                    </div>
                   </div>
 
                   {/* Branch Connector Fork */}
@@ -326,10 +339,12 @@ export const ColorfulFlowchart: React.FC<{ flowchart: FlowchartSpec }> = ({ flow
                         <div className="rounded-xl border-2 border-emerald-300 bg-emerald-50/90 p-3 shadow-2xs">
                           <div className="flex items-center gap-1.5 text-[10px] font-black text-emerald-800 uppercase tracking-wider mb-1">
                             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                            <span>{step.yesBranch.label}</span>
+                            <span>
+                              <FormattedMath text={step.yesBranch.label} />
+                            </span>
                           </div>
                           <div className="text-xs font-semibold text-emerald-950 leading-snug">
-                            {step.yesBranch.outcome}
+                            <FormattedMath text={step.yesBranch.outcome} />
                           </div>
                         </div>
                       )}
@@ -337,10 +352,12 @@ export const ColorfulFlowchart: React.FC<{ flowchart: FlowchartSpec }> = ({ flow
                         <div className="rounded-xl border-2 border-rose-300 bg-rose-50/90 p-3 shadow-2xs">
                           <div className="flex items-center gap-1.5 text-[10px] font-black text-rose-800 uppercase tracking-wider mb-1">
                             <XCircle className="w-3.5 h-3.5 text-rose-600" />
-                            <span>{step.noBranch.label}</span>
+                            <span>
+                              <FormattedMath text={step.noBranch.label} />
+                            </span>
                           </div>
                           <div className="text-xs font-semibold text-rose-950 leading-snug">
-                            {step.noBranch.outcome}
+                            <FormattedMath text={step.noBranch.outcome} />
                           </div>
                         </div>
                       )}
@@ -354,8 +371,12 @@ export const ColorfulFlowchart: React.FC<{ flowchart: FlowchartSpec }> = ({ flow
                   <div className="text-[9px] font-black uppercase tracking-widest text-sky-200">
                     VERIFY & FINISH · STEP {idx + 1}
                   </div>
-                  <div className="text-xs sm:text-sm font-black">{step.title}</div>
-                  <div className="text-[11px] text-white/95 mt-0.5">{step.detail}</div>
+                  <div className="text-xs sm:text-sm font-black">
+                    <FormattedMath text={step.title} />
+                  </div>
+                  <div className="text-[11px] text-white/95 mt-0.5">
+                    <FormattedMath text={step.detail} />
+                  </div>
                 </div>
               )}
 
@@ -1028,7 +1049,9 @@ export const TopicSpecialDiagram: React.FC<{
               ].map((law) => (
                 <div key={law.label} className={`rounded-xl border p-2.5 ${PALETTE[law.col as VisualColorKey].card}`}>
                   <div className="text-[10px] font-black text-slate-900">{law.label}</div>
-                  <div className="font-mono text-[11px] font-bold text-slate-800 mt-1">{law.eq}</div>
+                  <div className="font-sans text-xs font-bold text-slate-800 mt-1">
+                    <FormattedMath text={law.eq} />
+                  </div>
                 </div>
               ))}
             </div>
@@ -1145,7 +1168,9 @@ export const TopicSpecialDiagram: React.FC<{
                 <span className={`inline-block px-2 py-0.5 rounded-md text-[10px] font-black mb-1.5 ${PALETTE[c.color].headerBg}`}>
                   {c.title}
                 </span>
-                <p className="text-xs text-slate-800 font-semibold leading-relaxed">{c.detail}</p>
+                <p className="text-xs text-slate-800 font-semibold leading-relaxed">
+                  <FormattedMath text={c.detail} />
+                </p>
               </div>
             ))}
           </div>

@@ -19,6 +19,13 @@ import {
 } from '../../../data/aptitude';
 import { ChooseBestOptionQuiz } from '../../../components/aptitude/ChooseBestOptionQuiz';
 import {
+  FormattedMath,
+  KatexBlock,
+  KatexInline,
+  isLikelyInlineLatex,
+  renderTextWithPowers,
+} from '../../../components/common/FormattedMath';
+import {
   ColorfulMindMap,
   ColorfulFlowchart,
   TopicSpecialDiagram,
@@ -121,47 +128,78 @@ const TOPIC_ICONS: Record<number, React.ReactNode> = {
   21: <Percent className="w-4 h-4" />,
 };
 
+const MATH_SPAN_PATTERN =
+  /(\\\[[\s\S]+?\\\]|\$\$[\s\S]+?\$\$|\\\([\s\S]+?\\\)|\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`|\$[^$\n]{1,140}?\$)/g;
+
+const HAS_LATEX_CMD_RE =
+  /\\(?:text|frac|sqrt|times|div|le|ge|neq|pm|cdot|approx|cup|cap|ldots|quad|binom|sum|prod|log|Rightarrow|rightarrow|left|right)\b/;
+
 // ─── Markdown Parser to React Nodes ─────────────────────────────────────────
-function formatInline(text: string): React.ReactNode {
-  const parts = text.split(/(\\\([^\\]+\\\)|\*\*[^*]+\*\*|\*[^*]+\*|`[^`]+`)/g);
+function formatInline(text: string, isHeader = false): React.ReactNode {
+  const parts = text.split(MATH_SPAN_PATTERN);
 
   return parts.map((part, idx) => {
-    if (part.startsWith('\\(') && part.endsWith('\\)')) {
+    if (!part) return null;
+
+    if (
+      (part.startsWith('\\(') && part.endsWith('\\)')) ||
+      (part.startsWith('\\[') && part.endsWith('\\]')) ||
+      (part.startsWith('$$') && part.endsWith('$$'))
+    ) {
       const formula = part.slice(2, -2).trim();
-      return (
-        <code
-          key={idx}
-          className="px-1.5 py-0.5 mx-0.5 rounded bg-sky-100 text-sky-900 font-mono text-[13px] sm:text-sm font-semibold break-words"
-        >
-          {formula}
-        </code>
-      );
+      return <KatexInline key={idx} latex={formula} />;
     }
+
+    if (part.startsWith('$') && part.endsWith('$') && part.length >= 3) {
+      const formula = part.slice(1, -1);
+      if (isLikelyInlineLatex(formula)) {
+        return <KatexInline key={idx} latex={formula} />;
+      }
+    }
+
     if (part.startsWith('**') && part.endsWith('**')) {
       return (
-        <strong key={idx} className="font-bold text-slate-900">
-          {part.slice(2, -2)}
+        <strong
+          key={idx}
+          className={isHeader ? 'font-bold text-white' : 'font-bold text-slate-900'}
+        >
+          {renderTextWithPowers(part.slice(2, -2), `b-${idx}`)}
         </strong>
       );
     }
+
     if (part.startsWith('*') && part.endsWith('*')) {
       return (
-        <em key={idx} className="italic text-slate-800">
-          {part.slice(1, -1)}
+        <em key={idx} className={isHeader ? 'italic text-sky-100' : 'italic text-slate-800'}>
+          {renderTextWithPowers(part.slice(1, -1), `em-${idx}`)}
         </em>
       );
     }
+
     if (part.startsWith('`') && part.endsWith('`')) {
+      const inner = part.slice(1, -1);
+      if (HAS_LATEX_CMD_RE.test(inner)) {
+        return <KatexInline key={idx} latex={inner} />;
+      }
       return (
-        <code
+        <span
           key={idx}
-          className="px-1.5 py-0.5 mx-0.5 rounded bg-sky-50 border border-sky-200/80 text-sky-900 font-mono text-[13px] sm:text-sm font-semibold break-words"
+          className={
+            isHeader
+              ? 'inline-block px-1.5 py-0.5 mx-0.5 rounded-md bg-white/15 border border-white/25 text-white font-sans text-[13px] sm:text-sm font-semibold break-words'
+              : 'inline-block px-1.5 py-0.5 mx-0.5 rounded-md bg-sky-100/75 dark:bg-emerald-950/40 border border-sky-200/80 dark:border-emerald-500/30 text-blue-950 dark:text-emerald-100 font-sans text-[13px] sm:text-sm font-semibold break-words'
+          }
         >
-          {part.slice(1, -1)}
-        </code>
+          {renderTextWithPowers(inner, `math-${idx}`)}
+        </span>
       );
     }
-    return part;
+
+    return (
+      <React.Fragment key={idx}>
+        {renderTextWithPowers(part, `txt-${idx}`)}
+      </React.Fragment>
+    );
   });
 }
 
@@ -621,12 +659,17 @@ const MarkdownRenderer: React.FC<{
         continue;
       }
 
-      // 1. Math block \[ ... \]
-      if (trimmed.startsWith('\\[') || trimmed.includes('\\[')) {
+      // 1. Math block \[ ... \] or $$ ... $$
+      if (trimmed.startsWith('\\[') || trimmed.includes('\\[') || trimmed.startsWith('$$')) {
+        const isDollarBlock = trimmed.startsWith('$$');
+        const endMarker = isDollarBlock ? '$$' : '\\]';
         let mathText = trimmed;
-        if (!trimmed.endsWith('\\]')) {
+        const singleLineClosed = isDollarBlock
+          ? trimmed.length > 4 && trimmed.endsWith('$$')
+          : trimmed.endsWith('\\]');
+        if (!singleLineClosed) {
           i++;
-          while (i < lines.length && !lines[i].includes('\\]')) {
+          while (i < lines.length && !lines[i].includes(endMarker)) {
             mathText += ' ' + lines[i].trim();
             i++;
           }
@@ -634,18 +677,13 @@ const MarkdownRenderer: React.FC<{
             mathText += ' ' + lines[i].trim();
           }
         }
-        const clean = mathText.replace(/\\\[/g, '').replace(/\\\]/g, '').trim();
+        const clean = isDollarBlock
+          ? mathText.replace(/\$\$/g, '').trim()
+          : mathText.replace(/\\\[/g, '').replace(/\\\]/g, '').trim();
         rawBlocks.push({
           kind: 'other',
           key: `math-${i}`,
-          node: (
-            <div
-              key={`math-${i}`}
-              className="px-4 py-3.5 rounded-xl bg-sky-50 border border-sky-200 text-sky-950 font-mono text-center text-sm sm:text-[15px] font-bold shadow-2xs overflow-x-auto max-w-full break-words leading-relaxed"
-            >
-              {clean}
-            </div>
-          ),
+          node: <KatexBlock key={`math-${i}`} latex={clean} />,
         });
         i++;
         continue;
@@ -691,7 +729,7 @@ const MarkdownRenderer: React.FC<{
                           key={hi}
                           className="px-4 py-3 text-left font-bold keep-white border-r border-[#1e4a76] last:border-r-0 leading-relaxed"
                         >
-                          <span className="keep-white">{formatInline(h)}</span>
+                          <span className="keep-white">{formatInline(h, true)}</span>
                         </th>
                       ))}
                     </tr>
@@ -1227,9 +1265,11 @@ const QuickRevisionSection: React.FC<{ unitScope: GuideUnitKey | 'all' }> = ({
                   {row.topic}
                 </td>
                 <td className="px-4 py-3 text-slate-700 border-r border-sky-100 leading-relaxed align-top [word-spacing:0.03em]">
-                  {row.mainSkill}
+                  <FormattedMath text={row.mainSkill} />
                 </td>
-                <td className="px-4 py-3 text-blue-700 font-medium leading-relaxed align-top [word-spacing:0.03em]">{row.trick}</td>
+                <td className="px-4 py-3 text-blue-700 font-medium leading-relaxed align-top [word-spacing:0.03em]">
+                  <FormattedMath text={row.trick} />
+                </td>
               </tr>
             ))}
           </tbody>

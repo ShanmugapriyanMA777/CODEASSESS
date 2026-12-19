@@ -80,7 +80,7 @@ export const PlacementStudyGuideBody: React.FC<{ contentMarkdown: string }> = ({
                     Q{idx + 1}
                   </span>
                   <div className="text-sm font-semibold text-slate-900 dark:text-white leading-relaxed min-w-0 break-words">
-                    {q.stem}
+                    <PlacementMathText content={q.stem} inline />
                   </div>
                 </div>
 
@@ -111,7 +111,9 @@ export const PlacementStudyGuideBody: React.FC<{ contentMarkdown: string }> = ({
                           >
                             {opt.key}
                           </span>
-                          <span className="flex-1 min-w-0 break-words leading-snug">{opt.text}</span>
+                          <span className="flex-1 min-w-0 break-words leading-snug">
+                            <PlacementMathText content={opt.text} inline />
+                          </span>
                           {isChosen && (
                             <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded bg-blue-600 text-white keep-white text-[10px] font-bold flex-shrink-0">
                               <Check className="w-3 h-3" /> Selected

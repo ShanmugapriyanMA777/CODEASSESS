@@ -15,6 +15,7 @@ import {
 } from '../../data/codingPrep/complexityGuideData';
 import { codingPrepApi, RunTestCaseResult } from '../../services/codingPrepApi';
 import { MonacoCodeEditor } from '../../components/editor/MonacoCodeEditor';
+import { FormattedMath } from '../../components/common/FormattedMath';
 import { useAiContext } from '../../contexts/AiContext';
 import {
   AlertTriangle,
@@ -1275,9 +1276,13 @@ export const CodingPrep: React.FC = () => {
                     <tbody className="divide-y divide-sky-100">
                       {BIG_O_BENCHMARKS.map((row, idx) => (
                         <tr key={row.notation} className={idx % 2 === 1 ? 'bg-sky-50/40' : 'bg-white'}>
-                          <td className="px-4 py-3 font-mono font-black text-blue-700">{row.notation}</td>
+                          <td className="px-4 py-3 font-sans font-black text-blue-700">
+                            <FormattedMath text={row.notation} />
+                          </td>
                           <td className="px-4 py-3 font-bold text-slate-900">{row.name}</td>
-                          <td className="px-4 py-3 font-mono text-slate-700">{row.maxNIn1Sec}</td>
+                          <td className="px-4 py-3 font-sans font-semibold text-slate-700">
+                            <FormattedMath text={row.maxNIn1Sec} />
+                          </td>
                           <td className="px-4 py-3 text-slate-700 leading-relaxed">{row.exampleAlgorithms}</td>
                         </tr>
                       ))}
@@ -1297,13 +1302,15 @@ export const CodingPrep: React.FC = () => {
                       {sec.subtopic}
                     </h4>
                     <p className="text-sm text-slate-700 leading-[1.75] [word-spacing:0.03em]">
-                      {sec.summary}
+                      <FormattedMath text={sec.summary} />
                     </p>
                     <ul className="space-y-1.5">
                       {sec.keyPoints.map((kp, i) => (
                         <li key={i} className="flex items-start gap-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
                           <span className="w-1.5 h-1.5 rounded-full bg-sky-500 mt-2 flex-shrink-0" />
-                          <span>{kp}</span>
+                          <span>
+                            <FormattedMath text={kp} />
+                          </span>
                         </li>
                       ))}
                     </ul>
@@ -1341,7 +1348,9 @@ export const CodingPrep: React.FC = () => {
                         <pre className="p-3 rounded-xl bg-[#0b162c] text-sky-100 font-mono text-xs overflow-x-auto keep-white">
                           {q.snippet}
                         </pre>
-                        <p className="text-sm font-bold text-slate-800">{q.question}</p>
+                        <p className="text-sm font-bold text-slate-800">
+                          <FormattedMath text={q.question} />
+                        </p>
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                           {q.options.map((opt, oi) => {
                             const selected = picked === oi;
@@ -1358,9 +1367,9 @@ export const CodingPrep: React.FC = () => {
                                 type="button"
                                 disabled={checked}
                                 onClick={() => setQuizAnswers((p) => ({ ...p, [q.id]: oi }))}
-                                className={`p-3 rounded-xl border text-left text-xs sm:text-sm font-mono transition cursor-pointer ${cls}`}
+                                className={`p-3 rounded-xl border text-left text-xs sm:text-sm font-sans font-semibold transition cursor-pointer ${cls}`}
                               >
-                                {String.fromCharCode(65 + oi)}. {opt}
+                                {String.fromCharCode(65 + oi)}. <FormattedMath text={opt} />
                               </button>
                             );
                           })}
@@ -1382,7 +1391,7 @@ export const CodingPrep: React.FC = () => {
                               }`}
                             >
                               <strong>{isRight ? 'Correct! ' : 'Explanation: '}</strong>
-                              {q.explanation}
+                              <FormattedMath text={q.explanation} />
                             </div>
                           )}
                         </div>

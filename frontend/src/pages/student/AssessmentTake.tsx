@@ -3,6 +3,7 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { api } from '../../services/api';
 import { Assessment, Question } from '../../types';
 import { MonacoCodeEditor } from '../../components/editor/MonacoCodeEditor';
+import { FormattedMath } from '../../components/common/FormattedMath';
 import {
   Clock,
   Play,
@@ -863,7 +864,7 @@ export const AssessmentTake: React.FC = () => {
                         )}
                       </div>
                       <div className="text-base sm:text-lg font-medium text-slate-100 leading-relaxed whitespace-pre-line bg-slate-950/70 p-5 rounded-xl border border-slate-800/80 shadow-inner">
-                        {currentAptQ.question}
+                        <FormattedMath text={currentAptQ.question} />
                       </div>
                     </div>
 
@@ -895,7 +896,9 @@ export const AssessmentTake: React.FC = () => {
                               >
                                 {opt.id}
                               </div>
-                              <span className="text-sm font-medium leading-snug">{opt.text}</span>
+                              <span className="text-sm font-medium leading-snug">
+                                <FormattedMath text={opt.text} />
+                              </span>
                             </button>
                           );
                         })}

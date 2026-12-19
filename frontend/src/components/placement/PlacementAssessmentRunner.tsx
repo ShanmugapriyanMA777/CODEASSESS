@@ -182,7 +182,7 @@ export const PlacementAssessmentRunner: React.FC<PlacementAssessmentRunnerProps>
                   Correct Key:{' '}
                   <strong>
                     {item.correctOptionKey ? `${item.correctOptionKey} — ` : ''}
-                    {item.answerText}
+                    <PlacementMathText content={item.answerText || ''} inline />
                   </strong>
                 </span>
               </div>
@@ -267,7 +267,9 @@ export const PlacementAssessmentRunner: React.FC<PlacementAssessmentRunnerProps>
                         >
                           {opt.optionKey}
                         </span>
-                        <span className="break-words min-w-0 pt-0.5 leading-relaxed">{opt.optionText}</span>
+                        <span className="break-words min-w-0 pt-0.5 leading-relaxed">
+                          <PlacementMathText content={opt.optionText} inline />
+                        </span>
                       </div>
                       {picked && (
                         <span className="px-2 py-0.5 rounded bg-blue-600 text-white keep-white text-[10px] font-bold uppercase flex-shrink-0">

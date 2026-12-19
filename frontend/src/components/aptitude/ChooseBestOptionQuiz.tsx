@@ -8,6 +8,7 @@ import {
   Award,
 } from 'lucide-react';
 import { MasteryPracticeQuestion } from '../../data/aptitude';
+import { FormattedMath } from '../common/FormattedMath';
 
 interface ChooseBestOptionQuizProps {
   questions: MasteryPracticeQuestion[];
@@ -167,7 +168,7 @@ export const ChooseBestOptionQuiz: React.FC<ChooseBestOptionQuizProps> = ({
 
               {/* Question Text */}
               <p className="text-[15px] sm:text-base font-bold text-slate-900 leading-[1.8] [word-spacing:0.03em] break-words">
-                {q.question}
+                <FormattedMath text={q.question} />
               </p>
 
               {/* Option Prompt & 4 Clickable Buttons */}
@@ -221,7 +222,7 @@ export const ChooseBestOptionQuiz: React.FC<ChooseBestOptionQuizProps> = ({
                             {letter}
                           </span>
                           <span className="leading-[1.65] [word-spacing:0.03em] break-words min-w-0 pt-0.5">
-                            {opt}
+                            <FormattedMath text={opt} />
                           </span>
                         </div>
 
@@ -274,14 +275,14 @@ export const ChooseBestOptionQuiz: React.FC<ChooseBestOptionQuizProps> = ({
                   <div className="font-bold flex flex-wrap items-center gap-2 text-emerald-800">
                     <CheckCircle2 className="w-4 h-4 text-emerald-600 flex-shrink-0" />
                     <span>
-                      Answer: ({correctLetter}) {correctText}
+                      Answer: ({correctLetter}) <FormattedMath text={correctText} />
                     </span>
                   </div>
                   <div className="flex items-start gap-2 text-slate-700">
                     <HelpCircle className="w-4 h-4 text-blue-600 flex-shrink-0 mt-0.5" />
                     <p className="leading-[1.8] [word-spacing:0.03em] break-words">
                       <span className="font-bold text-slate-900">Explanation: </span>
-                      {q.explanation}
+                      <FormattedMath text={q.explanation} />
                     </p>
                   </div>
                 </div>

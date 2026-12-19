@@ -14,6 +14,7 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { AptitudeResultAnalysis } from './AptitudeResultAnalysis';
+import { FormattedMath } from '../common/FormattedMath';
 
 interface AptitudeMockExamProps {
   testTitle: string;
@@ -240,7 +241,7 @@ export const AptitudeMockExam: React.FC<AptitudeMockExamProps> = ({
               {/* Question Statement */}
               <div className="p-5 sm:p-6 rounded-2xl bg-slate-900/80 border border-slate-800 shadow-inner min-w-0">
                 <div className="text-[15px] sm:text-base font-medium text-slate-100 leading-[1.85] [word-spacing:0.03em] whitespace-pre-line break-words">
-                  {currentQ.statement}
+                  <FormattedMath text={currentQ.statement} />
                 </div>
               </div>
 
@@ -267,7 +268,9 @@ export const AptitudeMockExam: React.FC<AptitudeMockExamProps> = ({
                       >
                         {opt.id}
                       </div>
-                      <span className="text-sm sm:text-[15px] font-medium leading-[1.7] [word-spacing:0.03em] break-words min-w-0">{opt.text}</span>
+                      <span className="text-sm sm:text-[15px] font-medium leading-[1.7] [word-spacing:0.03em] break-words min-w-0">
+                        <FormattedMath text={opt.text} />
+                      </span>
                     </button>
                   );
                 })}

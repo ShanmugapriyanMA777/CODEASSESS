@@ -1,6 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { BankQuestion } from '../../data/aptitude';
 import { Link } from 'react-router-dom';
+import { FormattedMath } from '../common/FormattedMath';
 import {
   Award,
   CheckCircle2,
@@ -402,7 +403,7 @@ export const AptitudeResultAnalysis: React.FC<AptitudeResultAnalysisProps> = ({
 
                   {/* Statement */}
                   <p className="text-[15px] sm:text-base text-slate-100 font-medium whitespace-pre-line leading-[1.85] [word-spacing:0.03em] break-words">
-                    {q.statement}
+                    <FormattedMath text={q.statement} />
                   </p>
 
                   {/* Options Comparison */}
@@ -429,7 +430,7 @@ export const AptitudeResultAnalysis: React.FC<AptitudeResultAnalysisProps> = ({
                           <div className="flex items-start space-x-2.5 min-w-0">
                             <span className="font-bold flex-shrink-0">({opt.id})</span>
                             <span className="leading-[1.65] [word-spacing:0.03em] break-words min-w-0">
-                              {opt.text}
+                              <FormattedMath text={opt.text} />
                             </span>
                           </div>
                           {isTheCorrectChoice && (
@@ -452,7 +453,7 @@ export const AptitudeResultAnalysis: React.FC<AptitudeResultAnalysisProps> = ({
                     <div className="flex flex-wrap items-center gap-2 font-bold text-emerald-700 dark:text-emerald-400">
                       <CheckCircle2 className="w-4 h-4 flex-shrink-0" />
                       <span>
-                        Answer: ({q.correctAnswer}) {correctOptObj?.text || ''}
+                        Answer: ({q.correctAnswer}) <FormattedMath text={correctOptObj?.text || ''} />
                       </span>
                     </div>
                     <div className="flex items-start space-x-2 pt-1">
@@ -460,7 +461,7 @@ export const AptitudeResultAnalysis: React.FC<AptitudeResultAnalysisProps> = ({
                       <div className="min-w-0">
                         <span className="font-bold text-indigo-600 dark:text-indigo-400">Explanation: </span>
                         <span className="text-slate-300 leading-[1.8] [word-spacing:0.03em] break-words">
-                          {q.explanation}
+                          <FormattedMath text={q.explanation} />
                         </span>
                       </div>
                     </div>
@@ -470,7 +471,9 @@ export const AptitudeResultAnalysis: React.FC<AptitudeResultAnalysisProps> = ({
                         <Zap className="w-4 h-4 flex-shrink-0 mt-0.5" />
                         <div className="min-w-0 break-words">
                           <span className="font-bold">Shortcut / Mental Trick: </span>
-                          <span className="text-slate-300">{q.shortcut}</span>
+                          <span className="text-slate-300">
+                            <FormattedMath text={q.shortcut} />
+                          </span>
                         </div>
                       </div>
                     )}

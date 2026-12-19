@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { api } from '../../services/api';
 import { AptitudeQuestion } from '../../types';
+import { FormattedMath } from '../../components/common/FormattedMath';
 import {
   Button,
   Card,
@@ -438,7 +439,7 @@ export const AptitudeAcademy: React.FC = () => {
 
               {/* Question Text */}
               <div className="text-sm md:text-base font-medium text-slate-100 leading-relaxed whitespace-pre-line py-2">
-                {currentQ.question}
+                <FormattedMath text={currentQ.question} />
               </div>
 
               {/* Options Grid */}
@@ -487,7 +488,9 @@ export const AptitudeAcademy: React.FC = () => {
                       >
                         {opt.id}
                       </div>
-                      <span className="text-xs sm:text-sm font-medium mt-0.5">{opt.text}</span>
+                      <span className="text-xs sm:text-sm font-medium mt-0.5">
+                        <FormattedMath text={opt.text} />
+                      </span>
                       {isSubmitted && isCorrect && (
                         <CheckCircle2 className="w-5 h-5 text-emerald-400 ml-auto flex-shrink-0" />
                       )}
@@ -547,7 +550,7 @@ export const AptitudeAcademy: React.FC = () => {
                       <span>Step-by-Step Solution</span>
                     </div>
                     <p className="text-xs sm:text-sm text-slate-300 leading-relaxed whitespace-pre-line">
-                      {evaluatedResult?.explanation || currentQ.explanation}
+                      <FormattedMath text={evaluatedResult?.explanation || currentQ.explanation} />
                     </p>
                   </div>
 
@@ -559,7 +562,7 @@ export const AptitudeAcademy: React.FC = () => {
                         <span>Mental Math / Shortcut Trick</span>
                       </div>
                       <p className="text-xs sm:text-sm text-amber-200/90 leading-relaxed">
-                        {evaluatedResult?.shortcutMethod || currentQ.shortcutMethod}
+                        <FormattedMath text={evaluatedResult?.shortcutMethod || currentQ.shortcutMethod} />
                       </p>
                     </div>
                   )}

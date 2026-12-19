@@ -189,6 +189,18 @@ html.dark {
     border-color: #f472b6 !important;
     box-shadow: 0 0 0 2px rgba(236, 72, 153, 0.25) !important;
   }
+
+  .katex,
+  .katex-display {
+    color: #ecfdf5 !important;
+  }
+}
+
+.katex-display {
+  margin: 0 !important;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.125rem 0;
 }
 
 /* ==========================================================

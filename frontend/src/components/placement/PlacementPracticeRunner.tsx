@@ -269,7 +269,9 @@ export const PlacementPracticeRunner: React.FC<PlacementPracticeRunnerProps> = (
                     <span className={`w-7 h-7 rounded-lg font-bold text-xs flex items-center justify-center flex-shrink-0 transition ${badgeCls}`}>
                       {opt.optionKey}
                     </span>
-                    <span className="flex-1 min-w-0 leading-relaxed break-words">{opt.optionText}</span>
+                    <span className="flex-1 min-w-0 leading-relaxed break-words">
+                      <PlacementMathText content={opt.optionText} inline />
+                    </span>
                     {!showSolution && chosen && (
                       <span className="px-2 py-0.5 rounded bg-blue-600 text-white keep-white text-[10px] font-bold uppercase flex-shrink-0">
                         Selected
@@ -391,7 +393,7 @@ export const PlacementPracticeRunner: React.FC<PlacementPracticeRunnerProps> = (
                     </span>
                     <span className="text-sm font-bold text-slate-900 dark:text-white">
                       {displayCorrectKey ? `Option ${displayCorrectKey} — ` : ''}
-                      {displayAnswerText}
+                      <PlacementMathText content={displayAnswerText} inline />
                     </span>
                   </>
                 ) : (

@@ -24,6 +24,7 @@ import {
   Clock,
 } from 'lucide-react';
 import { AptitudeMockExam } from '../../../components/aptitude/AptitudeMockExam';
+import { FormattedMath } from '../../../components/common/FormattedMath';
 
 function getFeaturedTopicsForCategory(key: AptitudeCategoryKey) {
   if (key === 'logical') return UNIT_TOPICS_MAP['unit-1'];
@@ -179,7 +180,7 @@ export const TopicList: React.FC = () => {
           </div>
 
           <p className="text-sm md:text-base font-bold text-slate-800 dark:text-slate-100 whitespace-pre-line leading-[1.8] [word-spacing:0.03em] break-words">
-            {dailyQuestion.statement}
+            <FormattedMath text={dailyQuestion.statement} />
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
@@ -213,7 +214,9 @@ export const TopicList: React.FC = () => {
                   <span className="w-6 h-6 rounded-md bg-sky-100 text-sky-800 dark:bg-slate-700 dark:text-slate-200 flex items-center justify-center font-bold text-xs flex-shrink-0 mt-0.5">
                     {opt.id}
                   </span>
-                  <span className="min-w-0">{opt.text}</span>
+                  <span className="min-w-0">
+                    <FormattedMath text={opt.text} />
+                  </span>
                 </button>
               );
             })}
@@ -230,11 +233,13 @@ export const TopicList: React.FC = () => {
                 </span>
               </div>
               <p className="text-slate-700 dark:text-slate-300 leading-[1.75] [word-spacing:0.03em] break-words">
-                {dailyQuestion.explanation}
+                <FormattedMath text={dailyQuestion.explanation} />
               </p>
               <div className="pt-2 border-t border-sky-100 dark:border-slate-800 text-amber-800 dark:text-amber-400 flex items-center space-x-2 bg-amber-50/60 dark:bg-amber-950/20 p-2.5 rounded-lg">
                 <Zap className="w-3.5 h-3.5 flex-shrink-0 text-amber-600 dark:text-amber-400" />
-                <span>{dailyQuestion.shortcut}</span>
+                <span>
+                  <FormattedMath text={dailyQuestion.shortcut} />
+                </span>
               </div>
             </div>
           )}
