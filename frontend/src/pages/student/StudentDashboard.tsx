@@ -114,14 +114,6 @@ export const StudentDashboard: React.FC = () => {
             </div>
 
             <Link
-              to="/student/ai-tutor"
-              className="flex items-center space-x-2 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white font-bold text-xs transition shadow-md shadow-indigo-500/25"
-            >
-              <Sparkles className="w-4 h-4" />
-              <span>AI Tutor</span>
-            </Link>
-
-            <Link
               to="/student/aptitude"
               className="flex items-center space-x-2 px-4 py-2.5 rounded-2xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-xs transition shadow-md shadow-blue-500/25"
             >

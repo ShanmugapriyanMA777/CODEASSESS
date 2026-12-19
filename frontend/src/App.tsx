@@ -31,7 +31,6 @@ import {
 } from './pages/student/aptitude/LogicalReasoningGuide';
 import { PlacementTraining } from './pages/student/PlacementTraining';
 import { CodingPrep } from './pages/student/CodingPrep';
-import { AiTutorPage } from './pages/student/AiTutorPage';
 import { VideoLessonPage } from './pages/student/VideoLessonPage';
 
 // Admin pages
@@ -159,8 +158,8 @@ export const App: React.FC = () => {
         <Route path="coding-prep" element={<CodingPrep />} />
         <Route path="coding-prep/:topicSlug" element={<CodingPrep />} />
         <Route path="coding-prep/:topicSlug/:problemSlug" element={<CodingPrep />} />
-        <Route path="ai-tutor" element={<AiTutorPage />} />
-        <Route path="ai-tutor/:conversationId" element={<AiTutorPage />} />
+        <Route path="ai-tutor" element={<Navigate to="/student/dashboard" replace />} />
+        <Route path="ai-tutor/:conversationId" element={<Navigate to="/student/dashboard" replace />} />
         <Route path="video-lesson/:topicId?" element={<VideoLessonPage />} />
         <Route path="reports" element={<Navigate to="/student/dashboard" replace />} />
       </Route>

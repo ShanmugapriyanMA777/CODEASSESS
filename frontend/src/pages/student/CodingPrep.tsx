@@ -39,7 +39,6 @@ import {
   Search,
   Send,
   Shuffle,
-  Sparkles,
   Terminal,
   Trophy,
   XCircle,
@@ -77,7 +76,7 @@ function readJsonSet(key: string): Set<string> {
 export const CodingPrep: React.FC = () => {
   const { topicSlug, problemSlug } = useParams<{ topicSlug?: string; problemSlug?: string }>();
   const navigate = useNavigate();
-  const { setPageContext, askAiTutor } = useAiContext();
+  const { setPageContext } = useAiContext();
 
   // Persistent tracking state
   const [solvedIds, setSolvedIds] = useState<Set<string>>(() => readJsonSet(LS_SOLVED_KEY));
@@ -485,19 +484,6 @@ export const CodingPrep: React.FC = () => {
               title="Bookmark Problem"
             >
               {isBookmarked ? <BookmarkCheck className="w-4 h-4 text-amber-600" /> : <Bookmark className="w-4 h-4" />}
-            </button>
-
-            <button
-              type="button"
-              onClick={() =>
-                askAiTutor(
-                  `Explain the optimal approach, step-by-step intuition, and Java/Python/C++ solution for "${activeProblem.title}" (${activeProblem.subtopic}).`
-                )
-              }
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-xs font-bold shadow-xs transition cursor-pointer keep-white"
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span className="keep-white">Ask AI Tutor</span>
             </button>
           </div>
         </div>

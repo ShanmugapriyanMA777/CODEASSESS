@@ -2,7 +2,6 @@ import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { Navbar } from '../common/Navbar';
 import { Sidebar } from '../common/Sidebar';
-import { GlobalAiAssistant } from '../ai/GlobalAiAssistant';
 import { useAiContext } from '../../contexts/AiContext';
 
 const GUIDE_WORKSPACE_PREFIXES = [
@@ -95,8 +94,6 @@ export const DashboardLayout: React.FC = () => {
     }
   }, []);
 
-  const hideFloatingOnTutorPage = location.pathname.startsWith('/student/ai-tutor');
-
   return (
     <div className="h-screen overflow-hidden bg-gradient-to-br from-[#f0f7ff] via-[#e8f3fe] to-[#f5f9ff] dark:bg-slate-950 text-slate-900 dark:text-slate-100 flex flex-col transition-colors duration-200 max-w-full overflow-x-hidden">
       <div
@@ -134,7 +131,6 @@ export const DashboardLayout: React.FC = () => {
           </div>
         </main>
       </div>
-      {!hideFloatingOnTutorPage && <GlobalAiAssistant />}
     </div>
   );
 };

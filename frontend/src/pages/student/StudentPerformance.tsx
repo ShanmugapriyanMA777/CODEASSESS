@@ -171,13 +171,6 @@ export const StudentPerformance: React.FC = () => {
               {loadingPractice ? <Loader2 className="w-4 h-4 animate-spin" /> : <Play className="w-4 h-4" />}
               <span>Start Personalized Practice</span>
             </button>
-            <Link
-              to="/student/ai-tutor"
-              className="px-4 py-2.5 rounded-2xl bg-white border border-sky-200 hover:border-blue-400 text-blue-700 font-bold text-xs transition flex items-center gap-1.5"
-            >
-              <Brain className="w-4 h-4" />
-              <span>Ask AI Tutor</span>
-            </Link>
           </div>
         </div>
       </div>

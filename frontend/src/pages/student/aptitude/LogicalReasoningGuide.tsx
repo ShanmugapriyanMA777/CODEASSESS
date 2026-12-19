@@ -1173,7 +1173,7 @@ export const AptitudeMasteryGuide: React.FC<AptitudeMasteryGuideProps> = ({
     unitId?: string;
     topicId?: string;
   }>();
-  const { setPageContext, askAiTutor } = useAiContext();
+  const { setPageContext } = useAiContext();
 
   const resolvedInitialUnit: GuideUnitKey | 'all' = useMemo(() => {
     if (
@@ -1643,24 +1643,11 @@ export const AptitudeMasteryGuide: React.FC<AptitudeMasteryGuideProps> = ({
                 )}
 
                 <button
-                  type="button"
-                  onClick={() =>
-                    askAiTutor(
-                      `Explain "${selectedTopic.shortTitle}" clearly with a worked example and shortcut trick.`
-                    )
-                  }
-                  className="ml-auto flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-xs font-bold shadow-xs transition cursor-pointer"
-                >
-                  <Sparkles className="w-3.5 h-3.5" />
-                  <span>Ask AI Tutor</span>
-                </button>
-
-                <button
                   onClick={() => {
                     const el = document.getElementById('practice-test');
                     if (el) el.scrollIntoView({ behavior: 'smooth' });
                   }}
-                  className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs transition"
+                  className="ml-auto flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white text-xs font-bold shadow-xs transition"
                 >
                   <Zap className="w-3.5 h-3.5" />
                   <span>Practice Test</span>

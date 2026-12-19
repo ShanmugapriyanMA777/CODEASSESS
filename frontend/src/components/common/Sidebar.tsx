@@ -58,7 +58,6 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen = false, onClose }) => 
 
   const studentNav = [
     { label: 'Dashboard', path: '/student/dashboard', icon: LayoutDashboard },
-    { label: 'CodeAssess AI Tutor', path: '/student/ai-tutor', icon: Sparkles },
     { label: 'Aptitude Academy', path: '/student/aptitude', icon: Brain },
     { label: 'Coding Arena', path: '/student/practice', icon: Code2 },
     { label: 'DSA & Coding Prep', path: '/student/coding-prep', icon: Layers },
