@@ -3,6 +3,7 @@ import {
   MasteryPracticeQuestion,
   MasteryTopic,
   QuickRevisionRow,
+  TopicVideoLesson,
   TopicVisualSpec,
 } from './masteryGuideTypes';
 import { UNIT1_DEDUCTIVE_TOPICS } from './unit1DeductiveData';
@@ -42,6 +43,7 @@ const TOPIC_YOUTUBE_VIDEOS: Record<string, string> = {
   'logical-word-sequence': 'YOsCogz5CU4',
   'data-sufficiency': '7sCWJdT2kVU',
   // Unit 2: Foundational Quantitative Aptitude
+  divisibility: 'ZuT5-oItbZA',
   hcf: 'qhr-Ty8Bi9o',
   lcm: 'Cna1vWqkFYs',
   'numbers-basics': 'QSyTXNoiRY8',
@@ -56,14 +58,97 @@ const TOPIC_YOUTUBE_VIDEOS: Record<string, string> = {
   probability: 'QrbiRyHfTd0',
   'number-system-advanced': 'qaIRdY0hWwo',
   percentage: 'iC-2edlB8b4',
+  // Unit 5: Quantitative Aptitude – Advanced Problems II
+  'surds-and-indices': 'ggm4bnSmWYk',
+  'boats-and-streams': 'Xtdxt9lpE9Y',
+  'pipes-and-cisterns': '_vcjbxxXUUI',
+  'allegation-and-mixtures': 'HvnmMiqYwe4',
 };
 
+const TOPIC_YOUTUBE_VIDEO_SERIES: Record<string, TopicVideoLesson[]> = {
+  // Unit 4: Quantitative Aptitude – Advanced Problems I (Basic + Advanced two-part lectures)
+  'problems-on-ages': [
+    {
+      videoId: '0QgbkoMCB4k',
+      label: 'Part 1 · Basic Concepts',
+      title: 'Problems on Ages — Basic',
+      level: 'basic',
+    },
+    {
+      videoId: 'vCmxMSPTEB8',
+      label: 'Part 2 · Advanced Problems',
+      title: 'Problems on Ages — Advance Problems',
+      level: 'advanced',
+    },
+  ],
+  'speed-time-distance': [
+    {
+      videoId: 'gwIS-kGnFlQ',
+      label: 'Part 1 · Basic Concepts',
+      title: 'Speed, Time & Distance — Basic',
+      level: 'basic',
+    },
+    {
+      videoId: 'ZrM6yJWahe4',
+      label: 'Part 2 · Advanced Problems',
+      title: 'Speed, Time & Distance — Advance',
+      level: 'advanced',
+    },
+  ],
+  'arithmetic-progression': [
+    {
+      videoId: 'kLEAaHaMwcs',
+      label: 'Part 1 · Basic Concepts',
+      title: 'Arithmetic Progression — Basic',
+      level: 'basic',
+    },
+    {
+      videoId: '5JXcH0T7KFA',
+      label: 'Part 2 · Advanced Problems',
+      title: 'Arithmetic Progression — Advance',
+      level: 'advanced',
+    },
+  ],
+  'ratio-and-proportion': [
+    {
+      videoId: 'XZNgp3S56AE',
+      label: 'Part 1 · Basic Concepts',
+      title: 'Ratio & Proportion — Basic',
+      level: 'basic',
+    },
+    {
+      videoId: 'rVD5F4l-B7Q',
+      label: 'Part 2 · Advanced Problems',
+      title: 'Ratio & Proportion — Advance',
+      level: 'advanced',
+    },
+  ],
+};
+
+function resolveTopicVideos(topic: MasteryTopic): TopicVideoLesson[] | undefined {
+  const series = TOPIC_YOUTUBE_VIDEO_SERIES[topic.id];
+  if (series && series.length > 0) return series;
+  const single = TOPIC_YOUTUBE_VIDEOS[topic.id];
+  if (!single) return undefined;
+  return [
+    {
+      videoId: single,
+      label: 'Video Lesson',
+      title: `${topic.shortTitle} — Concept Walkthrough`,
+    },
+  ];
+}
+
 function attachVisuals(topics: MasteryTopic[]): MasteryTopic[] {
-  return topics.map((t) => ({
-    ...t,
-    visual: TOPIC_VISUAL_SPECS[t.id],
-    youtubeVideoId: TOPIC_YOUTUBE_VIDEOS[t.id],
-  }));
+  return topics.map((t) => {
+    const youtubeVideos = resolveTopicVideos(t);
+    return {
+      ...t,
+      visual: TOPIC_VISUAL_SPECS[t.id],
+      youtubeVideoId: youtubeVideos?.[0]?.videoId,
+      youtubeVideos,
+    };
+  });
 }
 
 export const UNIT1_TOPICS: MasteryTopic[] = attachVisuals([

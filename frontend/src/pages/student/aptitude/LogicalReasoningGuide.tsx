@@ -6,6 +6,7 @@ import {
   MASTERY_UNITS,
   MasteryPracticeQuestion,
   MasteryTopic,
+  TopicVideoLesson,
   ALL_MASTERY_PRACTICE_QUESTIONS,
   getPracticeForTopic,
   getPracticeForUnit,
@@ -1668,49 +1669,112 @@ export const AptitudeMasteryGuide: React.FC<AptitudeMasteryGuideProps> = ({
             </header>
 
             {/* Topic Video Lesson Box */}
-            {selectedTopic.youtubeVideoId && (
-              <section
-                aria-label={`${selectedTopic.shortTitle} YouTube Video Lesson`}
-                className="mb-6 rounded-3xl bg-white border border-sky-200 p-4 sm:p-5 shadow-xs space-y-3"
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div className="flex items-center gap-2.5">
-                    <div className="w-9 h-9 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center flex-shrink-0">
-                      <PlayCircle className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <div className="text-[10px] font-black uppercase tracking-wider text-rose-600">
-                        Video Lesson
+            {(() => {
+              const videoLessons: TopicVideoLesson[] = selectedTopic.youtubeVideos?.length
+                ? selectedTopic.youtubeVideos
+                : selectedTopic.youtubeVideoId
+                ? [
+                    {
+                      videoId: selectedTopic.youtubeVideoId,
+                      label: 'Video Lesson',
+                      title: `${selectedTopic.shortTitle} — Concept Walkthrough`,
+                    },
+                  ]
+                : [];
+              if (videoLessons.length === 0) return null;
+              const isMultiVideo = videoLessons.length > 1;
+              return (
+                <section
+                  aria-label={`${selectedTopic.shortTitle} YouTube Video ${isMultiVideo ? 'Lessons' : 'Lesson'}`}
+                  className="mb-6 rounded-3xl bg-white border border-sky-200 p-4 sm:p-5 shadow-xs space-y-3"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2.5">
+                      <div className="w-9 h-9 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center flex-shrink-0">
+                        <PlayCircle className="w-5 h-5" />
                       </div>
-                      <h2 className="text-sm sm:text-base font-bold text-slate-900 leading-tight">
-                        {selectedTopic.shortTitle} — Concept Walkthrough
-                      </h2>
+                      <div>
+                        <div className="text-[10px] font-black uppercase tracking-wider text-rose-600">
+                          {isMultiVideo ? `Video Lessons · ${videoLessons.length} Parts (Basic & Advanced)` : 'Video Lesson'}
+                        </div>
+                        <h2 className="text-sm sm:text-base font-bold text-slate-900 leading-tight">
+                          {isMultiVideo
+                            ? `${selectedTopic.shortTitle} — Basic & Advanced Walkthroughs`
+                            : `${selectedTopic.shortTitle} — Concept Walkthrough`}
+                        </h2>
+                      </div>
                     </div>
+                    {!isMultiVideo && (
+                      <a
+                        href={`https://youtu.be/${videoLessons[0].videoId}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-sky-200 bg-sky-50 hover:bg-sky-100 text-blue-700 text-xs font-bold transition"
+                      >
+                        <span>Watch on YouTube</span>
+                        <ExternalLink className="w-3.5 h-3.5" />
+                      </a>
+                    )}
                   </div>
-                  <a
-                    href={`https://youtu.be/${selectedTopic.youtubeVideoId}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl border border-sky-200 bg-sky-50 hover:bg-sky-100 text-blue-700 text-xs font-bold transition"
-                  >
-                    <span>Watch on YouTube</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
-                </div>
 
-                <div className="relative w-full aspect-video rounded-2xl overflow-hidden border border-sky-200 bg-slate-950">
-                  <iframe
-                    key={selectedTopic.youtubeVideoId}
-                    src={`https://www.youtube.com/embed/${selectedTopic.youtubeVideoId}?rel=0`}
-                    title={`${selectedTopic.shortTitle} Video Lesson`}
-                    className="absolute inset-0 w-full h-full border-0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    allowFullScreen
-                    loading="lazy"
-                  />
-                </div>
-              </section>
-            )}
+                  <div className={isMultiVideo ? 'grid grid-cols-1 md:grid-cols-2 gap-4' : ''}>
+                    {videoLessons.map((vid) => (
+                      <div
+                        key={vid.videoId}
+                        className={
+                          isMultiVideo
+                            ? `flex flex-col rounded-2xl border p-3 space-y-2.5 ${
+                                vid.level === 'advanced'
+                                  ? 'border-indigo-200 bg-indigo-50/40'
+                                  : 'border-sky-200 bg-sky-50/40'
+                              }`
+                            : ''
+                        }
+                      >
+                        {isMultiVideo && (
+                          <div className="flex items-center justify-between gap-2">
+                            <div className="min-w-0">
+                              <span
+                                className={`inline-block px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider mb-1 ${
+                                  vid.level === 'advanced'
+                                    ? 'bg-indigo-100 text-indigo-700 border border-indigo-200'
+                                    : 'bg-emerald-100 text-emerald-700 border border-emerald-200'
+                                }`}
+                              >
+                                {vid.label}
+                              </span>
+                              <h3 className="text-xs sm:text-sm font-bold text-slate-900 truncate">
+                                {vid.title}
+                              </h3>
+                            </div>
+                            <a
+                              href={`https://youtu.be/${vid.videoId}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg border border-sky-200 bg-white hover:bg-sky-50 text-blue-700 text-[11px] font-bold flex-shrink-0 transition"
+                            >
+                              <span>YouTube</span>
+                              <ExternalLink className="w-3 h-3" />
+                            </a>
+                          </div>
+                        )}
+                        <div className="relative w-full aspect-video rounded-2xl overflow-hidden border border-sky-200 bg-slate-950 mt-auto">
+                          <iframe
+                            key={vid.videoId}
+                            src={`https://www.youtube.com/embed/${vid.videoId}?rel=0`}
+                            title={vid.title}
+                            className="absolute inset-0 w-full h-full border-0"
+                            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                            allowFullScreen
+                            loading="lazy"
+                          />
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              );
+            })()}
 
             {/* Colourful Mind Map, Solving Flowchart & Visual Diagram */}
             {selectedTopic.visual && <TopicVisualShowcase visual={selectedTopic.visual} />}

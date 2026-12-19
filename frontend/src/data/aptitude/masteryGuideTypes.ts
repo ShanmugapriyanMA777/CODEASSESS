@@ -86,6 +86,13 @@ export interface MasterySubTopic {
   title: string;
 }
 
+export interface TopicVideoLesson {
+  videoId: string;
+  label: string;
+  title: string;
+  level?: 'basic' | 'advanced';
+}
+
 export interface MasteryTopic {
   id: string;
   unitId: GuideUnitKey;
@@ -98,6 +105,7 @@ export interface MasteryTopic {
   markdown: string;
   visual?: TopicVisualSpec;
   youtubeVideoId?: string;
+  youtubeVideos?: TopicVideoLesson[];
 }
 
 export interface MasteryUnitMeta {
