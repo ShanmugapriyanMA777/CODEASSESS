@@ -5,20 +5,17 @@ import { PlacementMathText } from './PlacementMathText';
 import {
   CheckCircle2,
   XCircle,
-  Eye,
-  BookOpen,
   ChevronLeft,
   ChevronRight,
   Sparkles,
   Code2,
   Send,
   Info,
+  Target,
 } from 'lucide-react';
 
 interface PlacementPracticeRunnerProps {
   questions: PlacementQuestionItem[];
-  mode: 'learning' | 'practice';
-  onModeChange: (m: 'learning' | 'practice') => void;
   onAnswered?: () => void;
   startNumber?: number;
   totalCount?: number;
@@ -26,8 +23,6 @@ interface PlacementPracticeRunnerProps {
 
 export const PlacementPracticeRunner: React.FC<PlacementPracticeRunnerProps> = ({
   questions,
-  mode,
-  onModeChange,
   onAnswered,
   startNumber = 1,
   totalCount,
@@ -72,7 +67,7 @@ export const PlacementPracticeRunner: React.FC<PlacementPracticeRunnerProps> = (
 
   const submittedResult = revealedMap[currentQ.id];
   const hasPreviousAttempt = Boolean(currentQ.attempted && currentQ.lastAttempt);
-  const showSolution = mode === 'learning' || Boolean(submittedResult) || hasPreviousAttempt;
+  const showSolution = Boolean(submittedResult) || hasPreviousAttempt;
 
   const evalIsCorrect =
     submittedResult?.isCorrect !== undefined
@@ -111,7 +106,7 @@ export const PlacementPracticeRunner: React.FC<PlacementPracticeRunnerProps> = (
       const res = await placementApi.submitAnswer(
         currentQ.id,
         val || '(Marked for review / Self-checked)',
-        mode === 'learning' ? 'LEARNING' : 'PRACTICE',
+        'PRACTICE',
         elapsedSec
       );
       if (res.success) {
@@ -131,33 +126,11 @@ export const PlacementPracticeRunner: React.FC<PlacementPracticeRunnerProps> = (
 
   return (
     <div className="w-full min-w-0 max-w-full space-y-4">
-      {/* Top Toolbar: Mode Switch + Palette Counter */}
+      {/* Top Toolbar: Training Mode + Palette Counter */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white dark:bg-slate-900 border border-sky-200 dark:border-slate-800 rounded-2xl p-3.5 shadow-2xs">
-        <div className="flex flex-wrap items-center gap-2">
-          <button
-            type="button"
-            onClick={() => onModeChange('practice')}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-              mode === 'practice'
-                ? 'bg-blue-600 text-white shadow-sm'
-                : 'bg-sky-50 text-slate-700 hover:bg-sky-100'
-            }`}
-          >
-            <BookOpen className="w-3.5 h-3.5" />
-            Practice Mode (Answers Hidden)
-          </button>
-          <button
-            type="button"
-            onClick={() => onModeChange('learning')}
-            className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
-              mode === 'learning'
-                ? 'bg-indigo-600 text-white shadow-sm'
-                : 'bg-sky-50 text-slate-700 hover:bg-sky-100'
-            }`}
-          >
-            <Eye className="w-3.5 h-3.5" />
-            Learning Mode (Immediate Solutions)
-          </button>
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-blue-50 dark:bg-blue-950/40 text-blue-700 dark:text-sky-300 border border-blue-200 dark:border-blue-800 text-xs font-bold w-fit">
+          <Target className="w-3.5 h-3.5" />
+          Training Mode · Submit Answer to Check Solution
         </div>
 
         <div className="flex items-center gap-2 text-xs font-semibold text-slate-600 dark:text-slate-300">
@@ -372,9 +345,9 @@ export const PlacementPracticeRunner: React.FC<PlacementPracticeRunnerProps> = (
               <Send className="w-3.5 h-3.5" />
               {submitting
                 ? 'Checking...'
-                : mode === 'practice' && !submittedResult
+                : !submittedResult
                   ? 'Submit Answer'
-                  : 'Record Practice'}
+                  : 'Re-check Answer'}
             </Button>
           </div>
           <div className="flex items-center gap-2">

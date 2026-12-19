@@ -3,15 +3,11 @@ import { Link } from 'react-router-dom';
 import { Card, Button, Badge, StatCard, ProgressBar, EmptyState } from '../../components/ui';
 import {
   placementApi,
-  PlacementLearningMaterial,
   PlacementQuestionItem,
 } from '../../services/placementApi';
-import { PlacementMathText } from '../../components/placement/PlacementMathText';
 import { PlacementPracticeRunner } from '../../components/placement/PlacementPracticeRunner';
 import { PlacementAssessmentRunner } from '../../components/placement/PlacementAssessmentRunner';
-import { PlacementStudyGuideBody } from '../../components/placement/PlacementStudyGuideBody';
 import {
-  BookOpen,
   Brain,
   Briefcase,
   Building2,
@@ -51,11 +47,9 @@ export const PlacementTraining: React.FC = () => {
   const [dashError, setDashError] = useState<string | null>(null);
   const [dashboard, setDashboard] = useState<any>(null);
 
-  // Selected subject & topic for Learning / Practice workspace
+  // Selected subject & topic for Training / Practice workspace
   const [selectedSubjectId, setSelectedSubjectId] = useState<string>('');
   const [selectedTopicId, setSelectedTopicId] = useState<string>('');
-  const [topicTab, setTopicTab] = useState<'MATERIAL' | 'PRACTICE'>('PRACTICE');
-  const [practiceMode, setPracticeMode] = useState<'learning' | 'practice'>('practice');
 
   const [topicLoading, setTopicLoading] = useState(false);
   const [topicDetail, setTopicDetail] = useState<any>(null);
@@ -63,14 +57,12 @@ export const PlacementTraining: React.FC = () => {
   const [topicTypeFilter, setTopicTypeFilter] = useState('ALL');
   const [topicSearch, setTopicSearch] = useState('');
   const [topicPage, setTopicPage] = useState(1);
-  const [markingComplete, setMarkingComplete] = useState(false);
 
   // Global Question Bank Search state
   const [searchSubjectId, setSearchSubjectId] = useState('ALL');
   const [searchCompany, setSearchCompany] = useState('ALL');
   const [searchType, setSearchType] = useState('ALL');
   const [searchKeyword, setSearchKeyword] = useState('');
-  const [searchMode, setSearchMode] = useState<'learning' | 'practice'>('practice');
   const [searchPage, setSearchPage] = useState(1);
   const [searchLoading, setSearchLoading] = useState(false);
   const [searchResults, setSearchResults] = useState<PlacementQuestionItem[]>([]);
@@ -109,7 +101,6 @@ export const PlacementTraining: React.FC = () => {
   const loadTopicWorkspace = async (
     topicId: string,
     opts?: {
-      mode?: 'learning' | 'practice';
       company?: string;
       questionType?: string;
       search?: string;
@@ -120,7 +111,7 @@ export const PlacementTraining: React.FC = () => {
     setTopicLoading(true);
     try {
       const res = await placementApi.getTopicDetail(topicId, {
-        mode: opts?.mode ?? practiceMode,
+        mode: 'practice',
         company: (opts?.company ?? topicCompanyFilter) !== 'ALL' ? (opts?.company ?? topicCompanyFilter) : undefined,
         questionType:
           (opts?.questionType ?? topicTypeFilter) !== 'ALL' ? (opts?.questionType ?? topicTypeFilter) : undefined,
@@ -130,12 +121,6 @@ export const PlacementTraining: React.FC = () => {
       });
       if (res.success) {
         setTopicDetail(res.data);
-        if (
-          res.data.learningMaterials?.length > 0 &&
-          res.data.questions?.length === 0
-        ) {
-          setTopicTab('MATERIAL');
-        }
       }
     } catch (err) {
       console.error('Load topic detail error:', err);
@@ -144,16 +129,15 @@ export const PlacementTraining: React.FC = () => {
     }
   };
 
-  const openTopic = (subjectId: string, topicId: string, defaultTab: 'MATERIAL' | 'PRACTICE' = 'PRACTICE') => {
+  const openTopic = (subjectId: string, topicId: string) => {
     setSelectedSubjectId(subjectId);
     setSelectedTopicId(topicId);
-    setTopicTab(defaultTab);
     setTopicCompanyFilter('ALL');
     setTopicTypeFilter('ALL');
     setTopicSearch('');
     setTopicPage(1);
     setView('TOPIC');
-    loadTopicWorkspace(topicId, { mode: practiceMode, company: 'ALL', questionType: 'ALL', search: '', page: 1 });
+    loadTopicWorkspace(topicId, { company: 'ALL', questionType: 'ALL', search: '', page: 1 });
   };
 
   const runGlobalSearch = async (override?: {
@@ -161,7 +145,6 @@ export const PlacementTraining: React.FC = () => {
     company?: string;
     questionType?: string;
     search?: string;
-    mode?: 'learning' | 'practice';
     page?: number;
   }) => {
     setSearchLoading(true);
@@ -170,11 +153,10 @@ export const PlacementTraining: React.FC = () => {
       const sComp = override?.company ?? searchCompany;
       const sType = override?.questionType ?? searchType;
       const sKey = override?.search ?? searchKeyword;
-      const sMode = override?.mode ?? searchMode;
       const sPage = override?.page ?? searchPage;
 
       const res = await placementApi.searchQuestions({
-        mode: sMode,
+        mode: 'practice',
         subjectId: sSub !== 'ALL' ? sSub : undefined,
         company: sComp !== 'ALL' ? sComp : undefined,
         questionType: sType !== 'ALL' ? sType : undefined,
@@ -201,19 +183,6 @@ export const PlacementTraining: React.FC = () => {
     setSearchPage(1);
     setView('SEARCH');
     runGlobalSearch({ subjectId: 'ALL', company: companyName, questionType: 'ALL', search: '', page: 1 });
-  };
-
-  const handleMarkLearningComplete = async () => {
-    if (!selectedTopicId || markingComplete) return;
-    setMarkingComplete(true);
-    try {
-      await placementApi.markLearningComplete(selectedTopicId);
-      await loadDashboard();
-    } catch (err) {
-      console.error('Mark learning complete error:', err);
-    } finally {
-      setMarkingComplete(false);
-    }
   };
 
   const subjects: any[] = dashboard?.subjects || [];
@@ -260,7 +229,7 @@ export const PlacementTraining: React.FC = () => {
               Placement Training Hub
             </h1>
             <p className="text-sm text-blue-100 max-w-2xl">
-              Topic-wise study guides, formulas, solved papers, company interview banks, and coding practice.
+              Timed mock assessments, company previous-year question banks, topic-wise drills, and coding practice.
             </p>
           </div>
 
@@ -292,8 +261,8 @@ export const PlacementTraining: React.FC = () => {
                   : 'bg-white/15 text-white hover:bg-white/25'
               }`}
             >
-              <BookOpen className="w-4 h-4" />
-              Study & Practice
+              <Target className="w-4 h-4" />
+              Topic Practice
             </button>
             <button
               type="button"
@@ -352,7 +321,7 @@ export const PlacementTraining: React.FC = () => {
             <StatCard
               title="Subjects & Topics"
               value={`${summary.totalSubjects} / ${summary.totalTopics}`}
-              subtitle={`${summary.totalLearningMaterials} verified study guides & notes`}
+              subtitle={`${companies.length} company interview banks · Mock Tests`}
               icon={<Layers className="w-5 h-5" />}
               accentColor="indigo"
             />
@@ -479,7 +448,7 @@ export const PlacementTraining: React.FC = () => {
                       {activeSubject.name}
                     </h3>
                     <p className="text-xs text-slate-500 dark:text-slate-400">
-                      {activeSubject.topics?.length || 0} topics · {activeSubject.totalQuestions} questions · {activeSubject.totalMaterials} study modules
+                      {activeSubject.topics?.length || 0} topics · {activeSubject.totalQuestions} practice questions
                     </p>
                   </div>
                   <div className="flex items-center gap-2">
@@ -521,15 +490,9 @@ export const PlacementTraining: React.FC = () => {
                             </span>
                             {topic.name}
                           </h4>
-                          {topic.completedLearning && (
-                            <Badge variant="success">Studied</Badge>
-                          )}
                         </div>
                         <div className="flex flex-wrap gap-1.5 text-[11px]">
                           <Badge variant="primary">{topic.totalQuestions} Questions</Badge>
-                          {topic.totalMaterials > 0 && (
-                            <Badge variant="indigo">{topic.totalMaterials} Guides</Badge>
-                          )}
                         </div>
                         <ProgressBar
                           value={topic.attemptedCount || 0}
@@ -541,23 +504,20 @@ export const PlacementTraining: React.FC = () => {
                       </div>
 
                       <div className="flex items-center gap-2 pt-1">
-                        {topic.totalMaterials > 0 && (
-                          <Button
-                            size="sm"
-                            variant="secondary"
-                            className="flex-1"
-                            onClick={() => openTopic(activeSubject.id, topic.id, 'MATERIAL')}
-                          >
-                            Learn
-                          </Button>
-                        )}
                         <Button
                           size="sm"
                           className="flex-1"
-                          onClick={() => openTopic(activeSubject.id, topic.id, 'PRACTICE')}
+                          onClick={() => openTopic(activeSubject.id, topic.id)}
                         >
-                          Practice
+                          Practice Questions
                           <ChevronRight className="w-3.5 h-3.5" />
+                        </Button>
+                        <Button
+                          size="sm"
+                          variant="secondary"
+                          onClick={() => setView('TESTS')}
+                        >
+                          Mock Test
                         </Button>
                       </div>
                     </div>
@@ -656,7 +616,7 @@ export const PlacementTraining: React.FC = () => {
       )}
 
       {/* ==================================================================== */}
-      {/* VIEW 2: TOPIC LEARNING MATERIAL & QUESTION-ANSWER WORKSPACE           */}
+      {/* VIEW 2: TOPIC QUESTION TRAINING & MOCK PRACTICE WORKSPACE            */}
       {/* ==================================================================== */}
       {view === 'TOPIC' && (
         <div className="space-y-4">
@@ -683,7 +643,7 @@ export const PlacementTraining: React.FC = () => {
 
               <select
                 value={selectedTopicId}
-                onChange={(e) => openTopic(selectedSubjectId, e.target.value, topicTab)}
+                onChange={(e) => openTopic(selectedSubjectId, e.target.value)}
                 className="px-3 py-2 rounded-xl border border-sky-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-xs font-semibold max-w-xs"
               >
                 {(activeSubject?.topics || []).map((t: any, tIdx: number) => (
@@ -695,31 +655,12 @@ export const PlacementTraining: React.FC = () => {
             </div>
 
             <div className="flex flex-wrap items-center gap-2">
-              <button
-                type="button"
-                onClick={() => setTopicTab('MATERIAL')}
-                className={`px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
-                  topicTab === 'MATERIAL'
-                    ? 'bg-indigo-600 text-white shadow-sm'
-                    : 'bg-sky-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
-                }`}
-              >
-                Learning Material ({topicDetail?.learningMaterials?.length || 0})
-              </button>
-              <button
-                type="button"
-                onClick={() => setTopicTab('PRACTICE')}
-                className={`px-3.5 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
-                  topicTab === 'PRACTICE'
-                    ? 'bg-blue-600 text-white shadow-sm'
-                    : 'bg-sky-50 dark:bg-slate-800 text-slate-700 dark:text-slate-300'
-                }`}
-              >
-                Questions ({topicDetail?.pagination?.total || 0})
-              </button>
-              <Button size="sm" variant="secondary" onClick={handleMarkLearningComplete} loading={markingComplete}>
-                <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600" />
-                Mark Topic Studied
+              <span className="px-3.5 py-2 rounded-xl text-xs font-bold bg-blue-600 text-white shadow-sm">
+                Practice Questions ({topicDetail?.pagination?.total || 0})
+              </span>
+              <Button size="sm" variant="secondary" onClick={() => setView('TESTS')}>
+                <Trophy className="w-3.5 h-3.5 text-amber-500" />
+                Take Timed Mock Test
               </Button>
             </div>
           </Card>
@@ -727,75 +668,10 @@ export const PlacementTraining: React.FC = () => {
           {topicLoading ? (
             <Card className="p-10 flex items-center justify-center gap-2 text-sm text-slate-500">
               <Loader2 className="w-5 h-5 animate-spin text-blue-600" />
-              Loading topic content...
+              Loading practice questions...
             </Card>
           ) : (
-            <>
-              {topicTab === 'MATERIAL' && (
-                <div className="space-y-4">
-                  {topicDetail?.learningMaterials?.length > 0 ? (
-                    topicDetail.learningMaterials.map((mat: PlacementLearningMaterial, mIdx: number) => (
-                      <Card key={mat.id} className="w-full min-w-0 max-w-full overflow-hidden p-5 sm:p-6 space-y-4">
-                        <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-sky-100 dark:border-slate-800">
-                          <div>
-                            <div className="flex flex-wrap items-center gap-2 mb-1">
-                              <Badge variant="primary">Guide {String(mIdx + 1).padStart(2, '0')}</Badge>
-                              <Badge variant="indigo">{mat.materialType}</Badge>
-                            </div>
-                            <h3 className="text-base font-bold text-slate-900 dark:text-white">
-                              {mat.title}
-                            </h3>
-                          </div>
-                        </div>
-
-                        {mat.formulas && mat.formulas.length > 0 && (
-                          <div className="rounded-xl bg-amber-50/70 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-900 p-4 space-y-2">
-                            <p className="text-xs font-bold uppercase tracking-wider text-amber-800 dark:text-amber-300">
-                              Key Formulas & Shortcuts
-                            </p>
-                            <div className="space-y-1.5">
-                              {mat.formulas.map((f, idx) => (
-                                <PlacementMathText key={idx} content={f} className="font-mono text-xs" />
-                              ))}
-                            </div>
-                          </div>
-                        )}
-
-                        <PlacementStudyGuideBody contentMarkdown={mat.contentMarkdown} />
-
-                        {mat.examples && mat.examples.length > 0 && (
-                          <div className="rounded-xl bg-sky-50/80 dark:bg-slate-800/70 border border-sky-200 dark:border-slate-700 p-4 space-y-2">
-                            <p className="text-xs font-bold uppercase tracking-wider text-blue-800 dark:text-sky-300">
-                              Solved Examples
-                            </p>
-                            {mat.examples.map((ex, idx) => (
-                              <PlacementMathText key={idx} content={ex} />
-                            ))}
-                          </div>
-                        )}
-
-                        {mat.media && mat.media.length > 0 && (
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                            {mat.media.map((med, idx) => (
-                              <div key={idx} className="rounded-xl border border-sky-200 p-2 bg-white">
-                                <img src={med.url} alt="Topic diagram" className="max-h-72 mx-auto rounded" loading="lazy" />
-                              </div>
-                            ))}
-                          </div>
-                        )}
-                      </Card>
-                    ))
-                  ) : (
-                    <EmptyState
-                      title="No Standalone Theory Notes in This Topic"
-                      description="This topic contains direct placement problems and solutions. Switch to the Questions tab to practice!"
-                    />
-                  )}
-                </div>
-              )}
-
-              {topicTab === 'PRACTICE' && (
-                <div className="space-y-4">
+            <div className="space-y-4">
                   {/* Filters within Topic */}
                   <Card className="p-3.5 flex flex-wrap items-center gap-2.5">
                     <Filter className="w-4 h-4 text-blue-600 flex-shrink-0" />
@@ -860,13 +736,8 @@ export const PlacementTraining: React.FC = () => {
 
                   <PlacementPracticeRunner
                     questions={topicDetail?.questions || []}
-                    mode={practiceMode}
                     startNumber={topicDetail?.pagination?.startNumber || (topicPage - 1) * 40 + 1}
                     totalCount={topicDetail?.pagination?.total || 0}
-                    onModeChange={(nextMode) => {
-                      setPracticeMode(nextMode);
-                      loadTopicWorkspace(selectedTopicId, { mode: nextMode, page: topicPage });
-                    }}
                     onAnswered={loadDashboard}
                   />
 
@@ -904,8 +775,6 @@ export const PlacementTraining: React.FC = () => {
                     </div>
                   )}
                 </div>
-              )}
-            </>
           )}
         </div>
       )}
@@ -992,13 +861,8 @@ export const PlacementTraining: React.FC = () => {
 
           <PlacementPracticeRunner
             questions={searchResults}
-            mode={searchMode}
             startNumber={searchPagination?.startNumber || (searchPage - 1) * 30 + 1}
             totalCount={searchPagination?.total || 0}
-            onModeChange={(nextMode) => {
-              setSearchMode(nextMode);
-              runGlobalSearch({ mode: nextMode, page: searchPage });
-            }}
             onAnswered={loadDashboard}
           />
 
