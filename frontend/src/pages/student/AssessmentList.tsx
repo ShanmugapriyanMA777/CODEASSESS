@@ -84,8 +84,10 @@ export const AssessmentList: React.FC = () => {
               >
                 <div>
                   <div className="flex items-center justify-between mb-2">
-                    <span className={`px-2 py-0.5 rounded text-[10px] font-semibold uppercase tracking-wider ${
-                      isCompleted ? 'bg-emerald-950 text-emerald-300 border border-emerald-800/60' : 'bg-indigo-950 text-indigo-300 border border-indigo-800/60'
+                    <span className={`px-2 py-0.5 rounded text-[10px] uppercase tracking-wider ${
+                      isCompleted
+                        ? 'bg-emerald-950 text-emerald-300 border border-emerald-800/60 font-semibold'
+                        : 'bg-amber-400 bg-gradient-to-r from-amber-300 via-yellow-400 to-amber-400 text-slate-950 border border-amber-500/80 font-bold shadow-2xs'
                     }`}>
                       {isCompleted ? 'Completed' : 'Available'}
                     </span>
