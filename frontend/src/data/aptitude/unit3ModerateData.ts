@@ -10,40 +10,201 @@ export const UNIT3_MODERATE_TOPICS: MasteryTopic[] = [
     shortTitle: 'Logarithms',
     difficulty: 'Moderate',
     subtopics: [
-      makeSubTopic('17.1 What is tested'),
-      makeSubTopic('17.2 Definition and laws'),
-      makeSubTopic('17.3 Seven worked examples'),
-      makeSubTopic('17.4 Tricks and tips'),
-      makeSubTopic('17.5 Common traps'),
+      makeSubTopic('17.1 Introduction to Logarithms'),
+      makeSubTopic('17.2 Definition of Logarithms'),
+      makeSubTopic('17.3 Conditions for Logarithms'),
+      makeSubTopic('17.4 Common Types of Logarithms'),
+      makeSubTopic('17.5 Relationship Between Exponents and Logarithms'),
+      makeSubTopic('17.6 Fundamental Properties of Logarithms'),
+      makeSubTopic('17.7 Change of Base Formula'),
+      makeSubTopic('17.8 Reciprocal Property of Logarithms'),
+      makeSubTopic('17.9 Equality of Logarithmic Expressions'),
+      makeSubTopic('17.10 Logarithmic Equations'),
+      makeSubTopic('17.11 Logarithmic Functions'),
+      makeSubTopic('17.12 Applications and Important Principles of Logarithms'),
+      makeSubTopic('17.13 Common Values, Mantissa and Placement Shortcuts'),
+      makeSubTopic('17.14 Seven Worked Examples'),
+      makeSubTopic('17.15 Common Traps'),
     ],
     markdown: `## **17. Logarithms**
 
 Unit 3 moves from arithmetic to the mathematics that engineering students use most: logarithms, counting, probability, deeper number theory and percentage analysis. Problems here usually combine two or three ideas, so the focus is on choosing the right tool and structuring the solution.
 
-### **17.1 What is tested**
+### **17.1 Introduction to Logarithms**
 
-Evaluating and simplifying logarithmic expressions, solving logarithmic and exponential equations, using the change of base formula, and using logarithms to count digits or compare very large numbers.
+Logarithms are an important concept in mathematics that provide an alternative way of expressing and solving problems involving powers and exponents. They are particularly useful when the unknown quantity appears as an exponent.
 
-### **17.2 Definition and laws**
+A logarithm represents the power to which a particular number, known as the base, must be raised to obtain another given number.
 
-**Definition:** \`logₐ x = y\` means \`aʸ = x\`, where a > 0, a ≠ 1 and x > 0.
+Logarithms are closely related to exponential expressions. While exponentiation involves finding the value of a number raised to a particular power, logarithms involve finding the exponent when the base and the resulting value are known.
 
-| Law | Statement |
-| --- | --- |
-| Product | logₐ(mn) = logₐ m + logₐ n |
-| Quotient | logₐ(m/n) = logₐ m − logₐ n |
-| Power | logₐ(mⁿ) = n · logₐ m |
-| Base change | logₐ m = logᵇ m / logᵇ a (any convenient base b) |
-| Reciprocal | logₐ b × logᵇ a = 1 |
-| Chain | logₐ b × logᵇ c = logₐ c |
-| Base power | logₐᵏ m = (1/k) logₐ m |
-| Identities | logₐ a = 1; logₐ 1 = 0; a^(logₐ x) = x |
+The concept of logarithms is widely used in mathematics, engineering, computer science, physics, statistics, finance, and scientific research. Logarithms simplify complicated mathematical operations, especially those involving very large numbers, very small numbers, exponential growth, and exponential decay.
 
-**Common logarithms (base 10) to remember:** log 2 ≈ 0.3010, log 3 ≈ 0.4771, log 5 = 1 − log 2 ≈ 0.6990, log 7 ≈ 0.8451, log 10 = 1.
+### **17.2 Definition of Logarithms**
 
-**Characteristic and mantissa:** for a number N, log₁₀ N = (integer part, the characteristic) + (decimal part, the mantissa). The number of digits in N (when N ≥ 1) = **characteristic + 1**.
+A **logarithm** is defined as the exponent or power to which a base must be raised to produce a given number. Logarithms are essentially the inverse operation of exponentiation.
 
-### **17.3 Seven worked examples**
+**Logarithmic Form and Equivalent Exponential Form:**
+
+\\[ \\log_a N = x \\iff a^x = N \\]
+
+Where:
+
+- **a** = Base of the logarithm.
+- **N** = Argument or number.
+- **x** = Logarithmic value or exponent.
+
+The logarithmic expression identifies the power required to transform the base into the given number: the base determines the number whose powers are being considered, while the argument represents the resulting value.
+
+### **17.3 Conditions for Logarithms**
+
+For a logarithmic expression to be mathematically defined in the real number system, three domain conditions must be satisfied:
+
+- **Condition 1 — Base must be positive:** The base of a logarithm must always be greater than zero (\\(a > 0\\)).
+- **Condition 2 — Base must not be equal to 1:** A logarithm cannot have 1 as its base (\\(a \\neq 1\\)) because every power of 1 equals 1, making it impossible to obtain different positive argument values.
+- **Condition 3 — Argument must be positive:** The number inside a logarithm must be greater than zero (\\(N > 0\\)).
+
+\\[ a > 0, \\qquad a \\neq 1, \\qquad N > 0 \\]
+
+These conditions are essential when simplifying logarithmic expressions and determining their domains.
+
+### **17.4 Common Types of Logarithms**
+
+Logarithms are classified according to their bases depending on the mathematical or engineering application.
+
+#### **A. Common Logarithms**
+
+Common logarithms have a base of **10**. They are widely used in scientific calculations, engineering, measurement systems, and numerical analysis, and are particularly helpful for decimal numbers and powers of ten. The base 10 is often omitted:
+
+\\[ \\log N = \\log_{10} N \\]
+
+#### **B. Natural Logarithms**
+
+Natural logarithms have the mathematical constant \\(e \\approx 2.71828\\) as their base, represented by **ln**. They are extensively used in calculus, differential equations, exponential growth, continuous compounding, probability, and scientific modelling:
+
+\\[ \\ln N = \\log_e N \\]
+
+#### **C. Binary Logarithms**
+
+Binary logarithms have a base of **2** (\\(\\log_2 N\\)). They are commonly used in computer science, information theory, algorithms, digital systems, and computer architecture to determine the number of bits needed to represent values and to analyse algorithm efficiency.
+
+### **17.5 Relationship Between Exponents and Logarithms**
+
+Logarithms and exponents are inverse mathematical operations:
+
+- An **exponential expression** identifies the result obtained when a base is raised to a particular power.
+- A **logarithmic expression** identifies the power required to obtain a particular result from a given base.
+
+This relationship allows exponential equations to be converted into logarithmic equations and vice versa. Understanding it is essential for solving equations involving unknown exponents, deriving logarithmic identities, and performing simplification.
+
+### **17.6 Fundamental Properties of Logarithms**
+
+#### **A. Product Rule**
+
+The logarithm of a product of two positive numbers equals the sum of their individual logarithms (same base), converting multiplication inside a logarithm into addition outside:
+
+\\[ \\log_a(MN) = \\log_a M + \\log_a N \\]
+
+#### **B. Quotient Rule**
+
+The logarithm of a quotient of two positive numbers equals the difference of their logarithms (same base), converting division inside into subtraction outside:
+
+\\[ \\log_a\\left(\\frac{M}{N}\\right) = \\log_a M - \\log_a N \\]
+
+#### **C. Power Rule**
+
+The logarithm of a positive number raised to a power equals the exponent multiplied by the logarithm, moving exponents out front as coefficients:
+
+\\[ \\log_a(M^n) = n \\log_a M \\]
+
+#### **D. Root Rule**
+
+The logarithm of a root is written using a fractional exponent—useful for square roots, cube roots, and higher-order roots:
+
+\\[ \\log_a\\left(\\sqrt[n]{M}\\right) = \\frac{1}{n} \\log_a M \\]
+
+#### **E. Logarithm of One & Base**
+
+Every valid base raised to 0 produces 1, and raised to 1 stays unchanged:
+
+\\[ \\log_a 1 = 0, \\qquad \\log_a a = 1 \\]
+
+#### **F. Inverse Property & Base Power**
+
+Logarithmic and exponential operations cancel when bases match:
+
+\\[ \\log_a(a^x) = x, \\qquad a^{\\log_a N} = N, \\qquad \\log_{a^k}(M) = \\frac{1}{k}\\log_a M \\]
+
+### **17.7 Change of Base Formula**
+
+The **Change of Base Formula** allows a logarithm with one base to be expressed using another convenient base (such as base 10 or base *e*):
+
+\\[ \\log_a N = \\frac{\\log_b N}{\\log_b a} \\]
+
+Where **a** = original base, **b** = new base, and **N** = argument. This formula allows logarithms with different bases to be compared and evaluated cleanly, and yields the chain rule:
+
+\\[ \\log_a b \\times \\log_b c = \\log_a c \\]
+
+### **17.8 Reciprocal Property of Logarithms**
+
+The **reciprocal property** relates logarithms whose bases and arguments are interchanged (following directly from the change of base formula):
+
+\\[ \\log_a b = \\frac{1}{\\log_b a} \\qquad \\text{or} \\qquad \\log_a b \\times \\log_b a = 1 \\]
+
+### **17.9 Equality of Logarithmic Expressions**
+
+When two logarithmic expressions with the same valid base are equal, their arguments must also be equal (provided all arguments remain positive):
+
+\\[ \\log_a M = \\log_a N \\implies M = N \\]
+
+### **17.10 Logarithmic Equations**
+
+A **logarithmic equation** contains an unknown variable inside a logarithmic expression. To solve one:
+
+1. Apply logarithmic identities to combine logs on each side to a single logarithm.
+2. Convert to exponential form or equate arguments when bases are equal.
+3. **Verify the domain:** every argument in the *original* equation must be strictly positive, and the base must be positive and not equal to 1. Any algebraic root violating the logarithmic domain must be rejected.
+
+### **17.11 Logarithmic Functions**
+
+A **logarithmic function** has the independent variable as its argument:
+
+\\[ f(x) = \\log_a x \\quad (x > 0,\\; a > 0,\\; a \\neq 1) \\]
+
+- Its graph has a vertical asymptote at \\(x = 0\\) and always passes through \\((1, 0)\\).
+- When \\(a > 1\\), \\(f(x)\\) strictly increases as *x* increases.
+- When \\(0 < a < 1\\), \\(f(x)\\) strictly decreases as *x* increases.
+- Logarithmic functions grow slowly compared with exponential functions, making them ideal for representing quantities spanning very wide scales.
+
+### **17.12 Applications and Important Principles of Logarithms**
+
+**Key Applications:**
+
+- **Computer Science:** Algorithm analysis, binary search, computational complexity, and information theory.
+- **Engineering & Physics:** Signal processing, electrical systems, decibel sound intensity scales, and radioactive decay.
+- **Chemistry & Finance:** pH calculations, chemical kinetics, continuous compounding, and exponential growth.
+- **Statistics & Research:** Probability distributions, statistical modelling, and large-scale data transformations.
+
+**Core Principles:**
+
+- Logarithms are the inverse operations of exponentiation.
+- Base must satisfy \\(a > 0\\), \\(a \\neq 1\\), and argument must satisfy \\(N > 0\\).
+- Product converts to addition, quotient to subtraction, and exponents come out as coefficients.
+- Always check the original equation's domain restrictions before accepting a solution.
+
+### **17.13 Common Values, Mantissa and Placement Shortcuts**
+
+| Value | Approximation | Value | Approximation |
+| --- | --- | --- | --- |
+| \\(\\log_{10} 2\\) | 0.3010 | \\(\\log_{10} 6\\) | 0.7781 |
+| \\(\\log_{10} 3\\) | 0.4771 | \\(\\log_{10} 7\\) | 0.8451 |
+| \\(\\log_{10} 5\\) | 0.6990 | \\(\\log_{10} 10\\) | 1.0000 |
+
+- **Characteristic, Mantissa & Digits:** For \\(N \\ge 1\\), \\(\\log_{10} N = \\text{characteristic} + \\text{mantissa}\\), and the number of digits in *N* equals \\(\\lfloor \\log_{10} N \\rfloor + 1\\). Number of leading zeros after the decimal in \\(1/N\\) equals \\(\\lfloor \\log_{10} N \\rfloor\\).
+- **Power-swap identity:** \`a^(logᵇ c) = c^(logᵇ a)\` (e.g., \`5^(log₂ 7) = 7^(log₂ 5)\`).
+- **Comparing large powers:** Compare logarithms instead (for \\(3^{100}\\) vs \\(2^{150}\\): \\(100\\log 3 = 47.71 > 150\\log 2 = 45.15\\)).
+
+### **17.14 Seven Worked Examples**
 
 **Example 1.** Find log₂ 64.
 
@@ -87,21 +248,11 @@ Answer: x = 5
 
 Answer: 2.322
 
-### **17.4 Tricks and tips**
-
-- **Always check the domain.** Every argument of a logarithm must be positive and the base must be positive and not 1. Rejecting invalid roots is a classic exam trap.
-- **Convert to exponent form** when the equation has a single logarithm: \`logₐ x = y → x = aʸ\`.
-- Combine logs on each side to a single logarithm, then equate arguments (if the bases are equal).
-- **Useful identity:** \`a^(logᵇ c) = c^(logᵇ a)\`. Example: 5^(log₂ 7) = 7^(log₂ 5).
-- **Digit count:** digits in N = \`⌊log₁₀ N⌋ + 1\`. Number of zeros after the decimal point in 1/N (for N > 1) = \`⌊log₁₀ N⌋\`.
-- **Comparing large numbers:** compare logarithms instead. For 3¹⁰⁰ vs 2¹⁵⁰: 100 log 3 = 47.71, 150 log 2 = 45.15, so 3¹⁰⁰ is larger.
-- **Log 6, 12, 15 etc. from the basics:** log 6 = log 2 + log 3 = 0.7781; log 15 = log 3 + log 5 = 1.1761.
-
-### **17.5 Common traps**
+### **17.15 Common Traps**
 
 - Writing log(m + n) = log m + log n (false; the product law is log(mn)).
-- Forgetting to reject extraneous roots.
-- Mixing natural logarithms (base e) with common logarithms (base 10) in the same calculation.`,
+- Forgetting to reject extraneous roots that violate \\(N > 0\\) or \\(a > 0, a \\neq 1\\).
+- Mixing natural logarithms (base *e*) with common logarithms (base 10) in the same equation.`,
   },
   {
     id: 'permutations-and-combinations',
@@ -112,32 +263,181 @@ Answer: 2.322
     shortTitle: 'Permutations & Combinations',
     difficulty: 'Moderate',
     subtopics: [
-      makeSubTopic('18.1 What is tested'),
-      makeSubTopic('18.2 Fundamental principles'),
-      makeSubTopic('18.3 Seven worked examples'),
-      makeSubTopic('18.4 Tricks and tips'),
-      makeSubTopic('18.5 Common traps'),
+      makeSubTopic('18.1 Introduction to Permutations and Combinations'),
+      makeSubTopic('18.2 Fundamental Principle of Counting'),
+      makeSubTopic('18.3 Factorial Notation'),
+      makeSubTopic('18.4 Permutation'),
+      makeSubTopic('18.5 Permutation of n Distinct Objects'),
+      makeSubTopic('18.6 Permutation of r Objects from n Distinct Objects'),
+      makeSubTopic('18.7 Permutation with Repetition Allowed'),
+      makeSubTopic('18.8 Permutation of Objects with Repeated Elements'),
+      makeSubTopic('18.9 Circular Permutation'),
+      makeSubTopic('18.10 Combination'),
+      makeSubTopic('18.11 Combination of r Objects from n Distinct Objects'),
+      makeSubTopic('18.12 Relationship Between Permutation and Combination'),
+      makeSubTopic('18.13 Important Properties of Combinations'),
+      makeSubTopic('18.14 Permutations and Combinations with Restrictions'),
+      makeSubTopic('18.15 Arrangement of Objects in Groups'),
+      makeSubTopic('18.16 Applications and Important Principles of Permutations and Combinations'),
+      makeSubTopic('18.17 Stars, Bars and Derangements'),
+      makeSubTopic('18.18 Seven Worked Examples'),
+      makeSubTopic('18.19 Tricks, Tips and Common Traps'),
     ],
     markdown: `## **18. Permutations and Combinations**
 
-### **18.1 What is tested**
+### **18.1 Introduction to Permutations and Combinations**
 
-Counting the number of ways to select (**combination**) or arrange (**permutation**) objects under given conditions. The skill is translating the story into a model: is order important? Are repetitions allowed? Are there restrictions?
+Permutations and Combinations are important topics in mathematics that deal with counting the number of possible arrangements and selections of objects. Together they form a major part of **Combinatorics**—the branch of mathematics concerned with counting, arranging, and selecting elements without listing every outcome individually.
 
-### **18.2 Fundamental principles**
+The central distinction is the **role of order**:
 
-- **Multiplication principle (AND):** if one task can be done in m ways and a second in n ways, both together can be done in \`m × n\` ways.
-- **Addition principle (OR):** if the tasks are mutually exclusive alternatives, add the ways: \`m + n\`.
-- **Factorial:** \`n! = n(n − 1)...2·1\`, with \`0! = 1\`.
-- **Permutation (order matters):** \`ⁿPᵣ = n!/(n − r)!\`.
-- **Combination (order does not matter):** \`ⁿCᵣ = n!/[r!(n − r)!]\`. Also \`ⁿCᵣ = ⁿCₙ₋ᵣ\`, \`ⁿCᵣ + ⁿCᵣ₋₁ = ⁿ⁺¹Cᵣ\`.
-- **Permutations with identical objects:** \`n!/(p! q! r!...)\` where p, q, r are the counts of identical items.
-- **Circular arrangement of n distinct objects:** \`(n − 1)!\`. For a necklace or garland (flip allowed): \`(n − 1)!/2\`.
-- **Permutations with repetition allowed:** \`nʳ\` (r positions, n choices each).
-- **Stars and bars:** the number of non-negative integer solutions of x₁ + x₂ + ... + xᵣ = n is \`ⁿ⁺ʳ⁻¹Cᵣ₋₁\`. For positive solutions use \`ⁿ⁻¹Cᵣ₋₁\`.
-- **Derangements (no object in its original place):** D₁ = 0, D₂ = 1, D₃ = 2, D₄ = 9, D₅ = 44.
+- **Permutations:** the *order* or arrangement of selected objects **matters**.
+- **Combinations:** the *order* of selected objects **does not matter**.
 
-### **18.3 Seven worked examples**
+These concepts are widely used in probability, computer science, statistics, cryptography, scheduling, data analysis, and placement examinations.
+
+### **18.2 Fundamental Principle of Counting**
+
+#### **A. Addition Principle (OR)**
+
+Used when an activity can be performed in one of several mutually exclusive ways. If one activity can be completed in *m* ways and another mutually exclusive activity in *n* ways, only one alternative is chosen:
+
+\\[ \\text{Total Ways} = m + n \\]
+
+#### **B. Multiplication Principle (AND)**
+
+Used when an activity consists of multiple successive stages with *m* ways for the first stage and *n* ways for the second:
+
+\\[ \\text{Total Ways} = m \\times n \\]
+
+For multiple stages, multiply the available choices at each stage to find total outcomes.
+
+### **18.3 Factorial Notation**
+
+The **factorial** of a non-negative integer *n*, written \\(n!\\), is the product of all positive integers from *n* down to 1:
+
+\\[ n! = n \\times (n - 1) \\times (n - 2) \\times \\cdots \\times 3 \\times 2 \\times 1 \\]
+
+With special definitions:
+
+\\[ 0! = 1, \\qquad 1! = 1 \\]
+
+Factorials simplify counting formulas because arrangement counts grow rapidly as the number of objects increases.
+
+### **18.4 Permutation**
+
+**Permutation** refers to the arrangement of objects in a specific order. Here the position or sequence of selected objects is crucial—changing the order creates a *different* permutation even when the same objects are involved.
+
+Permutations apply whenever objects, people, letters, or digits are arranged into positions, ranks, codes, or numbers.
+
+### **18.5 Permutation of n Distinct Objects**
+
+When all *n* distinct objects are arranged in a line or sequence, each slot has one fewer available choice than the previous slot:
+
+\\[ \\text{Total Arrangements} = n! = n \\times (n - 1) \\times (n - 2) \\times \\cdots \\times 1 \\]
+
+### **18.6 Permutation of r Objects from n Distinct Objects**
+
+When only *r* objects are selected from *n* distinct objects and arranged in a specific order (without repetition), the denominator removes the arrangements of the unselected \\((n - r)\\) objects:
+
+\\[ {}^nP_r = \\frac{n!}{(n - r)!} \\]
+
+Where **n** = total available distinct objects and **r** = objects selected and arranged.
+
+### **18.7 Permutation with Repetition Allowed**
+
+When the same object may be reused across positions (*n* choices available for each of *r* positions without removing chosen elements):
+
+\\[ \\text{Total Arrangements} = n^r \\]
+
+### **18.8 Permutation of Objects with Repeated Elements**
+
+When some objects are identical, swapping identical elements does not create a distinct arrangement. If *n* objects contain groups of identical elements with frequencies \\(p, q, r, \\ldots\\):
+
+\\[ \\text{Distinct Arrangements} = \\frac{n!}{p! \\times q! \\times r! \\times \\cdots} \\]
+
+Dividing by \\(p!\\, q!\\, r!\\) prevents identical arrangements in repeated-letter or repeated-symbol problems from being overcounted.
+
+### **18.9 Circular Permutation**
+
+**Circular Permutation** arranges objects around a circle where there is no fixed starting position—rotating all objects together preserves relative positions.
+
+- For *n* distinct objects around a circle (clockwise ≠ anticlockwise):
+
+\\[ \\text{Circular Permutations} = (n - 1)! \\]
+
+- When clockwise and anticlockwise orientations are also considered identical (such as necklaces or garlands):
+
+\\[ \\text{Necklace / Flip-Equivalent Arrangements} = \\frac{(n - 1)!}{2} \\]
+
+### **18.10 Combination**
+
+**Combination** refers to selecting a group of objects from a larger collection *without* considering the order of selection. Changing the order of the same chosen objects does not create a new combination.
+
+Combinations are used in committee formation, team selection, sampling, and probability.
+
+### **18.11 Combination of r Objects from n Distinct Objects**
+
+When *r* objects are chosen from *n* distinct objects without regard to order, dividing by \\(r!\\) removes the internal orderings of the selected group:
+
+\\[ {}^nC_r = \\frac{n!}{r!(n - r)!} \\]
+
+The number of combinations is always less than or equal to the corresponding number of permutations.
+
+### **18.12 Relationship Between Permutation and Combination**
+
+A permutation both *selects* and *arranges* objects, whereas a combination *selects* objects only. Each combination of *r* objects generates \\(r!\\) distinct arrangements:
+
+\\[ {}^nP_r = {}^nC_r \\times r! \\]
+
+### **18.13 Important Properties of Combinations**
+
+#### **A. Symmetry Property**
+
+Choosing *r* items to include equals choosing \\(n - r\\) items to leave out:
+
+\\[ {}^nC_r = {}^nC_{n - r} \\]
+
+#### **B. Boundary & Single-Item Properties**
+
+\\[ {}^nC_0 = 1, \\qquad {}^nC_n = 1, \\qquad {}^nC_1 = n \\]
+
+#### **C. Pascal's Identity**
+
+Relates consecutive rows of binomial coefficients in Pascal's Triangle:
+
+\\[ {}^nC_r + {}^nC_{r - 1} = {}^{n + 1}C_r \\]
+
+### **18.14 Permutations and Combinations with Restrictions**
+
+Many placement questions impose additional conditions such as compulsory inclusion, exclusion, adjacency ("always together"), separation ("never together"), or restricted first/last digits.
+
+- Identify the restrictions *before* applying counting formulas.
+- In permutation questions, fill restricted positions first; in combination questions, fix compulsory inclusions or exclusions first.
+- Use fundamental counting principles alongside \\({}^nP_r\\) and \\({}^nC_r\\).
+
+### **18.15 Arrangement of Objects in Groups**
+
+When dividing a collection into smaller groups, the count depends on whether groups are **distinguishable** (labelled teams/boxes), whether group sizes are fixed, and whether internal order within a group matters. When groups are indistinguishable and equal-sized, divide by the factorial of the number of identical-sized groups to prevent overcounting.
+
+### **18.16 Applications and Important Principles of Permutations and Combinations**
+
+**Key Applications:** Algorithm design, password/key spaces & cryptography, probability favourable/total outcomes, statistical sampling, task scheduling, and team/resource allocation.
+
+**Core Principles:**
+
+- Permutation = arrangement (order matters); Combination = selection (order does not matter).
+- Factorial notation underpins counting formulas with \\(0! = 1\\).
+- Account separately for repetition, identical elements, and rotational symmetry in circles.
+- Handle restrictions before multiplying out free choices.
+
+### **18.17 Stars, Bars and Derangements**
+
+- **Non-negative integer solutions** of \\(x_1 + x_2 + \\cdots + x_r = n\\): \\({}^{n + r - 1}C_{r - 1}\\).
+- **Positive integer solutions** (each \\(x_i \\ge 1\\)): \\({}^{n - 1}C_{r - 1}\\).
+- **Derangements** (no object in its original slot): \\(D_1 = 0,\\; D_2 = 1,\\; D_3 = 2,\\; D_4 = 9,\\; D_5 = 44\\).
+
+### **18.18 Seven Worked Examples**
 
 **Example 1 (permutation).** How many 3-digit numbers can be formed from the digits 1 to 5 with no repetition?
 
@@ -181,21 +481,14 @@ Answer: (a) 45 handshakes, (b) 54 diagonals
 
 Answer: Non-negative: 66, Positive: 36
 
-### **18.4 Tricks and tips**
+### **18.19 Tricks, Tips and Common Traps**
 
-- **Ask: order or no order?** "Select, choose, form a committee, pick" means combination. "Arrange, seat, form numbers, rank" means permutation.
-- **"At least" and "at most" problems:** compute the complement (total minus the unwanted cases).
-- **"Together" problems:** glue the items as one block and multiply by the internal arrangements.
-- **"Never together" problems:** (total arrangements) − (arrangements with them together), or place the other objects first and insert the restricted objects in the gaps.
-- **Fixed positions in circular arrangements:** fix one object first to remove rotational symmetry.
-- **Chessboard results:** rectangles in an 8×8 board = ⁹C₂ × ⁹C₂ = 36² = **1,296**. Squares = 1² + 2² + ... + 8² = **204**.
-- **Number-forming problems:** handle restricted positions first (for example, the first digit cannot be 0, the last digit must be even for an even number).
-
-### **18.5 Common traps**
-
-- Using permutation when order is irrelevant (or the other way around).
-- Forgetting to divide by the factorials of repeated items.
-- Double counting in "at least" problems by adding overlapping cases.`,
+- **Ask: order or no order?** "Select, choose, committee, pick" → combination; "arrange, seat, form numbers, rank" → permutation.
+- **"At least" / "At most":** use complement (Total − Unwanted).
+- **"Together":** glue items as one block × internal arrangements; **"Never together":** place others first and insert into gaps.
+- **Circular fixed point:** fix 1 object first to remove rotational symmetry.
+- **Chessboard (8×8):** rectangles = \`⁹C₂ × ⁹C₂ = 1,296\`; squares = \`1² + 2² + ... + 8² = 204\`.
+- **Traps:** Using permutation when order is irrelevant, forgetting to divide by factorials of identical objects, or double counting overlapping cases.`,
   },
   {
     id: 'probability',
@@ -206,30 +499,146 @@ Answer: Non-negative: 66, Positive: 36
     shortTitle: 'Probability',
     difficulty: 'Moderate',
     subtopics: [
-      makeSubTopic('19.1 What is tested'),
-      makeSubTopic('19.2 Core ideas and formulas'),
-      makeSubTopic('19.3 Seven worked examples'),
-      makeSubTopic('19.4 Tricks and tips'),
-      makeSubTopic('19.5 Common traps'),
+      makeSubTopic('19.1 Introduction to Probability'),
+      makeSubTopic('19.2 Experiment, Trial, Outcome and Sample Space'),
+      makeSubTopic('19.3 Events and Types of Events'),
+      makeSubTopic('19.4 Probability of an Event and Range'),
+      makeSubTopic('19.5 Complementary Events'),
+      makeSubTopic('19.6 Addition Theorem of Probability'),
+      makeSubTopic('19.7 Multiplication Theorem and Conditional Probability'),
+      makeSubTopic('19.8 Independent vs Dependent Events'),
+      makeSubTopic('19.9 Probability of At Least One Event'),
+      makeSubTopic('19.10 Total Probability Theorem'),
+      makeSubTopic('19.11 Bayes Theorem'),
+      makeSubTopic('19.12 Random Variables and Expected Value'),
+      makeSubTopic('19.13 Standard Sample Spaces and Two-Dice Sums'),
+      makeSubTopic('19.14 Applications and Important Principles of Probability'),
+      makeSubTopic('19.15 Binomial Trials, Odds and Seven Worked Examples'),
+      makeSubTopic('19.16 Tricks, Tips and Common Traps'),
     ],
     markdown: `## **19. Probability**
 
-### **19.1 What is tested**
+### **19.1 Introduction to Probability**
 
-Probability measures how likely an event is. Problems use coins, dice, cards, bags of coloured balls, committees, and "at least one" events. At the advanced end you meet conditional probability and Bayes' theorem.
+Probability is a branch of mathematics that deals with measuring uncertainty and the likelihood of an event occurring. It provides a rigorous mathematical framework for analysing outcomes that cannot be predicted with complete certainty.
 
-### **19.2 Core ideas and formulas**
+Probability values lie between 0 (impossible event) and 1 (certain event)—the higher the probability, the greater the likelihood of occurrence. Probability is widely used in statistics, science, engineering, finance, insurance, artificial intelligence, machine learning, weather forecasting, and decision-making.
 
-- **Classical definition:** \`P(E) = (number of favourable outcomes)/(total number of equally likely outcomes)\`. \`0 ≤ P(E) ≤ 1\`.
-- **Complement:** \`P(not E) = 1 − P(E)\`. Use it for "at least one" problems.
-- **Addition rule:** \`P(A or B) = P(A) + P(B) − P(A and B)\`. For mutually exclusive events, P(A and B) = 0.
-- **Multiplication rule (independent events):** \`P(A and B) = P(A) × P(B)\`.
-- **Conditional probability:** \`P(A | B) = P(A and B)/P(B)\`. So \`P(A and B) = P(B) × P(A | B)\`.
-- **Total probability and Bayes' theorem:** if B₁, B₂ partition the sample space, \`P(Bᵢ | A) = P(Bᵢ) P(A | Bᵢ) / Σ P(Bⱼ) P(A | Bⱼ)\`.
-- **Binomial probability:** in *n* independent trials with success probability *p*, \`P(exactly k successes) = ⁿCₖ pᵏ (1 − p)ⁿ⁻ᵏ\`.
-- **Odds in favour** = \`P(E) : P(not E)\`.
+### **19.2 Experiment, Trial, Outcome and Sample Space**
 
-**Standard sample spaces:**
+- **Random Experiment:** An activity or process producing an outcome from known possible results whose exact single result cannot be predicted in advance.
+- **Trial:** A single performance or execution of a random experiment under specified conditions.
+- **Outcome:** The result obtained from a single trial (an elementary sample point).
+- **Sample Space (S):** The set of *all* possible outcomes of a random experiment. Correctly identifying the sample space is essential because probability depends on the total number of possible outcomes.
+
+### **19.3 Events and Types of Events**
+
+An **Event** (typically denoted \\(A, B, C\\)) is a subset containing one or more outcomes from the sample space.
+
+#### **A. Simple and Compound Events**
+
+- **Simple Event:** Contains exactly one outcome from the sample space.
+- **Compound Event:** Contains more than one possible outcome satisfying a condition.
+
+#### **B. Certain, Impossible and Equally Likely Events**
+
+- **Certain Event:** Guaranteed to occur in every trial; \\(P(A) = 1\\).
+- **Impossible Event:** Cannot occur under the given conditions; \\(P(A) = 0\\).
+- **Equally Likely Events:** Every individual outcome has the exact same chance of occurring.
+
+#### **C. Mutually Exclusive vs Exhaustive Events**
+
+- **Mutually Exclusive:** Two or more events cannot occur simultaneously in a single trial (no common outcomes): \\(P(A \\cap B) = 0\\).
+- **Exhaustive:** Together cover the entire sample space; at least one event must occur in every trial.
+
+#### **D. Independent vs Dependent Events**
+
+- **Independent:** Occurrence/non-occurrence of one event does not affect the probability of the other: \\(P(A \\cap B) = P(A) \\times P(B)\\).
+- **Dependent:** Occurrence of one event alters the probability of the second event.
+
+### **19.4 Probability of an Event and Range**
+
+When all outcomes in the sample space are equally likely, the classical probability formula is:
+
+\\[ P(A) = \\frac{\\text{Number of Favourable Outcomes}}{\\text{Total Number of Possible Outcomes}} \\]
+
+Probability is dimensionless (expressed as a fraction, decimal, or percentage) and always satisfies:
+
+\\[ 0 \\le P(A) \\le 1 \\]
+
+Note: Do not apply the equally-likely ratio blindly when elementary outcomes have unequal probabilities.
+
+### **19.5 Complementary Events**
+
+The **complement** of event *A* (denoted \\(A'\\) or \\(A^c\\)) contains all outcomes in *S* outside *A*. Since *A* and \\(A'\\) are mutually exclusive and exhaustive:
+
+\\[ P(A') = 1 - P(A) \\]
+
+### **19.6 Addition Theorem of Probability**
+
+For any two events *A* and *B*, subtract the intersection to avoid double counting shared outcomes:
+
+\\[ P(A \\cup B) = P(A) + P(B) - P(A \\cap B) \\]
+
+For **mutually exclusive** events (\\(P(A \\cap B) = 0\\)):
+
+\\[ P(A \\cup B) = P(A) + P(B) \\]
+
+### **19.7 Multiplication Theorem and Conditional Probability**
+
+**Conditional Probability** \\(P(A \\mid B)\\) measures the probability of event *A* given that *B* (with \\(P(B) > 0\\)) has already occurred:
+
+\\[ P(A \\mid B) = \\frac{P(A \\cap B)}{P(B)} \\]
+
+Rearranging gives the **Multiplication Theorem** for joint occurrence:
+
+\\[ P(A \\cap B) = P(A) \\times P(B \\mid A) \\]
+
+When *A* and *B* are independent, \\(P(B \\mid A) = P(B)\\), giving \\(P(A \\cap B) = P(A) \\times P(B)\\).
+
+### **19.8 Independent vs Dependent Events**
+
+Independence and mutual exclusivity are distinct concepts and must never be confused:
+
+- **Mutually exclusive events** cannot happen together (\\(P(A \\cap B) = 0\\)).
+- **Independent events** do not influence each other's probabilities (\\(P(A \\cap B) = P(A)P(B)\\)).
+
+Two events with strictly positive probabilities cannot be both mutually exclusive and independent.
+
+### **19.9 Probability of At Least One Event**
+
+Problems asking for **"at least one"** occurrence are most cleanly solved using complements: compute the probability that *none* occur and subtract from 1.
+
+\\[ P(\\text{At Least One}) = 1 - P(\\text{None}) \\]
+
+### **19.10 Total Probability Theorem**
+
+If mutually exclusive and exhaustive events \\(B_1, B_2, \\ldots, B_n\\) partition the sample space, the total probability of event *A* sums its likelihoods across all branches:
+
+\\[ P(A) = \\sum_{i=1}^{n} P(A \\mid B_i)\\,P(B_i) \\]
+
+### **19.11 Bayes Theorem**
+
+**Bayes' Theorem** updates the probability of a cause or condition *A* after observing evidence *B* (reversing conditional probability):
+
+\\[ P(A \\mid B) = \\frac{P(B \\mid A) \\times P(A)}{P(B)} \\]
+
+Where \\(P(A \\mid B)\\) = Posterior Probability, \\(P(B \\mid A)\\) = Likelihood, \\(P(A)\\) = Prior Probability, and \\(P(B)\\) = Total Evidence Probability. Widely used in medical diagnosis, spam filtering, AI/ML, and risk analysis.
+
+### **19.12 Random Variables and Expected Value**
+
+A **Random Variable** (\\(X, Y\\)) assigns a numerical value to every outcome of a random experiment:
+
+- **Discrete Random Variable:** Takes specific countable numerical values.
+- **Continuous Random Variable:** Can take any value within a continuous interval (height, weight, time, temperature).
+
+For a discrete random variable *X*, the **Expected Value** is the long-term probability-weighted average:
+
+\\[ E(X) = \\sum x \\cdot P(X = x) \\]
+
+(For one fair 6-sided die, \\(E = 3.5\\); note that expected value need not match a single trial outcome.)
+
+### **19.13 Standard Sample Spaces and Two-Dice Sums**
 
 | Experiment | Total outcomes |
 | --- | --- |
@@ -239,9 +648,22 @@ Probability measures how likely an event is. Problems use coins, dice, cards, ba
 | Two dice | 36 |
 | One card from a deck | 52 (13 in each of 4 suits; 4 kings, 4 aces, 12 face cards) |
 
-**Sum of two dice:** the number of ways to get sums 2 to 12 are **1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1**.
+**Sum of two dice (sums 2 to 12):** number of favourable pairs out of 36 is **1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1**.
 
-### **19.3 Seven worked examples**
+### **19.14 Applications and Important Principles of Probability**
+
+**Applications:** Artificial intelligence & ML, weather forecasting, insurance risk evaluation, medical testing/clinical diagnostics, investment finance, statistical sampling, quality control, and randomised algorithms.
+
+**Important Principles:**
+
+- Sample space *S* includes all possible outcomes; \\(0 \\le P(A) \\le 1\\).
+- \\(P(A') = 1 - P(A)\\).
+- Use the addition rule for "or", multiplication rule for "and", conditional probability when side information restricts *S*, and Bayes' theorem for inverse causation.
+
+### **19.15 Binomial Trials, Odds and Seven Worked Examples**
+
+- **Binomial probability** (*n* independent trials, success probability *p*): \\(P(k \\text{ successes}) = {}^nC_k\\, p^k (1 - p)^{n - k}\\).
+- **Odds in favour:** \`P(E) : P(not E)\`.
 
 **Example 1 (two dice).** Two dice are thrown. Find the probability that the sum is 8.
 
@@ -285,21 +707,13 @@ Answer: 1/221
 
 Answer: 5/8 (0.625)
 
-### **19.4 Tricks and tips**
+### **19.16 Tricks, Tips and Common Traps**
 
-- **"At least one" means 1 minus "none".** This is the most useful shortcut in the chapter.
-- **With replacement** keeps the probabilities the same each draw (independent). **Without replacement** changes them.
-- **Probability with combinations:** choose all objects at once and use ⁿCᵣ in numerator and denominator; it avoids sequence errors.
-- **Binomial check:** 5 tosses, exactly 3 heads = ⁵C₃/2⁵ = 10/32 = 5/16.
-- **Symmetry:** the probability that a particular person among n in a random queue stands in a given position is 1/n.
-- **Tree diagrams** keep multi-stage and Bayes problems organised: multiply along branches, add across branches.
-- **Expected value:** E = Σ (value × probability). For one die, E = 3.5.
-
-### **19.5 Common traps**
-
-- Treating events as independent when drawing without replacement.
-- Adding probabilities of events that are not mutually exclusive without subtracting the overlap.
-- In Bayes problems, forgetting that the answer needs the *total probability* in the denominator.`,
+- **"At least one" = 1 − P(none).**
+- **With replacement** = independent draws; **without replacement** updates remaining counts.
+- **Combinations shortcut:** choose simultaneously using \\({}^nC_r\\) in numerator and denominator to avoid ordering slips.
+- **Tree diagrams:** multiply along branches, add across branches.
+- **Traps:** Treating without-replacement draws as independent, forgetting to subtract \\(P(A \\cap B)\\) for non-exclusive events, or omitting total probability \\(P(D)\\) in Bayes' theorem.`,
   },
   {
     id: 'number-system-advanced',
@@ -310,30 +724,158 @@ Answer: 5/8 (0.625)
     shortTitle: 'Number System (Advanced)',
     difficulty: 'Moderate',
     subtopics: [
-      makeSubTopic('20.1 What is tested'),
-      makeSubTopic('20.2 Core tools'),
-      makeSubTopic('20.3 Seven worked examples'),
-      makeSubTopic('20.4 Tricks and tips'),
-      makeSubTopic('20.5 Common traps'),
+      makeSubTopic('20.1 Introduction to Number System'),
+      makeSubTopic('20.2 Classification of Numbers'),
+      makeSubTopic('20.3 Even, Odd, Prime, Composite and Co-Prime Numbers'),
+      makeSubTopic('20.4 Divisibility Rules (2 to 12)'),
+      makeSubTopic('20.5 Factors, Multiples and Prime Factorisation'),
+      makeSubTopic('20.6 HCF and LCM Relationship'),
+      makeSubTopic('20.7 Remainders and Modular Arithmetic'),
+      makeSubTopic('20.8 Unit Digit and Cyclicity'),
+      makeSubTopic('20.9 Number of Factors, Sum of Factors and Perfect Numbers'),
+      makeSubTopic('20.10 Factorials, Trailing Zeros and Highest Prime Power'),
+      makeSubTopic('20.11 Number of Digits, Fractions and Decimal Numbers'),
+      makeSubTopic('20.12 Important Algebraic Properties of Numbers'),
+      makeSubTopic('20.13 Applications and Important Principles'),
+      makeSubTopic('20.14 Remainder Theorems and Base Conversions (Placement Tools)'),
+      makeSubTopic('20.15 Seven Worked Examples'),
+      makeSubTopic('20.16 Tricks, Tips and Common Traps'),
     ],
     markdown: `## **20. Number System (Advanced)**
 
-### **20.1 What is tested**
+### **20.1 Introduction to Number System**
 
-This chapter extends the basics in Unit 2 with number bases, remainder theorems, last-digit and last-two-digit techniques, and congruence reasoning. These are favourite topics for engineering-placement tests.
+The **Number System** deals with the classification, representation, properties, and operations of numbers. It provides the foundation for arithmetic, algebra, geometry, calculus, computer science, and competitive quantitative aptitude—covering integers, divisibility, factors, multiples, remainders, prime numbers, cyclicity, unit digits, and modular reasoning.
 
-### **20.2 Core tools**
+### **20.2 Classification of Numbers**
 
-- **Base conversion:** to convert decimal to base *b*, divide repeatedly by *b* and read remainders from bottom to top. To convert from base *b* to decimal, multiply each digit by its place value bⁿ.
-- **Remainder arithmetic:** (a + b) mod n, (a × b) mod n and aᵏ mod n can be done term by term. Use negative remainders: \`17 ≡ −1 (mod 18)\`.
-- **Fermat's little theorem:** if p is prime and gcd(a, p) = 1, then \`a^(p−1) ≡ 1 (mod p)\`.
-- **Euler's theorem:** if gcd(a, n) = 1, then \`a^φ(n) ≡ 1 (mod n)\`, where \`φ(n) = n ∏ (1 − 1/p)\` over prime factors p of n.
-- **Wilson's theorem:** if p is prime, \`(p − 1)! ≡ −1 (mod p)\`.
-- **Remainder theorem for polynomials:** the remainder of f(x) divided by (x − a) is \`f(a)\`.
-- **Chinese-remainder style problems:** list numbers satisfying one condition and test them against the other.
-- **Cyclicity:** the last digit of powers repeats (see Chapter 12). For the last two digits, the cycle can be found using powers close to 100 (for example 7⁴ = 2401 ≡ 01).
+#### **A. Natural, Whole and Integer Sets**
 
-### **20.3 Seven worked examples**
+- **Natural Numbers (\\(N\\)):** Positive counting integers: \\(N = \\{1, 2, 3, 4, 5, \\ldots\\}\\).
+- **Whole Numbers (\\(W\\)):** Natural numbers plus zero: \\(W = \\{0, 1, 2, 3, 4, 5, \\ldots\\}\\).
+- **Integers (\\(Z\\)):** Positive whole numbers, negative whole numbers, and zero: \\(Z = \\{\\ldots, -3, -2, -1, 0, 1, 2, 3, \\ldots\\}\\).
+
+#### **B. Rational, Irrational and Real Numbers**
+
+- **Rational Numbers (\\(Q\\)):** Numbers expressible as \\(p/q\\) with integers *p, q* (\\(q \\neq 0\\))—includes integers, terminating decimals, and repeating decimals.
+- **Irrational Numbers (\\(I\\)):** Non-terminating, non-repeating decimal numbers (e.g., \\(\\sqrt{2}, \\pi\\)) that cannot be written as \\(p/q\\).
+- **Real Numbers (\\(R\\)):** Both rational and irrational numbers together (\\(R = Q \\cup I\\)), covering the entire real number line.
+
+#### **C. Complex Numbers**
+
+Numbers of the form \\(z = a + bi\\), where *a* is the real part, *b* is the imaginary part, and *i* is the imaginary unit satisfying \\(i^2 = -1\\)—essential in engineering, electrical systems, and signal processing.
+
+### **20.3 Even, Odd, Prime, Composite and Co-Prime Numbers**
+
+#### **A. Even and Odd Integers**
+
+- **Even Number:** Divisible by 2 without remainder; general form \\(2n\\).
+- **Odd Number:** Leaves remainder 1 when divided by 2; general form \\(2n + 1\\).
+
+#### **B. Prime and Composite Numbers**
+
+- **Prime Number:** Natural number > 1 with *exactly* two distinct positive factors (1 and itself).
+- **Composite Number:** Natural number > 1 with more than two positive factors.
+- Note: **1** is neither prime nor composite.
+
+#### **C. Co-Prime Numbers**
+
+Two integers whose highest common factor (HCF) is **1** (they share no common positive factor other than 1; individual numbers need not be prime).
+
+### **20.4 Divisibility Rules (2 to 12)**
+
+- **By 2:** Last digit is even (0, 2, 4, 6, 8).
+- **By 3:** Sum of all digits is divisible by 3.
+- **By 4:** Last two digits form a number divisible by 4.
+- **By 5:** Last digit is 0 or 5.
+- **By 6:** Divisible by both 2 and 3.
+- **By 7:** Remove the last digit, double it, and subtract from the remaining leading number; result is divisible by 7 (or 0).
+- **By 8:** Last three digits form a number divisible by 8.
+- **By 9:** Sum of all digits is divisible by 9.
+- **By 10:** Last digit is 0.
+- **By 11:** Difference between sums of digits in alternate positions is 0 or a multiple of 11.
+- **By 12:** Divisible by both 3 and 4.
+
+### **20.5 Factors, Multiples and Prime Factorisation**
+
+- **Factor:** An integer that divides a given number exactly without remainder.
+- **Multiple:** Obtained by multiplying a number by an integer (every non-zero integer has infinitely many positive multiples).
+- **Prime Factorisation (Fundamental Theorem of Arithmetic):** Every composite integer > 1 can be expressed uniquely as a product of prime powers (up to ordering), enabling rapid HCF, LCM, divisor count, and divisor sum computations.
+
+### **20.6 HCF and LCM Relationship**
+
+- **HCF (GCD):** Largest positive integer dividing two or more integers; via prime factorisation, take *minimum* powers of common primes.
+- **LCM:** Smallest positive integer divisible by two or more integers; via prime factorisation, take *maximum* powers of all primes.
+
+\\[ \\text{HCF} \\times \\text{LCM} = a \\times b \\quad (\\text{for two positive integers } a, b) \\]
+
+### **20.7 Remainders and Modular Arithmetic**
+
+Under the standard division algorithm with divisor \\(d > 0\\):
+
+\\[ \\text{Dividend} = \\text{Divisor} \\times \\text{Quotient} + \\text{Remainder}, \\qquad 0 \\le r < d \\]
+
+**Modular Arithmetic** writes \\(a \\equiv b \\pmod m\\) when *a* and *b* leave the same remainder modulo *m* (so \\(a - b\\) is divisible by *m*). Term-by-term congruence simplifies large-power remainders, cryptography, and clock problems; use negative remainders like \\(17 \\equiv -1 \\pmod{18}\\) whenever close to a multiple.
+
+### **20.8 Unit Digit and Cyclicity**
+
+The **unit digit** is the last digit of a whole number. In high powers \\(a^k\\), the unit digit repeats in predictable **cycles** whose cycle length depends only on the last digit of the base (cycle 1 for 0, 1, 5, 6; cycle 2 for 4, 9; cycle 4 for 2, 3, 7, 8).
+
+### **20.9 Number of Factors, Sum of Factors and Perfect Numbers**
+
+If the prime factorisation of *N* is \\(N = p^a \\times q^b \\times r^c\\):
+
+\\[ \\text{Number of Positive Factors} = (a + 1)(b + 1)(c + 1) \\]
+
+\\[ \\text{Sum of Positive Factors} = \\left(\\frac{p^{a+1} - 1}{p - 1}\\right) \\left(\\frac{q^{b+1} - 1}{q - 1}\\right) \\left(\\frac{r^{c+1} - 1}{r - 1}\\right) \\]
+
+A **Perfect Number** equals the sum of all its proper positive divisors (excluding the number itself), such as 6 and 28.
+
+### **20.10 Factorials, Trailing Zeros and Highest Prime Power**
+
+**Trailing Zeros in \\(n!\\):** Each trailing zero comes from a pair \\(2 \\times 5\\). Because factors of 2 always outnumber factors of 5, the number of trailing zeros equals the total power of 5:
+
+\\[ \\text{Trailing Zeros in } n! = \\left\\lfloor\\frac{n}{5}\\right\\rfloor + \\left\\lfloor\\frac{n}{25}\\right\\rfloor + \\left\\lfloor\\frac{n}{125}\\right\\rfloor + \\cdots \\]
+
+**Legendre's Formula (Highest Power of Prime *p* in \\(n!\\)):**
+
+\\[ E_p(n!) = \\left\\lfloor\\frac{n}{p}\\right\\rfloor + \\left\\lfloor\\frac{n}{p^2}\\right\\rfloor + \\left\\lfloor\\frac{n}{p^3}\\right\\rfloor + \\cdots \\]
+
+### **20.11 Number of Digits, Fractions and Decimal Numbers**
+
+- **Number of Digits in Positive Integer *N*:**
+
+\\[ \\text{Digits} = \\lfloor \\log_{10} N \\rfloor + 1 \\]
+
+- **Fractions and Decimals:** Proper/improper/mixed fractions represent ratios of integers. Every *rational* number has a terminating or repeating decimal expansion; every *irrational* number has a non-terminating, non-repeating decimal expansion.
+
+### **20.12 Important Algebraic Properties of Numbers**
+
+#### **A. Closure, Commutative & Associative Properties**
+
+- **Closure:** A set is closed under an operation if results stay within the set.
+- **Commutative:** Addition and multiplication satisfy \\(a + b = b + a\\) and \\(ab = ba\\); subtraction and division do not.
+- **Associative:** Grouping does not affect addition or multiplication; subtraction and division are not associative.
+
+#### **B. Distributive Property**
+
+\\[ a(b + c) = ab + ac, \\qquad a(b - c) = ab - ac \\]
+
+### **20.13 Applications and Important Principles**
+
+- **Applications:** Binary/hex computing systems, modular arithmetic & RSA cryptography, algorithm design, engineering modelling, and aptitude testing.
+- **Core Principles:** \\(N \\subset W \\subset Z \\subset Q \\subset R\\); 1 is neither prime nor composite; every composite integer has a unique prime factorisation; remainder satisfies \\(0 \\le r < d\\); trailing zeros in \\(n!\\) come from factors of 5.
+
+### **20.14 Remainder Theorems and Base Conversions (Placement Tools)**
+
+- **Base conversion:** Decimal → Base *b*: divide repeatedly by *b* and read remainders bottom-to-top. Base *b* → Decimal: multiply digits by place values \\(b^k\\).
+- **Fermat's little theorem:** If *p* is prime and \\(\\gcd(a, p) = 1\\), then \`a^(p−1) ≡ 1 (mod p)\`.
+- **Euler's theorem:** If \\(\\gcd(a, n) = 1\\), then \`a^φ(n) ≡ 1 (mod n)\`, where \`φ(n) = n ∏ (1 − 1/p)\`.
+- **Wilson's theorem:** If *p* is prime, \`(p − 1)! ≡ −1 (mod p)\`.
+- **Polynomial remainder theorem:** Remainder of \\(f(x)\\) divided by \\((x - a)\\) is \`f(a)\`.
+- **Last two digits:** Reduce powers close to 100 (e.g., \`7⁴ = 2401 ≡ 01 (mod 100)\`).
+
+### **20.15 Seven Worked Examples**
 
 **Example 1 (decimal to binary).** Convert 156 to binary.
 
@@ -377,20 +919,13 @@ Answer: 10
 
 Answer: 17
 
-### **20.4 Tricks and tips**
+### **20.16 Tricks, Tips and Common Traps**
 
-- **Use −1 whenever the base is one less than the modulus** (17 mod 18, 9 mod 10, 99 mod 100). Powers collapse immediately.
-- **For modulus n composite,** split into prime-power factors, solve each and combine.
-- **Last digit of aᵏ:** reduce the exponent modulo the cycle length (4 for 2, 3, 7, 8; 2 for 4, 9) and map 0 to the cycle length.
-- **Sum of digits (mod 9):** a number is congruent to its digit sum modulo 9. Use it to check multiplication and division quickly.
-- **Divisibility of expressions:** n³ − n is always divisible by 6; n⁵ − n by 30; n² − 1 is divisible by 24 for any prime n > 3.
-- **Hexadecimal:** digits 0–9 and A–F (A = 10 ... F = 15). Binary-to-hex conversion groups bits in fours.
-
-### **20.5 Common traps**
-
-- Applying Fermat's theorem when the base and the modulus share a factor.
-- Forgetting to reduce the exponent modulo the *correct* cycle length.
-- Making arithmetic slips when converting between bases (read remainders from bottom to top).`,
+- **Use −1 whenever base is 1 below modulus** (e.g., 17 mod 18, 9 mod 10, 99 mod 100).
+- **Composite modulus:** Split into co-prime factors, solve each, and combine.
+- **Mod 9 digit-sum check:** Useful for verifying large multiplications fast.
+- **Divisibility identities:** \\(n^3 - n\\) is always divisible by 6; \\(n^5 - n\\) by 30; \\(n^2 - 1\\) by 24 for any prime \\(n > 3\\).
+- **Traps:** Applying Fermat's theorem when \\(\\gcd(a, p) > 1\\), reading base-conversion remainders top-to-bottom instead of bottom-to-top, or mapping remainder 0 of a cycle length incorrectly.`,
   },
   {
     id: 'percentage',
@@ -401,32 +936,116 @@ Answer: 17
     shortTitle: 'Percentage',
     difficulty: 'Moderate',
     subtopics: [
-      makeSubTopic('21.1 What is tested'),
-      makeSubTopic('21.2 Core formulas'),
-      makeSubTopic('21.3 Seven worked examples'),
-      makeSubTopic('21.4 Tricks and tips'),
-      makeSubTopic('21.5 Common traps'),
+      makeSubTopic('21.1 Introduction and Meaning of Percentage'),
+      makeSubTopic('21.2 Converting Fractions, Decimals and Percentages'),
+      makeSubTopic('21.3 Percentage of a Quantity and Comparing Two Quantities'),
+      makeSubTopic('21.4 Percentage Increase and Decrease'),
+      makeSubTopic('21.5 New Value After Percentage Increase or Decrease'),
+      makeSubTopic('21.6 Successive Percentage Changes'),
+      makeSubTopic('21.7 Successive Increase, Decrease and Mixed Shifts'),
+      makeSubTopic('21.8 Percentage, Ratio and Profit and Loss'),
+      makeSubTopic('21.9 Population, Examination Marks, Income and Data Interpretation'),
+      makeSubTopic('21.10 Reverse Percentage, Comparison and Error'),
+      makeSubTopic('21.11 Important Principles and Fraction Anchors'),
+      makeSubTopic('21.12 Placement Core Formulas'),
+      makeSubTopic('21.13 Seven Worked Examples'),
+      makeSubTopic('21.14 Tricks, Tips and Common Traps'),
     ],
     markdown: `## **21. Percentage**
 
-### **21.1 What is tested**
+### **21.1 Introduction and Meaning of Percentage**
 
-"Per cent" means "per hundred". Problems involve percentage of a quantity, percentage change, successive changes, population and election problems, expenditure and consumption, and mixtures. Percentage is the language of data interpretation, profit and loss, and almost every word problem.
+The word **Percentage** comes from *per cent*, meaning **per hundred**. Denoted by **%**, it expresses a quantity as parts out of 100 equal parts of a whole, providing a universal scale for comparing marks, discounts, profit/loss, interest rates, salary increments, population changes, and statistical data.
 
-### **21.2 Core formulas**
+\\[ \\text{Percentage} = \\frac{\\text{Part}}{\\text{Whole}} \\times 100 \\]
+
+Where **Part** = quantity being considered and **Whole** = total reference quantity.
+
+### **21.2 Converting Fractions, Decimals and Percentages**
+
+- **Fraction → Percentage:** Multiply by 100: \\(\\text{Percentage} = \\text{Fraction} \\times 100\\).
+- **Percentage → Fraction:** Divide by 100 and simplify: \\(\\text{Fraction} = \\frac{\\text{Percentage}}{100}\\).
+- **Decimal → Percentage:** Multiply by 100 and append %.
+- **Percentage → Decimal:** Divide numerical value by 100.
+
+### **21.3 Percentage of a Quantity and Comparing Two Quantities**
+
+- **Percentage of a Total Quantity:**
+
+\\[ \\text{Percentage Value} = \\frac{\\text{Percentage}}{100} \\times \\text{Total Quantity} \\]
+
+- **What Percentage One Quantity Is of Another:** Divide the compared quantity by the exact reference base and multiply by 100:
+
+\\[ \\text{Percentage} = \\frac{\\text{Quantity to Be Compared}}{\\text{Reference Quantity}} \\times 100 \\]
+
+### **21.4 Percentage Increase and Decrease**
+
+Always use the **Original Value** as the reference denominator:
+
+\\[ \\text{Percentage Increase} = \\frac{\\text{New Value} - \\text{Original Value}}{\\text{Original Value}} \\times 100 \\]
+
+\\[ \\text{Percentage Decrease} = \\frac{\\text{Original Value} - \\text{New Value}}{\\text{Original Value}} \\times 100 \\]
+
+### **21.5 New Value After Percentage Increase or Decrease**
+
+\\[ \\text{New Value (after +P\\%)} = \\text{Original Value} \\times \\frac{100 + \\text{Increase \\%}}{100} \\]
+
+\\[ \\text{New Value (after -D\\%)} = \\text{Original Value} \\times \\frac{100 - \\text{Decrease \\%}}{100} \\]
+
+### **21.6 Successive Percentage Changes**
+
+When a quantity undergoes two or more percentage changes in sequence, each change applies to the *updated* value from the preceding step—so individual percentages cannot simply be added or subtracted. For two successive changes of *a%* and *b%* (positive for increase, negative for decrease):
+
+\\[ \\text{Net Percentage Change} = a + b + \\frac{ab}{100} \\]
+
+A positive net result indicates an overall increase; a negative result indicates an overall decrease.
+
+### **21.7 Successive Increase, Decrease and Mixed Shifts**
+
+- **Two Successive Increases (a%, b%):** Net Increase % \\(= a + b + \\frac{ab}{100}\\).
+- **Two Successive Decreases (a%, b%):** Net Decrease % \\(= a + b - \\frac{ab}{100}\\).
+- **Mixed Increase & Decrease:** An equal percentage rise followed by the same percentage fall never restores the original value—it yields a net decrease of \\(\\left(\\frac{x}{10}\\right)^2\\%\\) because the second step operates on the larger updated base.
+
+### **21.8 Percentage, Ratio and Profit and Loss**
+
+- **Ratio to Percentage:** Identify whether the question asks for one part relative to another part or relative to the combined total before multiplying by 100.
+- **Commercial Bases:** Profit % and Loss % always use **Cost Price** as the base, whereas Discount % uses **Marked Price** as the base:
+
+\\[ \\text{Profit \\%} = \\frac{\\text{Profit}}{\\text{CP}} \\times 100, \\qquad \\text{Loss \\%} = \\frac{\\text{Loss}}{\\text{CP}} \\times 100, \\qquad \\text{Discount \\%} = \\frac{\\text{Discount}}{\\text{MP}} \\times 100 \\]
+
+### **21.9 Population, Examination Marks, Income and Data Interpretation**
+
+- **Population Growth/Decline:** Uses repeated multipliers applied successively to each period's updated population.
+- **Examination Marks:** \\(\\text{Marks \\%} = \\frac{\\text{Marks Obtained}}{\\text{Total Marks}} \\times 100\\).
+- **Income, Expenditure & Savings:** Income = Expenditure + Savings; track each component's percentage shifts independently.
+- **Data Interpretation:** Enables apples-to-apples category comparisons across tables, pie charts, and bar graphs with different raw totals.
+
+### **21.10 Reverse Percentage, Comparison and Error**
+
+**Reverse Percentage (recovering original value from changed final value):**
+
+\\[ \\text{Original (after +P\\%)} = \\frac{\\text{Final Value} \\times 100}{100 + \\text{Increase \\%}}, \\qquad \\text{Original (after -D\\%)} = \\frac{\\text{Final Value} \\times 100}{100 - \\text{Decrease \\%}} \\]
+
+- **Asymmetry of Percentage Comparison:** Increasing from *A* to *B* gives a different percentage than decreasing from *B* back to *A* because the base changes: if *A* is *x%* more than *B*, *B* is \\(\\frac{x}{100 + x} \\times 100\\%\\) less than *A*.
+- **Percentage Error:**
+
+\\[ \\text{Percentage Error} = \\frac{|\\text{Measured Value} - \\text{Actual Value}|}{\\text{Actual Value}} \\times 100 \\]
+
+### **21.11 Important Principles and Fraction Anchors**
+
+- **Important Principles:** Percentage means per hundred; always identify the correct reference base before dividing; successive changes compound on updated values; equal % increases and decreases do not cancel out.
+
+**Quick Fraction-to-Percentage Anchors:** 1/2 = 50%, 1/3 = 33⅓%, 1/4 = 25%, 1/5 = 20%, 1/6 = 16⅔%, 1/8 = 12.5%, 1/9 = 11¹⁄₉%, 1/10 = 10%, 1/12 = 8⅓%.
+
+### **21.12 Placement Core Formulas**
 
 - \`x% of y = (x/100) × y = y% of x\`.
-- \`Percentage change = (change/original) × 100\`.
 - **If A is x% more than B**, then B is less than A by \`[x/(100 + x)] × 100 %\`.
 - **If A is x% less than B**, then B is more than A by \`[x/(100 − x)] × 100 %\`.
-- **Successive changes of a% and b%:** net change = \`a + b + ab/100\` (use signs: − for decrease).
 - **Price up by x%, consumption must fall by** \`[x/(100 + x)] × 100 %\` to keep expenditure the same.
-- **Population or value after n changes:** \`P × (1 + r₁)(1 + r₂)...\`
-- **Product / area changes:** if one dimension changes by a% and another by b%, product changes by \`a + b + ab/100 %\`.
+- **Value after multiple changes:** \`P × (1 + r₁)(1 + r₂)...\`
 
-**Fraction anchors:** 1/2 = 50%, 1/3 = 33⅓%, 1/4 = 25%, 1/5 = 20%, 1/6 = 16⅔%, 1/8 = 12.5%, 1/9 = 11¹⁄₉%, 1/10 = 10%, 1/12 = 8⅓%.
-
-### **21.3 Seven worked examples**
+### **21.13 Seven Worked Examples**
 
 **Example 1.** Find 35% of 240.
 
@@ -470,20 +1089,13 @@ Answer: 450
 
 Answer: 36%
 
-### **21.4 Tricks and tips**
+### **21.14 Tricks, Tips and Common Traps**
 
 - **Use multipliers:** +20% is ×1.2, −25% is ×0.75. Chain them for successive changes.
 - **x% of y equals y% of x.** Choose the easier one: 8% of 50 = 50% of 8 = 4.
 - **Percentage points vs percentage:** a rise from 20% to 25% is 5 percentage points but a 25% relative increase.
-- **Base matters:** "A is 25% more than B" uses B as base; "B is x% less than A" uses A as base.
 - **Assume 100** (or 1000 for tricky decimals) as the starting value in change problems.
-- **Mixture and alloy problems** reduce to weighted percentages: the final percentage lies between the two components' percentages.
-
-### **21.5 Common traps**
-
-- Using the wrong base in a reverse-percentage question.
-- Treating a 20% rise followed by a 20% fall as no net change.
-- Confusing percentage points with percentage change.`,
+- **Traps:** Using the wrong base in a reverse-percentage question, treating +20% then −20% as 0% net change, or confusing percentage points with relative percentage change.`,
   },
   {
     id: 'profit-and-loss',
