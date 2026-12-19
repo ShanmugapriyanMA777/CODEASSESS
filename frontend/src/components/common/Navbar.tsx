@@ -1,7 +1,7 @@
 import React from 'react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useTheme } from '../../contexts/ThemeContext';
-import { Terminal, Moon, Sun, LogOut, Shield, GraduationCap, Menu, X, Sparkles, Home } from 'lucide-react';
+import { Terminal, Moon, Sun, LogOut, Shield, GraduationCap, Menu, X, Home } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 
 interface NavbarProps {
@@ -60,12 +60,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <Terminal className="w-4 h-4 sm:w-5 sm:h-5 stroke-[2.5]" />
           </div>
           <div className="flex flex-col">
-            <div className="flex items-center space-x-1.5">
-              <span className="text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-white">CodeAssess</span>
-              <span className="text-[9px] sm:text-[10px] uppercase font-mono px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200 font-bold flex items-center gap-1">
-                <Sparkles className="w-2.5 h-2.5 text-indigo-600" /> PLUS
-              </span>
-            </div>
+            <span className="text-sm sm:text-base font-bold tracking-tight text-slate-900 dark:text-white">CodeAssess</span>
             <span className="hidden sm:inline text-[10px] text-slate-500 dark:text-slate-400 font-medium">Aptitude, Coding & Placement Platform</span>
           </div>
         </Link>
