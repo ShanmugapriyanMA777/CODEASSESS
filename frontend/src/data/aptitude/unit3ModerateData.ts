@@ -494,31 +494,231 @@ Answer: 36%
     shortTitle: 'Profit and Loss',
     difficulty: 'Foundational',
     subtopics: [
-      makeSubTopic('14.1 What is tested'),
-      makeSubTopic('14.2 Core formulas'),
-      makeSubTopic('14.3 Seven worked examples'),
-      makeSubTopic('14.4 Tricks and tips'),
-      makeSubTopic('14.5 Common traps'),
+      makeSubTopic('14.1 Introduction to Profit and Loss'),
+      makeSubTopic('14.2 Cost Price (CP)'),
+      makeSubTopic('14.3 Selling Price (SP)'),
+      makeSubTopic('14.4 Profit or Gain'),
+      makeSubTopic('14.5 Loss'),
+      makeSubTopic('14.6 Profit and Loss Percentage'),
+      makeSubTopic('14.7 Marked Price (MP)'),
+      makeSubTopic('14.8 Discount'),
+      makeSubTopic('14.9 Successive Discounts'),
+      makeSubTopic('14.10 Profit and Loss in Different Transactions'),
+      makeSubTopic('14.11 Important Principles of Profit and Loss'),
+      makeSubTopic('14.12 Placement Core Formulas and Shortcuts'),
+      makeSubTopic('14.13 Seven Worked Examples'),
+      makeSubTopic('14.14 Tricks, Tips and Common Traps'),
     ],
     markdown: `## **14. Profit and Loss**
 
-### **14.1 What is tested**
+### **14.1 Introduction to Profit and Loss**
 
-Buying, selling, marking up, discounting and dishonest-dealer problems. The whole topic rests on one idea: **percentages are always taken on the cost price (CP) unless the question says otherwise, and discounts are always taken on the marked price (MP)**.
+Profit and Loss is an important concept in Quantitative Aptitude that deals with the financial transactions involved in buying and selling goods. It helps us understand whether a person, trader, shopkeeper, or business earns money or experiences a financial loss during a transaction.
 
-### **14.2 Core formulas**
+In every business transaction, a person purchases goods at a particular price and sells them at another price. The difference between the purchasing price and the selling price determines whether the transaction results in a profit or a loss.
 
-- \`Profit = SP − CP\`; \`Loss = CP − SP\`.
-- \`Profit % = (Profit / CP) × 100\`; \`Loss % = (Loss / CP) × 100\`.
-- \`SP = CP × (100 + P%)/100\` for a profit; \`SP = CP × (100 − L%)/100\` for a loss.
-- \`CP = SP × 100/(100 + P%)\` or \`SP × 100/(100 − L%)\`.
-- \`Discount = MP − SP\`; \`Discount % = (Discount / MP) × 100\`; \`SP = MP × (100 − D%)/100\`.
-- **Successive discounts of a% and b%:** single equivalent = \`a + b − ab/100\`.
-- **Same selling price, one profit of x% and one loss of x%:** net loss = \`x²/100 %\`.
+The concept of Profit and Loss is widely used in business, commerce, accounting, banking, marketing, and everyday financial activities. It also forms the foundation for understanding discounts, marked prices, successive transactions, and percentage-based financial calculations.
+
+### **14.2 Cost Price (CP)**
+
+**Cost Price** is the amount of money paid by a person to purchase an article or product. It represents the original purchasing cost of the goods.
+
+The cost price is the basic value used to calculate profit or loss. When a trader purchases an article, the amount spent on acquiring that article is considered its cost price.
+
+In practical business situations, the cost price may include additional expenses incurred to make the product ready for sale. These expenses are known as **overhead expenses** or additional costs.
+
+Some of the expenses that may be included in the total cost price are:
+
+- Transportation charges.
+- Loading and unloading charges.
+- Packaging expenses.
+- Repair and maintenance costs.
+- Insurance charges.
+- Labour expenses.
+- Import duties and other purchasing expenses.
+
+Therefore, the actual cost price of an article should represent the total amount spent on acquiring and preparing it for sale.
+
+**Formula:**
+
+\\[ \\text{Cost Price} = \\text{Total Purchasing Cost} + \\text{Additional Expenses} \\]
+
+### **14.3 Selling Price (SP)**
+
+**Selling Price** is the amount of money received by a seller when an article or product is sold to a customer.
+
+It represents the final price at which the transaction takes place between the buyer and the seller.
+
+The selling price plays a major role in determining the financial result of a transaction. When the selling price is greater than the cost price, the seller earns a profit. When the selling price is less than the cost price, the seller experiences a loss.
+
+The selling price may be influenced by several factors, including market demand, competition, product quality, customer preferences, and business objectives.
+
+**Formulas:**
+
+\\[ \\text{Selling Price} = \\text{Cost Price} + \\text{Profit} \\]
+
+\\[ \\text{Selling Price} = \\text{Cost Price} - \\text{Loss} \\]
+
+### **14.4 Profit or Gain**
+
+**Profit**, also known as **gain**, is the financial benefit obtained by a seller when an article is sold for an amount greater than its cost price.
+
+A profit occurs when the selling price exceeds the cost price. The difference between these two values represents the actual amount earned from the transaction.
+
+Profit is an important indicator of business performance because it shows how much money a business earns after recovering the purchasing cost of its products.
+
+A business generally aims to generate profit to cover its operating expenses, maintain its activities, expand its operations, and achieve financial growth.
+
+**Formula:**
+
+\\[ \\text{Profit} = \\text{Selling Price} - \\text{Cost Price} \\]
+
+The profit percentage is calculated based on the cost price and not the selling price.
+
+**Profit Percentage:**
+
+\\[ \\text{Profit \\%} = \\frac{\\text{Profit}}{\\text{Cost Price}} \\times 100 \\]
+
+**Selling Price when Profit Percentage is Given:**
+
+\\[ \\text{Selling Price} = \\text{Cost Price} \\times \\frac{100 + \\text{Profit \\%}}{100} \\]
+
+**Cost Price when Profit Percentage is Given:**
+
+\\[ \\text{Cost Price} = \\frac{\\text{Selling Price} \\times 100}{100 + \\text{Profit \\%}} \\]
+
+### **14.5 Loss**
+
+**Loss** is the financial amount lost by a seller when an article is sold for a price lower than its original cost price.
+
+A loss occurs when the selling price is less than the cost price. The difference between the cost price and selling price represents the actual financial loss.
+
+Loss generally occurs because of damaged goods, reduced market demand, competition, outdated products, incorrect pricing decisions, or the need to clear old stock.
+
+A loss indicates that the seller has not recovered the entire amount invested in purchasing the article.
+
+**Formula:**
+
+\\[ \\text{Loss} = \\text{Cost Price} - \\text{Selling Price} \\]
+
+The loss percentage is calculated using the cost price as the base value.
+
+**Loss Percentage:**
+
+\\[ \\text{Loss \\%} = \\frac{\\text{Loss}}{\\text{Cost Price}} \\times 100 \\]
+
+**Selling Price when Loss Percentage is Given:**
+
+\\[ \\text{Selling Price} = \\text{Cost Price} \\times \\frac{100 - \\text{Loss \\%}}{100} \\]
+
+**Cost Price when Loss Percentage is Given:**
+
+\\[ \\text{Cost Price} = \\frac{\\text{Selling Price} \\times 100}{100 - \\text{Loss \\%}} \\]
+
+### **14.6 Profit and Loss Percentage**
+
+Profit and loss percentages express the amount of profit or loss as a percentage of the cost price.
+
+Percentage calculations help compare the profitability of different business transactions, irrespective of the actual monetary values involved.
+
+**The cost price is always considered the base value when calculating profit or loss percentage.** This is an important principle in Profit and Loss because using the selling price instead of the cost price as the base value produces an incorrect profit or loss percentage.
+
+Profit percentage represents the proportion of the purchasing cost earned as additional income, whereas loss percentage represents the proportion of the purchasing cost that has been lost.
+
+\\[ \\text{Profit \\%} = \\frac{\\text{Profit}}{\\text{CP}} \\times 100 \\]
+
+\\[ \\text{Loss \\%} = \\frac{\\text{Loss}}{\\text{CP}} \\times 100 \\]
+
+### **14.7 Marked Price (MP)**
+
+**Marked Price** is the price printed, displayed, or labelled on a product by the manufacturer or seller before offering any discount.
+
+It is also known as the **List Price** or **Labelled Price**.
+
+The marked price is generally fixed by considering the purchasing cost, expected profit, market competition, and discount strategy.
+
+A seller may deliberately keep the marked price higher than the expected selling price to provide discounts to customers while still maintaining the desired profit margin.
+
+Marked price and cost price are different concepts. Cost price represents the amount spent to purchase an article, whereas marked price represents the displayed price at which the seller initially intends to offer the product.
+
+The actual selling price may be lower than the marked price because of discounts.
+
+### **14.8 Discount**
+
+**Discount** refers to the reduction offered by a seller on the marked price of an article.
+
+It is generally provided to attract customers, increase sales, clear old stock, encourage bulk purchases, and improve market competitiveness.
+
+A discount reduces the amount that a customer has to pay compared with the marked price.
+
+Discount is normally calculated as a percentage of the marked price, not the cost price.
+
+**Formulas:**
+
+\\[ \\text{Discount} = \\text{Marked Price} - \\text{Selling Price} \\]
+
+\\[ \\text{Discount \\%} = \\frac{\\text{Discount}}{\\text{Marked Price}} \\times 100 \\]
+
+**Selling Price after Discount:**
+
+\\[ \\text{Selling Price} = \\text{Marked Price} \\times \\frac{100 - \\text{Discount \\%}}{100} \\]
+
+Discount and loss are two different concepts. Discount is the reduction from the marked price, whereas loss is the difference between the cost price and selling price.
+
+A seller may offer a discount and still earn a profit if the final selling price remains greater than the cost price.
+
+### **14.9 Successive Discounts**
+
+**Successive discounts** refer to two or more discounts offered one after another on the same product.
+
+In this situation, the second discount is calculated on the reduced price after the first discount rather than on the original marked price.
+
+Therefore, successive discounts should not be directly added to determine the final discount percentage.
+
+The final selling price depends on the combined effect of all the discounts applied in sequence.
+
+For two successive discounts of \\(a\\%\\) and \\(b\\%\\), the equivalent single discount percentage is:
+
+\\[ \\text{Equivalent Discount \\%} = a + b - \\frac{ab}{100} \\]
+
+For multiple successive discounts, each discount is applied to the price remaining after the previous discount.
+
+### **14.10 Profit and Loss in Different Transactions**
+
+Profit and loss calculations may become more complex when an article is sold multiple times or when several articles are purchased and sold together.
+
+In such situations, the overall financial result should be determined by considering the total cost price and total selling price.
+
+The overall profit or loss is not always equal to the simple average of individual profit and loss percentages.
+
+When multiple articles are involved, the correct method is to calculate the combined purchasing cost and combined selling amount before determining the overall profit or loss percentage.
+
+\\[ \\text{Overall Profit or Loss} = \\text{Total Selling Price} - \\text{Total Cost Price} \\]
+
+\\[ \\text{Overall Profit or Loss \\%} = \\frac{\\text{Overall Profit or Loss}}{\\text{Total Cost Price}} \\times 100 \\]
+
+A positive difference indicates profit, while a negative difference indicates loss.
+
+### **14.11 Important Principles of Profit and Loss**
+
+- Profit occurs when the selling price is greater than the cost price.
+- Loss occurs when the selling price is less than the cost price.
+- No profit and no loss occur when the selling price equals the cost price.
+- Profit percentage is always calculated on the cost price.
+- Loss percentage is always calculated on the cost price.
+- Discount percentage is calculated on the marked price.
+- Marked price is not necessarily the actual selling price.
+- Additional purchasing and preparation expenses must be considered while determining the actual cost price.
+- Successive discounts are calculated one after another.
+- The overall profit or loss percentage must be calculated using the total cost price.
+
+### **14.12 Placement Core Formulas and Shortcuts**
+
+- **Same selling price, one profit of \\(x\\%\\) and one loss of \\(x\\%\\):** there is always a net loss given by \`x²/100 %\`.
 - **Dishonest weights:** gain % = \`[(true weight − false weight)/false weight] × 100\` when sold at cost price.
-- **Mark-up and discount:** if goods are marked x% above CP and a discount of y% is given, net profit % = \`x − y − xy/100\`.
+- **Mark-up and discount:** if goods are marked \\(x\\%\\) above CP and a discount of \\(y\\%\\) is given, net profit % = \`x − y − xy/100\`.
 
-### **14.3 Seven worked examples**
+### **14.13 Seven Worked Examples**
 
 **Example 1 (basic).** An article is bought for ₹500 and sold for ₹575. Find the profit percentage.
 
@@ -562,16 +762,13 @@ Answer: 11.11%
 
 Answer: 5%
 
-### **14.4 Tricks and tips**
+### **14.14 Tricks, Tips and Common Traps**
 
 - **Assume CP = 100** in percentage-only problems.
 - **Multiplier method:** +20% means ×1.2; −25% discount means ×0.75. Chain them: ×1.4 × 0.75 = ×1.05.
 - **Same SP at ±x%:** loss is always \`x²/100 %\`.
-
-### **14.5 Common traps**
-
-- Computing profit percentage on SP instead of CP.
-- Adding successive discounts directly (20% + 10% is not 30%).`,
+- **Trap:** Computing profit percentage on SP instead of CP.
+- **Trap:** Adding successive discounts directly (20% + 10% is not 30%).`,
   },
   {
     id: 'simple-interest',
@@ -582,27 +779,230 @@ Answer: 5%
     shortTitle: 'Simple Interest',
     difficulty: 'Foundational',
     subtopics: [
-      makeSubTopic('15.1 What is tested'),
-      makeSubTopic('15.2 Core formulas'),
-      makeSubTopic('15.3 Seven worked examples'),
-      makeSubTopic('15.4 Tricks and tips'),
-      makeSubTopic('15.5 Common traps'),
+      makeSubTopic('15.1 Introduction to Simple Interest'),
+      makeSubTopic('15.2 Principal (P)'),
+      makeSubTopic('15.3 Interest (I)'),
+      makeSubTopic('15.4 Rate of Interest (R)'),
+      makeSubTopic('15.5 Time Period (T)'),
+      makeSubTopic('15.6 Formula for Simple Interest'),
+      makeSubTopic('15.7 Amount in Simple Interest'),
+      makeSubTopic('15.8 Simple Interest for Different Time Periods'),
+      makeSubTopic('15.9 Finding Principal, Rate and Time'),
+      makeSubTopic('15.10 Difference Between Principal and Amount'),
+      makeSubTopic('15.11 Simple Interest over Multiple Years'),
+      makeSubTopic('15.12 Applications of Simple Interest'),
+      makeSubTopic('15.13 Important Principles of Simple Interest'),
+      makeSubTopic('15.14 Placement Shortcuts and Equal-Interest Rules'),
+      makeSubTopic('15.15 Seven Worked Examples'),
+      makeSubTopic('15.16 Common Traps'),
     ],
     markdown: `## **15. Simple Interest**
 
-### **15.1 What is tested**
+### **15.1 Introduction to Simple Interest**
 
-Interest is earned on the original principal only: direct computation, finding rate/time/principal, doubling sums, splitting sums between two rates and borrow-and-lend gain.
+Simple Interest is a fundamental concept in financial mathematics that deals with the calculation of interest on money borrowed or invested for a particular period.
 
-### **15.2 Core formulas**
+When a person deposits money in a financial institution or lends money to another person, the original amount of money is called the **principal**. The additional amount paid or earned for using that money is known as **interest**.
 
-- \`SI = P × R × T / 100\` (\`R\` in % p.a., \`T\` in years).
-- \`Amount A = P + SI = P(1 + RT/100)\`.
-- Months: \`T = months/12\`; Days: \`T = days/365\`.
-- Sum becomes *n* times in *T* years: \`R = (n − 1) × 100 / T\`.
-- Equal interest split: \`P₁R₁T₁ = P₂R₂T₂\`.
+Simple Interest is a method of calculating interest in which the interest is calculated only on the original principal amount throughout the entire period.
 
-### **15.3 Seven worked examples**
+Under this method, the interest earned or paid for each period remains constant because the principal amount does not change during the calculation.
+
+Simple Interest is commonly used in certain loans, short-term financial arrangements, basic lending transactions, and financial mathematics.
+
+### **15.2 Principal (P)**
+
+**Principal** is the original amount of money borrowed, deposited, or invested at the beginning of a financial transaction.
+
+It is the initial capital on which interest is calculated.
+
+The principal remains unchanged throughout the calculation of simple interest. Interest is calculated only on this original amount and is not added to the principal for calculating subsequent interest.
+
+The principal is generally represented by the letter **P** in mathematical formulas.
+
+The amount of principal depends on the financial transaction and may represent the money invested by an individual, the loan received from a bank, or the amount deposited in a financial institution.
+
+### **15.3 Interest (I)**
+
+**Interest** is the additional amount of money paid by a borrower to a lender for using borrowed money or earned by an investor for allowing another person or institution to use their money.
+
+It represents the cost of borrowing money or the return obtained from lending or investing money.
+
+In financial transactions, interest is generally expressed as a percentage of the principal amount over a specified period.
+
+The amount of interest depends on three major factors:
+
+- The original principal amount.
+- The rate of interest.
+- The duration for which the money is borrowed or invested.
+
+In Simple Interest, the interest is calculated only on the original principal amount, regardless of how much interest has accumulated in previous periods.
+
+### **15.4 Rate of Interest (R)**
+
+**Rate of Interest** is the percentage charged or earned on the principal amount for a specified period.
+
+It indicates how much interest is payable or receivable for every hundred units of the principal during the given period.
+
+The rate of interest is generally expressed as a percentage **per annum**, where *per annum* means per year.
+
+For example, an annual interest rate represents the percentage of the principal charged or earned over one year.
+
+The rate of interest is generally represented by the letter **R** in mathematical formulas.
+
+It is important to understand the time unit associated with the interest rate. When the rate is given annually, the time period must be expressed in years unless the rate is converted into a corresponding monthly or other periodic rate.
+
+### **15.5 Time Period (T)**
+
+**Time** refers to the duration for which money is borrowed, deposited, or invested.
+
+It is one of the essential factors used in calculating Simple Interest.
+
+The time period is generally expressed in years, months, or days, depending on the information provided in a financial transaction.
+
+When the rate of interest is given per annum, the time period should be converted into years before applying the standard Simple Interest formula.
+
+The conversion of time is important because the interest rate and time period must use compatible units.
+
+**Time Conversion:**
+
+\\[ \\text{Time in Years} = \\frac{\\text{Number of Months}}{12} \\]
+
+\\[ \\text{Time in Years} = \\frac{\\text{Number of Days}}{365} \\]
+
+In certain financial calculations, a 360-day year may be used depending on the applicable banking or contractual convention. Therefore, the specified convention should always be considered.
+
+### **15.6 Formula for Simple Interest**
+
+Simple Interest is calculated by multiplying the principal amount, annual rate of interest, and time period, and then dividing the result by 100.
+
+\\[ \\text{SI} = \\frac{P \\times R \\times T}{100} \\]
+
+Where:
+
+- **P** = Principal Amount
+- **R** = Annual Rate of Interest
+- **T** = Time Period in Years
+- **SI** = Simple Interest
+
+This formula shows that Simple Interest is directly proportional to the principal, rate of interest, and time period. When any one of these factors increases while the other factors remain constant, the amount of simple interest also increases proportionately.
+
+### **15.7 Amount in Simple Interest**
+
+The **total amount** is the final sum of money that a borrower must repay or an investor receives after adding the interest to the original principal.
+
+It represents the combined value of the principal and the interest accumulated during the specified period.
+
+Unlike compound interest, simple interest does not increase the principal used for subsequent interest calculations.
+
+**Formulas:**
+
+\\[ \\text{Amount} = \\text{Principal} + \\text{Simple Interest} \\qquad (A = P + \\text{SI}) \\]
+
+By substituting the Simple Interest formula:
+
+\\[ A = P + \\frac{P \\times R \\times T}{100} \\]
+
+Therefore:
+
+\\[ A = P\\left(1 + \\frac{RT}{100}\\right) \\]
+
+The total amount is always greater than the principal when a positive interest rate is applied for a positive period.
+
+### **15.8 Simple Interest for Different Time Periods**
+
+Simple Interest can be calculated for different durations depending on the requirements of a financial transaction.
+
+- When the time period is expressed in years, the annual rate can be directly used in the standard formula.
+- When the time period is expressed in months, it must be converted into years because the annual interest rate is based on a twelve-month period.
+- Similarly, when the time period is expressed in days, it must be converted into the appropriate yearly fraction according to the applicable convention.
+- For monthly calculations, the annual interest rate is divided by twelve to determine the corresponding monthly rate, assuming a uniform annual rate.
+- For daily calculations, the annual rate must be converted according to the agreed day-count convention.
+
+Maintaining consistency between the rate and time units is essential for obtaining accurate interest calculations.
+
+### **15.9 Finding Principal, Rate and Time**
+
+The Simple Interest formula can be rearranged to calculate any unknown financial quantity when the remaining values are available.
+
+**Finding Principal:**
+
+\\[ P = \\frac{\\text{SI} \\times 100}{R \\times T} \\]
+
+**Finding Rate:**
+
+\\[ R = \\frac{\\text{SI} \\times 100}{P \\times T} \\]
+
+**Finding Time:**
+
+\\[ T = \\frac{\\text{SI} \\times 100}{P \\times R} \\]
+
+These rearranged formulas are useful in financial calculations where the interest amount is known but the original principal, interest rate, or duration needs to be determined.
+
+Each variable represents a specific financial quantity, and the units must be consistent before applying the formula.
+
+### **15.10 Difference Between Principal and Amount**
+
+Principal and Amount are two different financial terms.
+
+- **Principal** refers only to the original money invested or borrowed at the beginning of a transaction.
+- **Amount** refers to the total money after adding the interest earned or charged during the specified period.
+
+The principal represents the initial capital, whereas the amount represents the final financial value.
+
+In Simple Interest, the difference between the amount and principal is the total interest accumulated during the transaction.
+
+**Relationships:**
+
+\\[ \\text{Interest} = \\text{Amount} - \\text{Principal} \\]
+
+\\[ \\text{Principal} = \\text{Amount} - \\text{Interest} \\]
+
+\\[ \\text{Amount} = \\text{Principal} + \\text{Interest} \\]
+
+### **15.11 Simple Interest over Multiple Years**
+
+In Simple Interest, the interest calculated for each year remains the same when the principal and annual interest rate are unchanged.
+
+This happens because interest is calculated only on the original principal amount.
+
+The accumulated interest increases linearly with time rather than growing on previously earned interest.
+
+Therefore, the total simple interest for a given period is directly proportional to the duration of the investment or loan.
+
+This constant-interest principle is the main characteristic that distinguishes Simple Interest from Compound Interest.
+
+### **15.12 Applications of Simple Interest**
+
+Simple Interest is used in several financial and commercial activities.
+
+It is relevant in certain personal loans, short-term borrowing arrangements, basic lending transactions, educational financial calculations, and introductory banking concepts.
+
+It also helps individuals understand the relationship between borrowed capital, interest rates, repayment periods, and the total amount payable.
+
+Understanding Simple Interest provides the mathematical foundation required to study more advanced financial concepts, particularly Compound Interest.
+
+### **15.13 Important Principles of Simple Interest**
+
+- Interest is calculated only on the original principal.
+- The principal remains constant throughout the calculation.
+- Interest earned during each equal period remains constant when the rate is unchanged.
+- Simple Interest is directly proportional to the principal.
+- Simple Interest is directly proportional to the rate of interest.
+- Simple Interest is directly proportional to the time period.
+- The annual interest rate must be matched with the time period expressed in years.
+- The total amount is the sum of the principal and interest.
+- Simple Interest does not include interest on previously accumulated interest.
+- The total interest increases linearly with time when the principal and rate remain unchanged.
+
+### **15.14 Placement Shortcuts and Equal-Interest Rules**
+
+- **Sum becomes *n* times in *T* years:** \`R = (n − 1) × 100 / T\`.
+- **Equal interest split:** \`P₁R₁T₁ = P₂R₂T₂\`.
+- **R × T interchangeability:** 5% for 4 years yields the same interest as 4% for 5 years.
+- **Doubling rule at SI:** \`R × T = 100\`.
+
+### **15.15 Seven Worked Examples**
 
 **Example 1.** Find SI on ₹8,000 at 7.5% p.a. for 3 years → \`8000 × 7.5 × 3 / 100 = ₹1,800\`.
 
@@ -632,14 +1032,9 @@ Answer: 10%
 
 Answer: 6 years
 
-### **15.4 Tricks and tips**
+### **15.16 Common Traps**
 
-- **R × T interchangeability:** 5% for 4 yrs equals 4% for 5 yrs.
-- **Doubling rule at SI:** \`R × T = 100\`.
-
-### **15.5 Common traps**
-
-- Forgetting to convert months to years (/12).
+- Forgetting to convert months to years (/12) or days to years (/365).
 - Treating total Amount as Interest.`,
   },
   {
@@ -651,26 +1046,276 @@ Answer: 6 years
     shortTitle: 'Compound Interest',
     difficulty: 'Foundational',
     subtopics: [
-      makeSubTopic('16.1 What is tested'),
-      makeSubTopic('16.2 Core formulas'),
-      makeSubTopic('16.3 Seven worked examples'),
-      makeSubTopic('16.4 Tricks and tips'),
-      makeSubTopic('16.5 Common traps'),
+      makeSubTopic('16.1 Introduction to Compound Interest'),
+      makeSubTopic('16.2 Principal (P)'),
+      makeSubTopic('16.3 Compound Interest (CI)'),
+      makeSubTopic('16.4 Rate of Interest (R)'),
+      makeSubTopic('16.5 Time Period (T)'),
+      makeSubTopic('16.6 Compounding Period'),
+      makeSubTopic('16.7 Formula for Compound Amount'),
+      makeSubTopic('16.8 Formula for Compound Interest'),
+      makeSubTopic('16.9 Compound Interest for Half-Yearly Compounding'),
+      makeSubTopic('16.10 Compound Interest for Quarterly Compounding'),
+      makeSubTopic('16.11 Compound Interest for Monthly Compounding'),
+      makeSubTopic('16.12 Simple Interest vs Compound Interest'),
+      makeSubTopic('16.13 Difference Between Compound Interest and Simple Interest'),
+      makeSubTopic('16.14 Effective Annual Interest Rate'),
+      makeSubTopic('16.15 Depreciation'),
+      makeSubTopic('16.16 Population Growth'),
+      makeSubTopic('16.17 Successive Growth and Reduction'),
+      makeSubTopic('16.18 Important Principles of Compound Interest'),
+      makeSubTopic('16.19 Placement Multipliers and Three-Year Difference'),
+      makeSubTopic('16.20 Seven Worked Examples'),
+      makeSubTopic('16.21 Tricks, Tips and Common Traps'),
     ],
     markdown: `## **16. Compound Interest**
 
-### **16.1 What is tested**
+### **16.1 Introduction to Compound Interest**
 
-Yearly, half-yearly & quarterly compounding, CI − SI differences, growth/depreciation and equal instalments.
+Compound Interest is an important concept in financial mathematics that explains how money grows when interest is calculated on both the original principal and the interest accumulated during previous periods.
 
-### **16.2 Core formulas**
+It is a method of calculating interest in which the interest earned or charged in one period is added to the principal amount. In the following period, interest is calculated on the increased amount.
 
-- **Annual:** \`A = P(1 + R/100)ⁿ\`, \`CI = A − P\`.
-- **Half-yearly:** \`A = P(1 + R/200)^(2n)\` · **Quarterly:** \`A = P(1 + R/400)^(4n)\`.
-- **CI − SI (2 years)** = \`P(R/100)²\` · **CI − SI (3 years)** = \`P(R/100)²(3 + R/100)\`.
-- **Depreciation:** \`V = P(1 − R/100)ⁿ\`.
+This process is known as **compounding**.
 
-### **16.3 Seven worked examples**
+Unlike Simple Interest, where interest is calculated only on the original principal, Compound Interest considers the accumulated interest as part of the principal for subsequent calculations.
+
+As a result, the amount of interest generally increases from one period to the next when the interest rate remains positive.
+
+Compound Interest is widely used in banking, savings accounts, fixed deposits, investments, loans, credit facilities, and long-term financial planning.
+
+### **16.2 Principal (P)**
+
+**Principal** is the original amount of money invested, deposited, or borrowed at the beginning of a financial transaction.
+
+It is the initial capital on which the first period's interest is calculated.
+
+In Compound Interest, the principal does not remain unchanged throughout the entire investment period. Instead, it increases whenever the interest earned is added to it at the end of a compounding period.
+
+The original principal is represented by **P** in the compound interest formula.
+
+The increasing principal value after each compounding period forms the foundation of compound interest calculations.
+
+### **16.3 Compound Interest (CI)**
+
+**Compound Interest** is the interest calculated on the original principal as well as the accumulated interest from previous periods.
+
+At the end of every compounding period, the interest earned is added to the existing principal. The resulting amount becomes the new principal for the next period.
+
+This continuous process of adding interest to the principal is called **compounding**.
+
+Because the principal increases after every compounding period, the interest calculated in subsequent periods also increases when the interest rate remains unchanged.
+
+Compound Interest therefore produces a growth pattern in which the interest earned in later periods is calculated on a larger amount than the interest earned in earlier periods.
+
+**Formula:**
+
+\\[ \\text{Compound Interest} = \\text{Final Amount} - \\text{Original Principal} \\qquad (\\text{CI} = A - P) \\]
+
+### **16.4 Rate of Interest (R)**
+
+**Rate of Interest** is the percentage at which interest is calculated on the principal amount or the accumulated amount during each compounding period.
+
+It represents the proportion of the amount charged or earned as interest over a specified period.
+
+The rate is generally expressed as a percentage *per annum*.
+
+In Compound Interest, the annual rate must be considered together with the frequency of compounding:
+
+- When interest is compounded annually, the entire annual interest is added to the principal once every year.
+- When interest is compounded more frequently, the annual rate is divided according to the number of compounding periods in a year.
+
+The rate of interest is represented by **R** in the standard compound interest formula.
+
+### **16.5 Time Period (T)**
+
+**Time** refers to the total duration for which money is invested, deposited, or borrowed.
+
+In Compound Interest, time determines the number of periods during which interest is added to the principal.
+
+The longer the duration of an investment, the greater the number of compounding periods, provided the interest rate remains positive.
+
+The time period is generally expressed in years, months, or other specified units, and the time unit must be consistent with the compounding frequency:
+
+- **Annual compounding:** time is expressed in years.
+- **Half-yearly compounding:** number of periods = 2 × number of years.
+- **Quarterly compounding:** number of periods = 4 × number of years.
+- **Monthly compounding:** number of periods = 12 × number of years.
+
+### **16.6 Compounding Period**
+
+A **Compounding Period** is the interval after which the accumulated interest is added to the principal amount.
+
+It determines how frequently interest becomes part of the principal and begins earning additional interest. The compounding period is an important factor because the same annual interest rate can produce different final amounts depending on how frequently interest is compounded.
+
+Common compounding frequencies:
+
+- **Annual Compounding:** Interest is calculated and added to the principal once every year.
+- **Half-Yearly Compounding:** Interest is calculated twice a year. The annual rate is divided by 2, and the total number of periods is doubled.
+- **Quarterly Compounding:** Interest is calculated four times a year. The annual rate is divided by 4, and the total number of periods is multiplied by 4.
+- **Monthly Compounding:** Interest is calculated twelve times a year. The annual rate is divided by 12, and the total number of periods is multiplied by 12.
+- **Daily Compounding:** Interest is calculated at daily intervals according to the applicable financial institution's day-count and compounding rules.
+
+### **16.7 Formula for Compound Amount**
+
+The **Compound Amount** represents the total value of the principal and accumulated interest after the specified investment or borrowing period.
+
+For annual compounding, the standard formula is:
+
+\\[ A = P\\left(1 + \\frac{R}{100}\\right)^T \\]
+
+Where:
+
+- **A** = Final Amount
+- **P** = Original Principal
+- **R** = Annual Rate of Interest
+- **T** = Number of Years
+
+The formula is based on the principle that interest is added to the principal at the end of every compounding period, and the increased amount becomes the principal for the next period. The exponent *T* represents the number of annual compounding periods.
+
+### **16.8 Formula for Compound Interest**
+
+Compound Interest is calculated by subtracting the original principal from the final accumulated amount.
+
+\\[ \\text{CI} = A - P \\]
+
+By substituting the compound amount formula:
+
+\\[ \\text{CI} = P\\left(1 + \\frac{R}{100}\\right)^T - P \\]
+
+Therefore:
+
+\\[ \\text{CI} = P\\left[\\left(1 + \\frac{R}{100}\\right)^T - 1\\right] \\]
+
+It is important to distinguish between the compound amount and compound interest: the compound amount includes both the original principal and the accumulated interest, whereas compound interest represents only the additional amount earned or charged.
+
+### **16.9 Compound Interest for Half-Yearly Compounding**
+
+Half-yearly compounding means that interest is calculated and added to the principal twice in one year.
+
+In this method, the annual rate of interest is divided by two because each compounding period represents six months, and the total number of compounding periods becomes twice the number of years.
+
+**Formulas:**
+
+\\[ A = P\\left(1 + \\frac{R}{200}\\right)^{2T} \\qquad \\text{CI} = A - P \\]
+
+Both the rate and the number of periods must be adjusted according to the half-yearly compounding frequency.
+
+### **16.10 Compound Interest for Quarterly Compounding**
+
+Quarterly compounding refers to the calculation and addition of interest four times during a year, where each compounding period represents three months.
+
+The annual interest rate is divided by four to obtain the quarterly rate, and the total number of years is multiplied by four to determine the total number of quarterly compounding periods.
+
+**Formulas:**
+
+\\[ A = P\\left(1 + \\frac{R}{400}\\right)^{4T} \\qquad \\text{CI} = A - P \\]
+
+Quarterly compounding allows accumulated interest to become part of the principal more frequently than annual compounding.
+
+### **16.11 Compound Interest for Monthly Compounding**
+
+Monthly compounding refers to the process of calculating and adding interest to the principal every month.
+
+Since there are twelve months in a year, the annual interest rate is divided by twelve to determine the monthly rate, and the total number of compounding periods is calculated by multiplying the number of years by twelve.
+
+**Formulas:**
+
+\\[ A = P\\left(1 + \\frac{R}{1200}\\right)^{12T} \\qquad \\text{CI} = A - P \\]
+
+In monthly compounding, the principal is updated at the end of every month, and the updated amount becomes the basis for calculating the next month's interest.
+
+### **16.12 Simple Interest vs Compound Interest**
+
+Simple Interest and Compound Interest are two different methods of calculating interest on borrowed or invested money:
+
+- **Base:** In Simple Interest, interest is calculated only on the original principal throughout the entire period. In Compound Interest, interest is calculated on the original principal and the accumulated interest from previous compounding periods.
+- **Principal:** The principal remains constant in Simple Interest, whereas it increases after each compounding period in Compound Interest.
+- **Periodic Interest:** In Simple Interest, interest earned during each equal period remains constant when P and R are unchanged. In Compound Interest, periodic interest increases from one period to the next.
+- **Growth Pattern:** Simple Interest produces linear growth, whereas Compound Interest produces exponential growth under a constant positive rate.
+- **Comparison:** For the same positive principal, annual rate, and duration greater than 1 year, annual Compound Interest is greater than Simple Interest. For a single year (\\(T = 1\\)) with annual compounding, SI and CI are equal.
+
+### **16.13 Difference Between Compound Interest and Simple Interest**
+
+The difference between Compound Interest and Simple Interest represents the additional interest earned or charged because of the compounding process.
+
+When the same principal and annual interest rate are considered for two years with annual compounding, the difference between Compound Interest and Simple Interest is determined by the interest earned on the first year's interest.
+
+**For Two Years:**
+
+\\[ \\text{Difference} = P \\times \\left(\\frac{R}{100}\\right)^2 \\]
+
+For longer periods, the difference becomes dependent on the additional interest accumulated through successive compounding periods.
+
+### **16.14 Effective Annual Interest Rate**
+
+The **Effective Annual Interest Rate** represents the actual annual rate of growth after considering the frequency of compounding.
+
+The stated nominal annual interest rate and the effective annual interest rate may differ when interest is compounded more than once a year, because frequent compounding earns interest on previously accumulated interest within the same year.
+
+The effective annual rate provides an accurate basis for comparing financial products that use different compounding frequencies.
+
+**Formula:**
+
+\\[ \\text{Effective Annual Rate} = \\left[\\left(1 + \\frac{R}{100n}\\right)^n - 1\\right] \\times 100 \\]
+
+Where **R** is the Nominal Annual Interest Rate and **n** is the Number of Compounding Periods per Year.
+
+### **16.15 Depreciation**
+
+**Depreciation** refers to the gradual decrease in the value of an asset over time due to wear and tear, regular usage, ageing, technological changes, and obsolescence.
+
+Using the compound percentage reduction method, the value decreases each period by a fixed percentage of its *current* reduced value rather than its original value.
+
+**Formula:**
+
+\\[ \\text{Final Value} = \\text{Original Value} \\times \\left(1 - \\frac{R}{100}\\right)^T \\]
+
+Where **Original Value** = Initial Value of the Asset, **R** = Annual Depreciation Rate, and **T** = Number of Years.
+
+\\[ \\text{Total Depreciation} = \\text{Original Value} - \\text{Final Value} \\]
+
+### **16.16 Population Growth**
+
+**Population Growth** is the increase in the number of people living in a particular geographical area over a specified period.
+
+When a population grows at a fixed annual percentage rate, it increases each year and subsequent percentage increases apply to the updated population:
+
+\\[ \\text{Final Population} = \\text{Initial Population} \\times \\left(1 + \\frac{R}{100}\\right)^T \\]
+
+Where **Initial Population** = Population at the Beginning, **R** = Annual Growth Rate, and **T** = Number of Years.
+
+This principle also applies to any other situation involving repeated percentage growth at a constant rate.
+
+### **16.17 Successive Growth and Reduction**
+
+Successive growth and reduction refer to situations in which a value changes by a fixed percentage repeatedly over multiple periods.
+
+- In **successive growth**, the value increases by a percentage of its current amount during each period.
+- In **successive reduction**, the value decreases by a percentage of its current amount during each period.
+
+These processes follow the compound calculation principle because each new percentage change is applied to the updated value. Successive growth and reduction are relevant in financial mathematics, business analysis, population studies, asset valuation, and economic calculations.
+
+### **16.18 Important Principles of Compound Interest**
+
+- Interest is calculated on both the original principal and previously accumulated interest.
+- The accumulated interest is added to the principal after every compounding period.
+- The principal increases after each compounding period when interest is positive.
+- The interest earned in subsequent periods generally increases when the interest rate remains constant and positive.
+- The annual interest rate must be adjusted according to the compounding frequency.
+- The total number of compounding periods must be calculated correctly.
+- More frequent compounding generally produces a higher accumulated amount for the same positive nominal annual rate.
+- Compound Interest is calculated by subtracting the original principal from the final amount.
+- The amount in Compound Interest grows exponentially under a constant positive interest rate.
+- Depreciation and population growth can also be studied using the compound percentage principle.
+- Compound Interest is an important concept in long-term savings, investments, loans, and financial planning.
+
+### **16.19 Placement Multipliers and Three-Year Difference**
+
+- **CI − SI (3 years):** \`P(R/100)²(3 + R/100)\`.
+- **Key decimal multipliers:** \`1.1² = 1.21\`, \`1.1³ = 1.331\`, \`1.05² = 1.1025\`, \`1.2² = 1.44\`, \`1.2³ = 1.728\`.
+
+### **16.20 Seven Worked Examples**
 
 **Example 1.** CI on ₹10,000 at 10% for 2 years → \`10000 × 1.1² − 10000 = ₹2,100\`.
 
@@ -700,12 +1345,9 @@ Answer: 9 years
 
 Answer: ₹1,210
 
-### **16.4 Tricks and tips**
+### **16.21 Tricks, Tips and Common Traps**
 
 - Memorise \`1.1² = 1.21\`, \`1.1³ = 1.331\`, \`1.05² = 1.1025\`, \`1.2² = 1.44\`, \`1.2³ = 1.728\`.
-
-### **16.5 Common traps**
-
-- Returning Amount A when CI is asked, or forgetting R/2 and 2n for half-yearly.`,
+- **Trap:** Returning Amount A when CI is asked, or forgetting R/2 and 2n for half-yearly.`,
   },
 ];
